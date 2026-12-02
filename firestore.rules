@@ -91,6 +91,17 @@ service cloud.firestore {
       return a < b ? a + '_' + b : b + '_' + a;
     }
 
+    // O participante da amizade que NÃO é quem está escrevendo.
+    function outroParticipante(data) {
+      return data.participants[0] == request.auth.uid ? data.participants[1] : data.participants[0];
+    }
+
+    // Id do pedido de amizade que o OUTRO participante teria mandado para quem está escrevendo.
+    // Os pedidos são `fromUid_toUid`, então quem aceita é sempre o toUid.
+    function idDoPedidoRecebido(data) {
+      return outroParticipante(data) + '_' + request.auth.uid;
+    }
+
     function isValidFriendRequest(data) {
       return data.keys().hasAll(['fromUid', 'toUid', 'fromName', 'fromAvatarColor', 'createdAt']) &&
              data.fromUid is string && data.toUid is string &&
@@ -186,7 +197,12 @@ service cloud.firestore {
     // FRIEND REQUESTS — doc id is `${fromUid}_${toUid}`.
     match /friendRequests/{requestId} {
       allow get: if isSignedIn() && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
-      allow list: if isSignedIn();
+      // O `list` precisa da MESMA condição do `get`. Com `if isSignedIn()` sozinho, uma
+      // consulta sem filtro nenhum devolvia a coleção inteira: qualquer conta lia todos os
+      // pedidos de amizade do app (uid, nome e cor de avatar de cada aluno). Com a condição
+      // por documento, a consulta só passa se já vier restrita — que é o que o app faz
+      // (services/socialService.ts: where('toUid','==',uid) ou where('fromUid','==',uid)).
+      allow list: if isSignedIn() && (resource.data.fromUid == request.auth.uid || resource.data.toUid == request.auth.uid);
       allow create: if isSignedIn() && request.auth.uid == incoming().fromUid &&
                      requestId == incoming().fromUid + '_' + incoming().toUid &&
                      isValidFriendRequest(incoming());
@@ -196,11 +212,29 @@ service cloud.firestore {
     // FRIENDSHIPS — doc id is the two uids sorted and joined with '_'.
     match /friendships/{friendshipId} {
       allow get: if isSignedIn() && request.auth.uid in resource.data.participants;
-      allow list: if isSignedIn();
+      // Mesmo motivo do `list` de friendRequests: sem a condição por documento, o grafo
+      // social inteiro (quem é amigo de quem) era legível por qualquer conta. O app consulta
+      // com where('participants','array-contains',myUid), que satisfaz esta regra.
+      allow list: if isSignedIn() && request.auth.uid in resource.data.participants;
+      // A amizade só nasce de um pedido que ESTA conta recebeu. Sem o `exists` abaixo,
+      // qualquer conta se declarava amiga de qualquer aluno sem ele aceitar — e, como o
+      // `create` de /chats/{chatId}/messages só exige que a amizade exista, isso já abria
+      // mensagem direta de estranho. O pedido é `fromUid_toUid`, então quem aceita
+      // (request.auth.uid) tem de ser o toUid.
+      // services/socialService.ts apaga o pedido e cria a amizade no MESMO writeBatch, e as
+      // regras avaliam cada escrita contra o estado anterior ao lote: o pedido ainda existe
+      // neste momento, então o `exists` enxerga.
       allow create: if isSignedIn() &&
                      request.auth.uid in incoming().participants &&
                      incoming().participants.size() == 2 &&
-                     friendshipId == pairId(incoming().participants[0], incoming().participants[1]);
+                     friendshipId == pairId(incoming().participants[0], incoming().participants[1]) &&
+                     exists(/databases/$(database)/documents/friendRequests/$(idDoPedidoRecebido(incoming())));
+      // Regravar a MESMA amizade não pode virar erro: se o aceite gravou a amizade e falhou ao
+      // apagar o pedido, o aluno aperta aceitar de novo e isso vira um update. Só passa se os
+      // participantes continuarem os mesmos — não serve para entrar numa amizade alheia.
+      allow update: if isSignedIn() &&
+                     request.auth.uid in existing().participants &&
+                     incoming().participants == existing().participants;
       allow delete: if isSignedIn() && request.auth.uid in resource.data.participants;
     }
 
