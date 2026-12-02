@@ -16,7 +16,8 @@
     "test:finenotes": "cd vendor/finenotes && vitest run tests/ink tests/canvas tests/model tests/input tests/export tests/search",
     "test:edital": "node scripts/test-edital-topicos.mjs",
     "test:sw": "node scripts/test-sw-cache.mjs",
-    "test:nota": "node scripts/test-nota-topico.mjs"
+    "test:nota": "node scripts/test-nota-topico.mjs",
+    "test:data": "node scripts/test-data.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
