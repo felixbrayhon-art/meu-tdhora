@@ -70,8 +70,26 @@ export const bancoSortear = (params: Params): Promise<BankRow[]> =>
 export const bancoSortearProva = (params: Params): Promise<BankRow[]> =>
   chamar<BankRow[]>('sortear-prova', params);
 
-/** Metadados de todas as questões (cerca de 1,5 MB), guardados na borda por uma hora. */
-export const bancoLinhas = (): Promise<LinhaMeta[]> => chamar<LinhaMeta[]>('linhas', {}, 30000);
+interface PaginaDeLinhas { linhas: LinhaMeta[]; proximo: string | null }
+
+/**
+ * Metadados de todas as questões, página por página (cerca de 1,5 MB no total), guardados na
+ * borda por um dia. Quem chama continua recebendo a lista inteira: a paginação existe para que
+ * nenhuma resposta sozinha cresça sem limite conforme o banco aumenta.
+ */
+export const bancoLinhas = async (): Promise<LinhaMeta[]> => {
+  const todas: LinhaMeta[] = [];
+  let depois: string | undefined;
+  // Trava de segurança: com 3.000 por página, 50 páginas cobrem 150 mil questões. Se um dia
+  // estourar isso, é melhor devolver o que deu do que girar para sempre.
+  for (let pagina = 0; pagina < 50; pagina += 1) {
+    const { linhas, proximo } = await chamar<PaginaDeLinhas>('linhas', { depois }, 30000);
+    todas.push(...linhas);
+    if (!proximo) return todas;
+    depois = proximo;
+  }
+  return todas;
+};
 
 export const bancoPorIds = async (ids: string[]): Promise<BankRow[]> => {
   if (!ids.length) return [];

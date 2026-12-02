@@ -51,18 +51,29 @@ export const chaveDe = (caminho: string[]) => caminho.join('/');
 /**
  * O que precisa ir para a nuvem: só os documentos cuja assinatura mudou, mais os que
  * saíram daqui — sem apagar, um flashcard excluído ressuscita no outro aparelho.
+ *
+ * `intocaveis` são chaves que não entram em nenhuma das duas listas: nem gravadas, nem apagadas.
+ * Serve para o que ficou de fora do envio por não caber nas regras do Firestore
+ * (utils/limitesNuvem.ts). Sem isso, um cartão que já estava na nuvem e cresceu demais seria
+ * tratado como "sumiu daqui" e APAGADO de lá — a validação que existe para proteger o aluno
+ * acabaria destruindo justamente o cartão que ela recusou.
  */
-export const planejar = (naNuvem: Map<string, string>, desejados: DocDesejado[]): Operacao[] => {
+export const planejar = (
+  naNuvem: Map<string, string>,
+  desejados: DocDesejado[],
+  intocaveis: ReadonlySet<string> = new Set(),
+): Operacao[] => {
   const operacoes: Operacao[] = [];
   const vivos = new Set<string>();
   for (const { caminho, dados } of desejados) {
     const chave = chaveDe(caminho);
+    if (intocaveis.has(chave)) continue;
     vivos.add(chave);
     const assinatura = assinar(dados);
     if (naNuvem.get(chave) !== assinatura) operacoes.push({ tipo: 'gravar', caminho, dados, assinatura });
   }
   for (const chave of naNuvem.keys()) {
-    if (!vivos.has(chave)) operacoes.push({ tipo: 'apagar', caminho: chave.split('/') });
+    if (!vivos.has(chave) && !intocaveis.has(chave)) operacoes.push({ tipo: 'apagar', caminho: chave.split('/') });
   }
   return operacoes;
 };
