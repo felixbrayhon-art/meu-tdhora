@@ -1,4 +1,5 @@
 import React, { useState, useRef, useMemo, useEffect } from 'react';
+import DOMPurify from 'dompurify';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Flashcard, FlashcardFolder, StudyProfile, EditalConfig } from '../types';
 import { generateStudyContent } from '../services/geminiService';
@@ -518,7 +519,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                   <div className="flashcard-face__content items-center text-center">
                                     <div
                                       className="text-[15px] font-normal leading-relaxed mb-10 markdown-body overflow-y-auto max-h-[320px] custom-scrollbar selection:bg-orange-400/50 px-4"
-                                      dangerouslySetInnerHTML={{ __html: currentCard?.question || '' }}
+                                      dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard?.question || '') }}
                                     />
 
                                     {currentCard?.type === 'MULTIPLE_CHOICE' && (
@@ -547,7 +548,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                         <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.4em] mb-6">RESPOSTA DIRETA</h4>
                                         <div
                                           className="text-lg md:text-xl font-normal tracking-tight text-[#473c33] markdown-body selection:bg-[#fed6ba]"
-                                          dangerouslySetInnerHTML={{ __html: currentCard?.answer || '' }}
+                                          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard?.answer || '') }}
                                         />
                                       </div>
                                     )}
@@ -569,7 +570,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                         </div>
                                         <div
                                           className="prose prose-base text-[#473c33] font-normal leading-[1.6] markdown-body selection:bg-[#fed6ba]"
-                                          dangerouslySetInnerHTML={{ __html: currentCard.explanation }}
+                                          dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard.explanation) }}
                                         />
                                       </div>
                                     )}
