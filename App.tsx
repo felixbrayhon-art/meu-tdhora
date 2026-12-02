@@ -13,6 +13,7 @@ import Sidebar from './components/Sidebar';
 import ToolTabs from './components/ToolTabs';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import { aplicar, assinar, chaveDe, criarSincronizador, planejar, type DocDesejado } from './utils/cloudSync';
+import { minutosEstudados, restamSegundos } from './utils/relogio';
 
 const TimerView = lazyWithRetry(() => import('./components/TimerView'));
 const FlashcardView = lazyWithRetry(() => import('./components/FlashcardView'));
@@ -854,23 +855,77 @@ const App: React.FC = () => {
     if (rainAudioRef.current) rainAudioRef.current.volume = audioVolume * 0.6;
   }, [audioVolume, activeChannel, isPlayingRain]);
 
-  // Global Clock
+  // Relógio global. Trabalha por PRAZO (o instante em que a sessão acaba), não por contagem
+  // regressiva, e mede o estudo pelo relógio de parede.
+  //
+  // Antes este efeito tinha `globalTimerSeconds` nas dependências: o setInterval era destruído
+  // e recriado a CADA TIQUE, perdendo a fração de segundo já decorrida, então o ciclo atrasava
+  // de forma acumulativa. Pior, a contagem era por decremento: quando o navegador estrangula a
+  // aba em segundo plano (um disparo por minuto, ou nenhum), o cronômetro praticamente
+  // congelava — o aluno voltava e ainda faltavam 18 minutos de um ciclo que já tinha acabado.
+  //
+  // `estudadoMs` é o tempo que o relógio passou de fato rodando, somado entre as pausas. É ele
+  // que vai para o histórico: antes ia `25` fixo, então quem estudava em blocos de 50 minutos
+  // tinha metade registrada, e isso corrompia o RITMO e os gráficos, que leem o histórico.
+  const terminaEmRef = useRef(0);
+  const estudadoMsRef = useRef(0);
+  const ligadoDesdeRef = useRef(0);
+  /** Duração do bloco marcado: ninguém completa mais do que isso. Ver utils/relogio.ts. */
+  const tetoDaSessaoMsRef = useRef(Infinity);
+  // O registro é chamado lá na frente, quando o ciclo acaba. Sem esta referência ele usaria a
+  // versão presa ao render em que o relógio começou, e uma troca de matéria no meio da sessão
+  // sairia com o nome da matéria antiga.
+  const registrarEstudoRef = useRef<(minutos: number) => void>(() => {});
+
   useEffect(() => {
-    let interval: any;
-    if (globalTimerActive && globalTimerSeconds > 0) {
-      interval = setInterval(() => {
-        setGlobalTimerSeconds((s) => s - 1);
-      }, 1000);
-    } else if (globalTimerSeconds === 0 && globalTimerActive) {
+    if (!globalTimerActive) {
+      // Parou na mão: guarda o que já rodou, para a soma continuar de onde parou.
+      if (ligadoDesdeRef.current) {
+        estudadoMsRef.current += Date.now() - ligadoDesdeRef.current;
+        ligadoDesdeRef.current = 0;
+      }
+      return undefined;
+    }
+    if (globalTimerSeconds <= 0) {
+      setGlobalTimerActive(false);
+      return undefined;
+    }
+
+    terminaEmRef.current = Date.now() + globalTimerSeconds * 1000;
+    ligadoDesdeRef.current = Date.now();
+    // O que já rodou mais o que falta = o bloco inteiro, inclusive quando isto é um "continuar".
+    tetoDaSessaoMsRef.current = estudadoMsRef.current + globalTimerSeconds * 1000;
+
+    const terminou = () => {
+      const minutos = minutosEstudados(estudadoMsRef.current, ligadoDesdeRef.current, Date.now(), tetoDaSessaoMsRef.current);
+      estudadoMsRef.current = 0;
+      ligadoDesdeRef.current = 0;
+      tetoDaSessaoMsRef.current = Infinity;
       setGlobalTimerActive(false);
       // Avisa o mascote para tocar o alarme. Acabar o tempo e parar na mão são
       // coisas diferentes, e as duas zeram globalTimerActive: sem esta marca
       // ele guardaria o relógio em silêncio nos dois casos.
       setTimerTerminouEm(Date.now());
-      logStudyMinutes(timerMode === TimerMode.EMERGENCY ? 5 : 25);
-    }
-    return () => clearInterval(interval);
-  }, [globalTimerActive, globalTimerSeconds]);
+      registrarEstudoRef.current(minutos);
+    };
+
+    const conferir = () => {
+      const restam = restamSegundos(terminaEmRef.current, Date.now());
+      setGlobalTimerSeconds(restam);
+      if (restam === 0) terminou();
+    };
+
+    const relogio = window.setInterval(conferir, 1000);
+    // Voltar para a aba recalcula na hora, em vez de esperar o próximo disparo: é o que faz o
+    // cronômetro pegar o tempo que passou enquanto a aba estava em segundo plano.
+    document.addEventListener('visibilitychange', conferir);
+    window.addEventListener('focus', conferir);
+    return () => {
+      window.clearInterval(relogio);
+      document.removeEventListener('visibilitychange', conferir);
+      window.removeEventListener('focus', conferir);
+    };
+  }, [globalTimerActive]);
 
   const addXP = (amount: number) => {
     setStats((prev) => {
@@ -941,6 +996,8 @@ const App: React.FC = () => {
     };
     setActivities((prev) => [newActivity, ...prev]);
   };
+
+  useEffect(() => { registrarEstudoRef.current = logStudyMinutes; });
 
   const handleManualPost = (text: string) => {
     const newActivity: Activity = {
@@ -1483,7 +1540,7 @@ const App: React.FC = () => {
 
                   {currentView === 'VR_METHOD' && <VRMethodView uid={user?.uid ?? null} onBack={() => setCurrentView('AI_DIRECT')} />}
 
-                  {currentView === 'TIMER' && <TimerView isActive={globalTimerActive} setIsActive={setGlobalTimerActive} seconds={globalTimerSeconds} setSeconds={setGlobalTimerSeconds} mode={timerMode} onBack={() => setCurrentView('AI_DIRECT')} onComplete={() => logStudyMinutes(timerMode === TimerMode.EMERGENCY ? 5 : 25)} />}
+                  {currentView === 'TIMER' && <TimerView isActive={globalTimerActive} setIsActive={setGlobalTimerActive} seconds={globalTimerSeconds} setSeconds={setGlobalTimerSeconds} mode={timerMode} onBack={() => setCurrentView('AI_DIRECT')} onComplete={() => logStudyMinutes(readTimerMinutes(timerMode, timerMode === TimerMode.EMERGENCY ? 5 : 25))} />}
 
                   {currentView === 'AI_DIRECT' && (
                     <AIView

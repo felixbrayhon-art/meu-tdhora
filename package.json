@@ -19,7 +19,8 @@
     "test:nota": "node scripts/test-nota-topico.mjs",
     "test:data": "node scripts/test-data.mjs",
     "test:sync": "node scripts/test-cloud-sync.mjs",
-    "test:cota": "node scripts/test-cota-ia.mjs"
+    "test:cota": "node scripts/test-cota-ia.mjs",
+    "test:relogio": "node scripts/test-relogio.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
