@@ -6,13 +6,15 @@ import { generateMicroThemeValidation, explainStuckTopic, identifyAndProgramReco
 import LoadingFish from './LoadingFish';
 import CharacterTip from './CharacterTip';
 import ForgettingCurve from './ForgettingCurve';
-import { toLocalDateKey } from '../utils/localDate';
+import { daysBetweenLocalDateKeys, toLocalDateKey } from '../utils/localDate';
 import { CalendarCheck, ChevronLeft, ArrowRight, AlertTriangle, Zap } from './icons';
 import MemoryHeatmap from './MemoryHeatmap';
 import { NotaTopico } from '../services/notaTopico';
 
 interface SmartRevisionViewProps {
   items: SmartRevisionItem[];
+  /** O dia de hoje (AAAA-MM-DD) vindo do App, que o revê na virada da meia-noite. */
+  hoje?: string;
   /** Notas de 0 a 100 por tópico (services/notaTopico.ts) e as matérias do edital, para a aba Domínio. */
   notas: NotaTopico[];
   subjects: EditalSubject[];
@@ -25,7 +27,82 @@ interface SmartRevisionViewProps {
   onBack: () => void;
 }
 
-const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, notas, subjects, vault, profile, plan, explanationStyle = 'TECNICA', onComplete, onResolveVault, onBack }) => {
+/**
+ * Como cada revisão aparece na lista: atrasada, vencendo hoje ou ainda por vir, e a quantos dias.
+ * Antes a lista mostrava TODA revisão pendente sob o título "validações de hoje", inclusive as de semana
+ * que vem — por isso o número da barra lateral (que sempre contou só as vencidas) não batia com a tela.
+ */
+export const situacaoDaRevisao = (scheduledDate: string, hoje: string) => {
+  const dias = daysBetweenLocalDateKeys(hoje, scheduledDate);
+  if (dias === null) return { estado: 'hoje' as const, dias: 0 };
+  if (dias < 0) return { estado: 'atrasada' as const, dias: -dias };
+  if (dias === 0) return { estado: 'hoje' as const, dias: 0 };
+  return { estado: 'futura' as const, dias };
+};
+
+const porDia = (n: number) => (n === 1 ? '1 dia' : `${n} dias`);
+
+/** 2026-12-01 → 01/12. Sem passar por `new Date(string)`, que leria a data como UTC e voltaria um dia. */
+const diaEMes = (chave: string) => {
+  const partes = /^(\d{4})-(\d{2})-(\d{2})$/.exec(chave);
+  return partes ? `${partes[3]}/${partes[2]}` : chave;
+};
+
+/**
+ * Um cartão da lista. O selo de cima diz a SITUAÇÃO (atrasada, hoje, futura) e o rodapé diz a data marcada
+ * e o intervalo que foi dado. Antes o selo dizia "1ª REVISÃO (24h)" em tudo, e data nenhuma aparecia.
+ */
+const CartaoRevisao: React.FC<{
+  item: SmartRevisionItem;
+  estado: 'atrasada' | 'hoje' | 'futura';
+  dias: number;
+  onStart: () => void;
+}> = ({ item, estado, dias, onStart }) => {
+  // Fundos em hexadecimal fechado, e não em `bg-[#e96f34]/12`: existe uma regra no index.css que pinta
+  // de laranja cheio qualquer classe que contenha `bg-[#e96f34]`, e o selo ficava laranja sobre laranja.
+  const selo =
+    estado === 'atrasada'
+      ? { texto: `Atrasada · ${porDia(dias)}`, classe: 'text-[#8c1d18] bg-[#fdeceb] dark:text-[#ff9a90] dark:bg-[#b3261e]/25' }
+      : estado === 'hoje'
+        ? { texto: 'Vence hoje', classe: 'text-[#a8430f] bg-[#fff0e3] dark:text-[#f08a52] dark:bg-[#7d3a1b]/35' }
+        : { texto: dias === 1 ? 'Amanhã' : `Em ${porDia(dias)}`, classe: 'text-[#725442] bg-[#f1ece2] dark:text-[#c8c5a9] dark:bg-white/10' };
+
+  return (
+    <button
+      onClick={onStart}
+      aria-label={`Revisar ${item.topic}, de ${item.subjectName}. ${selo.texto}, marcada para ${diaEMes(item.scheduledDate)}.`}
+      className={`group bg-white dark:bg-[#2d2e27] p-6 rounded-[28px] border shadow-sm hover:shadow-xl transition-all text-left relative overflow-hidden ${
+        estado === 'atrasada'
+          ? 'border-[#b3261e]/35 hover:border-[#b3261e]/60'
+          : estado === 'futura'
+            ? 'border-[#efe6d6] dark:border-white/[0.07] hover:border-[#d9ccb4] opacity-[0.92]'
+            : 'border-[#efe6d6] dark:border-white/[0.07] hover:border-[#e96f34]/40'
+      }`}
+    >
+      <div className="flex justify-between items-start mb-4 gap-3">
+        <span className={`text-xs font-black px-3 py-1 rounded-full uppercase tracking-wide ${selo.classe}`}>{selo.texto}</span>
+        <div
+          className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
+            estado === 'atrasada'
+              ? 'bg-[#b3261e]/12 text-[#b3261e] group-hover:bg-[#b3261e] group-hover:text-white'
+              : 'bg-[#e96f34]/12 text-[#e96f34] group-hover:bg-[#bf4f1b] group-hover:text-white'
+          }`}
+        >
+          {estado === 'atrasada' ? <AlertTriangle className="w-5 h-5" /> : <Zap className="w-5 h-5" />}
+        </div>
+      </div>
+      <h4 className="font-logo text-lg text-[#473c33] dark:text-[#f2efd2] mb-1 leading-tight group-hover:translate-x-1 transition-transform">{item.topic}</h4>
+      <p className="text-xs font-bold text-[#725442] dark:text-[#c8c5a9] uppercase tracking-widest">{item.subjectName}</p>
+      <p className="mt-3 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+        Marcada para {diaEMes(item.scheduledDate)} · intervalo de {porDia(Math.max(1, item.intervalLevel))}
+      </p>
+
+      <div className="absolute -bottom-8 -right-8 w-24 h-24 bg-[#fec868]/5 blur-2xl rounded-full group-hover:bg-[#fec868]/10 transition-all"></div>
+    </button>
+  );
+};
+
+const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hojeProp, notas, subjects, vault, profile, plan, explanationStyle = 'TECNICA', onComplete, onResolveVault, onBack }) => {
   const [activeItem, setActiveItem] = useState<SmartRevisionItem | null>(null);
   const [activeVault, setActiveVault] = useState<ErrorVaultItem | null>(null);
   const [questions, setQuestions] = useState<any[]>([]);
@@ -39,6 +116,9 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, notas, sub
   const [showCalendar, setShowCalendar] = useState(false);
   const [activeSubTab, setActiveSubTab] = useState<'LIST' | 'CALENDAR' | 'STRATEGY' | 'DOMINIO'>('LIST');
   const [viewDate, setViewDate] = useState(new Date());
+  // O App manda o dia de hoje e o atualiza na virada da meia-noite; o `toLocalDateKey()` só cobre quem
+  // renderiza esta tela sem passar a prop.
+  const hoje = hojeProp || toLocalDateKey();
 
   // Interactive Question State
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -175,8 +255,11 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, notas, sub
     for (let i = 1; i <= daysInMonth; i++) {
       const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
       const dayItems = items.filter((item) => item.scheduledDate === dateStr);
+      // O que passou da data continua pendente HOJE, e não no dia que passou. Antes a revisão atrasada
+      // ficava pintada no quadradinho do passado e nunca reaparecia no dia de hoje.
+      const atrasadas = dateStr === hoje ? items.filter((item) => item.status === 'PENDING' && item.scheduledDate < hoje) : [];
       const plannedSessions = plan.schedule?.find((s) => s.date === dateStr)?.sessions || [];
-      days.push({ day: i, dateStr, items: dayItems, plannedSessions });
+      days.push({ day: i, dateStr, items: dayItems, atrasadas, plannedSessions });
     }
     return days;
   };
@@ -432,7 +515,14 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, notas, sub
     );
   }
 
-  const itemsToday = items.filter((i) => i.status === 'PENDING');
+  // Três montes, e não um só: o que passou da data, o que vence hoje e o que ainda vai chegar.
+  const pendentes = items.filter((i) => i.status === 'PENDING');
+  const comSituacao = pendentes.map((item) => ({ item, ...situacaoDaRevisao(item.scheduledDate, hoje) }));
+  const atrasadas = comSituacao.filter((c) => c.estado === 'atrasada').sort((a, b) => b.dias - a.dias);
+  const deHoje = comSituacao.filter((c) => c.estado === 'hoje');
+  const futuras = comSituacao.filter((c) => c.estado === 'futura').sort((a, b) => a.dias - b.dias);
+  // O que dá para fazer agora — e é exatamente o número que a barra lateral mostra.
+  const paraAgora = [...atrasadas, ...deHoje];
   const vaultPending = vault.filter((v) => !v.resolved);
 
   return (
@@ -502,35 +592,49 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, notas, sub
               </motion.section>
             ) : activeSubTab === 'LIST' ? (
               <motion.section key="list" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-6">
-                <h3 className="font-logo text-xl uppercase tracking-wide text-[#473c33] dark:text-[#f2efd2] flex items-center gap-3">
-                  Validações de hoje
-                  <span className="rounded-full bg-[#e96f34] px-3 py-1 text-xs font-black tabular-nums text-white">{itemsToday.length}</span>
+                <h3 className="font-logo text-xl uppercase tracking-wide text-[#473c33] dark:text-[#f2efd2] flex flex-wrap items-center gap-3">
+                  Para revisar agora
+                  <span className="rounded-full bg-[#e96f34] px-3 py-1 text-xs font-black tabular-nums text-white">{paraAgora.length}</span>
+                  <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400 normal-case">
+                    hoje é {diaEMes(hoje)}
+                    {atrasadas.length > 0 ? ` · ${atrasadas.length} atrasada${atrasadas.length > 1 ? 's' : ''}` : ''}
+                  </span>
                 </h3>
 
-                {itemsToday.length === 0 ? (
+                {paraAgora.length === 0 ? (
                   <div className="rounded-[32px] border-2 border-dashed border-[#d9ccb4] bg-[#fdfbf7] p-12 text-center dark:border-white/15 dark:bg-white/[0.03]">
                     <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#e96f34]/15 text-[#e96f34]" style={{ ['--icon-shadow' as string]: '#7d3a1b' }}>
                       <CalendarCheck className="h-7 w-7" />
                     </div>
                     <p className="font-logo text-lg uppercase tracking-wide text-[#473c33] dark:text-[#f2efd2]">Tudo em dia</p>
-                    <p className="mt-2 text-sm font-medium text-[#725442] dark:text-[#c8c5a9]">Nenhuma validação pendente por agora.</p>
+                    <p className="mt-2 text-sm font-medium text-[#725442] dark:text-[#c8c5a9]">
+                      {futuras.length > 0
+                        ? `Nada vencido hoje. A próxima é ${futuras[0].dias === 1 ? 'amanhã' : `em ${porDia(futuras[0].dias)}`}, dia ${diaEMes(futuras[0].item.scheduledDate)}.`
+                        : 'Nenhuma validação pendente por agora.'}
+                    </p>
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {itemsToday.map((item) => (
-                      <button key={item.id} onClick={() => startValidation(item)} className="group bg-white dark:bg-[#2d2e27] p-6 rounded-[28px] border border-[#efe6d6] dark:border-white/[0.07] shadow-sm hover:shadow-xl hover:border-[#e96f34]/40 transition-all text-left relative overflow-hidden">
-                        <div className="flex justify-between items-start mb-4">
-                          <span className="text-xs font-black text-[#bf4f1b] dark:text-[#f08a52] bg-[#e96f34]/12 px-3 py-1 rounded-full uppercase ">{item.intervalLevel === 1 ? '⚡ 1ª REVISÃO (24h)' : item.intervalLevel === 7 ? '📅 2ª REVISÃO (7 dias)' : item.intervalLevel === 30 ? '🧠 3ª REVISÃO (30 dias)' : `REVISÃO DIA ${item.intervalLevel}`}</span>
-                          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#e96f34]/12 text-[#e96f34] transition-colors group-hover:bg-[#bf4f1b] group-hover:text-white">
-                            <Zap className="w-5 h-5" />
-                          </div>
-                        </div>
-                        <h4 className="font-logo text-lg text-[#473c33] dark:text-[#f2efd2] mb-1 leading-tight group-hover:translate-x-1 transition-transform">{item.topic}</h4>
-                        <p className="text-xs font-bold text-[#725442] dark:text-[#c8c5a9] uppercase tracking-widest">{item.subjectName}</p>
-
-                        <div className="absolute -bottom-8 -right-8 w-24 h-24 bg-[#fec868]/5 blur-2xl rounded-full group-hover:bg-[#fec868]/10 transition-all"></div>
-                      </button>
+                    {paraAgora.map(({ item, estado, dias }) => (
+                      <CartaoRevisao key={item.id} item={item} estado={estado} dias={dias} onStart={() => startValidation(item)} />
                     ))}
+                  </div>
+                )}
+
+                {futuras.length > 0 && (
+                  <div className="space-y-4 pt-2">
+                    <h4 className="font-logo text-base uppercase tracking-wide text-[#473c33] dark:text-[#f2efd2] flex flex-wrap items-center gap-3">
+                      Próximas
+                      <span className="rounded-full bg-[#e8dcc8] px-3 py-1 text-xs font-black tabular-nums text-[#725442] dark:bg-white/10 dark:text-[#c8c5a9]">{futuras.length}</span>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                        já agendadas · pode adiantar, mas não precisa
+                      </span>
+                    </h4>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      {futuras.map(({ item, estado, dias }) => (
+                        <CartaoRevisao key={item.id} item={item} estado={estado} dias={dias} onStart={() => startValidation(item)} />
+                      ))}
+                    </div>
                   </div>
                 )}
               </motion.section>
@@ -570,8 +674,13 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, notas, sub
                     <div key={i} className={`min-h-[90px] rounded-2xl border p-2 transition-all flex flex-col ${!d ? 'bg-gray-50/20 border-transparent' : 'bg-white border-gray-100 hover:border-[#ffe6b9]'}`}>
                       {d && (
                         <>
-                          <span className={`text-[10px] font-black mb-1 ${d.dateStr === toLocalDateKey() ? 'text-[#fec868]' : 'text-gray-300'}`}>{d.day}</span>
+                          <span className={`text-[10px] font-black mb-1 ${d.dateStr === hoje ? 'text-[#fec868]' : 'text-gray-300'}`}>{d.day}</span>
                           <div className="space-y-1 overflow-y-auto max-h-[50px] scrollbar-hide">
+                            {d.atrasadas?.map((it) => (
+                              <div key={`atrasada-${it.id}`} className="text-[7px] font-black bg-[#b3261e] text-white p-1 rounded-md px-1.5 truncate leading-none uppercase border-l-2 border-[#ffb4ab]" title={`ATRASADA (era ${diaEMes(it.scheduledDate)}): ${it.topic}`}>
+                                ⚠ {it.topic}
+                              </div>
+                            ))}
                             {d.items.map((it) => (
                               <div key={it.id} className="text-[7px] font-black bg-[#473c33] text-white p-1 rounded-md px-1.5 truncate leading-none uppercase border-l-2 border-[#fecc73]" title={`REVISÃO: ${it.topic}`}>
                                 {it.topic}

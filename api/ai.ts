@@ -125,7 +125,18 @@ const SQL_CONTAR = `INSERT INTO ia_cota (chave, dia, contagem) VALUES (?1, ?2, 1
     dia = ?2
   RETURNING contagem`;
 
-const diaDeHoje = () => new Date().toISOString().slice(0, 10);
+// O dia da cota é o dia NO BRASIL, não em UTC. Com `toISOString()` a cota virava às 21h de Brasília:
+// quem estudava à noite começava o dia com o limite já zerado às 21h e o perdia de novo à meia-noite.
+// O Brasil não tem mais horário de verão desde 2019, então o -3 fixo é o reserva seguro se o runtime
+// vier sem dados de fuso.
+const diaDeHoje = () => {
+  try {
+    // 'en-CA' formata como AAAA-MM-DD, que é exatamente a chave que o banco guarda.
+    return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+  } catch {
+    return new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  }
+};
 
 // O IP é dado pessoal, então nunca é gravado: vai só o resumo SHA-256 dele junto com a data.
 // Como a data entra no cálculo, o identificador muda sozinho todo dia.

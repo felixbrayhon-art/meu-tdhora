@@ -78,6 +78,7 @@ import { doc, setDoc, getDoc, collection, getDocs, deleteDoc, writeBatch } from 
 import { CharacterProvider } from './contexts/CharacterContext';
 import { syncPublicProfile } from './services/socialService';
 import { addLocalDays, toLocalDateKey } from './utils/localDate';
+import { calcularRitmo } from './utils/ritmo';
 import { topicosDoConteudo } from './utils/editalTopicos';
 import { chaveTopico, diasParaRevisao, Evento as EventoDesempenho, NotaTopico, notaDaMateria, registrar as registrarNota } from './services/notaTopico';
 
@@ -390,10 +391,43 @@ const App: React.FC = () => {
   } | null>(null);
   const [prefillQuiz, setPrefillQuiz] = useState<string | null>(null);
 
-  const getPendingRevisionsCount = () => {
-    const todayStr = toLocalDateKey();
-    return smartSystem.queue.filter((item) => item.status === 'PENDING' && item.scheduledDate <= todayStr).length;
-  };
+  // O dia de hoje mora no estado, e não só numa chamada a `new Date()` dentro do render.
+  //
+  // Por quê: lido no render, o dia só é relido quando algo JÁ causou um render novo. Com o app parado na
+  // tela — ou voltando do segundo plano no dia seguinte, que é o caso do APK, que suspende em vez de
+  // recarregar — os contadores ficavam no dia em que a tela foi montada até o aluno mexer em alguma coisa.
+  // Aqui a virada do dia em si provoca o render.
+  const [hoje, setHoje] = useState(() => toLocalDateKey());
+  useEffect(() => {
+    const conferirDia = () => setHoje((atual) => {
+      const agora = toLocalDateKey();
+      return agora === atual ? atual : agora; // mesma string: não re-renderiza
+    });
+    // Um minuto é fino o bastante para a meia-noite e grosso o bastante para não pesar.
+    const relogio = window.setInterval(conferirDia, 60_000);
+    document.addEventListener('visibilitychange', conferirDia);
+    window.addEventListener('focus', conferirDia);
+    return () => {
+      window.clearInterval(relogio);
+      document.removeEventListener('visibilitychange', conferirDia);
+      window.removeEventListener('focus', conferirDia);
+    };
+  }, []);
+
+  // Ritmo (dias seguidos) e dias estudados: saem do histórico, que já é gravado por dia. Antes nasciam
+  // em 0 e nada escrevia neles — "RITMO: 0" para sempre e a patente do peixe travada.
+  useEffect(() => {
+    const ritmo = calcularRitmo(history, hoje);
+    setStats((prev) => {
+      if (prev.streak === ritmo.streak && prev.totalDaysStudied === ritmo.totalDaysStudied && prev.lastStudyDate === ritmo.lastStudyDate) {
+        return prev; // nada mudou: não mexe no estado
+      }
+      return { ...prev, streak: ritmo.streak, totalDaysStudied: ritmo.totalDaysStudied, lastStudyDate: ritmo.lastStudyDate };
+    });
+  }, [history, hoje]);
+
+  const getPendingRevisionsCount = () =>
+    smartSystem.queue.filter((item) => item.status === 'PENDING' && item.scheduledDate <= hoje).length;
 
   // Tamanho da fonte (Perfil): escala o texto em rem e as classes text-[Npx] (ver index.css).
   // Limite de 1.3: acima disso o cabeçalho, o seletor de estudo e a gaveta quebravam no celular.
@@ -1742,7 +1776,7 @@ const App: React.FC = () => {
                     />
                   )}
 
-                  {currentView === 'SMART_REVISION' && <SmartRevisionView items={smartSystem.queue} notas={notasTopicos} subjects={editalConfig.subjects} vault={smartSystem.vault} profile={stats.studyProfile!} plan={studyPlan} onBack={() => setCurrentView('AI_DIRECT')} onComplete={handleSmartComplete} onResolveVault={resolveVault} />}
+                  {currentView === 'SMART_REVISION' && <SmartRevisionView hoje={hoje} items={smartSystem.queue} notas={notasTopicos} subjects={editalConfig.subjects} vault={smartSystem.vault} profile={stats.studyProfile!} plan={studyPlan} onBack={() => setCurrentView('AI_DIRECT')} onComplete={handleSmartComplete} onResolveVault={resolveVault} />}
 
                   {currentView === 'STUDY_CYCLE' && (
                     <StudyCycleView
