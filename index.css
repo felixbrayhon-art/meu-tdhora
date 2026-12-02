@@ -1838,7 +1838,17 @@ html.dark body {
     background: linear-gradient(135deg, #8c2c0b, #42251d);
 }
 
-/* Shared brand colors used by existing Tailwind classes throughout the app. */
+/* Shared brand colors used by existing Tailwind classes throughout the app.
+ *
+ * ATENÇÃO ao mexer aqui: estas regras casam a classe por PEDAÇO (`[class*="bg-[#e96f34]"]`), então
+ * `bg-[#e96f34]/12` também casa — e um fundo de 12% virava laranja cheio, em modo claro e escuro.
+ * Era o que deixava selo laranja escuro sobre fundo laranja e ícone da mesma cor do quadrado atrás dele.
+ *
+ * Por isso cada regra que pinta cor CHEIA traz um `:not([class*="…/"])`: a barra só aparece na variante
+ * translúcida, então o `:not` deixa a tinta do Tailwind passar e só a cor sólida é trocada pela da paleta.
+ * Regra nova que repita este padrão precisa repetir o `:not` junto. */
+/* Cor de TEXTO não leva o `:not`: trocar um texto translúcido pela tinta cheia da paleta só melhora o
+ * contraste. O estrago era só nos FUNDOS. */
 html:not(.dark) [class*="text-[#473c33]"],
 html:not(.dark) [class*="text-[#f4ebdd]"],
 html:not(.dark) [class*="text-[#f2efd2]"],
@@ -1851,35 +1861,40 @@ html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) [class*="
 html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) [class*="text-[#f2efd2]"],
 html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) [class*="text-[#eee7cf]"] { color: var(--palette-buttercream) !important; }
 
-html:not(.dark) [class*="bg-[#FDFBF7]"],
-html:not(.dark) [class*="bg-[#fdfbf7]"],
-html:not(.dark) [class*="bg-[#f7f3ed]"],
-html:not(.dark) [class*="bg-[#fffdf9]"] {
+html:not(.dark) :is([class*="bg-[#FDFBF7]"], [class*="bg-[#fdfbf7]"], [class*="bg-[#f7f3ed]"], [class*="bg-[#fffdf9]"]):not(:is([class*="bg-[#FDFBF7]/"], [class*="bg-[#fdfbf7]/"], [class*="bg-[#f7f3ed]/"], [class*="bg-[#fffdf9]/"])) {
     background-color: var(--palette-paper) !important;
 }
 html:not(.dark) [class*="bg-white"] { background-color: var(--palette-surface); }
 
-html [class*="bg-[#473c33]"] { background-color: var(--palette-dark-roast) !important; }
+html [class*="bg-[#473c33]"]:not([class*="bg-[#473c33]/"]) { background-color: var(--palette-dark-roast) !important; }
 html [class*="text-[#e96f34]"],
 html [class*="text-[#d9772b]"] { color: var(--palette-burnt-ink) !important; }
 html.dark [class*="text-[#e96f34]"],
 html.dark [class*="text-[#d9772b]"] { color: var(--palette-baby-blue) !important; }
 
-html [class*="bg-[#e96f34]"],
-html [class*="bg-[#d9772b]"] { background-color: var(--palette-burnt-orange) !important; }
-html [class*="dark:bg-[#d9772b]"] { background-color: var(--palette-burnt-orange) !important; }
+html :is([class*="bg-[#e96f34]"], [class*="bg-[#d9772b]"]):not(:is([class*="bg-[#e96f34]/"], [class*="bg-[#d9772b]/"])) { background-color: var(--palette-burnt-orange) !important; }
+html [class*="dark:bg-[#d9772b]"]:not([class*="dark:bg-[#d9772b]/"]) { background-color: var(--palette-burnt-orange) !important; }
+/* Texto branco sobre laranja fica ilegível nos dois casos — no laranja cheio e no translúcido claro —
+ * então esta aqui vale para os dois, sem `:not`. */
 html [class*="bg-[#e96f34]"].text-white,
 html [class*="bg-[#d9772b]"].text-white,
 html [class*="dark:bg-[#d9772b]"].text-white { color: #28150d !important; }
-html [class*="bg-[#fff6e8]"],
-html [class*="bg-[#E0F2FE]"],
-html [class*="bg-[#e0f2fe]"] { background-color: var(--palette-baby-blue) !important; }
+/* O `:not([class*="dark:bg-["])` é por causa do chip de RITMO do cabeçalho: ele declara
+ * `bg-[#fff6e8] dark:bg-[#523126]`, e esta regra pintava o azul-bebê por cima no escuro também,
+ * deixando texto amarelo-claro sobre azul-claro. Quem diz o que quer no escuro fica com o que pediu. */
+html:not(.dark) :is([class*="bg-[#fff6e8]"], [class*="bg-[#E0F2FE]"], [class*="bg-[#e0f2fe]"]):not(:is([class*="bg-[#fff6e8]/"], [class*="bg-[#E0F2FE]/"], [class*="bg-[#e0f2fe]/"])) { background-color: var(--palette-baby-blue) !important; }
+/* No escuro, quem já declara o próprio `dark:bg-` fica com o que pediu. Era o chip de RITMO do
+ * cabeçalho (`bg-[#fff6e8] dark:bg-[#523126]`): levava azul-bebê por cima e ficava com texto
+ * amarelo-claro sobre fundo claro. */
+html.dark :is([class*="bg-[#fff6e8]"], [class*="bg-[#E0F2FE]"], [class*="bg-[#e0f2fe]"]):not(:is([class*="bg-[#fff6e8]/"], [class*="bg-[#E0F2FE]/"], [class*="bg-[#e0f2fe]/"])):not([class*="dark:bg-["]) { background-color: var(--palette-baby-blue) !important; }
 
-html:not(.dark) [class*="bg-[#fecc73]"],
-html:not(.dark) [class*="bg-[#fec868]"],
-html:not(.dark) [class*="bg-[#fed386]"],
-html:not(.dark) [class*="bg-[#fdad74]"] {
+/* Dourado: o fundo cheio vira buttercream, o translúcido fica como o Tailwind pintou... */
+html:not(.dark) :is([class*="bg-[#fecc73]"], [class*="bg-[#fec868]"], [class*="bg-[#fed386]"], [class*="bg-[#fdad74]"]):not(:is([class*="bg-[#fecc73]/"], [class*="bg-[#fec868]/"], [class*="bg-[#fed386]/"], [class*="bg-[#fdad74]/"])) {
     background-color: var(--palette-buttercream) !important;
+}
+/* ...mas a tinta do texto vale nos dois: tanto o buttercream quanto um dourado de 10% são claros, e o
+ * texto dourado por cima deles some. */
+html:not(.dark) :is([class*="bg-[#fecc73]"], [class*="bg-[#fec868]"], [class*="bg-[#fed386]"], [class*="bg-[#fdad74]"]) {
     color: var(--palette-dark-roast) !important;
 }
 
@@ -2373,16 +2388,11 @@ html.dark [role="tab"][aria-selected="true"] * {
 }
 
 /* Dark-mode readability pass.
-   The palette rules above match classes by substring, so tints like bg-[#e96f34]/15 or
-   bg-[#fff6e8]/50 were painted as solid neon orange / baby blue (and gold tints got dark
-   ink). Translucent variants go back to their own Tailwind value, and the strongest
-   accents are deepened so cream text stays readable without glare. */
+   As regras de paleta lá de cima já não pegam as variantes translúcidas (cada uma traz o seu
+   `:not([class*="…/"])`), então o que sobra aqui é só o que o modo escuro precisa de diferente:
+   os acentos mais fortes ficam mais fundos para o texto creme não brilhar em cima deles. */
 html.dark {
     --palette-burnt-orange: #a83c0e;
-}
-
-html.dark :is([class*="bg-[#e96f34]/"], [class*="bg-[#d9772b]/"]):not([class~="bg-[#e96f34]"]):not([class~="bg-[#d9772b]"]) {
-    background-color: revert-layer !important;
 }
 
 html.dark :is([class*="bg-[#fff6e8]/"], [class*="bg-[#e0f2fe]/"], [class*="bg-[#E0F2FE]/"]):not([class~="bg-[#fff6e8]"]) {
