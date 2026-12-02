@@ -123,11 +123,18 @@ type D1Like = {
   prepare: (sql: string) => { bind: (...values: unknown[]) => { first: <T>(column?: string) => Promise<T | null> } };
 };
 
-const SQL_CONTAR = `INSERT INTO ia_cota (chave, dia, contagem) VALUES (?1, ?2, 1)
+const SQL_COBRAR = `INSERT INTO ia_cota (chave, dia, contagem) VALUES (?1, ?2, 1)
   ON CONFLICT(chave) DO UPDATE SET
     contagem = CASE WHEN ia_cota.dia = ?2 THEN ia_cota.contagem + 1 ELSE 1 END,
     dia = ?2
   RETURNING contagem`;
+// Ler sem cobrar. Antes havia só o INSERT acima, e ele era disparado na ENTRADA: toda tentativa
+// de provedor custava um pedido da cota, inclusive as que falhavam. Como o app tenta os
+// provedores em fila (services/geminiService.ts) e a geração de questões tenta cinco modelos
+// (functions/api/flashcard-questions.ts), uma única ação do aluno chegava a consumir 10 dos 50
+// pedidos do dia — cinco usos esgotavam o dia inteiro, e ele recebia "entre com sua conta" sem
+// entender por quê. Agora a entrada só LÊ, e a cobrança acontece quando a resposta vem.
+const SQL_LER = `SELECT CASE WHEN dia = ?2 THEN contagem ELSE 0 END AS contagem FROM ia_cota WHERE chave = ?1`;
 
 // O dia da cota é o dia NO BRASIL, não em UTC. Com `toISOString()` a cota virava às 21h de Brasília:
 // quem estudava à noite começava o dia com o limite já zerado às 21h e o perdia de novo à meia-noite.
@@ -150,52 +157,73 @@ const resumir = async (valor: string, dia: string): Promise<string> => {
   return [...new Uint8Array(digest)].slice(0, 12).map((b) => b.toString(16).padStart(2, '0')).join('');
 };
 
-const contar = async (db: D1Like, chave: string, dia: string): Promise<number | null> => {
+/** Quanto esta chave já gastou hoje. `null` = banco indisponível; 0 = ainda não gastou nada. */
+const ler = async (db: D1Like, chave: string, dia: string): Promise<number | null> => {
   try {
-    const total = await db.prepare(SQL_CONTAR).bind(chave, dia).first<number>('contagem');
-    return typeof total === 'number' ? total : null;
+    const total = await db.prepare(SQL_LER).bind(chave, dia).first<number>('contagem');
+    return typeof total === 'number' ? total : 0; // sem linha ainda é zero, não é falha
   } catch {
     return null; // banco indisponível: deixa passar em vez de derrubar a IA do app
   }
 };
 
-type Recusa = { tipo: 'global' | 'conta' | 'visitante'; mensagem: string };
+/** Cobra um pedido. Só é chamado quando o provedor respondeu de verdade. */
+const cobrar = async (db: D1Like, chave: string, dia: string): Promise<void> => {
+  try {
+    await db.prepare(SQL_COBRAR).bind(chave, dia).first<number>('contagem');
+  } catch {
+    /* banco indisponível: não dá para cobrar, e derrubar o pedido por isso seria pior */
+  }
+};
 
-// Devolve a recusa, ou null quando a chamada está dentro da cota.
-const estourouCota = async (
+type Recusa = { tipo: 'global' | 'conta' | 'visitante'; mensagem: string };
+/** `recusa` preenchida = fora da cota. `cobrar` é chamado só se o provedor responder. */
+type Controle = { recusa: Recusa | null; cobrar: () => Promise<void> };
+
+const NADA_A_COBRAR: Controle = { recusa: null, cobrar: async () => {} };
+
+// Os limites são comparados com `>=` porque a leitura acontece ANTES da cobrança: na chamada de
+// número 201 o banco ainda mostra 200 gastos. O limite efetivo é o mesmo de antes (200 passam,
+// a 201ª é recusada), só mudou de que lado da cobrança a conta é lida.
+const controlarCota = async (
   request: ApiRequest,
   identidade: { logado: boolean; id: string },
-): Promise<Recusa | null> => {
+): Promise<Controle> => {
   const db = request.bindings?.FONTES as D1Like | undefined;
-  if (!db || typeof db.prepare !== 'function') return null; // sem D1 (Vercel, dev): só o portão em memória
+  if (!db || typeof db.prepare !== 'function') return NADA_A_COBRAR; // sem D1 (Vercel, dev): só o portão em memória
 
   const dia = diaDeHoje();
-  const usoGlobal = await contar(db, 'global', dia);
-  if (usoGlobal !== null && usoGlobal > COTA_GLOBAL) {
+  const recusar = (tipo: Recusa['tipo'], mensagem: string): Controle => ({ recusa: { tipo, mensagem }, cobrar: async () => {} });
+
+  const usoGlobal = await ler(db, 'global', dia);
+  if (usoGlobal !== null && usoGlobal >= COTA_GLOBAL) {
     // Teto do app inteiro: entrar na conta não adianta, então a mensagem não pede login.
-    return { tipo: 'global', mensagem: 'A IA do app bateu o limite de uso de hoje. Tente de novo mais tarde.' };
+    return recusar('global', 'A IA do app bateu o limite de uso de hoje. Tente de novo mais tarde.');
   }
 
   if (!identidade.logado) {
-    const usoVisitantes = await contar(db, 'global-visitantes', dia);
-    if (usoVisitantes !== null && usoVisitantes > COTA_GLOBAL_VISITANTES) {
+    const usoVisitantes = await ler(db, 'global-visitantes', dia);
+    if (usoVisitantes !== null && usoVisitantes >= COTA_GLOBAL_VISITANTES) {
       // Aqui entrar na conta ADIANTA: a cota de quem tem conta é outra, e é por isso que
       // esta mensagem pede login enquanto a do teto global não pede.
-      return { tipo: 'visitante', mensagem: 'A IA para quem usa sem conta bateu o limite de hoje. Entre com sua conta Google para continuar estudando.' };
+      return recusar('visitante', 'A IA para quem usa sem conta bateu o limite de hoje. Entre com sua conta Google para continuar estudando.');
     }
   }
 
   const chave = identidade.logado ? `c:${identidade.id}` : `v:${await resumir(identidade.id, dia)}`;
-  const uso = await contar(db, chave, dia);
-  if (uso === null) return null;
-  if (identidade.logado) {
-    return uso > COTA_CONTA
-      ? { tipo: 'conta', mensagem: `Você usou seus ${COTA_CONTA} pedidos de IA de hoje. O limite volta amanhã.` }
-      : null;
+  const uso = await ler(db, chave, dia);
+  if (uso !== null) {
+    if (identidade.logado && uso >= COTA_CONTA) {
+      return recusar('conta', `Você usou seus ${COTA_CONTA} pedidos de IA de hoje. O limite volta amanhã.`);
+    }
+    if (!identidade.logado && uso >= COTA_VISITANTE) {
+      return recusar('visitante', `Você usou seus ${COTA_VISITANTE} pedidos de IA de hoje. Entre com sua conta Google para continuar estudando.`);
+    }
   }
-  return uso > COTA_VISITANTE
-    ? { tipo: 'visitante', mensagem: `Você usou seus ${COTA_VISITANTE} pedidos de IA de hoje. Entre com sua conta Google para continuar estudando.` }
-    : null;
+
+  // Dentro da cota: a cobrança fica pendurada aqui e só roda se a resposta vier.
+  const chaves = identidade.logado ? ['global', chave] : ['global', 'global-visitantes', chave];
+  return { recusa: null, cobrar: () => Promise.all(chaves.map((c) => cobrar(db, c, dia))).then(() => {}) };
 };
 
 const cabecalho = (request: ApiRequest, nome: string): string | undefined => {
@@ -324,6 +352,10 @@ export const handleAIRequest = async (request: ApiRequest, response: ServerRespo
     return sendJson(response, 503, { error: 'Este provedor de IA ainda não foi configurado no servidor.' });
   }
 
+  // Fica pendurada aqui e só roda se o provedor responder de verdade: tentativa que falha não
+  // custa pedido da cota do aluno.
+  let cobrarCota: (() => Promise<void>) | null = null;
+
   if (!isLocalDev(request)) {
     const idToken = getAuthorizationToken(request);
     let identidade: { logado: boolean; id: string };
@@ -348,7 +380,8 @@ export const handleAIRequest = async (request: ApiRequest, response: ServerRespo
     }
 
     // Falha no controle de cota nunca pode derrubar a IA do app: no pior caso, deixa passar.
-    const recusa = await estourouCota(request, identidade).catch(() => null);
+    const controle = await controlarCota(request, identidade).catch(() => null);
+    const recusa = controle?.recusa;
     if (recusa) {
       response.setHeader('Retry-After', '3600');
       // Cabeçalho próprio: sem ele o app leria este 429 como "provedor sem cota" e sairia
@@ -356,6 +389,7 @@ export const handleAIRequest = async (request: ApiRequest, response: ServerRespo
       response.setHeader('X-Cota-Esgotada', recusa.tipo);
       return sendJson(response, 429, { error: recusa.mensagem, precisaEntrar: recusa.tipo === 'visitante' });
     }
+    cobrarCota = controle?.cobrar ?? null;
   }
 
   let rawBody: unknown;
@@ -394,6 +428,7 @@ export const handleAIRequest = async (request: ApiRequest, response: ServerRespo
         : typeof saida?.choices?.[0]?.message?.content === 'string'
           ? saida.choices[0].message.content
           : '';
+      if (cobrarCota) await cobrarCota();
       response.statusCode = 200;
       response.setHeader('Content-Type', 'application/json; charset=utf-8');
       response.setHeader('Cache-Control', 'no-store');
@@ -408,6 +443,9 @@ export const handleAIRequest = async (request: ApiRequest, response: ServerRespo
       signal: upstreamController.signal,
     });
     const responseText = await upstream.text();
+    // Só o que o provedor entregou é cobrado. Um 429 da Groq ou um 503 da OpenRouter custam zero
+    // ao aluno: é o app tentando o próximo da fila, não ele pedindo outra coisa.
+    if (upstream.ok && cobrarCota) await cobrarCota();
     response.statusCode = upstream.status;
     response.setHeader('Content-Type', upstream.headers.get('content-type') || 'application/json; charset=utf-8');
     response.setHeader('Cache-Control', 'no-store');

@@ -19,7 +19,7 @@
 // GET  /api/banco?op=cargos&banca=...&orgao=...
 // GET  /api/banco?op=anos&banca=...&orgao=...&cargo=...
 // GET  /api/banco?op=sortear-prova&banca=&orgao=&cargo=&ano=&materia=&assunto=&quantas=10   (todos opcionais)
-// GET  /api/banco?op=linhas          (metadados de todas as questões, para os filtros de "todos")
+// GET  /api/banco?op=linhas&depois=<id>   (metadados por página, para os filtros de "todos")
 // POST /api/banco  { op: 'por-ids', ids: [...] }
 
 interface D1Comando {
@@ -38,9 +38,20 @@ const COLUNAS = 'id, source, external_id, import_subject, subject_raw, topic_raw
   'alternatives, correct_letter, explanation, content_hash, exam_board, organization, position, area, exam_year';
 /** Só o que os filtros precisam: a lista inteira com enunciado e explicação passaria de 30 MB. */
 const COLUNAS_META = 'id, area, exam_board, organization, position, exam_year, import_subject, subject_raw';
+/**
+ * Teto de linhas por página do `op=linhas`.
+ *
+ * Antes não havia teto nenhum: `select ... from questoes order by id` devolvia a tabela inteira
+ * numa resposta só — hoje 8.907 linhas, cerca de 1,5 MB. Funciona, mas é uma consulta que cresce
+ * para sempre, e tanto a resposta do D1 quanto a memória do Worker têm limite. O dia em que o
+ * banco dobrar, o filtro para de abrir de uma vez, sem aviso.
+ *
+ * Para deixar claro o que isto NÃO conserta: paginar não reduz as linhas lidas da cota do D1
+ * (três páginas de 3.000 leem as mesmas 9.000). Quem reduz isso é o cache da borda, logo abaixo.
+ */
+const MAX_LINHAS = 3_000;
 const MAX_SORTEIO = 100;
 const DIA = 86_400;
-const HORA = 3_600;
 
 const resposta = (corpo: unknown, cacheSegundos: number, status = 200) => new Response(JSON.stringify(corpo), {
   status,
@@ -135,8 +146,17 @@ const responder = async (db: D1Like, url: URL): Promise<Response> => {
 
     // --- Metadados de tudo: o filtro de várias marcações cruza e conta no navegador ---
     case 'linhas': {
-      const { results } = await db.prepare(`select ${COLUNAS_META} from questoes order by id`).all();
-      return resposta(results, HORA);
+      // Página por cursor: `depois` é o último id já recebido. `id` é texto e a ordenação é a
+      // mesma em toda chamada, então o cursor não pula nem repete linha.
+      const depois = p('depois');
+      const porPagina = inteiro(p('quantas'), MAX_LINHAS, MAX_LINHAS);
+      // Pede uma linha a mais só para saber se existe próxima página, sem um count() separado.
+      const { results } = await db.prepare(
+        `select ${COLUNAS_META} from questoes ${depois ? 'where id > ?1' : ''} order by id limit ?${depois ? 2 : 1}`,
+      ).bind(...(depois ? [depois, porPagina + 1] : [porPagina + 1])).all<{ id: string }>();
+      const temMais = results.length > porPagina;
+      const linhas = temMais ? results.slice(0, porPagina) : results;
+      return resposta({ linhas, proximo: temMais ? linhas[linhas.length - 1].id : null }, DIA);
     }
     default:
       return erro('Operação desconhecida.', 400);

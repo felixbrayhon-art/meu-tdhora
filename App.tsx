@@ -14,6 +14,7 @@ import ToolTabs from './components/ToolTabs';
 import { lazyWithRetry } from './utils/lazyWithRetry';
 import { aplicar, assinar, chaveDe, criarSincronizador, planejar, type DocDesejado } from './utils/cloudSync';
 import { minutosEstudados, restamSegundos } from './utils/relogio';
+import { avisoDoQueFicouDeFora, motivoDeRecusaDoCaderno, motivoDeRecusaDoCartao } from './utils/limitesNuvem';
 
 const TimerView = lazyWithRetry(() => import('./components/TimerView'));
 const FlashcardView = lazyWithRetry(() => import('./components/FlashcardView'));
@@ -654,8 +655,23 @@ const App: React.FC = () => {
         guardado = { uid, mapa };
         naNuvemCartoes.current = guardado;
       }
-      const desejados: DocDesejado[] = cartoes.map((cartao) => ({ caminho: ['flashcards', cartao.id], dados: cleanData(cartao) }));
-      await aplicar(db, uid, planejar(guardado.mapa, desejados), guardado.mapa);
+      // Confere os limites das regras ANTES de enviar: um cartão fora do formato fazia o lote
+      // inteiro ser negado, e o aviso culpava a conexão. Ver utils/limitesNuvem.ts.
+      const recusados: Array<{ nome: string; motivo: string }> = [];
+      const intocaveis = new Set<string>();
+      const desejados: DocDesejado[] = [];
+      for (const cartao of cartoes) {
+        const motivo = motivoDeRecusaDoCartao(cartao);
+        if (motivo) {
+          recusados.push({ nome: (cartao.question || cartao.topic || cartao.id || 'sem título').replace(/<[^>]*>/g, '').slice(0, 60), motivo });
+          // Fica de fora do envio, mas sem virar exclusão: se já estava na nuvem, continua lá.
+          intocaveis.add(chaveDe(['flashcards', String(cartao.id)]));
+          continue;
+        }
+        desejados.push({ caminho: ['flashcards', cartao.id], dados: cleanData(cartao) });
+      }
+      await aplicar(db, uid, planejar(guardado.mapa, desejados, intocaveis), guardado.mapa);
+      setCloudSyncError(recusados.length ? avisoDoQueFicouDeFora('cartão', recusados) : null);
     },
     (erro) => {
       try {
@@ -695,15 +711,25 @@ const App: React.FC = () => {
       }
       // Apagar uma pasta aqui já apaga os cadernos dela: toda chave abaixo dela sai do
       // conjunto do que continua vivo, então entra no plano como exclusão.
+      const recusados: Array<{ nome: string; motivo: string }> = [];
+      const intocaveis = new Set<string>();
       const desejados: DocDesejado[] = [];
       for (const pasta of pastas) {
         const { notebooks, ...meta } = pasta;
         desejados.push({ caminho: ['quizFolders', pasta.id], dados: cleanData(meta) });
         for (const caderno of notebooks || []) {
+          // Um caderno acima de 500 questões é recusado pelas regras e levava o lote junto.
+          const motivo = motivoDeRecusaDoCaderno(caderno);
+          if (motivo) {
+            recusados.push({ nome: String(caderno.name || caderno.id || 'sem nome').slice(0, 60), motivo });
+            intocaveis.add(chaveDe(['quizFolders', pasta.id, 'notebooks', String(caderno.id)]));
+            continue;
+          }
           desejados.push({ caminho: ['quizFolders', pasta.id, 'notebooks', caderno.id], dados: cleanData(caderno) });
         }
       }
-      await aplicar(db, uid, planejar(guardado.mapa, desejados), guardado.mapa);
+      await aplicar(db, uid, planejar(guardado.mapa, desejados, intocaveis), guardado.mapa);
+      setCloudSyncError(recusados.length ? avisoDoQueFicouDeFora('caderno', recusados) : null);
     },
     (erro) => {
       try {

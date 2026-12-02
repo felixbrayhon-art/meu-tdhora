@@ -20,7 +20,9 @@
     "test:data": "node scripts/test-data.mjs",
     "test:sync": "node scripts/test-cloud-sync.mjs",
     "test:cota": "node scripts/test-cota-ia.mjs",
-    "test:relogio": "node scripts/test-relogio.mjs"
+    "test:relogio": "node scripts/test-relogio.mjs",
+    "test:limites": "node scripts/test-limites-nuvem.mjs",
+    "test:cota-justa": "node scripts/test-cota-justa.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
