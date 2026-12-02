@@ -15,6 +15,7 @@ import { lazyWithRetry } from './utils/lazyWithRetry';
 import { aplicar, assinar, chaveDe, criarSincronizador, planejar, type DocDesejado } from './utils/cloudSync';
 import { minutosEstudados, restamSegundos } from './utils/relogio';
 import { avisoDoQueFicouDeFora, motivoDeRecusaDoCaderno, motivoDeRecusaDoCartao } from './utils/limitesNuvem';
+import { gravarTexto, lerJson, usePersistencia } from './utils/persistencia';
 
 const TimerView = lazyWithRetry(() => import('./components/TimerView'));
 const FlashcardView = lazyWithRetry(() => import('./components/FlashcardView'));
@@ -190,28 +191,15 @@ const App: React.FC = () => {
   const [minutosPomodoro, setMinutosPomodoro] = useState(() => readTimerMinutes(TimerMode.POMODORO, 25));
   const [globalTimerSeconds, setGlobalTimerSeconds] = useState(() => readTimerMinutes(TimerMode.POMODORO, 25) * 60);
 
-  const safeJsonParse = (key: string, defaultValue: any) => {
-    try {
-      const saved = localStorage.getItem(key);
-      return saved ? JSON.parse(saved) : defaultValue;
-    } catch (e) {
-      console.error(`Error parsing localStorage key "${key}":`, e);
-      return defaultValue;
-    }
-  };
-
-  const safeSetItem = (key: string, value: string) => {
-    try {
-      localStorage.setItem(key, value);
-    } catch (e) {
-      if (e instanceof DOMException && (e.code === 22 || e.code === 1014 || e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED')) {
-        setIsStorageFull(true);
-        console.warn(`LocalStorage quota exceeded for key "${key}". Data not saved locally.`);
-      } else {
-        console.error(`Error saving to localStorage key "${key}":`, e);
-      }
-    }
-  };
+  // Estes dois eram definidos aqui dentro, e por isso recriados a cada render — eram usados em
+  // ~20 efeitos sem estarem nas dependências deles. Agora vêm de utils/persistencia.ts, onde a
+  // detecção de disco cheio e o tratamento de modo privado ficam num lugar só.
+  const safeJsonParse = lerJson;
+  const avisarArmazenamentoCheio = useCallback(() => setIsStorageFull(true), []);
+  const safeSetItem = useCallback(
+    (chave: string, valor: string) => gravarTexto(chave, valor, avisarArmazenamentoCheio),
+    [avisarArmazenamentoCheio],
+  );
 
   // States
   const [flashcards, setFlashcards] = useState<Flashcard[]>(() => {
@@ -298,10 +286,14 @@ const App: React.FC = () => {
   });
 
   const [studyPlan, setStudyPlan] = useState<StudyPlan>(() => {
-    return safeJsonParse('focus_studyplan', {
+    // `schedule: []` estava faltando no padrão, e o `any` do antigo safeJsonParse escondia isso:
+    // um aluno novo nascia com um plano fora do tipo, e só o efeito de migração mais abaixo
+    // consertava, um render depois. Com o tipo de verdade, o tsc apontou na hora.
+    return safeJsonParse<StudyPlan>('focus_studyplan', {
       subjects: [],
       dailyGoalMinutes: 120,
       sessions: [],
+      schedule: [],
     });
   });
 
@@ -331,9 +323,6 @@ const App: React.FC = () => {
   // Nota de 0 a 100 por tópico (services/notaTopico.ts): o que o aluno domina de cada assunto, medido pelo
   // desempenho real e corroído pelos dias sem estudar. É ela que decide quando o assunto volta para revisão.
   const [notasTopicos, setNotasTopicos] = useState<NotaTopico[]>(() => safeJsonParse('focus_notas_topicos', []));
-  useEffect(() => {
-    safeSetItem('focus_notas_topicos', JSON.stringify(notasTopicos));
-  }, [notasTopicos]);
 
   /** Guarda o resultado de uma atividade no tópico dela. É o único caminho para a nota mudar. */
   const registrarDesempenho = useCallback((evento: EventoDesempenho) => {
@@ -388,9 +377,6 @@ const App: React.FC = () => {
     const edital = safeJsonParse('focus_edital', { isActive: false });
     return typeof guardado === 'boolean' ? guardado && edital.isActive : !!edital.isActive;
   });
-  useEffect(() => {
-    safeSetItem('focus_modo_edital', JSON.stringify(strategicMode));
-  }, [strategicMode]);
 
   const [prefillAI, setPrefillAI] = useState<{
     topic: string;
@@ -679,7 +665,6 @@ const App: React.FC = () => {
         setCloudSyncError('Não foi possível sincronizar seu edital com a nuvem. Suas alterações ficam salvas neste navegador, mas verifique sua conexão.');
       });
     }
-    safeSetItem('focus_edital', JSON.stringify(editalConfig));
   }, [editalConfig, user, isInitializing, isSyncing]);
 
   // Ligar o edital já deixa as ferramentas apontadas para ele — era esse o sentido de terminar o cadastro.
@@ -746,12 +731,8 @@ const App: React.FC = () => {
 
   useEffect(() => {
     if (user && !isInitializing && !isSyncing) sincronizarCartoes.enfileirar({ uid: user.uid, cartoes: flashcards });
-    safeSetItem('focus_flashcards', JSON.stringify(flashcards));
   }, [flashcards, user, isInitializing, isSyncing, sincronizarCartoes]);
 
-  useEffect(() => {
-    safeSetItem('focus_flashcard_folders', JSON.stringify(flashcardFolders));
-  }, [flashcardFolders]);
 
   const sincronizarPastas = useMemo(() => criarSincronizador<{ uid: string; pastas: QuizFolder[] }>(
     async ({ uid, pastas }) => {
@@ -809,7 +790,6 @@ const App: React.FC = () => {
 
   useEffect(() => {
     if (user && !isInitializing && !isSyncing) sincronizarPastas.enfileirar({ uid: user.uid, pastas: folders });
-    safeSetItem('focus_folders', JSON.stringify(folders));
   }, [folders, user, isInitializing, isSyncing, sincronizarPastas]);
 
   useEffect(() => {
@@ -827,28 +807,15 @@ const App: React.FC = () => {
     };
   }, [user, sincronizarCartoes, sincronizarPastas]);
 
-  useEffect(() => {
-    safeSetItem('focus_attempts', JSON.stringify(attempts));
-  }, [attempts]);
 
-  useEffect(() => {
-    safeSetItem('focus_activities', JSON.stringify(activities));
-  }, [activities]);
 
-  useEffect(() => {
-    safeSetItem('focus_history', JSON.stringify(history));
-  }, [history]);
 
-  useEffect(() => {
-    safeSetItem('focus_settings', JSON.stringify(focusSettings));
-  }, [focusSettings]);
 
   useEffect(() => {
     // Migration for studyPlan schedule
     if (studyPlan && !studyPlan.schedule) {
       setStudyPlan((prev) => ({ ...prev, schedule: [] }));
     }
-    safeSetItem('focus_studyplan', JSON.stringify(studyPlan));
   }, [studyPlan]);
 
   useEffect(() => {
@@ -873,16 +840,9 @@ const App: React.FC = () => {
         }
       })();
     }
-    safeSetItem('focus_stats', JSON.stringify(stats));
   }, [stats, user, isInitializing, isSyncing]);
 
-  useEffect(() => {
-    safeSetItem('focus_smart_system', JSON.stringify(smartSystem));
-  }, [smartSystem]);
 
-  useEffect(() => {
-    safeSetItem('focus_social_state', JSON.stringify(socialState));
-  }, [socialState]);
 
   useEffect(() => {
     if (!user) return;
@@ -898,21 +858,40 @@ const App: React.FC = () => {
       .catch(() => {});
   }, [user, stats.name, stats.avatarColor, stats.characterId, stats.level, stats.xp, globalTimerActive]);
 
-  useEffect(() => {
-    safeSetItem('focus_studycycle', JSON.stringify(studyCycle));
-  }, [studyCycle]);
 
-  useEffect(() => {
-    safeSetItem('focus_notes', JSON.stringify(notes));
-  }, [notes]);
 
-  useEffect(() => {
-    safeSetItem('focus_note_folders', JSON.stringify(noteFolders));
-  }, [noteFolders]);
 
-  useEffect(() => {
-    safeSetItem('focus_ai_enabled', JSON.stringify(isAIEnabled));
-  }, [isAIEnabled]);
+
+  // ---------------------------------------------------------------------------
+  // Tudo o que fica guardado neste navegador, num lugar só.
+  //
+  // Eram 18 `useEffect` quase idênticos, um por chave, cada um reserializando o seu pedaço.
+  // Aqui o App.tsx só declara O QUE guardar; utils/persistencia.ts decide quando gravar (só o
+  // que mudou de referência) e o que fazer quando o navegador recusa.
+  //
+  // Para passar a guardar algo novo, basta uma linha nesta lista — e, mais importante, não dá
+  // mais para ESQUECER de guardar: antes era preciso lembrar de escrever o efeito inteiro.
+  // ---------------------------------------------------------------------------
+  usePersistencia({
+    focus_flashcards: flashcards,
+    focus_flashcard_folders: flashcardFolders,
+    focus_folders: folders,
+    focus_attempts: attempts,
+    focus_activities: activities,
+    focus_history: history,
+    focus_settings: focusSettings,
+    focus_studyplan: studyPlan,
+    focus_stats: stats,
+    focus_smart_system: smartSystem,
+    focus_social_state: socialState,
+    focus_studycycle: studyCycle,
+    focus_notes: notes,
+    focus_note_folders: noteFolders,
+    focus_ai_enabled: isAIEnabled,
+    focus_edital: editalConfig,
+    focus_modo_edital: strategicMode,
+    focus_notas_topicos: notasTopicos,
+  }, avisarArmazenamentoCheio);
 
   // Due flashcards count
   const dueFlashcardsCount = useMemo(() => {
