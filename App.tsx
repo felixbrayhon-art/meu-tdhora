@@ -12,6 +12,7 @@ import { checkIsAdmin } from './services/questionBankService';
 import Sidebar from './components/Sidebar';
 import ToolTabs from './components/ToolTabs';
 import { lazyWithRetry } from './utils/lazyWithRetry';
+import { aplicar, assinar, chaveDe, criarSincronizador, planejar, type DocDesejado } from './utils/cloudSync';
 
 const TimerView = lazyWithRetry(() => import('./components/TimerView'));
 const FlashcardView = lazyWithRetry(() => import('./components/FlashcardView'));
@@ -74,7 +75,7 @@ const readViewFromUrl = (): AppView => {
 };
 
 import { auth, googleProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, db, handleFirestoreError, OperationType, FirebaseUser, cleanData } from './src/lib/firebase';
-import { doc, setDoc, getDoc, collection, getDocs, deleteDoc, writeBatch } from 'firebase/firestore';
+import { doc, setDoc, getDoc, collection, getDocs, deleteDoc } from 'firebase/firestore';
 import { CharacterProvider } from './contexts/CharacterContext';
 import { syncPublicProfile } from './services/socialService';
 import { addLocalDays, toLocalDateKey } from './utils/localDate';
@@ -636,95 +637,102 @@ const App: React.FC = () => {
     }
   }, [editalConfig.isActive]);
 
+  // Assinatura do que cada documento tem na nuvem, para gravar só o que mudou de verdade.
+  // Lido uma vez por conta, no primeiro envio: antes a coleção inteira era relida e
+  // reescrita a cada tecla. Ver utils/cloudSync.ts.
+  const naNuvemCartoes = useRef<{ uid: string; mapa: Map<string, string> } | null>(null);
+  const naNuvemPastas = useRef<{ uid: string; mapa: Map<string, string> } | null>(null);
+
+  const sincronizarCartoes = useMemo(() => criarSincronizador<{ uid: string; cartoes: Flashcard[] }>(
+    async ({ uid, cartoes }) => {
+      let guardado = naNuvemCartoes.current;
+      if (!guardado || guardado.uid !== uid) {
+        const existentes = await getDocs(collection(db, 'users', uid, 'flashcards'));
+        const mapa = new Map<string, string>();
+        for (const documento of existentes.docs) mapa.set(chaveDe(['flashcards', documento.id]), assinar(documento.data()));
+        guardado = { uid, mapa };
+        naNuvemCartoes.current = guardado;
+      }
+      const desejados: DocDesejado[] = cartoes.map((cartao) => ({ caminho: ['flashcards', cartao.id], dados: cleanData(cartao) }));
+      await aplicar(db, uid, planejar(guardado.mapa, desejados), guardado.mapa);
+    },
+    (erro) => {
+      try {
+        handleFirestoreError(erro, OperationType.WRITE, 'users/flashcards');
+      } catch (relancado) {
+        console.error('Background sync error (Flashcards):', relancado);
+      }
+      setCloudSyncError('Não foi possível sincronizar seus flashcards com a nuvem. Suas alterações ficam salvas neste navegador, mas verifique sua conexão.');
+    },
+  ), []);
+
   useEffect(() => {
-    if (user && !isInitializing && !isSyncing) {
-      const syncCards = async () => {
-        try {
-          const cardsRef = collection(db, 'users', user.uid, 'flashcards');
-          const existingSnap = await getDocs(cardsRef);
-          const localIds = new Set(flashcards.map((c) => c.id));
-          const batch = writeBatch(db);
-          for (const card of flashcards) {
-            const cardRef = doc(db, 'users', user.uid, 'flashcards', card.id);
-            batch.set(cardRef, cleanData(card));
-          }
-          // Delete cards that exist in Firestore but were removed locally —
-          // otherwise a deleted flashcard resurrects on the next login/device.
-          for (const existingDoc of existingSnap.docs) {
-            if (!localIds.has(existingDoc.id)) {
-              batch.delete(existingDoc.ref);
-            }
-          }
-          await batch.commit();
-        } catch (e) {
-          handleFirestoreError(e, OperationType.WRITE, 'users/flashcardsBatch');
-        }
-      };
-      syncCards().catch((e) => {
-        console.error('Background sync error (Flashcards):', e);
-        setCloudSyncError('Não foi possível sincronizar seus flashcards com a nuvem. Suas alterações ficam salvas neste navegador, mas verifique sua conexão.');
-      });
-    }
+    if (user && !isInitializing && !isSyncing) sincronizarCartoes.enfileirar({ uid: user.uid, cartoes: flashcards });
     safeSetItem('focus_flashcards', JSON.stringify(flashcards));
-  }, [flashcards, user, isInitializing, isSyncing]);
+  }, [flashcards, user, isInitializing, isSyncing, sincronizarCartoes]);
 
   useEffect(() => {
     safeSetItem('focus_flashcard_folders', JSON.stringify(flashcardFolders));
   }, [flashcardFolders]);
 
-  useEffect(() => {
-    if (user && !isInitializing && !isSyncing) {
-      const syncFolders = async () => {
-        try {
-          const foldersRef = collection(db, 'users', user.uid, 'quizFolders');
-          const existingFoldersSnap = await getDocs(foldersRef);
-          const localFolderIds = new Set(folders.map((f) => f.id));
-          const batch = writeBatch(db);
-
-          for (const folder of folders) {
-            const folderRef = doc(db, 'users', user.uid, 'quizFolders', folder.id);
-            const { notebooks, ...folderMeta } = folder;
-            batch.set(folderRef, cleanData(folderMeta));
-
-            const notebooksRef = collection(db, 'users', user.uid, 'quizFolders', folder.id, 'notebooks');
-            const existingNotebooksSnap = await getDocs(notebooksRef);
-            const localNotebookIds = new Set(notebooks.map((n) => n.id));
-            for (const notebook of notebooks) {
-              const notebookRef = doc(db, 'users', user.uid, 'quizFolders', folder.id, 'notebooks', notebook.id);
-              batch.set(notebookRef, cleanData(notebook));
-            }
-            // Delete notebooks removed locally from this folder.
-            for (const existingNotebookDoc of existingNotebooksSnap.docs) {
-              if (!localNotebookIds.has(existingNotebookDoc.id)) {
-                batch.delete(existingNotebookDoc.ref);
-              }
-            }
+  const sincronizarPastas = useMemo(() => criarSincronizador<{ uid: string; pastas: QuizFolder[] }>(
+    async ({ uid, pastas }) => {
+      let guardado = naNuvemPastas.current;
+      if (!guardado || guardado.uid !== uid) {
+        // Uma leitura por pasta, mas só na primeira vez da sessão — antes era a cada tecla.
+        const mapa = new Map<string, string>();
+        const pastasRemotas = await getDocs(collection(db, 'users', uid, 'quizFolders'));
+        for (const pastaDoc of pastasRemotas.docs) {
+          mapa.set(chaveDe(['quizFolders', pastaDoc.id]), assinar(pastaDoc.data()));
+          const cadernos = await getDocs(collection(db, 'users', uid, 'quizFolders', pastaDoc.id, 'notebooks'));
+          for (const cadernoDoc of cadernos.docs) {
+            mapa.set(chaveDe(['quizFolders', pastaDoc.id, 'notebooks', cadernoDoc.id]), assinar(cadernoDoc.data()));
           }
-
-          // Delete folders (and their notebooks) removed locally — otherwise a
-          // deleted folder resurrects on the next login/device.
-          for (const existingFolderDoc of existingFoldersSnap.docs) {
-            if (!localFolderIds.has(existingFolderDoc.id)) {
-              batch.delete(existingFolderDoc.ref);
-              const orphanNotebooksSnap = await getDocs(collection(db, 'users', user.uid, 'quizFolders', existingFolderDoc.id, 'notebooks'));
-              for (const nb of orphanNotebooksSnap.docs) {
-                batch.delete(nb.ref);
-              }
-            }
-          }
-
-          await batch.commit();
-        } catch (e) {
-          handleFirestoreError(e, OperationType.WRITE, 'users/quizFoldersBatch');
         }
-      };
-      syncFolders().catch((e) => {
-        console.error('Background sync error (QuizFolders):', e);
-        setCloudSyncError('Não foi possível sincronizar suas pastas de quiz com a nuvem. Suas alterações ficam salvas neste navegador, mas verifique sua conexão.');
-      });
-    }
+        guardado = { uid, mapa };
+        naNuvemPastas.current = guardado;
+      }
+      // Apagar uma pasta aqui já apaga os cadernos dela: toda chave abaixo dela sai do
+      // conjunto do que continua vivo, então entra no plano como exclusão.
+      const desejados: DocDesejado[] = [];
+      for (const pasta of pastas) {
+        const { notebooks, ...meta } = pasta;
+        desejados.push({ caminho: ['quizFolders', pasta.id], dados: cleanData(meta) });
+        for (const caderno of notebooks || []) {
+          desejados.push({ caminho: ['quizFolders', pasta.id, 'notebooks', caderno.id], dados: cleanData(caderno) });
+        }
+      }
+      await aplicar(db, uid, planejar(guardado.mapa, desejados), guardado.mapa);
+    },
+    (erro) => {
+      try {
+        handleFirestoreError(erro, OperationType.WRITE, 'users/quizFolders');
+      } catch (relancado) {
+        console.error('Background sync error (QuizFolders):', relancado);
+      }
+      setCloudSyncError('Não foi possível sincronizar suas pastas de quiz com a nuvem. Suas alterações ficam salvas neste navegador, mas verifique sua conexão.');
+    },
+  ), []);
+
+  useEffect(() => {
+    if (user && !isInitializing && !isSyncing) sincronizarPastas.enfileirar({ uid: user.uid, pastas: folders });
     safeSetItem('focus_folders', JSON.stringify(folders));
-  }, [folders, user, isInitializing, isSyncing]);
+  }, [folders, user, isInitializing, isSyncing, sincronizarPastas]);
+
+  useEffect(() => {
+    // Saiu da conta: o que estava na fila era da conta anterior, e as assinaturas guardadas
+    // eram do que ela tinha na nuvem. Quem entrar depois começa lendo o próprio estado.
+    if (!user) {
+      sincronizarCartoes.descartar();
+      sincronizarPastas.descartar();
+      naNuvemCartoes.current = null;
+      naNuvemPastas.current = null;
+    }
+    return () => {
+      sincronizarCartoes.descartar();
+      sincronizarPastas.descartar();
+    };
+  }, [user, sincronizarCartoes, sincronizarPastas]);
 
   useEffect(() => {
     safeSetItem('focus_attempts', JSON.stringify(attempts));
@@ -752,7 +760,12 @@ const App: React.FC = () => {
 
   useEffect(() => {
     if (user && !isInitializing && !isSyncing) {
-      setDoc(doc(db, 'users', user.uid), cleanData(stats)).catch((e) => {
+      // `merge` é obrigatório aqui: sem ele este setDoc sobrescreve o documento inteiro e
+      // apaga o `friendCode` que services/socialService.ts guarda no mesmo lugar. Como este
+      // efeito roda a cada XP/moeda/nível, o código de amigo do aluno sumia quase na hora, o
+      // app gerava outro, e o antigo ficava órfão para sempre em `userDirectory` (que tem
+      // update/delete negados nas regras).
+      setDoc(doc(db, 'users', user.uid), cleanData(stats), { merge: true }).catch((e) => {
         try {
           handleFirestoreError(e, OperationType.WRITE, 'users/profile');
         } catch (err) {
