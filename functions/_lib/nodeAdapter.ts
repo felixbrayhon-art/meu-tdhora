@@ -27,8 +27,14 @@ class AdaptedRequest extends EventEmitter {
     this.headers = {};
     request.headers.forEach((value, key) => { this.headers[key.toLowerCase()] = value; });
     this.headers.host ??= url.host;
+    // `x-forwarded-for` chega do cliente e pode ser inventado. Antes ele só era preenchido
+    // quando viesse vazio — ou seja, o valor do cliente era preservado e virava a identidade
+    // do visitante na cota de IA: bastava mandar um número diferente a cada chamada para ser
+    // um "visitante novo" toda vez e furar as três cotas. `cf-connecting-ip` é escrito pela
+    // borda da Cloudflare e não é falsificável, então ele manda aqui, sempre.
     const ip = request.headers.get('cf-connecting-ip') || undefined;
-    if (ip && !this.headers['x-forwarded-for']) this.headers['x-forwarded-for'] = ip;
+    if (ip) this.headers['x-forwarded-for'] = ip;
+    else delete this.headers['x-forwarded-for'];
     this.socket = { remoteAddress: ip };
     this.raw = raw;
   }

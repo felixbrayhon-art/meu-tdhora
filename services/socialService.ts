@@ -1,5 +1,5 @@
 import {
-  doc, getDoc, setDoc, deleteDoc, addDoc, collection, query, where, orderBy, onSnapshot, writeBatch,
+  doc, getDoc, setDoc, deleteDoc, addDoc, collection, query, where, orderBy, onSnapshot,
 } from 'firebase/firestore';
 import { db } from '../src/lib/firebase';
 import { FriendProfile, FriendRequest, DirectMessage } from '../types';
@@ -63,17 +63,27 @@ export const sendFriendRequest = async (
   });
 };
 
+// A amizade é gravada PRIMEIRO e o pedido é apagado depois, em duas escritas, e não mais
+// num writeBatch só. Motivo: a regra de /friendships passou a exigir que exista um pedido
+// endereçado a quem está aceitando (senão qualquer conta se declarava amiga de qualquer
+// aluno e já abria mensagem direta). Se as duas escritas fossem no mesmo lote, a regra
+// dependeria de o `exists` enxergar ou não a exclusão feita pelo próprio lote — e a
+// documentação do Firestore não diz qual dos dois acontece (ela só documenta `getAfter`
+// para olhar o estado DEPOIS do lote, que aqui seria justamente o errado). Separando, o
+// pedido está sem dúvida no estado já gravado quando a regra avalia a amizade.
+//
+// Troca honesta: perde-se a atomicidade. Se a amizade for criada e a exclusão do pedido
+// falhar, o pedido reaparece na lista; aceitar de novo regrava a mesma amizade (a regra de
+// `update` permite, desde que os participantes não mudem) e apaga o pedido. Ou seja, o erro
+// se resolve sozinho na segunda tentativa, em vez de deixar o aluno sem conseguir aceitar.
 export const respondFriendRequest = async (request: FriendRequest, myUid: string, accept: boolean): Promise<void> => {
-  const batch = writeBatch(db);
-  batch.delete(doc(db, 'friendRequests', request.id));
   if (accept) {
-    const id = pairId(request.fromUid, request.toUid);
-    batch.set(doc(db, 'friendships', id), {
+    await setDoc(doc(db, 'friendships', pairId(request.fromUid, request.toUid)), {
       participants: [request.fromUid, request.toUid],
       createdAt: Date.now(),
     });
   }
-  await batch.commit();
+  await deleteDoc(doc(db, 'friendRequests', request.id));
 };
 
 export const cancelFriendRequest = async (requestId: string): Promise<void> => {

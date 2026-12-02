@@ -114,6 +114,10 @@ const guestHits = new Map<string, { count: number; resetAt: number }>();
 const COTA_VISITANTE = 50;   // quem usa sem conta: um dia de estudo pesado cabe aqui
 const COTA_CONTA = 200;      // quem entrou com a conta Google
 const COTA_GLOBAL = 1500;    // teto do app inteiro, para um pico não queimar a cota do dia
+// Teto só de quem usa sem conta, dentro do teto global. Separar os dois é o que impede que
+// um abuso automatizado de "visitantes" queime a cota dos alunos que entraram com a conta:
+// no pior caso o abuso consome este pedaço e para, e quem tem conta continua estudando.
+const COTA_GLOBAL_VISITANTES = 600;
 
 type D1Like = {
   prepare: (sql: string) => { bind: (...values: unknown[]) => { first: <T>(column?: string) => Promise<T | null> } };
@@ -172,6 +176,15 @@ const estourouCota = async (
     return { tipo: 'global', mensagem: 'A IA do app bateu o limite de uso de hoje. Tente de novo mais tarde.' };
   }
 
+  if (!identidade.logado) {
+    const usoVisitantes = await contar(db, 'global-visitantes', dia);
+    if (usoVisitantes !== null && usoVisitantes > COTA_GLOBAL_VISITANTES) {
+      // Aqui entrar na conta ADIANTA: a cota de quem tem conta é outra, e é por isso que
+      // esta mensagem pede login enquanto a do teto global não pede.
+      return { tipo: 'visitante', mensagem: 'A IA para quem usa sem conta bateu o limite de hoje. Entre com sua conta Google para continuar estudando.' };
+    }
+  }
+
   const chave = identidade.logado ? `c:${identidade.id}` : `v:${await resumir(identidade.id, dia)}`;
   const uso = await contar(db, chave, dia);
   if (uso === null) return null;
@@ -185,10 +198,26 @@ const estourouCota = async (
     : null;
 };
 
-const clientIp = (request: ApiRequest): string => {
-  const forwarded = request.headers['x-forwarded-for'];
-  const first = (Array.isArray(forwarded) ? forwarded[0] : forwarded)?.split(',')[0]?.trim();
-  return first || request.socket?.remoteAddress || 'unknown';
+const cabecalho = (request: ApiRequest, nome: string): string | undefined => {
+  const valor = request.headers[nome];
+  return (Array.isArray(valor) ? valor[0] : valor)?.trim() || undefined;
+};
+
+/**
+ * Identidade do visitante na cota de IA. Só vale o que a borda escreve.
+ *
+ * Antes isto lia o PRIMEIRO item de `x-forwarded-for`, que é justamente a parte que o
+ * cliente manda: quem enviasse um valor diferente a cada chamada era um visitante novo
+ * toda vez, e as cotas (50/dia, 60 a cada 10 min, e o resumo guardado no D1) não
+ * seguravam nada. `cf-connecting-ip` e `x-real-ip` são postos pela borda e não vêm do
+ * cliente; no `x-forwarded-for`, o ÚLTIMO item é o que o proxy mais próximo acrescentou
+ * (os primeiros podem ter vindo de fora), então é esse que serve de reserva.
+ */
+export const clientIp = (request: ApiRequest): string => {
+  const daBorda = cabecalho(request, 'cf-connecting-ip') || cabecalho(request, 'x-real-ip');
+  if (daBorda) return daBorda;
+  const ultimo = cabecalho(request, 'x-forwarded-for')?.split(',').pop()?.trim();
+  return ultimo || request.socket?.remoteAddress || 'unknown';
 };
 
 const allowGuest = (request: ApiRequest): boolean => {
@@ -205,6 +234,10 @@ const allowGuest = (request: ApiRequest): boolean => {
 };
 
 // Browsers always send Origin on a cross-site or same-site POST; it must match the host serving the app.
+// ATENÇÃO: isto filtra o navegador de outra pessoa, não um script. `Origin` é proibido ao
+// JavaScript da página, mas curl escreve o valor que quiser. Quem segura abuso automatizado
+// são as cotas abaixo (presas ao IP que a BORDA informa — ver clientIp) e os tetos global e
+// de visitantes, nunca este teste.
 const isSameOrigin = (request: ApiRequest): boolean => {
   const origin = request.headers.origin;
   const host = request.headers.host;
