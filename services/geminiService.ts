@@ -4,7 +4,10 @@ import { applySourceGuard, TopicSource } from './topicSource';
 import { gatherSources, sourcesPromptBlock, fetchLegalSourceForQuestions } from './lessonSources';
 import { buildVerifiedQuestions, gatherQuestionSources, questionGenerationRules, doctrineNotes } from './questionQuality';
 import { StudyProfile, EditalConfig, StudySubject, DaySchedule, QuizQuestion, ExplanationStyle, IllustratedLesson, ConsensoFontes } from "../types";
-import { auth } from "../src/lib/firebase";
+// O SDK do Firebase não é importado aqui: este arquivo é alcançado pelo pacote inicial (o Hub e
+// o FishCompanion o importam), então um `import { auth }` estático punha app + auth + firestore
+// na primeira tela de todo aluno. Daqui só sai o que o carregador preguiçoso expõe.
+import { temSessaoAgora, tokenDoAluno } from "../src/lib/firebaseLazy";
 
 // The Gemini SDK is heavy (hundreds of kB): it is loaded on the first AI call, not with the app.
 // `Type` mirrors the SDK's enum (plain strings), so the response schemas below need no SDK at load time.
@@ -258,7 +261,7 @@ const GROQ_ENABLED = Boolean(process.env.GROQ_ENABLED);
 
 // Groq and OpenRouter calls go through our own server (/api/ai) so the provider keys never reach the browser.
 // FreeLLMAPI needs a signed-in user; Groq/OpenRouter also work for visitors (the server rate-limits them).
-const canUseAIProxy = (): boolean => import.meta.env.DEV || !!auth?.currentUser;
+const canUseAIProxy = (): boolean => import.meta.env.DEV || temSessaoAgora();
 
 // While a question set or lesson is generated, AI calls carry the topic so the server can add excerpts
 // from the private study-material base (functions/_lib/fontes.ts). Only the topic leaves the browser;
@@ -302,7 +305,7 @@ const attachFontes = (body: string): string => {
 
 const aiProxyFetch = async (provider: 'groq' | 'openrouter' | 'cloudflare' | 'google', init: { body: string; signal?: AbortSignal }): Promise<Response> => {
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  const token = await auth?.currentUser?.getIdToken().catch(() => null);
+  const token = await tokenDoAluno();
   if (token) headers.Authorization = `Bearer ${token}`;
   const response = await fetch(`/api/ai?provider=${provider === 'google' ? 'gemini' : provider}`, { method: 'POST', headers, body: attachFontes(init.body), signal: init.signal });
   readConsenso(response);
@@ -361,7 +364,7 @@ const shouldTryProviderFallbacks = (error: any): boolean =>
 const requestFreeLLMAPI = async (body: Record<string, unknown>): Promise<any> => {
   if (!FREELLMAPI_ENABLED) throw new Error('FreeLLMAPI não foi configurado neste app.');
   const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-  const token = await auth?.currentUser?.getIdToken().catch(() => null);
+  const token = await tokenDoAluno();
   if (token) headers.Authorization = `Bearer ${token}`;
   else if (!import.meta.env.DEV) throw new Error('Entre na sua conta Google para usar o FreeLLMAPI.');
   // The server picks the model, checks that this account is allowed and holds the gateway key.
@@ -1410,7 +1413,7 @@ const fetchFlashcardQuestions = async (topic: string, count: number): Promise<Qu
   if (!canUseAIProxy()) return [];
   try {
     const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-    const token = await auth?.currentUser?.getIdToken().catch(() => null);
+    const token = await tokenDoAluno();
     if (token) headers.Authorization = `Bearer ${token}`;
     const response = await fetch('/api/flashcard-questions', { method: 'POST', headers, body: JSON.stringify({ topic, count }), signal: AbortSignal.timeout(60000) });
     if (!response.ok) return [];

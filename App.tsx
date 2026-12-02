@@ -8,7 +8,7 @@ import FishCompanion from './components/FishCompanion';
 import BuildTag from './components/BuildTag';
 import OnboardingFlow from './components/OnboardingFlow';
 import ProfileSelection from './components/ProfileSelection';
-import { checkIsAdmin } from './services/questionBankService';
+
 import Sidebar from './components/Sidebar';
 import ToolTabs from './components/ToolTabs';
 import { lazyWithRetry } from './utils/lazyWithRetry';
@@ -76,10 +76,14 @@ const readViewFromUrl = (): AppView => {
   return APP_VIEW_IDS.includes(value as AppView) ? (value as AppView) : 'AI_DIRECT';
 };
 
-import { auth, googleProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, db, handleFirestoreError, OperationType, FirebaseUser, cleanData } from './src/lib/firebase';
-import { doc, setDoc, getDoc, collection, getDocs, deleteDoc } from 'firebase/firestore';
+// O SDK do Firebase NÃO entra aqui: ele é carregado sob demanda (src/lib/firebaseLazy.ts).
+// Antes, este import estático colocava app + auth + firestore no pacote inicial, e todo aluno
+// baixava e interpretava tudo isso antes da primeira tela — mesmo sem nunca entrar com conta.
+import type { FirebaseUser } from './src/lib/firebase';
+import { OperationType, cleanData } from './src/lib/firestoreUtils';
+import { carregarFirebase, esquecerQueEntrou, ferramentasDoFirestore, jaEntrouAlgumaVez, lembrarQueEntrou, marcarSessao } from './src/lib/firebaseLazy';
 import { CharacterProvider } from './contexts/CharacterContext';
-import { syncPublicProfile } from './services/socialService';
+
 import { addLocalDays, toLocalDateKey } from './utils/localDate';
 import { calcularRitmo } from './utils/ritmo';
 import { topicosDoConteudo } from './utils/editalTopicos';
@@ -473,18 +477,38 @@ const App: React.FC = () => {
 
   // Authentication and Data Loading
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+    // Quem nunca entrou neste navegador não precisa do SDK do Firebase: o app abre sem baixá-lo
+    // e o carrega só quando o aluno tocar em "entrar". O sinalizador é uma dica de desempenho,
+    // não uma decisão de autenticação — quem diz se há sessão continua sendo o Firebase.
+    if (!jaEntrouAlgumaVez()) {
+      setIsAdmin(false);
+      setIsInitializing(false);
+      return undefined;
+    }
+
+    let cancelado = false;
+    let desinscrever: () => void = () => {};
+
+    const ouvirAutenticacao = async () => {
+      const fb = await carregarFirebase();
+      if (cancelado) return;
+      desinscrever = fb.onAuthStateChanged(fb.auth, async (firebaseUser) => {
+      // Mantém exato o `temSessaoAgora()` que o services/geminiService.ts consulta de forma
+      // síncrona para decidir se pode usar o proxy de IA que exige conta.
+      marcarSessao(!!firebaseUser);
       setUser(firebaseUser);
       if (firebaseUser) {
         // Independent of the rest of this sync — a failed/denied admin check
         // shouldn't block the user's own data from loading.
-        checkIsAdmin(firebaseUser.uid)
+        import('./services/questionBankService')
+          .then(({ checkIsAdmin }) => checkIsAdmin(firebaseUser.uid))
           .then(setIsAdmin)
           .catch(() => setIsAdmin(false));
         setIsSyncing(true);
         try {
           // Sync Stats
-          const userRef = doc(db, 'users', firebaseUser.uid);
+          const { doc, getDoc, collection, getDocs } = await import('firebase/firestore');
+          const userRef = doc(fb.db, 'users', firebaseUser.uid);
           const statsDoc = await getDoc(userRef);
           if (statsDoc.exists()) {
             setStats(statsDoc.data() as UserStats);
@@ -497,19 +521,19 @@ const App: React.FC = () => {
           // flips to false and writes the current, up-to-date stats instead.
 
           // Sync Edital
-          const editalRef = doc(db, 'users', firebaseUser.uid, 'configs', 'edital');
+          const editalRef = doc(fb.db, 'users', firebaseUser.uid, 'configs', 'edital');
           const editalDoc = await getDoc(editalRef);
           if (editalDoc.exists()) setEditalConfig(comAssuntosDoConteudo(editalDoc.data() as EditalConfig));
 
           // Sync Quiz Folders
-          const foldersRef = collection(db, 'users', firebaseUser.uid, 'quizFolders');
+          const foldersRef = collection(fb.db, 'users', firebaseUser.uid, 'quizFolders');
           const foldersSnap = await getDocs(foldersRef);
           if (!foldersSnap.empty) {
             const cloudFolders: QuizFolder[] = [];
             for (const fDoc of foldersSnap.docs) {
               const fData = fDoc.data() as any;
               // Get notebooks
-              const notebooksSnap = await getDocs(collection(db, 'users', firebaseUser.uid, 'quizFolders', fDoc.id, 'notebooks'));
+              const notebooksSnap = await getDocs(collection(fb.db, 'users', firebaseUser.uid, 'quizFolders', fDoc.id, 'notebooks'));
               const notebooks = notebooksSnap.docs.map((n) => n.data() as Notebook);
               cloudFolders.push({ ...fData, id: fDoc.id, notebooks });
             }
@@ -524,7 +548,7 @@ const App: React.FC = () => {
           }
 
           // Sync Flashcards
-          const cardsRef = collection(db, 'users', firebaseUser.uid, 'flashcards');
+          const cardsRef = collection(fb.db, 'users', firebaseUser.uid, 'flashcards');
           const cardsSnap = await getDocs(cardsRef);
           if (!cardsSnap.empty) {
             const cloudCards = cardsSnap.docs.map((d) => ({ ...d.data(), id: d.id }) as Flashcard);
@@ -537,7 +561,7 @@ const App: React.FC = () => {
           }
         } catch (error) {
           try {
-            handleFirestoreError(error, OperationType.GET, 'users/initialSync');
+            fb.handleFirestoreError(error, OperationType.GET, 'users/initialSync');
           } catch (e) {
             console.error('Initial Sync Error (Logged & Caught):', e);
           }
@@ -549,8 +573,20 @@ const App: React.FC = () => {
         setIsAdmin(false);
         setIsInitializing(false);
       }
+      });
+    };
+
+    ouvirAutenticacao().catch((erro) => {
+      // Firebase não carregou (rede caiu, bloqueador): o app segue funcionando sem nuvem, que é
+      // como ele já funciona para quem nunca entrou. Travar na abertura seria pior.
+      console.error('Não foi possível carregar o Firebase:', erro);
+      setIsInitializing(false);
     });
-    return () => unsubscribe();
+
+    return () => {
+      cancelado = true;
+      desinscrever();
+    };
   }, []);
 
   const handleLogin = () => {
@@ -563,7 +599,11 @@ const App: React.FC = () => {
     setLoginError(null);
     try {
       console.log('🔐 Tentando login com popup...');
-      await signInWithPopup(auth, googleProvider);
+      // Primeiro login deste navegador: é aqui que o SDK é baixado, a pedido do aluno.
+      const fb = await carregarFirebase();
+      await fb.signInWithPopup(fb.auth, fb.googleProvider);
+      // Registra que este navegador já entrou, para a próxima abertura restaurar a sessão.
+      lembrarQueEntrou();
       console.log('✅ Login OK!');
       setIsLoginModalOpen(false);
     } catch (error: any) {
@@ -573,9 +613,16 @@ const App: React.FC = () => {
       // which onAuthStateChanged picks up automatically when the user returns.
       if (['auth/popup-blocked', 'auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/operation-not-supported-in-this-environment'].includes(error?.code)) {
         try {
-          await signInWithRedirect(auth, googleProvider);
+          const fb = await carregarFirebase();
+          // O redirecionamento sai desta página, então o sinalizador precisa ser gravado ANTES:
+          // quando o aluno voltar, é ele que faz o app carregar o SDK e ver a sessão nova.
+          lembrarQueEntrou();
+          await fb.signInWithRedirect(fb.auth, fb.googleProvider);
           return;
         } catch (redirectError) {
+          // O sinalizador foi gravado antes de sair da página; se nem saímos, ele mentiria e
+          // faria a próxima abertura baixar o SDK para nada.
+          esquecerQueEntrou();
           console.error('Login failed (redirect)', redirectError);
           setLoginError('Não foi possível abrir o login agora. Tente novamente ou continue sem entrar.');
         }
@@ -597,7 +644,11 @@ const App: React.FC = () => {
   }, [user]);
 
   const handleLogout = () => {
-    auth.signOut()
+    // Sem o sinalizador, a próxima abertura não baixa o SDK — que é exatamente o certo para
+    // quem acabou de sair.
+    esquecerQueEntrou();
+    carregarFirebase()
+      .then((fb) => fb.auth.signOut())
       .then(() => setIsLoginModalOpen(true))
       .catch((e) => console.error('Logout failed', e));
   };
@@ -605,10 +656,12 @@ const App: React.FC = () => {
   // Helper to save sub-items to Firestore
   const saveToFirestore = async (path: string, data: any) => {
     if (!user) return;
+    const fb = await carregarFirebase();
+    const { doc, setDoc } = await import('firebase/firestore');
     try {
-      await setDoc(doc(db, 'users', user.uid, ...path.split('/')), cleanData(data));
+      await setDoc(doc(fb.db, 'users', user.uid, ...path.split('/')), cleanData(data));
     } catch (e) {
-      handleFirestoreError(e, OperationType.WRITE, path);
+      fb.handleFirestoreError(e, OperationType.WRITE, path);
     }
   };
   useEffect(() => {
@@ -647,9 +700,13 @@ const App: React.FC = () => {
 
   const sincronizarCartoes = useMemo(() => criarSincronizador<{ uid: string; cartoes: Flashcard[] }>(
     async ({ uid, cartoes }) => {
+      // Só chega aqui com alguém logado, então o SDK já está carregado (ou carrega agora).
+      const fb = await carregarFirebase();
+      const fs = await ferramentasDoFirestore();
+      const { collection, getDocs } = await import('firebase/firestore');
       let guardado = naNuvemCartoes.current;
       if (!guardado || guardado.uid !== uid) {
-        const existentes = await getDocs(collection(db, 'users', uid, 'flashcards'));
+        const existentes = await getDocs(collection(fb.db, 'users', uid, 'flashcards'));
         const mapa = new Map<string, string>();
         for (const documento of existentes.docs) mapa.set(chaveDe(['flashcards', documento.id]), assinar(documento.data()));
         guardado = { uid, mapa };
@@ -670,15 +727,19 @@ const App: React.FC = () => {
         }
         desejados.push({ caminho: ['flashcards', cartao.id], dados: cleanData(cartao) });
       }
-      await aplicar(db, uid, planejar(guardado.mapa, desejados, intocaveis), guardado.mapa);
+      await aplicar(fs, fb.db, uid, planejar(guardado.mapa, desejados, intocaveis), guardado.mapa);
       setCloudSyncError(recusados.length ? avisoDoQueFicouDeFora('cartão', recusados) : null);
     },
     (erro) => {
-      try {
-        handleFirestoreError(erro, OperationType.WRITE, 'users/flashcards');
-      } catch (relancado) {
-        console.error('Background sync error (Flashcards):', relancado);
-      }
+      // O módulo já está carregado neste ponto (a falha veio de uma gravação), então o import
+      // dinâmico resolve na hora, sem rede.
+      void carregarFirebase().then((fb) => {
+        try {
+          fb.handleFirestoreError(erro, OperationType.WRITE, 'users/flashcards');
+        } catch (relancado) {
+          console.error('Background sync error (Flashcards):', relancado);
+        }
+      }).catch(() => console.error('Background sync error (Flashcards):', erro));
       setCloudSyncError('Não foi possível sincronizar seus flashcards com a nuvem. Suas alterações ficam salvas neste navegador, mas verifique sua conexão.');
     },
   ), []);
@@ -694,14 +755,17 @@ const App: React.FC = () => {
 
   const sincronizarPastas = useMemo(() => criarSincronizador<{ uid: string; pastas: QuizFolder[] }>(
     async ({ uid, pastas }) => {
+      const fb = await carregarFirebase();
+      const fs = await ferramentasDoFirestore();
+      const { collection, getDocs } = await import('firebase/firestore');
       let guardado = naNuvemPastas.current;
       if (!guardado || guardado.uid !== uid) {
         // Uma leitura por pasta, mas só na primeira vez da sessão — antes era a cada tecla.
         const mapa = new Map<string, string>();
-        const pastasRemotas = await getDocs(collection(db, 'users', uid, 'quizFolders'));
+        const pastasRemotas = await getDocs(collection(fb.db, 'users', uid, 'quizFolders'));
         for (const pastaDoc of pastasRemotas.docs) {
           mapa.set(chaveDe(['quizFolders', pastaDoc.id]), assinar(pastaDoc.data()));
-          const cadernos = await getDocs(collection(db, 'users', uid, 'quizFolders', pastaDoc.id, 'notebooks'));
+          const cadernos = await getDocs(collection(fb.db, 'users', uid, 'quizFolders', pastaDoc.id, 'notebooks'));
           for (const cadernoDoc of cadernos.docs) {
             mapa.set(chaveDe(['quizFolders', pastaDoc.id, 'notebooks', cadernoDoc.id]), assinar(cadernoDoc.data()));
           }
@@ -728,15 +792,17 @@ const App: React.FC = () => {
           desejados.push({ caminho: ['quizFolders', pasta.id, 'notebooks', caderno.id], dados: cleanData(caderno) });
         }
       }
-      await aplicar(db, uid, planejar(guardado.mapa, desejados, intocaveis), guardado.mapa);
+      await aplicar(fs, fb.db, uid, planejar(guardado.mapa, desejados, intocaveis), guardado.mapa);
       setCloudSyncError(recusados.length ? avisoDoQueFicouDeFora('caderno', recusados) : null);
     },
     (erro) => {
-      try {
-        handleFirestoreError(erro, OperationType.WRITE, 'users/quizFolders');
-      } catch (relancado) {
-        console.error('Background sync error (QuizFolders):', relancado);
-      }
+      void carregarFirebase().then((fb) => {
+        try {
+          fb.handleFirestoreError(erro, OperationType.WRITE, 'users/quizFolders');
+        } catch (relancado) {
+          console.error('Background sync error (QuizFolders):', relancado);
+        }
+      }).catch(() => console.error('Background sync error (QuizFolders):', erro));
       setCloudSyncError('Não foi possível sincronizar suas pastas de quiz com a nuvem. Suas alterações ficam salvas neste navegador, mas verifique sua conexão.');
     },
   ), []);
@@ -792,14 +858,20 @@ const App: React.FC = () => {
       // efeito roda a cada XP/moeda/nível, o código de amigo do aluno sumia quase na hora, o
       // app gerava outro, e o antigo ficava órfão para sempre em `userDirectory` (que tem
       // update/delete negados nas regras).
-      setDoc(doc(db, 'users', user.uid), cleanData(stats), { merge: true }).catch((e) => {
+      void (async () => {
+        const fb = await carregarFirebase();
+        const { doc, setDoc } = await import('firebase/firestore');
         try {
-          handleFirestoreError(e, OperationType.WRITE, 'users/profile');
-        } catch (err) {
-          console.error('Background sync error (Profile):', err);
-          setCloudSyncError('Não foi possível sincronizar seu progresso (XP/moedas) com a nuvem. Verifique sua conexão.');
+          await setDoc(doc(fb.db, 'users', user.uid), cleanData(stats), { merge: true });
+        } catch (e) {
+          try {
+            fb.handleFirestoreError(e, OperationType.WRITE, 'users/profile');
+          } catch (err) {
+            console.error('Background sync error (Profile):', err);
+            setCloudSyncError('Não foi possível sincronizar seu progresso (XP/moedas) com a nuvem. Verifique sua conexão.');
+          }
         }
-      });
+      })();
     }
     safeSetItem('focus_stats', JSON.stringify(stats));
   }, [stats, user, isInitializing, isSyncing]);
@@ -814,14 +886,16 @@ const App: React.FC = () => {
 
   useEffect(() => {
     if (!user) return;
-    syncPublicProfile(user.uid, {
-      name: stats.name,
-      avatarColor: stats.avatarColor,
-      characterId: stats.characterId,
-      level: stats.level,
-      xp: stats.xp,
-      status: globalTimerActive ? 'STUDYING' : 'ONLINE',
-    }).catch(() => {});
+    void import('./services/socialService')
+      .then(({ syncPublicProfile }) => syncPublicProfile(user.uid, {
+        name: stats.name,
+        avatarColor: stats.avatarColor,
+        characterId: stats.characterId,
+        level: stats.level,
+        xp: stats.xp,
+        status: globalTimerActive ? 'STUDYING' : 'ONLINE',
+      }))
+      .catch(() => {});
   }, [user, stats.name, stats.avatarColor, stats.characterId, stats.level, stats.xp, globalTimerActive]);
 
   useEffect(() => {

@@ -35,9 +35,8 @@ const firestoreFalso = {
     };
   },
 };
-const resolvido = require.resolve('firebase/firestore');
-require.cache[resolvido] = { id: resolvido, filename: resolvido, loaded: true, exports: firestoreFalso };
-
+// Nada de mexer no require.cache: o cloudSync recebe estas funções por parâmetro, justamente
+// para não conhecer o Firebase (é o que o tira do pacote inicial do navegador).
 const { assinar, planejar, aplicar, chaveDe, criarSincronizador } = require('../utils/cloudSync.ts');
 
 let falhas = 0;
@@ -109,7 +108,7 @@ console.log('\n--- o limite de 500 operações por lote ---');
   zerar();
   const naNuvem = new Map();
   const muitos = Array.from({ length: 1200 }, (_, i) => cartao(`c${i}`, `p${i}`));
-  await aplicar({}, 'uid1', planejar(naNuvem, muitos), naNuvem);
+  await aplicar(firestoreFalso, {}, 'uid1', planejar(naNuvem, muitos), naNuvem);
   ok('1.200 cartões são enviados (antes o lote único era recusado para sempre)',
     todasAsOperacoes().length === 1200, `foram ${todasAsOperacoes().length}`);
   ok('nenhum lote passa de 500 operações',
@@ -125,7 +124,7 @@ console.log('\n--- um lote que falha não derruba nem repete o que já passou --
   const naNuvem = new Map();
   const muitos = Array.from({ length: 1000 }, (_, i) => cartao(`c${i}`, `p${i}`));
   let explodiu = false;
-  try { await aplicar({}, 'uid1', planejar(naNuvem, muitos), naNuvem); } catch { explodiu = true; }
+  try { await aplicar(firestoreFalso, {}, 'uid1', planejar(naNuvem, muitos), naNuvem); } catch { explodiu = true; }
   ok('a falha é propagada (o app mostra o aviso)', explodiu);
   ok('o que já tinha sido aceito não é reenviado', naNuvem.size === 450, `guardou ${naNuvem.size}`);
 

@@ -22,7 +22,8 @@
     "test:cota": "node scripts/test-cota-ia.mjs",
     "test:relogio": "node scripts/test-relogio.mjs",
     "test:limites": "node scripts/test-limites-nuvem.mjs",
-    "test:cota-justa": "node scripts/test-cota-justa.mjs"
+    "test:cota-justa": "node scripts/test-cota-justa.mjs",
+    "test:firebase-lazy": "node scripts/test-firebase-preguicoso.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",

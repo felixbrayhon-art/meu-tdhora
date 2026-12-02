@@ -2,6 +2,10 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, onAuthStateChanged, User as FirebaseUser } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
 import firebaseConfig from '../../firebase-applet-config.json';
+// Reexportados para quem já importava daqui. Quem só precisa destes dois deve importar de
+// './firestoreUtils' direto: assim não arrasta o SDK do Firebase para o pacote inicial.
+import { OperationType, cleanData } from './firestoreUtils';
+export { OperationType, cleanData };
 
 const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app, (firebaseConfig as any).firestoreDatabaseId);
@@ -10,15 +14,6 @@ export const googleProvider = new GoogleAuthProvider();
 
 export { signInWithPopup, signInWithRedirect, onAuthStateChanged };
 export type { FirebaseUser };
-
-export enum OperationType {
-  CREATE = 'create',
-  UPDATE = 'update',
-  DELETE = 'delete',
-  LIST = 'list',
-  GET = 'get',
-  WRITE = 'write',
-}
 
 export interface FirestoreErrorInfo {
   error: string;
@@ -61,22 +56,3 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   throw new Error(`Firestore ${operationType} failed${path ? ` at ${path}` : ''}: ${errInfo.error}`);
 }
 
-export function cleanData(obj: any): any {
-  if (obj === null || obj === undefined) return null;
-  if (Array.isArray(obj)) {
-    return obj.map(item => cleanData(item));
-  }
-  if (typeof obj === 'object') {
-    const cleaned: any = {};
-    for (const key in obj) {
-      if (Object.prototype.hasOwnProperty.call(obj, key)) {
-        const val = obj[key];
-        if (val !== undefined) {
-          cleaned[key] = cleanData(val);
-        }
-      }
-    }
-    return cleaned;
-  }
-  return obj;
-}
