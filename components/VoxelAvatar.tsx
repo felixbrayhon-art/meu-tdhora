@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { POSES_ESCOLHIVEIS, VoxelConfig, VoxelPose, getVoxelConfig } from '../services/voxelCharacters';
+import { MS_ASSENTANDO, deveDesenhar } from '../utils/ritmoDoMascote';
 import { Mascote, aplicarMascote, configDoMascote } from '../services/mascote';
 
 // Mascote 3D feito de cubos CSS: nenhuma imagem, só divs com transform.
@@ -40,6 +41,13 @@ type Pai = HTMLElement;
 // uma receita linear e síncrona de 500 linhas, e enfiar o modo em cada uma das
 // centenas de chamadas de B() só ia esconder a regra.
 let faceCortada: ((lado: 'frente' | 'tras' | 'dir' | 'esq' | 'topo' | 'base') => boolean) | null = null;
+
+// Cortar a face de baixo também no boneco animado foi testado e recusado. A
+// câmera inclina 10 graus (rotateX(-10deg) no pivô), então qualquer junta que
+// passe disso vira a base do cubo para quem lê: a cabeça faz 16 graus só
+// estudando, 19 mexendo nas mãos, e a perna chega a 30 caminhando. Seriam
+// ~110 divs a menos, ao preço de um buraco na sola do sapato e embaixo do
+// queixo — justamente nas poses em que o aluno está olhando.
 
 const cortarFacesPara = (angulo: number) => {
   const g = ((angulo % 360) + 360) % 360;
@@ -1914,14 +1922,27 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
     let olhosFechadosAnterior: boolean | null = null;
     let bracosSuaves: { zE: number; zD: number; bE: number; bD: number; dobraE: number; dobraD: number; escala: number } | null = null;
     const PERCURSO = 280;
+    let ultimoDesenho = 0;
+    let assentandoAte = 0;
 
     const desenhar = (ms: number) => {
+      // Agendar no começo, e não no fim, é o que deixa o quadro em repouso ser
+      // abandonado logo abaixo sem parar o laço.
+      if (!estatico && !parado) quadro = requestAnimationFrame(desenhar);
+      // Em repouso a maioria dos quadros vai embora aqui, antes de escrever
+      // transformação nenhuma: sem escrita não há recálculo de estilo, layout
+      // nem composição dos 799 nós.
+      if (!deveDesenhar({ pose: poseRef.current, alarme: alarmeRef.current, assentandoAte, ultimoDesenho }, ms)) return;
+      ultimoDesenho = ms;
       if (!inicio) inicio = ms;
       const t = (ms - inicio) / 1000;
       // Tudo que avança (giro e caminhada) anda por segundo, não por quadro: em aba
       // de fundo ou aparelho fraco o navegador entrega menos quadros, e por quadro
       // a despedida levaria meio minuto.
-      const dt = anterior ? Math.min((ms - anterior) / 1000, 0.05) : 0.016;
+      // O teto acompanha o passo do repouso: cortá-lo em 0,05 s faria a
+      // interpolação dos braços e o giro andarem na metade da velocidade entre
+      // dois quadros de repouso, que distam 0,1 s.
+      const dt = anterior ? Math.min((ms - anterior) / 1000, 0.12) : 0.016;
       anterior = ms;
       const pose = poseRef.current;
       const andando = pose === 'andando';
@@ -1949,6 +1970,7 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
         if (andando) desloc = 0;
         avisou = false;
         poseAnterior = pose;
+        assentandoAte = ms + MS_ASSENTANDO;
       }
 
       // Só escreve no display quando muda: por quadro seria uma recalculada de
@@ -2117,7 +2139,6 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
         desloc = 0;
         palco.style.transform = '';
       }
-      if (!estatico && !parado) quadro = requestAnimationFrame(desenhar);
     };
     quadro = requestAnimationFrame(desenhar);
     return () => { cancelAnimationFrame(quadro); palco.textContent = ''; palco.style.transform = ''; };

@@ -880,7 +880,13 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
               aria-haspopup="menu"
               title={menuAberto ? 'Fechar' : companionName}
               // z-10: o boneco fica no miolo da roda e também é o botão de fechar.
-              className="relative z-10 transition-transform duration-300 hover:scale-105 active:scale-95"
+              //
+              // Sem `hover:scale-105`: a escala caía sobre a árvore 3D do
+              // boneco, e passar o mouse por cima mandava o navegador recompor
+              // os 799 nós dele, um a um, por 300 ms. O retorno do clique é a
+              // roda que abre, que é imediata; o aumento custava uma travada
+              // toda vez que o ponteiro cruzasse o canto da tela.
+              className="relative z-10"
             >
               <VoxelAvatar
                 characterId={idBoneco}
