@@ -15,10 +15,6 @@ require.extensions['.ts'] = (module, filename) => {
   const source = require('node:fs').readFileSync(filename, 'utf8');
   module._compile(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }, fileName: filename }).outputText, filename);
 };
-// cloudSync importa firebase/firestore; aqui só interessam as funções puras.
-const resolvido = require.resolve('firebase/firestore');
-require.cache[resolvido] = { id: resolvido, filename: resolvido, loaded: true, exports: { doc: () => ({}), writeBatch: () => ({}) } };
-
 const { LIMITES, motivoDeRecusaDoCartao, motivoDeRecusaDoCaderno, avisoDoQueFicouDeFora } = require('../utils/limitesNuvem.ts');
 const { planejar, assinar, chaveDe } = require('../utils/cloudSync.ts');
 

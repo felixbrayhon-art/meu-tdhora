@@ -16,7 +16,19 @@
  * Aqui: grava só o documento que mudou de verdade, uma sincronização por vez, em lotes
  * dentro do limite do Firestore.
  */
-import { doc, writeBatch, type Firestore } from 'firebase/firestore';
+/**
+ * As duas funções do Firestore que este módulo usa, recebidas por parâmetro em vez de
+ * importadas. Assim o `cloudSync` não puxa o SDK do Firebase para o pacote inicial do
+ * navegador — quem chama é que carrega o SDK, e só quando há alguém logado.
+ */
+export interface FerramentasFirestore {
+  doc: (db: unknown, ...caminho: string[]) => unknown;
+  writeBatch: (db: unknown) => {
+    set: (referencia: any, dados: Record<string, unknown>) => void;
+    delete: (referencia: any) => void;
+    commit: () => Promise<void>;
+  };
+}
 
 /** O limite do Firestore é 500 operações por lote; a margem evita surpresa. */
 const MAX_POR_LOTE = 450;
@@ -84,16 +96,17 @@ export const planejar = (
  * o que faltou volta no próximo plano, em vez de ficar perdido.
  */
 export const aplicar = async (
-  db: Firestore,
+  fs: FerramentasFirestore,
+  db: unknown,
   uid: string,
   operacoes: Operacao[],
   naNuvem: Map<string, string>,
 ): Promise<void> => {
   for (let inicio = 0; inicio < operacoes.length; inicio += MAX_POR_LOTE) {
     const fatia = operacoes.slice(inicio, inicio + MAX_POR_LOTE);
-    const lote = writeBatch(db);
+    const lote = fs.writeBatch(db);
     for (const operacao of fatia) {
-      const referencia = doc(db, 'users', uid, ...operacao.caminho);
+      const referencia = fs.doc(db, 'users', uid, ...operacao.caminho);
       if (operacao.tipo === 'gravar') lote.set(referencia, operacao.dados);
       else lote.delete(referencia);
     }
