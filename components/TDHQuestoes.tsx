@@ -12,7 +12,7 @@ import MarkdownContent from './MarkdownContent';
 import QuestionExplanation from './QuestionExplanation';
 import VerificationBadge from './VerificationBadge';
 import ConsensoBadge from './ConsensoBadge';
-import { RichTextEditor } from './RichTextEditor';
+import { RichTextEditor } from './RichTextEditorLazy';
 import EditalToggle from './EditalToggle';
 import { irAoTopo } from '../utils/rolagem';
 

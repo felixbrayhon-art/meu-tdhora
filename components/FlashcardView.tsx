@@ -5,7 +5,7 @@ import { Flashcard, FlashcardFolder, StudyProfile, EditalConfig } from '../types
 import { generateStudyContent } from '../services/geminiService';
 import LoadingFish from './LoadingFish';
 import ReactMarkdown from 'react-markdown';
-import { RichTextEditor } from './RichTextEditor';
+import { RichTextEditor } from './RichTextEditorLazy';
 import { ChevronLeft, Brain, Plus, Trash2, FolderPlus, Check, X, RotateCcw, HelpCircle, Layers, Maximize2, Minimize2, Pencil } from './icons';
 import FlashcardDeck3D from './FlashcardDeck3D';
 import StudyBook3D from './StudyBook3D';
