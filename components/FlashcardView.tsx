@@ -679,8 +679,8 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
         )}
 
         {showAddCardModal && (
-          <div className="fixed inset-0 bg-[#473c33]/80 backdrop-blur-xl z-[1000] flex items-center justify-center p-4">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex max-h-[92vh] w-full max-w-2xl flex-col overflow-hidden rounded-[32px] border border-white/10 bg-[#473c33] p-6 shadow-3xl sm:p-8">
+          <div className="fixed inset-0 bg-[#473c33]/80 backdrop-blur-sm z-[1000] flex items-center justify-center px-4 pb-6 pt-40">
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-[32px] border border-white/10 bg-[#473c33] p-6 shadow-3xl sm:p-8">
               <div className="absolute top-0 right-0 w-2 h-full bg-[#fdad74]"></div>
               <h3 className="mb-5 text-2xl font-black uppercase tracking-tighter">
                 Arquiteto de <span className="text-[#fdad74]">Cards</span>
