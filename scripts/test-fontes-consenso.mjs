@@ -10,6 +10,7 @@ require.extensions['.ts'] = (module, filename) => {
   module._compile(ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }, fileName: filename }).outputText, filename);
 };
 const { analyze, clusterOf, escolherTrechos, montarPool, extractAnchors, descrever, logOdds, sigmoid } = require('../functions/_lib/consenso.ts');
+const { cabecalhoDeTempos } = require('../functions/_lib/fontes.ts');
 
 const ok = (name, fn) => { fn(); console.log('ok  ', name); };
 const near = (a, b, eps = 0.005) => assert.ok(Math.abs(a - b) <= eps, `${a} !~ ${b}`);
@@ -134,6 +135,37 @@ ok('mesma lei citada por fontes independentes → consenso', () => {
     { doc: 'D · Autor B - resumo', text: 'Princípios no art. 37 da Constituição Federal.', score: 3 },
   ]);
   assert.deepEqual(a.confirmados.map((p) => p.rotulo), ['art. 37 da CF']);
+});
+
+
+// --- tempos de cada etapa da geração ---
+//
+// "A IA está lenta" não vira decisão sem número: procurar nas fontes e chamar o
+// modelo são metades diferentes, com consertos opostos. O cabeçalho Server-Timing
+// mostra as duas na aba Rede, sem ferramenta nenhuma.
+ok('tempos viram Server-Timing, arredondados', () => {
+  assert.equal(cabecalhoDeTempos({ fontes: 412.6, modelo: 3180.2, total: 3592.8 }),
+    'fontes;dur=413, modelo;dur=3180, total;dur=3593');
+});
+
+ok('etapa de tempo inválido fica de fora, em vez de virar lixo no cabeçalho', () => {
+  assert.equal(cabecalhoDeTempos({ fontes: 10, modelo: NaN, total: Infinity }), 'fontes;dur=10');
+});
+
+ok('tempo negativo (relógio que andou para trás) não entra', () => {
+  assert.equal(cabecalhoDeTempos({ fontes: -5, modelo: 20 }), 'modelo;dur=20');
+});
+
+ok('zero é tempo válido: cache respondendo na hora não some do relatório', () => {
+  assert.equal(cabecalhoDeTempos({ fontes: 0, modelo: 900 }), 'fontes;dur=0, modelo;dur=900');
+});
+
+ok('nome estranho não é injetado no cabeçalho', () => {
+  assert.equal(cabecalhoDeTempos({ 'a b;x': 1, modelo: 2 }), 'modelo;dur=2');
+});
+
+ok('sem nada medido, não há cabeçalho', () => {
+  assert.equal(cabecalhoDeTempos({}), '');
 });
 
 console.log('\ntodos os testes passaram');
