@@ -3,6 +3,7 @@ import { chatWithFish, getMotivacao, EstiloMotivacao } from '../services/geminiS
 import { AppView, StudyProfile } from '../types';
 import { getCharacter } from '../services/avatarService';
 import AvatarDisplay from './AvatarDisplay';
+import { repassarRodaParaOApp } from '../utils/rolagem';
 import VoxelAvatar, { VoxelPose } from './VoxelAvatar';
 import { nomeDoMascote } from '../services/mascote';
 import { useMascote } from '../contexts/CharacterContext';
@@ -74,6 +75,11 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
   // Todo personagem tem receita em cubos, e um id que não tenha cai no primeiro
   // da lista — então o boneco sempre existe e não há caminho sem ele.
   const idBoneco = getCharacter(idCompanheiro).id;
+  // O canto onde o mascote mora é `position: fixed` e fica fora da caixa que
+  // rola o app, então a roda do mouse em cima dele não achava ancestral
+  // rolável nenhum e não fazia nada. Como ele descansa no canto inferior
+  // direito, era uma zona morta bem onde o cursor costuma ficar parado.
+  const cantoRef = useRef<HTMLDivElement>(null);
   const [menuAberto, setMenuAberto] = useState(false);
   const [lado, setLado] = useState<'esquerda' | 'direita'>(() => ler('tdh_companheiro_lado') === 'esquerda' ? 'esquerda' : 'direita');
   const [fimBarraLateral, setFimBarraLateral] = useState(0);
@@ -111,6 +117,14 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
   useEffect(() => {
     try { localStorage.setItem('tdh_companheiro_fora', presenca === 'fora' ? '1' : '0'); } catch { /* modo privado */ }
   }, [presenca]);
+  // Depende de `presenca` porque o canto não existe no DOM quando o mascote
+  // está fora da tela: ao ser chamado de volta, o ouvinte precisa ser posto
+  // de novo no elemento novo.
+  useEffect(() => {
+    const canto = cantoRef.current;
+    return canto ? repassarRodaParaOApp(canto) : undefined;
+  }, [presenca]);
+
   const [cochilando, setCochilando] = useState(false);
   const [gestoEspontaneo, setGestoEspontaneo] = useState<VoxelPose | null>(null);
   const [ajudaAutomatica, setAjudaAutomatica] = useState(() => ler('tdh_companheiro_ajuda') !== '0');
@@ -532,6 +546,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
       <div className={`fixed inset-0 ${camadaEditor ? 'z-[1400]' : sobreAula ? 'z-[249]' : 'z-[55]'} bg-[#2a1f18]/40 backdrop-blur-[2px] animate-in fade-in duration-200`} onClick={fecharTudo} aria-hidden="true" />
     )}
     <div
+      ref={cantoRef}
       className={`fixed ${lado === 'direita' ? 'right-3 lg:right-6 items-end' : 'items-start'} ${camadaEditor ? 'z-[1401]' : sobreAula ? 'z-[250]' : 'z-[60]'} flex flex-col pointer-events-none [&>*]:pointer-events-auto motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out`}
       style={{
         bottom: `calc(${recuoRem}rem + env(safe-area-inset-bottom, 0px))`,

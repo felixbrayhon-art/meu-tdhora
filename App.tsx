@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import React, { lazy, Suspense, useState, useEffect, useLayoutEffect, useRef, useMemo, useCallback } from 'react';
 import { AppView, HubCategory, TimerMode, Flashcard, FlashcardFolder, UserStats, QuizFolder, Notebook, QuizAttempt, StudyPlan, DailyHistory, StudySubject, StudySession, Activity, QuizQuestion, StudyProfile, FocusSettings, EditalConfig, SmartRevisionSystem, SmartRevisionItem, ErrorVaultItem, SocialState, StudyCycle, StudyCycleStep, HandwrittenNote, NoteFolder } from './types';
 import Header from './components/Header';
 import Hub from './components/Hub';
@@ -7,6 +7,7 @@ import SplashScreen from './components/SplashScreen';
 import FishCompanion from './components/FishCompanion';
 import BuildTag from './components/BuildTag';
 import OnboardingFlow from './components/OnboardingFlow';
+import { criarMemoriaDeRolagem } from './utils/rolagem';
 import ProfileSelection from './components/ProfileSelection';
 
 import Sidebar from './components/Sidebar';
@@ -157,7 +158,16 @@ const App: React.FC = () => {
   const [timerMode, setTimerMode] = useState<TimerMode>(TimerMode.POMODORO);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
+  // Ref de callback, e não useRef: o efeito abaixo precisa rodar no instante
+  // em que a caixa de rolagem entra na página. Com useRef ele não rodava —
+  // na primeira montagem a tela é a de abertura, a caixa não existe, o efeito
+  // saía pelo `if (!area)` e nada o fazia tentar de novo. Resultado: o
+  // ouvinte nunca era instalado e nenhuma posição era gravada.
+  const [areaRolagem, setAreaRolagem] = useState<HTMLDivElement | null>(null);
+  // useCallback com lista vazia: uma função nova a cada render faria o React
+  // chamar a ref com null e com o nó de novo a cada vez, e o setState aí
+  // seria um laço sem fim.
+  const guardarAreaRolagem = useCallback((no: HTMLDivElement | null) => setAreaRolagem(no), []);
   useEffect(() => {
     if (!toast) return undefined;
     const t = window.setTimeout(() => setToast(null), 3500);
@@ -448,10 +458,34 @@ const App: React.FC = () => {
   const [materialsSelectedNotebookId, setMaterialsSelectedNotebookId] = useState<string | null>(null);
   const [flashcardsSelectedFolderId, setFlashcardsSelectedFolderId] = useState<string | null>(null);
   const [flashcardsViewMode, setFlashcardsViewMode] = useState<'FOLDERS' | 'FOLDER_DETAIL' | 'REVIEW'>('FOLDERS');
-  // Ao trocar de tela ou de subtela (pasta/deck aberto), volta ao topo (antes a nova tela abria rolada).
-  useEffect(() => {
-    scrollAreaRef.current?.scrollTo({ top: 0 });
-  }, [currentView, flashcardsViewMode, flashcardsSelectedFolderId, materialsSelectedFolderId, materialsSelectedNotebookId]);
+  // Ao trocar de tela ou de subtela (pasta/deck aberto): tela nunca vista abre
+  // no topo, tela já visitada volta para onde estava. Antes zerava sempre, o
+  // que consertava a ida e estragava a volta — abrir uma pasta do meio de uma
+  // lista longa e voltar devolvia o aluno ao topo.
+  const memoriaDeRolagem = useRef(criarMemoriaDeRolagem());
+  const chaveDeRolagem = [currentView, flashcardsViewMode, flashcardsSelectedFolderId, materialsSelectedFolderId, materialsSelectedNotebookId].join('|');
+  // Restaurar e gravar moram no mesmo efeito, com a mesma dependência, por
+  // dois motivos. O ouvinte de rolagem num efeito de montagem só não servia:
+  // na primeira montagem a tela é a de abertura e a caixa de rolagem ainda
+  // não existe, então ele nunca era instalado e nada era gravado. E manter os
+  // dois juntos garante a ordem — a chave muda antes de o ouvinte novo
+  // entrar, então o evento de rolagem que o navegador dispara ao aparar o
+  // scroll conta para a tela nova em vez de apagar a posição da antiga.
+  useLayoutEffect(() => {
+    const area = areaRolagem;
+    if (!area) return;
+    const alvo = memoriaDeRolagem.current.mudarPara(chaveDeRolagem);
+    area.scrollTop = alvo;
+    const aoRolar = () => memoriaDeRolagem.current.guardar(area.scrollTop);
+    area.addEventListener('scroll', aoRolar, { passive: true });
+    // O conteúdo da tela que volta pode ainda não ter altura neste quadro
+    // (lista longa, imagens, markdown): aí o scrollTop é aparado para o que
+    // couber. Uma segunda tentativa no quadro seguinte pega a altura real.
+    const quadro = alvo === 0 ? 0 : requestAnimationFrame(() => {
+      if (area.scrollTop < alvo) area.scrollTop = alvo;
+    });
+    return () => { area.removeEventListener('scroll', aoRolar); if (quadro) cancelAnimationFrame(quadro); };
+  }, [areaRolagem, chaveDeRolagem]);
 
   // The opening screen waits for a chain of Firestore reads. When Firestore does not answer (503, billing, offline) that chain never
   // ends and the app stayed on the splash forever: let go after 8 s. isSyncing stays true meanwhile, so nothing is written back to the cloud.
@@ -1558,7 +1592,7 @@ const App: React.FC = () => {
             </div>
           )}
 
-          <div ref={scrollAreaRef} data-main-scroll className="flex-1 overflow-y-auto custom-scrollbar relative">
+          <div ref={guardarAreaRolagem} data-main-scroll className="flex-1 overflow-y-auto custom-scrollbar relative">
             <audio ref={relaxAudioRef} src={LOFI_RELAX_URL} loop preload="none" />
             <audio ref={mpbAudioRef} src={MPB_LOFI_URL} loop preload="none" />
             <audio ref={rainAudioRef} src={RAIN_SOUND_URL} loop preload="none" />
