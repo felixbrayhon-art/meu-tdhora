@@ -7,7 +7,7 @@ import MarkdownContent from './MarkdownContent';
 import QuestionExplanation from './QuestionExplanation';
 import VerificationBadge from './VerificationBadge';
 import ConsensoBadge from './ConsensoBadge';
-import { RichTextEditor } from './RichTextEditor';
+import { RichTextEditor } from './RichTextEditorLazy';
 import { MoveToNotebookModal } from './MoveToNotebookModal';
 import { updateQuestionExplanation } from '../services/questionBankService';
 import { irAoTopo } from '../utils/rolagem';
