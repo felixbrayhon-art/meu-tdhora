@@ -347,7 +347,8 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
   if (!activeSubject || !activeTopic) {
     return (
       <div className="absolute inset-0 z-[200] overflow-y-auto bg-[#f7f3ed] p-4 sm:p-6 md:p-8 text-[#473c33]">
-        <div className="mx-auto flex min-h-full w-full max-w-5xl items-center justify-center">
+        {/* max-w-7xl: o mesmo teto das telas de começo da Aula Direta e da Aula Viva. */}
+        <div className="mx-auto flex min-h-full w-full max-w-7xl items-center justify-center">
           <section className="w-full overflow-hidden rounded-[32px] border border-[#e9e0d4] bg-white shadow-[0_18px_48px_rgba(71,60,51,0.14)]">
             <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eee6d6] px-5 py-4 sm:px-7">
               <button onClick={onBack} className="min-h-[44px] inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#8f8375] transition-colors hover:bg-[#f7f3ed] hover:text-[#473c33]">

@@ -401,8 +401,11 @@ const LivingLessonView: React.FC<LivingLessonViewProps> = ({ subject, topic, pro
     // Mesmo molde da Aula Direta e da Aula Guiada: cartao de duas colunas, com a faixa de
     // identidade a esquerda e o formulario a direita, para as tres telas de pesquisa
     // parecerem a mesma familia.
+    // max-w-7xl: o mesmo teto das telas de comeco da Aula Direta e da Guiada.
+    // O texto da aula em si (mais abaixo) continua em max-w-5xl: ali a linha
+    // curta e o que faz ler sem cansar.
     return (
-      <div className="mx-auto flex min-h-full w-full max-w-5xl items-center justify-center p-1 sm:p-4">
+      <div className="mx-auto flex min-h-full w-full max-w-7xl items-center justify-center p-1 sm:p-4">
         <section className={`w-full overflow-hidden rounded-[32px] border shadow-[0_18px_48px_rgba(71,60,51,0.14)] ${RULE} ${CARD}`}>
           <header className={`flex flex-wrap items-center justify-between gap-4 border-b px-5 py-4 sm:px-7 ${RULE}`}>
             <button onClick={onBack} className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 text-[10px] font-black uppercase tracking-[0.16em] transition-colors hover:bg-[#f7f3ed] dark:hover:bg-white/5 ${MUTED}`}>

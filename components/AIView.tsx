@@ -180,12 +180,16 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
           começar ela só criava barra de rolagem num cartão que já cabia. */}
       <div className={`w-full mx-auto animate-in fade-in slide-in-from-bottom-10 duration-700 ${result ? 'max-w-7xl px-4 sm:px-6 xl:px-10 pt-6 sm:pt-10 pb-32' : 'px-1 sm:px-4 pt-2 pb-2'}`}>
         {!result ? (
-          /* Mesma caixa da Aula Guiada e da Aula Viva: max-w-5xl, centrada no
-             espaço que sobra. Aqui era max-w-6xl dentro de um max-w-7xl com
-             px-10, e o cartão saía maior que o das outras duas telas de começo.
-             A tela também cabe inteira: rolar para achar o botão de gerar era o
-             começo de toda sessão de estudo. */
-          <div className="mx-auto flex min-h-full w-full max-w-5xl items-center justify-center">
+          /* Mesma caixa da Aula Guiada e da Aula Viva — as três telas de começo
+             têm de ter o mesmo tamanho, e já houve o caso de uma sair maior
+             que as outras. A tela também cabe inteira: rolar para achar o
+             botão de gerar era o começo de toda sessão de estudo.
+
+             O teto subiu de max-w-5xl (1024px) para max-w-7xl (1280px): com a
+             barra lateral recolhida sobravam 334px de vazio nas laterais, e o
+             cartão flutuava no meio de uma tela larga. 1280px é onde a linha
+             de texto do painel verde ainda se lê sem esforço. */
+          <div className="mx-auto flex min-h-full w-full max-w-7xl items-center justify-center">
             <section className="w-full overflow-hidden rounded-[32px] border border-[#e9e0d4] bg-white shadow-[0_18px_48px_rgba(71,60,51,0.14)]">
               <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee6d6] px-5 py-2 sm:px-7">
                 <button onClick={onBack} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#8f8375] transition-colors hover:bg-[#f7f3ed] hover:text-[#473c33]">
