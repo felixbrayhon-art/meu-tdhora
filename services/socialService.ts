@@ -30,8 +30,25 @@ export interface PerfilMinimo {
 // o aluno que entra com conta e vai direto ao Social, antes de a sincronização
 // de perfil do App.tsx rodar — a gravação era recusada, as cinco tentativas
 // falhavam e o aluno ficava sem código, sem saber por quê.
-export const ensureFriendCode = async (uid: string, perfil?: PerfilMinimo): Promise<string> => {
+export type PassoDoCodigo = 'lendo-perfil' | 'reservando-codigo' | 'guardando-codigo';
+
+/** Nome de cada passo para quem lê a tela, sem jargão. */
+export const NOME_DO_PASSO: Record<PassoDoCodigo, string> = {
+  'lendo-perfil': 'lendo seu perfil',
+  'reservando-codigo': 'reservando o código',
+  'guardando-codigo': 'guardando o código',
+};
+
+// `aoPassar` existe porque uma gravação do Firestore que não alcança o servidor
+// NÃO falha: ela fica pendurada até reconectar, e a promessa nunca termina. Sem
+// saber em que passo parou, "preso em gerando..." não diz nada a ninguém.
+export const ensureFriendCode = async (
+  uid: string,
+  perfil?: PerfilMinimo,
+  aoPassar?: (passo: PassoDoCodigo) => void,
+): Promise<string> => {
   const userRef = doc(db, 'users', uid);
+  aoPassar?.('lendo-perfil');
   const userSnap = await getDoc(userRef);
   const existing = userSnap.data()?.friendCode;
   if (typeof existing === 'string' && existing) return existing;
@@ -43,6 +60,7 @@ export const ensureFriendCode = async (uid: string, perfil?: PerfilMinimo): Prom
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = randomCode();
     try {
+      aoPassar?.('reservando-codigo');
       await setDoc(doc(db, 'userDirectory', code), { uid });
     } catch {
       // Esta é a colisão de verdade: o código sorteado já é de outra pessoa,
@@ -52,6 +70,7 @@ export const ensureFriendCode = async (uid: string, perfil?: PerfilMinimo): Prom
     // Daqui para a frente o código é nosso. Um erro agora NÃO é colisão: é
     // falha de gravação, e sortear outro código só deixaria entradas órfãs em
     // userDirectory, que não aceita delete. O erro sobe com a mensagem real.
+    aoPassar?.('guardando-codigo');
     await setDoc(userRef, { ...base, friendCode: code }, { merge: true });
     return code;
   }

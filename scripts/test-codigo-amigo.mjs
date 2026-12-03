@@ -175,5 +175,42 @@ console.log('\n--- colisão de código ---');
     `deixou ${orfaos.length}: ${JSON.stringify(orfaos)}`);
 }
 
+console.log('\n--- os passos informados à tela ---');
+{
+  banco.clear();
+  const { ensureFriendCode, NOME_DO_PASSO } = carregar();
+  const passos = [];
+  await ensureFriendCode(UID, PERFIL, (p) => passos.push(p));
+  ok('informa os três passos, na ordem',
+    JSON.stringify(passos) === JSON.stringify(['lendo-perfil', 'reservando-codigo', 'guardando-codigo']),
+    JSON.stringify(passos));
+  ok('e cada passo tem um nome legível para a tela',
+    passos.every((p) => typeof NOME_DO_PASSO[p] === 'string' && NOME_DO_PASSO[p].length > 0),
+    JSON.stringify(NOME_DO_PASSO));
+}
+{
+  // Quem já tem código não passa por gravação nenhuma: o aviso tem de parar
+  // no primeiro passo, senão a tela diz que está guardando algo que não vai
+  // gravar.
+  banco.clear();
+  banco.set(`users/${UID}`, { ...PERFIL, friendCode: 'ABC123' });
+  const { ensureFriendCode } = carregar();
+  const passos = [];
+  await ensureFriendCode(UID, PERFIL, (p) => passos.push(p));
+  ok('quem já tem código só passa por "lendo-perfil"',
+    JSON.stringify(passos) === JSON.stringify(['lendo-perfil']), JSON.stringify(passos));
+}
+{
+  // O passo informado tem de ser o que está travando de verdade: é por ele
+  // que a mensagem do prazo de 20 s diz onde parou.
+  banco.clear();
+  const { ensureFriendCode } = carregar();
+  let ultimo = null;
+  const travado = ensureFriendCode(UID, { ...PERFIL, streak: 'não é número' }, (p) => { ultimo = p; });
+  await travado.catch(() => {});
+  ok('a falha ao gravar no aluno é informada como "guardando-codigo"', ultimo === 'guardando-codigo',
+    `último passo informado: ${ultimo}`);
+}
+
 console.log(falhas === 0 ? '\nTodos os testes passaram.' : `\n${falhas} teste(s) falharam.`);
 process.exit(falhas === 0 ? 0 : 1);

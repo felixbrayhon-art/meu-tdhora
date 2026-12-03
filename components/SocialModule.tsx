@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { FriendProfile, FriendRequest, DirectMessage, UserStats } from '../types';
 import FishLogo from './FishLogo';
-import { ensureFriendCode, lookupUserByCode, sendFriendRequest, respondFriendRequest, cancelFriendRequest, removeFriend, listenFriendRequests, listenFriends, listenMessages, sendMessage as sendMessageToFirestore, pairId } from '../services/socialService';
+import { ensureFriendCode, NOME_DO_PASSO, PassoDoCodigo, lookupUserByCode, sendFriendRequest, respondFriendRequest, cancelFriendRequest, removeFriend, listenFriendRequests, listenFriends, listenMessages, sendMessage as sendMessageToFirestore, pairId } from '../services/socialService';
 
 interface SocialModuleProps {
   myUid?: string;
@@ -21,6 +21,7 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
   const [codeState, setCodeState] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
   const [codeError, setCodeError] = useState<string | null>(null);
   const [codeTry, setCodeTry] = useState(0);
+  const [codeStep, setCodeStep] = useState<PassoDoCodigo>('lendo-perfil');
   const [friends, setFriends] = useState<FriendProfile[]>([]);
   const [incomingRequests, setIncomingRequests] = useState<FriendRequest[]>([]);
   const [outgoingRequests, setOutgoingRequests] = useState<FriendRequest[]>([]);
@@ -43,13 +44,28 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
     let vivo = true;
     setCodeState('carregando');
     setCodeError(null);
-    ensureFriendCode(myUid, perfilRef.current)
-      .then((code) => { if (vivo) { setFriendCode(code); setCodeState('pronto'); } })
+    // Uma gravação do Firestore que não alcança o servidor fica pendurada para
+    // sempre em vez de falhar, e era assim que a tela ficava presa em "gerando".
+    // Passados 20 segundos, o aluno fica sabendo em que passo parou — e se a
+    // resposta chegar depois, ela ainda vale.
+    let passoAtual: PassoDoCodigo = 'lendo-perfil';
+    const prazo = window.setTimeout(() => {
+      if (!vivo) return;
+      console.error(`Código de amigo travado em "${passoAtual}" após 20 s.`, { online: navigator.onLine });
+      setCodeError(`travou em ${NOME_DO_PASSO[passoAtual]}`);
+      setCodeState('erro');
+    }, 20_000);
+    ensureFriendCode(myUid, perfilRef.current, (passo) => {
+      passoAtual = passo;
+      if (vivo) setCodeStep(passo);
+    })
+      .then((code) => { if (vivo) { window.clearTimeout(prazo); setFriendCode(code); setCodeState('pronto'); } })
       .catch((erro: unknown) => {
         // O motivo vai para o console inteiro, e um resumo para a tela: sem
         // código de amigo o aluno não consegue adicionar ninguém, e ficar
         // olhando para três pontinhos não diz o que fazer.
         console.error('Não foi possível gerar o código de amigo:', erro);
+        window.clearTimeout(prazo);
         if (!vivo) return;
         const motivo = erro instanceof Error ? erro.message : String(erro);
         setCodeError(/permission|insufficient/i.test(motivo)
@@ -59,7 +75,7 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
             : motivo.slice(0, 120));
         setCodeState('erro');
       });
-    return () => { vivo = false; };
+    return () => { vivo = false; window.clearTimeout(prazo); };
   }, [myUid, codeTry]);
 
   useEffect(() => {
@@ -182,7 +198,7 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
           {codeState === 'pronto' && friendCode ? (
             <p className="text-[10px] font-bold text-[#fecc73] uppercase tracking-widest">SEU CÓDIGO: {friendCode}</p>
           ) : codeState === 'carregando' ? (
-            <p className="text-[10px] font-bold text-[#fecc73] uppercase tracking-widest">GERANDO SEU CÓDIGO...</p>
+            <p className="text-[10px] font-bold text-[#fecc73] uppercase tracking-widest">GERANDO SEU CÓDIGO: {NOME_DO_PASSO[codeStep]}...</p>
           ) : (
             <div className="text-right">
               <p className="text-[10px] font-bold uppercase tracking-widest text-[#e96f34]">SEM CÓDIGO: {codeError}</p>
