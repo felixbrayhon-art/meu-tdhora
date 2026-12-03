@@ -11,25 +11,51 @@ const randomCode = (): string =>
 
 export const pairId = (a: string, b: string): string => (a < b ? `${a}_${b}` : `${b}_${a}`);
 
+/** Os campos que a regra `isValidUser` do firestore.rules exige no documento. */
+export interface PerfilMinimo {
+  name: string;
+  avatarColor: string;
+  level: number;
+  xp: number;
+  streak: number;
+}
+
 // Returns this user's existing friend code, or mints a new one (retrying on
 // the rare collision) and stores the code->uid mapping in userDirectory.
-export const ensureFriendCode = async (uid: string): Promise<string> => {
+//
+// `perfil` existe porque a gravação do código é um merge em users/{uid}, e um
+// merge num documento que ainda não existe é uma criação: chegava ao servidor
+// só com `{ friendCode }`, e a regra `isValidUser` exige name, avatarColor,
+// level, xp e streak. Numa conta cujo documento ainda não tinha sido escrito —
+// o aluno que entra com conta e vai direto ao Social, antes de a sincronização
+// de perfil do App.tsx rodar — a gravação era recusada, as cinco tentativas
+// falhavam e o aluno ficava sem código, sem saber por quê.
+export const ensureFriendCode = async (uid: string, perfil?: PerfilMinimo): Promise<string> => {
   const userRef = doc(db, 'users', uid);
   const userSnap = await getDoc(userRef);
   const existing = userSnap.data()?.friendCode;
   if (typeof existing === 'string' && existing) return existing;
+  // Só manda o perfil junto quando o documento ainda não existe: existindo, os
+  // valores da nuvem podem estar à frente dos locais e não é este o lugar de
+  // decidir isso (quem sincroniza o perfil é o App.tsx).
+  const base = userSnap.exists() ? {} : (perfil ?? {});
 
   for (let attempt = 0; attempt < 5; attempt++) {
     const code = randomCode();
     try {
       await setDoc(doc(db, 'userDirectory', code), { uid });
-      await setDoc(userRef, { friendCode: code }, { merge: true });
-      return code;
     } catch {
-      // Code already taken by someone else — try another one.
+      // Esta é a colisão de verdade: o código sorteado já é de outra pessoa,
+      // e as regras negam update em userDirectory. Sorteia outro.
+      continue;
     }
+    // Daqui para a frente o código é nosso. Um erro agora NÃO é colisão: é
+    // falha de gravação, e sortear outro código só deixaria entradas órfãs em
+    // userDirectory, que não aceita delete. O erro sobe com a mensagem real.
+    await setDoc(userRef, { ...base, friendCode: code }, { merge: true });
+    return code;
   }
-  throw new Error('Não foi possível gerar um código de amigo. Tente novamente.');
+  throw new Error('Os cinco códigos sorteados já estavam em uso. Tente de novo.');
 };
 
 export interface PublicProfileInput {
