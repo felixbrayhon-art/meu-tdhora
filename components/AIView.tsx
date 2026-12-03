@@ -178,7 +178,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
     <div className={`relative isolate w-full min-h-full min-w-0 rounded-[32px] selection:bg-amber-300/30 font-sans ${result && isDark ? 'bg-[#473c33] text-white' : 'bg-[#f7f3ed] text-[#473c33]'}`}>
       {/* A folga de baixo é a do material gerado, que é longo. Na tela de
           começar ela só criava barra de rolagem num cartão que já cabia. */}
-      <div className={`w-full mx-auto animate-in fade-in slide-in-from-bottom-10 duration-700 ${result ? 'max-w-7xl px-4 sm:px-6 xl:px-10 pt-6 sm:pt-10 pb-32' : 'px-1 sm:px-4 pt-2 pb-2'}`}>
+      <div className={`w-full mx-auto animate-in fade-in slide-in-from-bottom-10 duration-700 ${result ? 'aula-escalada max-w-7xl px-4 sm:px-6 xl:px-10 pt-6 sm:pt-10 pb-32' : 'px-1 sm:px-4 pt-2 pb-2'}`}>
         {!result ? (
           /* Mesma caixa da Aula Guiada e da Aula Viva — as três telas de começo
              têm de ter o mesmo tamanho, e já houve o caso de uma sair maior
