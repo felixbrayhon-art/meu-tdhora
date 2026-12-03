@@ -183,6 +183,32 @@ export const withFontes = async (request: Request, db: D1Like | undefined): Prom
 };
 
 /** Copy of the response carrying the consensus summary for the app's badge. Only counts and a level: no source names or text. */
+/**
+ * Cabeçalho `Server-Timing` com o tempo de cada etapa da geração.
+ *
+ * Até aqui só dava para ver o resultado: o aluno dizia "a IA está lenta" e não
+ * havia número nenhum para saber de onde vinha a espera. São duas metades bem
+ * diferentes — procurar nas fontes e calcular o consenso de um lado, chamar o
+ * modelo do outro — e elas se consertam de jeitos opostos.
+ *
+ * `Server-Timing` é padrão: aparece na aba Rede do navegador, sem ferramenta
+ * nenhuma, e não muda o corpo da resposta (nada no app precisa saber dele).
+ * Etapas sem tempo, ou com tempo inválido, ficam de fora em vez de virar lixo.
+ */
+export const cabecalhoDeTempos = (marcas: Record<string, number>): string =>
+  Object.entries(marcas)
+    .filter(([nome, ms]) => /^[A-Za-z][\w-]*$/.test(nome) && Number.isFinite(ms) && ms >= 0)
+    .map(([nome, ms]) => `${nome};dur=${Math.round(ms)}`)
+    .join(', ');
+
+export const comTempos = (response: Response, marcas: Record<string, number>): Response => {
+  const valor = cabecalhoDeTempos(marcas);
+  if (!valor) return response;
+  const headers = new Headers(response.headers);
+  headers.set('Server-Timing', valor);
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+};
+
 export const anexarConsenso = (response: Response, consenso: string | null): Response => {
   if (!consenso) return response;
   const headers = new Headers(response.headers);
