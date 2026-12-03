@@ -2,9 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { QuizFolder, Notebook, QuizAttempt, EditalConfig } from '../types';
 import { MoveAllNotebookQuestionsModal } from './MoveAllNotebookQuestionsModal';
-import Folder3D from './Folder3D';
 import StudyBook3D from './StudyBook3D';
-import NotebookCarousel from './notebook-carousel/NotebookCarousel';
 import CustomColorField from './CustomColorField';
 
 const FOLDER_COLORS = [
@@ -277,20 +275,37 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
         </div>
       ) : (
         <div className="space-y-16">
-          <div className="flex flex-col gap-4">
-            {/* List Subfolders */}
+          {/* As matérias em grade, e não uma por linha. Antes cada pasta era um
+              cartão de 157px de altura ocupando a largura toda: cinco matérias
+              davam 1243px para rolar numa área de 678px, e não dava para ver o
+              próprio edital de uma vez. A cor da pasta continua, agora como
+              faixa na lateral. */}
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
             {currentFolders.map((folder) => {
               const totalQuestionsInFolder = folder.notebooks.reduce((acc, n) => acc + n.questions.length, 0);
+              const cor = folder.color || FOLDER_COLORS[0].value;
+              const emEdicao = editingFolderId === folder.id;
               return (
-                <div key={folder.id} onClick={() => setSelectedFolderId(folder.id)} className="bg-white rounded-[30px] p-6 border border-gray-100 hover:shadow-xl hover:shadow-[#ac4800]/5 transform hover:-translate-x-1 transition-all group cursor-pointer relative flex items-start sm:items-center gap-3 sm:gap-6 max-sm:p-4">
-                  <div className="w-20 sm:w-32 shrink-0 px-0 sm:px-1 py-2 sm:py-3">
-                    <Folder3D color={folder.color || FOLDER_COLORS[0].value} />
-                  </div>
-
-                  <div className="flex-1 min-w-0">
-                    {editingFolderId === folder.id ? (
+                <div
+                  key={folder.id}
+                  className={`group relative flex flex-col ${SHEET_CARD} border ${SHEET_RULE} transition-shadow hover:shadow-[0_10px_24px_rgba(71,60,51,0.10)]`}
+                  style={{ borderLeft: `4px solid ${cor}` }}
+                >
+                  {/* O cartão inteiro abre a pasta, menos os controles: por isso
+                      o abrir é uma camada por baixo, e os controles ficam acima
+                      dela, com pointer-events devolvido um a um. */}
+                  {!emEdicao && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedFolderId(folder.id)}
+                      aria-label={`Abrir ${folder.name}`}
+                      className="absolute inset-0 z-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34]"
+                    />
+                  )}
+                  <div className="pointer-events-none relative z-10 flex flex-1 flex-col gap-2 p-4">
+                    {emEdicao ? (
                       <form
-                        onClick={(e) => e.stopPropagation()}
+                        className="pointer-events-auto flex items-center gap-1"
                         onSubmit={(e) => {
                           e.preventDefault();
                           const nextName = editingFolderName.trim();
@@ -299,167 +314,173 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                           setEditingFolderId(null);
                           setEditingFolderName('');
                         }}
-                        className="flex items-center gap-2"
                       >
                         <input
                           autoFocus
-                          aria-label={`Novo nome para ${folder.name}`}
                           value={editingFolderName}
                           onChange={(e) => setEditingFolderName(e.target.value)}
-                          onKeyDown={(e) => {
-                            if (e.key === 'Escape') {
-                              setEditingFolderId(null);
-                              setEditingFolderName('');
-                            }
-                          }}
-                          className="min-w-0 flex-1 rounded-xl border border-[#ead9b9] bg-[#fffdf9] px-3 py-2 text-sm font-bold text-[#473c33] outline-none focus:border-[#f4ad2d]"
+                          aria-label="Nome da pasta"
+                          className={`min-w-0 flex-1 rounded-lg border ${SHEET_RULE} bg-transparent px-2 py-1 text-sm font-bold ${SHEET_INK}`}
                         />
                         <button type="submit" aria-label="Salvar nome da pasta" disabled={!editingFolderName.trim()} className="rounded-lg p-2 text-[#64813b] hover:bg-[#eff5e8] disabled:opacity-40">
-                          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                            <path d="m5 12 4 4L19 6" />
-                          </svg>
+                          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" /></svg>
                         </button>
                         <button type="button" aria-label="Cancelar edição do nome" onClick={() => { setEditingFolderId(null); setEditingFolderName(''); }} className="rounded-lg p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600">
-                          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">
-                            <path d="m6 6 12 12M18 6 6 18" />
-                          </svg>
+                          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></svg>
                         </button>
                       </form>
                     ) : (
-                      <div className="flex min-w-0 items-center gap-2">
-                        <h3 className="min-w-0 break-words line-clamp-2 text-lg sm:text-xl font-black uppercase tracking-tighter">{folder.name}</h3>
-                        <button
-                          type="button"
-                          aria-label={`Editar nome da pasta ${folder.name}`}
-                          title="Editar nome"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setOpenColorPickerId(null);
-                            setEditingFolderId(folder.id);
-                            setEditingFolderName(folder.name);
-                          }}
-                          className="shrink-0 rounded-lg p-1.5 text-gray-300 transition-colors hover:bg-[#fff6e8] hover:text-[#ac6e00]"
-                        >
-                          <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                            <path d="M12 20h9" />
-                            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
-                          </svg>
-                        </button>
-                      </div>
+                      <p className={`truncate text-sm font-black ${SHEET_INK}`} title={folder.name}>{folder.name}</p>
                     )}
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
-                      <span className="whitespace-nowrap text-[10px] font-black uppercase tracking-widest text-amber-900 bg-amber-100 dark:text-amber-200 dark:bg-amber-200/15 px-2 py-0.5 rounded-full">{folder.notebooks.length} CADERNOS</span>
-                      <span className="whitespace-nowrap text-[10px] font-bold uppercase tracking-widest text-gray-600">{totalQuestionsInFolder} QUESTÕES TOTAIS</span>
-                    </div>
-                    <div className="relative mt-3 w-fit" onClick={(e) => e.stopPropagation()}>
+
+                    <p className={`text-[11px] font-bold ${SHEET_MUTED}`}>
+                      {folder.notebooks.length === 0
+                        ? 'Vazia — comece um caderno'
+                        : `${folder.notebooks.length} ${folder.notebooks.length === 1 ? 'caderno' : 'cadernos'} · ${totalQuestionsInFolder} ${totalQuestionsInFolder === 1 ? 'questão' : 'questões'}`}
+                    </p>
+
+                    <div className="mt-auto flex items-center gap-1 pt-2">
                       <button
                         type="button"
-                        aria-label={`Mudar cor da pasta ${folder.name}`}
+                        aria-label={`Renomear ${folder.name}`}
+                        onClick={() => { setEditingFolderId(folder.id); setEditingFolderName(folder.name); }}
+                        className="pointer-events-auto rounded-lg p-1.5 text-[#a79c8e] hover:bg-[#f4ebdd] hover:text-[#473c33] dark:hover:bg-white/5"
+                      >
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" /></svg>
+                      </button>
+                      <button
+                        type="button"
+                        aria-label={`Cor de ${folder.name}`}
                         aria-expanded={openColorPickerId === folder.id}
                         onClick={() => setOpenColorPickerId(openColorPickerId === folder.id ? null : folder.id)}
-                        className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-gray-200 bg-[#faf8f3] px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-gray-600 transition-colors hover:border-[#e9d8b8] hover:text-[#473c33]"
+                        className="pointer-events-auto rounded-lg p-1.5 hover:bg-[#f4ebdd] dark:hover:bg-white/5"
                       >
-                        <span className="h-3 w-3 rounded-full ring-1 ring-black/10" style={{ backgroundColor: folder.color || FOLDER_COLORS[0].value }} />
-                        Cor da pasta
+                        <span className="block h-3.5 w-3.5 rounded-full ring-1 ring-black/10" style={{ backgroundColor: cor }} />
                       </button>
-                      {openColorPickerId === folder.id && (
-                        <div role="group" aria-label={`Cores disponíveis para ${folder.name}`} className="absolute left-0 top-full z-30 mt-2 flex gap-2 rounded-2xl border border-gray-100 bg-white p-3 shadow-xl">
-                          {FOLDER_COLORS.map((color) => (
-                            <button
-                              key={color.value}
-                              type="button"
-                              aria-label={`Usar cor ${color.name}`}
-                              aria-pressed={(folder.color || FOLDER_COLORS[0].value) === color.value}
-                              title={color.name}
-                              onClick={() => { onUpdateFolderColor(folder.id, color.value); setOpenColorPickerId(null); }}
-                              className={`h-7 w-7 rounded-full transition-transform hover:scale-110 ${(folder.color || FOLDER_COLORS[0].value) === color.value ? 'ring-2 ring-[#473c33] ring-offset-2' : 'ring-1 ring-black/10'}`}
-                              style={{ backgroundColor: color.value }}
-                            />
-                          ))}
-                          <label className="flex h-7 w-7 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-white text-[8px] font-black text-gray-500" title="Escolher qualquer cor">
-                            <span className="sr-only">Escolher qualquer cor</span>
-                            <input type="color" value={folder.color || FOLDER_COLORS[0].value} onChange={(e) => onUpdateFolderColor(folder.id, e.target.value)} aria-label={`Cor personalizada para ${folder.name}`} className="h-10 w-10 cursor-pointer border-0 bg-transparent p-0" />
-                          </label>
-                        </div>
+                      {onDeleteFolder && (
+                        <button
+                          type="button"
+                          aria-label={`Apagar ${folder.name}`}
+                          onClick={() => { if (window.confirm('Deseja realmente apagar esta pasta?')) onDeleteFolder(folder.id); }}
+                          className="pointer-events-auto ml-auto rounded-lg p-1.5 text-[#a79c8e] hover:bg-[#fdeceb] hover:text-[#a94432]"
+                        >
+                          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1.012 0 00-1-1h-4a1 1.012 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
                       )}
                     </div>
-                  </div>
 
-                  {onDeleteFolder && (
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        if (window.confirm('Deseja realmente apagar esta pasta?')) onDeleteFolder(folder.id);
-                      }}
-                      aria-label={`Apagar pasta ${folder.name}`}
-                      title="Apagar pasta"
-                      className="shrink-0 min-h-[44px] min-w-[44px] flex items-center justify-center p-2 sm:p-3 text-gray-400 hover:text-red-500 hover:bg-red-50 rounded-full transition-all"
-                    >
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1.012 0 00-1-1h-4a1 1.012 0 00-1 1v3M4 7h16" />
-                      </svg>
-                    </button>
-                  )}
-
-                  <div className="hidden sm:block text-gray-300 group-hover:text-[#fecc73] transition-colors">
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7" />
-                    </svg>
+                    {openColorPickerId === folder.id && (
+                      <div role="group" aria-label={`Cores disponíveis para ${folder.name}`} className={`pointer-events-auto absolute left-3 right-3 top-full z-20 mt-1 flex flex-wrap gap-2 rounded-2xl border ${SHEET_RULE} ${SHEET_CARD} p-3 shadow-xl`}>
+                        {FOLDER_COLORS.map((c) => (
+                          <button
+                            key={c.value}
+                            type="button"
+                            aria-label={`Usar cor ${c.name}`}
+                            aria-pressed={cor === c.value}
+                            title={c.name}
+                            onClick={() => { onUpdateFolderColor(folder.id, c.value); setOpenColorPickerId(null); }}
+                            className={`h-7 w-7 rounded-full transition-transform hover:scale-110 ${cor === c.value ? 'ring-2 ring-[#473c33] ring-offset-2' : 'ring-1 ring-black/10'}`}
+                            style={{ backgroundColor: c.value }}
+                          />
+                        ))}
+                        <label className="flex h-7 w-7 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-gray-200 bg-white" title="Escolher qualquer cor">
+                          <span className="sr-only">Escolher qualquer cor</span>
+                          <input type="color" value={cor} onChange={(e) => onUpdateFolderColor(folder.id, e.target.value)} aria-label={`Cor personalizada para ${folder.name}`} className="h-10 w-10 cursor-pointer border-0 bg-transparent p-0" />
+                        </label>
+                      </div>
+                    )}
                   </div>
                 </div>
               );
             })}
-
-            {/* Cadernos da pasta: carrossel 3D com o caderno do meio aberto (editar, mover e apagar ficam na barra de ações) */}
-            {selectedFolder && selectedFolder.notebooks.length > 0 && (
-              <NotebookCarousel
-                notebooks={selectedFolder.notebooks.map((notebook) => {
-                  const notebookAttempts = attempts.filter((a) => a.notebookId === notebook.id);
-                  const total = notebookAttempts.reduce((acc, c) => acc + c.total, 0);
-                  const score = notebookAttempts.reduce((acc, c) => acc + c.score, 0);
-                  return {
-                    id: notebook.id,
-                    name: notebook.name,
-                    color: notebook.color,
-                    questionCount: notebook.questions.length,
-                    accuracy: notebookAttempts.length > 0 && total > 0 ? Math.round((score / total) * 100) : null,
-                  };
-                })}
-                initialId={lastOpenedNotebookId}
-                onOpen={(id) => {
-                  setLastOpenedNotebookId(id);
-                  setSelectedNotebookId(id);
-                }}
-                onEdit={(id) => {
-                  const notebook = selectedFolder.notebooks.find((n) => n.id === id);
-                  if (!notebook) return;
-                  setEditingNotebookId(notebook.id);
-                  setNewName(notebook.name);
-                  setNewFolderColor(notebook.color || '#f97316');
-                  setIsCreating('NOTEBOOK');
-                }}
-                onMove={onMoveAllQuestions && selectedFolderId ? (id) => {
-                  const notebook = selectedFolder.notebooks.find((n) => n.id === id);
-                  if (notebook) setMoveAllNotebook(notebook);
-                } : undefined}
-                onDelete={onDeleteNotebook && selectedFolderId ? (id) => {
-                  if (window.confirm('Apagar este caderno?')) onDeleteNotebook(selectedFolderId, id);
-                } : undefined}
-              />
-            )}
-
-            {currentFolders.length === 0 && (!selectedFolder || selectedFolder.notebooks.length === 0) && (
-              <div className="py-32 text-center border-4 border-dashed border-gray-100 rounded-[50px] bg-gray-50/30">
-                <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
-                  <svg className="w-10 h-10 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
-                  </svg>
-                </div>
-                <p className="text-gray-400 font-bold text-xl tracking-tight ">Nenhum conteúdo encontrado aqui.</p>
-                <p className="text-gray-400 text-xs mt-2 uppercase tracking-widest font-black">Use os botões acima para começar!</p>
-              </div>
-            )}
           </div>
+
+          {/* Os cadernos da pasta, todos à vista. Era um carrossel 3D que mostrava
+              um por vez: ver três cadernos eram três cliques, e o que se quer aqui
+              é justamente comparar onde se vai bem e onde não se vai. */}
+          {selectedFolder && selectedFolder.notebooks.length > 0 && (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {selectedFolder.notebooks.map((notebook) => {
+                const tentativas = attempts.filter((a) => a.notebookId === notebook.id);
+                const total = tentativas.reduce((acc, c) => acc + c.total, 0);
+                const acertos = tentativas.reduce((acc, c) => acc + c.score, 0);
+                const aproveitamento = tentativas.length > 0 && total > 0 ? Math.round((acertos / total) * 100) : null;
+                const cor = notebook.color || '#d9772b';
+                return (
+                  <div key={notebook.id} className={`flex flex-col overflow-hidden rounded-2xl border ${SHEET_RULE} ${SHEET_CARD} transition-shadow hover:shadow-[0_10px_24px_rgba(71,60,51,0.10)]`}>
+                    <span aria-hidden="true" className="block h-1.5 w-full" style={{ backgroundColor: cor }} />
+                    <button
+                      type="button"
+                      onClick={() => { setLastOpenedNotebookId(notebook.id); setSelectedNotebookId(notebook.id); }}
+                      className="flex-1 px-4 pb-2 pt-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34]"
+                    >
+                      <p className={`truncate text-sm font-black ${SHEET_INK}`} title={notebook.name}>{notebook.name || 'Sem título'}</p>
+                      <p className={`mt-1 text-[11px] font-bold ${SHEET_MUTED}`}>
+                        {notebook.questions.length} {notebook.questions.length === 1 ? 'questão' : 'questões'}
+                      </p>
+                      {/* O aproveitamento só aparece quando existe: um "0%" num caderno
+                          nunca respondido desanima sem motivo nenhum. */}
+                      <p className={`mt-2 text-[11px] font-bold ${
+                        aproveitamento === null ? 'text-[#a79c8e] dark:text-[#8a8372]'
+                          : aproveitamento >= 70 ? 'text-[#446b4e] dark:text-[#8fc49f]'
+                          : aproveitamento >= 50 ? 'text-[#8f5614] dark:text-[#e8b36a]'
+                          : 'text-[#a94432] dark:text-[#f0938a]'
+                      }`}>
+                        {aproveitamento === null ? 'Ainda não respondido' : `${aproveitamento}% de acerto`}
+                      </p>
+                    </button>
+                    <div className="flex items-center gap-1 px-3 pb-2">
+                      <button
+                        type="button"
+                        aria-label={`Renomear ${notebook.name}`}
+                        onClick={() => {
+                          setEditingNotebookId(notebook.id);
+                          setNewName(notebook.name);
+                          setNewFolderColor(notebook.color || '#f97316');
+                          setIsCreating('NOTEBOOK');
+                        }}
+                        className="rounded-lg p-1.5 text-[#a79c8e] hover:bg-[#f4ebdd] hover:text-[#473c33] dark:hover:bg-white/5"
+                      >
+                        <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" /></svg>
+                      </button>
+                      {onMoveAllQuestions && selectedFolderId && (
+                        <button
+                          type="button"
+                          aria-label={`Mover questões de ${notebook.name}`}
+                          onClick={() => setMoveAllNotebook(notebook)}
+                          className="rounded-lg p-1.5 text-[#a79c8e] hover:bg-[#f4ebdd] hover:text-[#473c33] dark:hover:bg-white/5"
+                        >
+                          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
+                        </button>
+                      )}
+                      {onDeleteNotebook && selectedFolderId && (
+                        <button
+                          type="button"
+                          aria-label={`Apagar ${notebook.name}`}
+                          onClick={() => { if (window.confirm('Apagar este caderno?')) onDeleteNotebook(selectedFolderId, notebook.id); }}
+                          className="ml-auto rounded-lg p-1.5 text-[#a79c8e] hover:bg-[#fdeceb] hover:text-[#a94432]"
+                        >
+                          <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1.012 0 00-1-1h-4a1 1.012 0 00-1 1v3M4 7h16" /></svg>
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+
+          {currentFolders.length === 0 && (!selectedFolder || selectedFolder.notebooks.length === 0) && (
+            <div className="py-32 text-center border-4 border-dashed border-gray-100 rounded-[50px] bg-gray-50/30">
+              <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+                <svg className="w-10 h-10 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+                </svg>
+              </div>
+              <p className="text-gray-400 font-bold text-xl tracking-tight ">Nenhum conteúdo encontrado aqui.</p>
+              <p className="text-gray-400 text-xs mt-2 uppercase tracking-widest font-black">Use os botões acima para começar!</p>
+            </div>
+          )}
         </div>
       )}
 
