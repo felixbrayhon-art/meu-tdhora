@@ -478,13 +478,42 @@ const App: React.FC = () => {
     area.scrollTop = alvo;
     const aoRolar = () => memoriaDeRolagem.current.guardar(area.scrollTop);
     area.addEventListener('scroll', aoRolar, { passive: true });
-    // O conteúdo da tela que volta pode ainda não ter altura neste quadro
-    // (lista longa, imagens, markdown): aí o scrollTop é aparado para o que
-    // couber. Uma segunda tentativa no quadro seguinte pega a altura real.
-    const quadro = alvo === 0 ? 0 : requestAnimationFrame(() => {
-      if (area.scrollTop < alvo) area.scrollTop = alvo;
-    });
-    return () => { area.removeEventListener('scroll', aoRolar); if (quadro) cancelAnimationFrame(quadro); };
+
+    // Restaurar a posição é uma coisa que tem de ser insistida, não feita uma
+    // vez. Entre o efeito e o conteúdo final a altura da área passa por
+    // valores intermediários — componente carregado sob demanda, lista longa,
+    // markdown, imagem sem tamanho — e o navegador apara o scrollTop para o
+    // que cabe no que existe naquele instante.
+    //
+    // Duas tentativas anteriores falharam, as duas medidas numa tela de 520px:
+    // uma única repetição no quadro seguinte (um quadro não basta), e instalar
+    // a repetição só quando a primeira escrita não colava (ela cola, porque o
+    // conteúdo da tela anterior ainda está no lugar; o aparo vem depois).
+    //
+    // Então: insiste até o prazo, escrevendo só quando a área já comporta o
+    // alvo — e sai na hora se o aluno rolar, para não brigar com ele.
+    let desistir = () => {};
+    if (alvo > 0) {
+      const prazo = Date.now() + 1200;
+      const tentar = () => {
+        if (area.scrollTop < alvo && area.scrollHeight - area.clientHeight >= alvo) area.scrollTop = alvo;
+        if (Date.now() > prazo) desistir();
+      };
+      const observador = typeof ResizeObserver === 'function' ? new ResizeObserver(tentar) : null;
+      const main = area.querySelector('main');
+      if (main && observador) observador.observe(main);
+      const relogio = window.setInterval(tentar, 50);
+      const sair = () => desistir();
+      area.addEventListener('wheel', sair, { passive: true });
+      area.addEventListener('touchstart', sair, { passive: true });
+      desistir = () => {
+        observador?.disconnect();
+        window.clearInterval(relogio);
+        area.removeEventListener('wheel', sair);
+        area.removeEventListener('touchstart', sair);
+      };
+    }
+    return () => { area.removeEventListener('scroll', aoRolar); desistir(); };
   }, [areaRolagem, chaveDeRolagem]);
 
   // The opening screen waits for a chain of Firestore reads. When Firestore does not answer (503, billing, offline) that chain never
