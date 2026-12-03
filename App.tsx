@@ -7,6 +7,7 @@ import SplashScreen from './components/SplashScreen';
 import FishCompanion from './components/FishCompanion';
 import BuildTag from './components/BuildTag';
 import OnboardingFlow from './components/OnboardingFlow';
+import { Ajustes, aplicarNaPagina, sanear } from './utils/ajustes';
 import { criarMemoriaDeRolagem } from './utils/rolagem';
 import ProfileSelection from './components/ProfileSelection';
 
@@ -19,6 +20,7 @@ import { avisoDoQueFicouDeFora, motivoDeRecusaDoCaderno, motivoDeRecusaDoCartao 
 import { gravarTexto, lerJson, usePersistencia } from './utils/persistencia';
 
 const TimerView = lazyWithRetry(() => import('./components/TimerView'));
+const AjustesView = lazyWithRetry(() => import('./components/AjustesView'));
 const FlashcardView = lazyWithRetry(() => import('./components/FlashcardView'));
 const AIView = lazyWithRetry(() => import('./components/AIView'));
 const MaterialsManager = lazyWithRetry(() => import('./components/MaterialsManager'));
@@ -181,6 +183,7 @@ const App: React.FC = () => {
   }, [isMenuOpen]);
 
   const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem('focus_dark_mode') === 'true');
+
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDarkMode);
     localStorage.setItem('focus_dark_mode', String(isDarkMode));
@@ -387,6 +390,21 @@ const App: React.FC = () => {
     const edital = safeJsonParse('focus_edital', { isActive: false });
     return typeof guardado === 'boolean' ? guardado && edital.isActive : !!edital.isActive;
   });
+  // Os ajustes do aluno. Saneados na leitura: um valor estragado no disco não
+  // pode deixar a aula ilegível nem quebrar a tela onde ele iria consertar.
+  const [ajustes, setAjustes] = useState<Ajustes>(() => sanear(safeJsonParse('focus_ajustes', null)));
+  const mudarAjustes = useCallback((mudanca: Partial<Ajustes>) => {
+    setAjustes((anterior) => {
+      const proximo = sanear({ ...anterior, ...mudanca });
+      // O modo escuro e a IA já tinham dono antes desta tela existir; os ajustes
+      // mandam neles em vez de criar um segundo lugar que discorda do primeiro.
+      if (proximo.modoEscuro !== anterior.modoEscuro) setIsDarkMode(proximo.modoEscuro);
+      if (proximo.iaLigada !== anterior.iaLigada) setIsAIEnabled(proximo.iaLigada);
+      if (proximo.modoEdital !== anterior.modoEdital) setStrategicMode(proximo.modoEdital);
+      return proximo;
+    });
+  }, []);
+  useEffect(() => { aplicarNaPagina(ajustes); }, [ajustes]);
 
   const [prefillAI, setPrefillAI] = useState<{
     topic: string;
@@ -954,6 +972,7 @@ const App: React.FC = () => {
     focus_edital: editalConfig,
     focus_modo_edital: strategicMode,
     focus_notas_topicos: notasTopicos,
+    focus_ajustes: ajustes,
   }, avisarArmazenamentoCheio);
 
   // Due flashcards count
@@ -2013,6 +2032,16 @@ const App: React.FC = () => {
                   {currentView === 'COMMUNITY' && <CommunityView activities={activities} onBack={() => setCurrentView('AI_DIRECT')} onPostManual={handleManualPost} />}
                   {currentView === 'FISH_CATALOG' && <FishCatalog onBack={() => setCurrentView('AI_DIRECT')} />}
                   {currentView === 'MASCOTE' && <MascoteStudio characterId={stats.characterId} onBack={() => setCurrentView('AI_DIRECT')} />}
+                  {/* Os três interruptores que já tinham dono (escuro, IA, edital)
+                      são lidos da fonte viva, não da cópia nos ajustes: assim a
+                      tela nunca mostra um estado que o app não tem. */}
+                  {currentView === 'AJUSTES' && (
+                    <AjustesView
+                      ajustes={{ ...ajustes, modoEscuro: isDarkMode, iaLigada: isAIEnabled, modoEdital: strategicMode }}
+                      onChange={mudarAjustes}
+                      onBack={() => setCurrentView('AI_DIRECT')}
+                    />
+                  )}
                   {currentView === 'VADE_MECUM' && <VadeMecumView onBack={() => setCurrentView('AI_DIRECT')} />}
                   {currentView === 'NOTES' && (
                     <NotesView

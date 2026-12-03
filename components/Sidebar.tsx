@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AppView, QuizFolder, FlashcardFolder, UserStats, getFishRank } from '../types';
-import { Home, Timer, Layers, BookOpen, Brain, ChevronDown, ChevronRight, ChevronLeft, Folder, FileText, Users, Plus, PanelLeftOpen, PanelLeftClose, BarChart3, Bookmark, Scale, PenLine, Zap, Clock, Trophy, Moon, Sun } from './icons';
+import { Home, Timer, Layers, BookOpen, Brain, ChevronDown, ChevronRight, ChevronLeft, Folder, FileText, Users, Plus, PanelLeftOpen, PanelLeftClose, BarChart3, Bookmark, Scale, PenLine, Zap, Clock, Trophy, Moon, Sun, Settings } from './icons';
 import { motion, AnimatePresence } from 'motion/react';
 import FishLogo from './FishLogo';
 
@@ -100,6 +100,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
       { id: 'DYNAMIC_TIMER', label: 'Bloco Imutável', icon: Clock },
       { id: 'PERFORMANCE', label: 'Desempenho', icon: BarChart3 },
       { id: 'SOCIAL_MODULE', label: 'Social', icon: Users },
+      { id: 'AJUSTES', label: 'Ajustes', icon: Settings },
     ] },
   ];
   const isGroupOpen = (id: string) => openGroups[id] ?? (id === 'estudar' || navGroups.find((g) => g.id === id)?.items.some((i) => i.id === currentView) === true);

@@ -2656,3 +2656,17 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
 .editor-escuro .ProseMirror p.is-editor-empty:first-child::before {
     color: #9c907c;
 }
+
+/* Tamanho do texto das aulas, vindo dos Ajustes.
+   É `zoom`, e não font-size, de propósito: uma aula usa dezenas de tamanhos
+   diferentes — título, citação, tabela, nota —, e crescer só o parágrafo
+   desmontaria a proporção que foi desenhada. Com zoom tudo cresce junto.
+   A variável é escrita por utils/ajustes.ts; sem ela, 1 (nada muda). */
+.aula-escalada {
+    zoom: var(--aula-escala, 1);
+}
+
+.aula-escalada p,
+.aula-escalada li {
+    line-height: var(--aula-altura-linha, 1.6);
+}

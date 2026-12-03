@@ -234,7 +234,7 @@ const LessonBook: React.FC<LessonBookProps> = ({ lesson, onBack }) => {
   }, [total]);
 
   return (
-    <article ref={articleRef} lang="pt-BR" className={`mx-auto w-full max-w-5xl rounded-[28px] p-5 sm:p-8 ${PAPER}`}>
+    <article ref={articleRef} lang="pt-BR" className={`aula-escalada mx-auto w-full max-w-5xl rounded-[28px] p-5 sm:p-8 ${PAPER}`}>
       <div className="mb-4 flex items-center justify-between gap-4">
         <button type="button" onClick={onBack} aria-label="Voltar" className={`flex h-11 w-11 items-center justify-center rounded-full border ${RULE} ${CARD} ${INK} transition-transform hover:scale-105 active:scale-95`}>
           <ChevronLeft className="h-5 w-5" />

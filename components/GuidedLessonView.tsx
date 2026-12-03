@@ -516,7 +516,7 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
         <motion.div className="h-full bg-amber-300" initial={{ width: 0 }} animate={{ width: `${lessonProgress}%` }} transition={{ duration: 0.5 }} />
       </div>
 
-      {studyView === 'immersive' ? <div ref={scrollRef} className="guided-immersive flex-1 overflow-y-auto px-6 py-20 space-y-20 scrollbar-none" style={{ scrollBehavior: 'smooth' }}>
+      {studyView === 'immersive' ? <div ref={scrollRef} className="guided-immersive aula-escalada flex-1 overflow-y-auto px-6 py-20 space-y-20 scrollbar-none" style={{ scrollBehavior: 'smooth' }}>
         <AnimatePresence initial={false}>
           {displayedSteps.map((step, idx) => (
             <motion.div key={`${step.type}-${idx}`} initial={{ opacity: 0, y: 40, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }} className={`max-w-2xl mx-auto relative ${step.type === 'QUESTION_PAUSE' ? 'bg-amber-300/5 border-2 border-amber-300/20 p-10 rounded-[40px] shadow-2xl' : step.type === 'ANALOGY' ? 'bg-orange-300/5 border-2 border-orange-300/20 p-10 rounded-[40px] shadow-2xl shadow-[#ac4800]/20' : ''}`}>
