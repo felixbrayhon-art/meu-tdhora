@@ -80,42 +80,39 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
     el.scrollBy({ left: sentido * Math.max(160, el.clientWidth * 0.8), behavior: 'smooth' });
   };
 
+  // Cada seta mora numa coluna própria, ao lado da faixa — nunca por cima
+  // dela. Na primeira tentativa elas eram absolutas e flutuavam sobre as
+  // abas: comiam o nome da primeira ("Aula Viva" virava "a Viva"), e dar
+  // margem interna à faixa não resolvia, porque ao rolar as abas passam por
+  // baixo da margem do mesmo jeito. A coluna existe sempre, com ou sem seta,
+  // para a faixa não mudar de largura ao chegar na ponta.
   const seta = (sentido: -1 | 1, visivel: boolean) => (
-    <button
-      type="button"
-      tabIndex={-1}
-      aria-hidden="true"
-      onClick={() => deslizar(sentido)}
-      className={`absolute top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#e9e0d4] bg-[#fdfbf7] text-[#473c33] shadow-md transition-opacity hover:bg-[#f7f3ed] dark:border-white/10 dark:bg-[#272019] dark:text-[#f4ebdd] sm:flex ${
-        sentido < 0 ? 'left-1' : 'right-1'
-      } ${visivel ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
-    >
-      <span className="text-sm font-black leading-none">{sentido < 0 ? '‹' : '›'}</span>
-    </button>
+    <div className="hidden w-9 shrink-0 items-center justify-center sm:flex">
+      <button
+        type="button"
+        tabIndex={-1}
+        aria-hidden="true"
+        onClick={() => deslizar(sentido)}
+        className={`flex h-7 w-7 items-center justify-center rounded-full text-[#8f8375] transition-all hover:bg-[#f0e8dc] hover:text-[#473c33] dark:text-[#a89680] dark:hover:bg-[#3a2f22] dark:hover:text-[#f4ebdd] ${
+          visivel ? '' : 'pointer-events-none opacity-0'
+        }`}
+      >
+        <span className="text-base font-black leading-none">{sentido < 0 ? '‹' : '›'}</span>
+      </button>
+    </div>
   );
 
   const contagem = (aba: Aba) =>
     aba.view === 'SMART_REVISION' ? pendingRevisions : aba.view === 'FLASHCARDS' ? pendingFlashcards : 0;
 
   return (
-    <nav aria-label="Ferramentas" className="relative border-b border-[#e9e0d4] bg-[#fdfbf7] dark:border-white/10 dark:bg-[#1c1712]">
-      {/* As setas são enfeite para o mouse: quem usa teclado chega às abas
-          pelo Tab, e por isso elas ficam fora da ordem de foco e do leitor
-          de tela. O esmaecido nas bordas mostra que o conteúdo continua. */}
-      {seta(-1, temAntes)}
-      {seta(1, temDepois)}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 left-0 z-[5] w-10 bg-gradient-to-r from-[#fdfbf7] to-transparent transition-opacity dark:from-[#1c1712] ${temAntes ? 'opacity-100' : 'opacity-0'}`}
-      />
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-y-0 right-0 z-[5] w-10 bg-gradient-to-l from-[#fdfbf7] to-transparent transition-opacity dark:from-[#1c1712] ${temDepois ? 'opacity-100' : 'opacity-0'}`}
-      />
-      <div
-        ref={barra}
-        className="mx-auto flex max-w-[1760px] gap-1 overflow-x-auto px-3 py-2 lg:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
+    <nav aria-label="Ferramentas" className="border-b border-[#e9e0d4] bg-[#fdfbf7] dark:border-white/10 dark:bg-[#1c1712]">
+      <div className="mx-auto flex max-w-[1760px] items-center">
+        {seta(-1, temAntes)}
+        <div
+          ref={barra}
+          className="flex min-w-0 flex-1 gap-1 overflow-x-auto px-3 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
         {TABS.map((aba) => {
           const { chave, label, icon: Icone, view, categoria } = aba;
           const ativo = currentView === view && (!categoria || hubCategory === categoria);
@@ -144,6 +141,8 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
             </button>
           );
         })}
+        </div>
+        {seta(1, temDepois)}
       </div>
     </nav>
   );
