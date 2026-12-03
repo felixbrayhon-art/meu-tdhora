@@ -680,12 +680,12 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
         {showAddCardModal && (
           <div className="fixed inset-0 bg-[#473c33]/80 backdrop-blur-xl z-[1000] flex items-center justify-center p-4">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#473c33] border border-white/10 rounded-[60px] w-full max-w-2xl p-12 shadow-3xl relative overflow-hidden overflow-y-auto max-h-[90vh]">
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative w-full max-w-2xl overflow-hidden overflow-y-auto rounded-[32px] border border-white/10 bg-[#473c33] p-6 shadow-3xl max-h-[92vh] sm:p-8">
               <div className="absolute top-0 right-0 w-2 h-full bg-[#fdad74]"></div>
-              <h3 className="text-3xl font-black mb-8 uppercase tracking-tighter">
+              <h3 className="mb-5 text-2xl font-black uppercase tracking-tighter">
                 Arquiteto de <span className="text-[#fdad74]">Cards</span>
               </h3>
-              <form onSubmit={handleCreateCard} className="space-y-8">
+              <form onSubmit={handleCreateCard} className="space-y-5">
                 <div className="flex bg-white/5 p-2 rounded-[30px]">
                   <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'SIMPLE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'SIMPLE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-gray-500 hover:text-white'}`}>
                     Simples (Frente/Verso)
@@ -697,18 +697,24 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
                 <div className="space-y-3">
                   <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Pergunta (Enunciado)</label>
-                  <RichTextEditor content={newCard.question} onChange={(html) => setNewCard((prev) => ({ ...prev, question: html }))} />
+                  <div className="editor-escuro">
+                    <RichTextEditor content={newCard.question} onChange={(html) => setNewCard((prev) => ({ ...prev, question: html }))} />
+                  </div>
                 </div>
 
                 <div className="space-y-3">
                   <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Explicação Técnica (Opcional)</label>
-                  <RichTextEditor content={newCard.explanation} onChange={(html) => setNewCard((prev) => ({ ...prev, explanation: html }))} />
+                  <div className="editor-escuro">
+                    <RichTextEditor content={newCard.explanation} onChange={(html) => setNewCard((prev) => ({ ...prev, explanation: html }))} />
+                  </div>
                 </div>
 
                 {newCard.type === 'SIMPLE' ? (
                   <div className="space-y-3">
                     <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Resposta Direta</label>
-                    <RichTextEditor content={newCard.answer} onChange={(html) => setNewCard((prev) => ({ ...prev, answer: html }))} />
+                    <div className="editor-escuro">
+                      <RichTextEditor content={newCard.answer} onChange={(html) => setNewCard((prev) => ({ ...prev, answer: html }))} />
+                    </div>
                   </div>
                 ) : (
                   <div className="space-y-6">
