@@ -1,6 +1,16 @@
 /* ToDaHORA - modo offline. O build injeta abaixo a lista de arquivos do app e a versao. */
 const VERSION = '__BUILD__';
-const APP = 'tdh-app-' + VERSION;
+// Nome FIXO, de propósito. Antes era 'tdh-app-' + VERSION: a cada publicação
+// nascia um cache novo e o antigo era apagado inteiro, então o app rebaixava os
+// 197 arquivos (uns 15 MB) em segundo plano, um a um, enquanto o aluno usava.
+// Em um dia com seis publicações isso aconteceu seis vezes — e é o que deixa o
+// app instalado pesado logo depois de uma atualização.
+//
+// Manter o nome é seguro porque todo arquivo de /assets/ tem hash no nome: o
+// conteúdo de um nome nunca muda, e um build novo pede nomes novos. Então o que
+// já está guardado continua válido, e só os pedaços que mudaram são baixados.
+// O que sobra (os nomes que ninguém pede mais) é apagado por `orfaos` abaixo.
+const APP = 'tdh-app';
 const DADOS = 'tdh-dados';
 const PRECACHE = __PRECACHE__;
 const RESTO = __RESTO__;
@@ -21,8 +31,13 @@ self.addEventListener('install', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
+    // Caches das versões antigas, do tempo do nome com data: vão embora inteiros.
     const nomes = await caches.keys();
-    await Promise.all(nomes.filter((n) => n.startsWith('tdh-app-') && n !== APP).map((n) => caches.delete(n)));
+    await Promise.all(nomes.filter((n) => n.startsWith('tdh-app-')).map((n) => caches.delete(n)));
+    // No cache de agora, só o que ninguém pede mais.
+    const cache = await caches.open(APP);
+    const guardados = (await cache.keys()).map((r) => r.url);
+    await Promise.all(orfaos(guardados, ['/', ...PRECACHE, ...RESTO]).map((u) => cache.delete(u)));
     await self.clients.claim();
   })());
 });
@@ -50,6 +65,19 @@ function guardaResto() {
 // servido do cache primeiro ("nome com hash nunca muda"), o estrago fica para sempre: a tela que precisa
 // daquele pedaço quebra com "Cannot read properties of undefined (reading 'default')" em toda visita.
 // Foi o que aconteceu em 23/11/2026, numa publicação: 7 arquivos ficaram guardados como HTML.
+// O que apagar do cache quando o app atualiza: só arquivo de /assets/ que a
+// versão nova não pede mais. Nunca a página ('/'), que é guardada no mesmo
+// cache e serve de rede de segurança offline, nem nada de outra pasta.
+function orfaos(guardados, desejados) {
+  const manter = new Set(desejados);
+  return guardados.filter((url) => {
+    let caminho;
+    try { caminho = new URL(url, 'https://local').pathname; } catch (e) { return false; }
+    if (!caminho.startsWith('/assets/')) return false;
+    return !manter.has(caminho);
+  });
+}
+
 function respostaCoerente(url, res) {
   if (!res || !res.ok) return false;
   const tipo = res.headers.get('content-type') || '';
