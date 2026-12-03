@@ -679,13 +679,17 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
         )}
 
         {showAddCardModal && (
-          <div className="fixed inset-0 bg-[#473c33]/80 backdrop-blur-xl z-[1000] flex items-center justify-center p-4">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#473c33] border border-white/10 rounded-[60px] w-full max-w-2xl p-12 shadow-3xl relative overflow-hidden overflow-y-auto max-h-[90vh]">
+          <div className="fixed inset-0 bg-[#473c33]/80 backdrop-blur-sm z-[1000] flex items-center justify-center px-4 pb-6 pt-40">
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-[32px] border border-white/10 bg-[#473c33] p-6 shadow-3xl sm:p-8">
               <div className="absolute top-0 right-0 w-2 h-full bg-[#fdad74]"></div>
-              <h3 className="text-3xl font-black mb-8 uppercase tracking-tighter">
+              <h3 className="mb-5 text-2xl font-black uppercase tracking-tighter">
                 Arquiteto de <span className="text-[#fdad74]">Cards</span>
               </h3>
-              <form onSubmit={handleCreateCard} className="space-y-8">
+              <form onSubmit={handleCreateCard} className="flex min-h-0 flex-1 flex-col">
+                {/* Só os campos rolam. Antes o painel inteiro rolava: o título saía por
+                    cima, a "Resposta direta" ficava cortada embaixo e o botão de salvar,
+                    que é `sticky`, flutuava no meio da lista de campos. */}
+                <div className="min-h-0 flex-1 space-y-5 overflow-y-auto pr-1">
                 <div className="flex bg-white/5 p-2 rounded-[30px]">
                   <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'SIMPLE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'SIMPLE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-gray-500 hover:text-white'}`}>
                     Simples (Frente/Verso)
@@ -697,18 +701,24 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
                 <div className="space-y-3">
                   <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Pergunta (Enunciado)</label>
-                  <RichTextEditor content={newCard.question} onChange={(html) => setNewCard((prev) => ({ ...prev, question: html }))} />
+                  <div className="editor-escuro">
+                    <RichTextEditor content={newCard.question} onChange={(html) => setNewCard((prev) => ({ ...prev, question: html }))} />
+                  </div>
                 </div>
 
                 <div className="space-y-3">
                   <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Explicação Técnica (Opcional)</label>
-                  <RichTextEditor content={newCard.explanation} onChange={(html) => setNewCard((prev) => ({ ...prev, explanation: html }))} />
+                  <div className="editor-escuro">
+                    <RichTextEditor content={newCard.explanation} onChange={(html) => setNewCard((prev) => ({ ...prev, explanation: html }))} />
+                  </div>
                 </div>
 
                 {newCard.type === 'SIMPLE' ? (
                   <div className="space-y-3">
                     <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Resposta Direta</label>
-                    <RichTextEditor content={newCard.answer} onChange={(html) => setNewCard((prev) => ({ ...prev, answer: html }))} />
+                    <div className="editor-escuro">
+                      <RichTextEditor content={newCard.answer} onChange={(html) => setNewCard((prev) => ({ ...prev, answer: html }))} />
+                    </div>
                   </div>
                 ) : (
                   <div className="space-y-6">
@@ -746,7 +756,8 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                   </div>
                 )}
                 {cardError && <p id="card-error" role="alert" className="rounded-2xl border border-[#e58a76]/40 bg-[#a94432]/20 px-5 py-3 text-sm font-bold text-[#f2b3a6]">{cardError}</p>}
-                <div className="flex gap-4 pt-4 sticky bottom-0 bg-[#473c33] py-4 border-t border-white/5">
+                </div>
+                <div className="mt-5 flex shrink-0 gap-4 border-t border-white/5 pt-4">
                   <button type="button" onClick={closeCardModal} className="flex-1 py-6 font-black uppercase tracking-widest text-[10px] text-gray-500 hover:text-white transition-colors">
                     Abortar
                   </button>
