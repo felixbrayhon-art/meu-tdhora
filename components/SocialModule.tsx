@@ -13,7 +13,14 @@ interface SocialModuleProps {
 }
 
 const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn, onLogin, isStudyMode, onBack }) => {
+  // Três estados, e não um texto só: '...' era mostrado tanto enquanto o
+  // código era gerado quanto quando a geração falhava, e o `catch` vazio não
+  // deixava nem rastro no console. Quem ficava sem código não tinha como saber
+  // se devia esperar, recarregar ou avisar alguém.
   const [friendCode, setFriendCode] = useState<string | null>(null);
+  const [codeState, setCodeState] = useState<'carregando' | 'pronto' | 'erro'>('carregando');
+  const [codeError, setCodeError] = useState<string | null>(null);
+  const [codeTry, setCodeTry] = useState(0);
   const [friends, setFriends] = useState<FriendProfile[]>([]);
   const [incomingRequests, setIncomingRequests] = useState<FriendRequest[]>([]);
   const [outgoingRequests, setOutgoingRequests] = useState<FriendRequest[]>([]);
@@ -25,12 +32,35 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
   const [activeTab, setActiveTab] = useState<'FRIENDS' | 'CHAT' | 'FEED'>('FRIENDS');
   const scrollRef = useRef<HTMLDivElement>(null);
 
+  // Por ref, e não por dependência: o perfil só serve para criar o documento
+  // quando ele ainda não existe, e `myStats.xp` muda a cada ponto ganho — na
+  // lista de dependências isso era uma leitura na nuvem por ponto de XP.
+  const perfilRef = useRef({ name: myStats.name, avatarColor: myStats.avatarColor, level: myStats.level, xp: myStats.xp, streak: myStats.streak });
+  perfilRef.current = { name: myStats.name, avatarColor: myStats.avatarColor, level: myStats.level, xp: myStats.xp, streak: myStats.streak };
+
   useEffect(() => {
     if (!myUid) return;
-    ensureFriendCode(myUid)
-      .then(setFriendCode)
-      .catch(() => setFriendCode(null));
-  }, [myUid]);
+    let vivo = true;
+    setCodeState('carregando');
+    setCodeError(null);
+    ensureFriendCode(myUid, perfilRef.current)
+      .then((code) => { if (vivo) { setFriendCode(code); setCodeState('pronto'); } })
+      .catch((erro: unknown) => {
+        // O motivo vai para o console inteiro, e um resumo para a tela: sem
+        // código de amigo o aluno não consegue adicionar ninguém, e ficar
+        // olhando para três pontinhos não diz o que fazer.
+        console.error('Não foi possível gerar o código de amigo:', erro);
+        if (!vivo) return;
+        const motivo = erro instanceof Error ? erro.message : String(erro);
+        setCodeError(/permission|insufficient/i.test(motivo)
+          ? 'o servidor recusou a gravação'
+          : /offline|unavailable|network/i.test(motivo)
+            ? 'sem conexão com o servidor'
+            : motivo.slice(0, 120));
+        setCodeState('erro');
+      });
+    return () => { vivo = false; };
+  }, [myUid, codeTry]);
 
   useEffect(() => {
     if (!myUid) return;
@@ -149,7 +179,22 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
         </button>
         <div className="text-right">
           <h2 className="text-3xl font-black tracking-tighter">MÓDULO SOCIAL</h2>
-          <p className="text-[10px] font-bold text-[#fecc73] uppercase tracking-widest">SEU CÓDIGO: {friendCode ?? '...'}</p>
+          {codeState === 'pronto' && friendCode ? (
+            <p className="text-[10px] font-bold text-[#fecc73] uppercase tracking-widest">SEU CÓDIGO: {friendCode}</p>
+          ) : codeState === 'carregando' ? (
+            <p className="text-[10px] font-bold text-[#fecc73] uppercase tracking-widest">GERANDO SEU CÓDIGO...</p>
+          ) : (
+            <div className="text-right">
+              <p className="text-[10px] font-bold uppercase tracking-widest text-[#e96f34]">SEM CÓDIGO: {codeError}</p>
+              <button
+                type="button"
+                onClick={() => setCodeTry((n) => n + 1)}
+                className="mt-1 min-h-[32px] rounded-lg bg-[#473c33] px-3 text-[10px] font-black uppercase tracking-widest text-white"
+              >
+                Tentar de novo
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
