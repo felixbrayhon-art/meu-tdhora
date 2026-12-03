@@ -10,6 +10,7 @@ import ConsensoBadge from './ConsensoBadge';
 import { RichTextEditor } from './RichTextEditor';
 import { MoveToNotebookModal } from './MoveToNotebookModal';
 import { updateQuestionExplanation } from '../services/questionBankService';
+import { irAoTopo } from '../utils/rolagem';
 
 interface QuizPlayerProps {
   folder: QuizFolder;
@@ -947,7 +948,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                     <BookOpen className="w-4 h-4" /> Aula guiada
                   </button>
                 )}
-                <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className={`ml-auto flex items-center gap-1.5 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wide transition-all ${QP_ICON_BTN}`} title="Voltar ao enunciado">
+                <button onClick={irAoTopo} className={`ml-auto flex items-center gap-1.5 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wide transition-all ${QP_ICON_BTN}`} title="Voltar ao enunciado">
                   <HelpCircle className="w-4 h-4 rotate-180" /> Enunciado
                 </button>
               </div>

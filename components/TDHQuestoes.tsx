@@ -14,6 +14,7 @@ import VerificationBadge from './VerificationBadge';
 import ConsensoBadge from './ConsensoBadge';
 import { RichTextEditor } from './RichTextEditor';
 import EditalToggle from './EditalToggle';
+import { irAoTopo } from '../utils/rolagem';
 
 // Reindexes an array of per-question indices (e.g. flagged, questionScratched, questionHighlighted)
 // after the question at `removedIdx` is deleted from the questions array.
@@ -1597,7 +1598,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
               </button>
             )}
             <div className="w-full h-px bg-slate-100 my-1"></div>
-            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="w-14 h-14 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center hover:bg-slate-200 transition-all" title="Voltar ao Topo">
+            <button onClick={irAoTopo} className="w-14 h-14 bg-slate-100 text-slate-400 rounded-full flex items-center justify-center hover:bg-slate-200 transition-all" title="Voltar ao Topo">
               <HelpCircle className="w-5 h-5 rotate-180" />
             </button>
           </div>

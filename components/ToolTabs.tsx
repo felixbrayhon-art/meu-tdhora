@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { AppView, HubCategory } from '../types';
 import { FileText, Layers, Zap, Brain, Scale, BookOpen, BarChart3, ClipboardList, Clock, Smile, Heart, ScrollText } from './icons';
 
@@ -41,6 +41,29 @@ interface ToolTabsProps {
 
 const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, setHubCategory, pendingRevisions = 0, pendingFlashcards = 0 }) => {
   const barra = useRef<HTMLDivElement>(null);
+  // São catorze abas e numa largura de celular cabem umas sete. A barra de
+  // rolagem do sistema fica escondida de propósito (ela atravessaria os botões
+  // numa faixa de 44px de altura), e sem ela não havia nenhuma pista de que
+  // existe mais coisa para o lado: metade das ferramentas ficava invisível.
+  // Estas duas setas aparecem só quando há para onde ir.
+  const [temAntes, setTemAntes] = useState(false);
+  const [temDepois, setTemDepois] = useState(false);
+
+  useEffect(() => {
+    const el = barra.current;
+    if (!el) return;
+    const medir = () => {
+      // A folga de 2px evita que o arredondamento de sub-pixel deixe uma seta
+      // acesa sem nada para rolar.
+      setTemAntes(el.scrollLeft > 2);
+      setTemDepois(el.scrollLeft + el.clientWidth < el.scrollWidth - 2);
+    };
+    medir();
+    el.addEventListener('scroll', medir, { passive: true });
+    const observador = typeof ResizeObserver === 'function' ? new ResizeObserver(medir) : null;
+    observador?.observe(el);
+    return () => { el.removeEventListener('scroll', medir); observador?.disconnect(); };
+  }, []);
 
   // Numa tela estreita a aba ativa pode estar fora de vista depois de uma troca pela
   // lateral ou por um link. Traz ela para dentro sem arrastar a página junto.
@@ -49,11 +72,46 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
     ativo?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
   }, [currentView, hubCategory]);
 
+  // Rola pouco menos que uma tela cheia, para sobrar uma aba em comum entre
+  // antes e depois e o aluno não perder a referência de onde estava.
+  const deslizar = (sentido: -1 | 1) => {
+    const el = barra.current;
+    if (!el) return;
+    el.scrollBy({ left: sentido * Math.max(160, el.clientWidth * 0.8), behavior: 'smooth' });
+  };
+
+  const seta = (sentido: -1 | 1, visivel: boolean) => (
+    <button
+      type="button"
+      tabIndex={-1}
+      aria-hidden="true"
+      onClick={() => deslizar(sentido)}
+      className={`absolute top-1/2 z-10 hidden h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#e9e0d4] bg-[#fdfbf7] text-[#473c33] shadow-md transition-opacity hover:bg-[#f7f3ed] dark:border-white/10 dark:bg-[#272019] dark:text-[#f4ebdd] sm:flex ${
+        sentido < 0 ? 'left-1' : 'right-1'
+      } ${visivel ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+    >
+      <span className="text-sm font-black leading-none">{sentido < 0 ? '‹' : '›'}</span>
+    </button>
+  );
+
   const contagem = (aba: Aba) =>
     aba.view === 'SMART_REVISION' ? pendingRevisions : aba.view === 'FLASHCARDS' ? pendingFlashcards : 0;
 
   return (
-    <nav aria-label="Ferramentas" className="border-b border-[#e9e0d4] bg-[#fdfbf7] dark:border-white/10 dark:bg-[#1c1712]">
+    <nav aria-label="Ferramentas" className="relative border-b border-[#e9e0d4] bg-[#fdfbf7] dark:border-white/10 dark:bg-[#1c1712]">
+      {/* As setas são enfeite para o mouse: quem usa teclado chega às abas
+          pelo Tab, e por isso elas ficam fora da ordem de foco e do leitor
+          de tela. O esmaecido nas bordas mostra que o conteúdo continua. */}
+      {seta(-1, temAntes)}
+      {seta(1, temDepois)}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 left-0 z-[5] w-10 bg-gradient-to-r from-[#fdfbf7] to-transparent transition-opacity dark:from-[#1c1712] ${temAntes ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 right-0 z-[5] w-10 bg-gradient-to-l from-[#fdfbf7] to-transparent transition-opacity dark:from-[#1c1712] ${temDepois ? 'opacity-100' : 'opacity-0'}`}
+      />
       <div
         ref={barra}
         className="mx-auto flex max-w-[1760px] gap-1 overflow-x-auto px-3 py-2 lg:px-8 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"

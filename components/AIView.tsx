@@ -6,6 +6,7 @@ import MarkdownContent from './MarkdownContent';
 import SaveToFolderModal from './SaveToFolderModal';
 import { QuizFolder, QuizQuestion, StudyProfile, EditalConfig, ExplanationStyle } from '../types';
 import EditalToggle from './EditalToggle';
+import { irAoTopo } from '../utils/rolagem';
 
 interface AIViewProps {
   onBack: () => void;
@@ -94,7 +95,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
       setTemaGerado(finalTopic);
       if (targetTopic) setTopic(targetTopic);
       onNewContent(contentWithoutAutoCards);
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      irAoTopo();
     } catch (error: any) {
       if (requestId !== requestIdRef.current) return;
       console.error(error);
