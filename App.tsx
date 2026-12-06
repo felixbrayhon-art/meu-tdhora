@@ -1505,7 +1505,7 @@ const App: React.FC = () => {
   if (isInitializing || !splashDone)
     return (
       <>
-        <SplashScreen onComplete={finishInitialization} />
+        <SplashScreen onComplete={finishInitialization} pronto={!isInitializing} />
         <BuildTag />
       </>
     );

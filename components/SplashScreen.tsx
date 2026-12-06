@@ -1,23 +1,41 @@
 import React, { useEffect, useState } from 'react';
+import { faltaParaSair, podeSairDaAbertura } from '../utils/aberturaDoApp';
 
 interface SplashScreenProps {
   onComplete: () => void;
+  /** O app terminou de inicializar e já pode aparecer. */
+  pronto: boolean;
 }
 
 const SPLASH_TITLE = 'ToDAHora';
 
-const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
+const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, pronto }) => {
   const [isVisible, setIsVisible] = useState(true);
 
+  // A abertura cobre o carregamento; não o estende. Antes eram 5.000 ms fixos
+  // mais 700 ms de saída, em toda abertura — e para quem não entra com conta o
+  // app já estava pronto em milissegundos. Agora ela sai assim que o app está
+  // de pé, com um mínimo curto para a marca não piscar, e um teto para uma
+  // inicialização emperrada não prender ninguém no logo.
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const exitTimer = window.setTimeout(() => {
+    const menosMovimento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const inicio = Date.now();
+    let saiuJa = false;
+    const sair = () => {
+      if (saiuJa) return;
+      saiuJa = true;
       setIsVisible(false);
-      window.setTimeout(onComplete, 700);
-    }, prefersReducedMotion ? 1000 : 5000);
-
-    return () => window.clearTimeout(exitTimer);
-  }, [onComplete]);
+      window.setTimeout(onComplete, menosMovimento ? 150 : 400);
+    };
+    let agendado = 0;
+    const conferir = () => {
+      const estado = { decorridoMs: Date.now() - inicio, pronto, menosMovimento };
+      if (podeSairDaAbertura(estado)) return sair();
+      agendado = window.setTimeout(conferir, Math.max(50, faltaParaSair(estado)));
+    };
+    conferir();
+    return () => window.clearTimeout(agendado);
+  }, [onComplete, pronto]);
 
   return (
     <div
