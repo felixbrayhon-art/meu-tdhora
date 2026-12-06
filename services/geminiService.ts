@@ -1,6 +1,6 @@
 
 import type { GoogleGenAI } from "@google/genai";
-import { esperaDoProvedor } from '../utils/orcamentoDeEspera';
+import { descansoAposFalha, esperaDoProvedor } from '../utils/orcamentoDeEspera';
 import { applySourceGuard, TopicSource } from './topicSource';
 import { gatherSources, sourcesPromptBlock, fetchLegalSourceForQuestions } from './lessonSources';
 import { buildVerifiedQuestions, gatherQuestionSources, questionGenerationRules, doctrineNotes } from './questionQuality';
@@ -348,13 +348,7 @@ const isRateLimitError = (error: any): boolean =>
   );
 const coolDownProviderAfterFailure = (providerId: string, error: any) => {
   const message = providerErrorText(error);
-  const cooldownMs = /\b429\b|RESOURCE_EXHAUSTED|rate[ _-]?limit/i.test(message)
-    ? 60_000
-    : providerId === 'freellmapi' && /\b404\b|not found/i.test(message)
-      ? 5 * 60_000
-      : /\b(502|503|504)\b|TimeoutError|timed out|Failed to fetch/i.test(message)
-        ? 15_000
-        : 0;
+  const cooldownMs = descansoAposFalha(providerId, message);
   if (!cooldownMs) return;
   providerCooldownUntil.set(providerId, Date.now() + cooldownMs);
   console.warn(`[ai] ${providerId} em pausa por ${Math.round(cooldownMs / 1000)}s após falha temporária.`);
