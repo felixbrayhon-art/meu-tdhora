@@ -2670,3 +2670,16 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
 .aula-escalada li {
     line-height: var(--aula-altura-linha, 1.6);
 }
+
+/* O fundo não rola atrás de um modal.
+   Toda camada fixa (`.fixed`, que é como os modais do app são marcados) tem
+   dentro de si uma lista ou um formulário rolável. Sem contenção, chegar ao
+   fim dessa lista empurra a página lá atrás — o aluno fecha o modal e
+   descobre que perdeu o lugar onde estava lendo. `overscroll-behavior:
+   contain` só interrompe esse encadeamento; não muda a rolagem de dentro. */
+.fixed [class*="overflow-y-auto"],
+.fixed [class*="overflow-auto"],
+.fixed[class*="overflow-y-auto"],
+.fixed[class*="overflow-auto"] {
+    overscroll-behavior: contain;
+}
