@@ -1,5 +1,6 @@
 
 import type { GoogleGenAI } from "@google/genai";
+import { esperaDoProvedor } from '../utils/orcamentoDeEspera';
 import { applySourceGuard, TopicSource } from './topicSource';
 import { gatherSources, sourcesPromptBlock, fetchLegalSourceForQuestions } from './lessonSources';
 import { buildVerifiedQuestions, gatherQuestionSources, questionGenerationRules, doctrineNotes } from './questionQuality';
@@ -147,14 +148,19 @@ const generateContentWithRetry = async (params: any, maxRetries = 2) => {
   // the Gemini loop below runs and the callers' fallbacks cover what remains.
   let lastProviderError: unknown;
   await carregarStatusDosProvedores();
-  for (const providerId of getProviderOrder()) {
-    if (providerId === 'gemini') break;
-    if (!isProviderConfigured(providerId)) continue;
+  // Quem ainda pode ser tentado depois de cada um. Um provedor com fila atrás
+  // não merece 40 segundos de espera: se ele demora, o próximo pode responder
+  // em um. Medido numa Aula Guiada real, 68 dos ~100 segundos eram isso.
+  const fila = getProviderOrder().filter((id) => id !== 'gemini' && isProviderConfigured(id));
+  const temGemini = Boolean(process.env.GEMINI_API_KEY);
+  for (let posicao = 0; posicao < fila.length; posicao++) {
+    const providerId = fila[posicao];
+    const alternativasRestantes = (fila.length - 1 - posicao) + (temGemini ? 1 : 0);
     try {
-      if (providerId === 'groq') return await generateGroqContent(params);
+      if (providerId === 'groq') return await generateGroqContent(params, alternativasRestantes);
       if (providerId === 'openrouter') return await generateOpenRouterContent(params);
-      if (providerId === 'cloudflare') return await generateProxyContent('cloudflare', CLOUDFLARE_MODELS, params);
-      if (providerId === 'google') return await generateProxyContent('google', GOOGLE_MODELS, params);
+      if (providerId === 'cloudflare') return await generateProxyContent('cloudflare', CLOUDFLARE_MODELS, params, alternativasRestantes);
+      if (providerId === 'google') return await generateProxyContent('google', GOOGLE_MODELS, params, alternativasRestantes);
       return await generateFreeLLMAPIContent(params);
     } catch (error) {
       if (error instanceof CotaDoAppError) throw error; // cota do app: trocar de provedor não adianta
@@ -620,7 +626,7 @@ async function generateFreeLLMAPIContent(params: any): Promise<{ text: string }>
 }
 
 // Mesma forma de generateGroqContent, para a IA da Cloudflare e o Gemini.
-async function generateProxyContent(provider: 'cloudflare' | 'google', models: string[], params: any): Promise<{ text: string }> {
+async function generateProxyContent(provider: 'cloudflare' | 'google', models: string[], params: any, alternativasRestantes = 0): Promise<{ text: string }> {
   const config = params?.config || {};
   const systemInstruction = typeof config.systemInstruction === 'string' ? config.systemInstruction : undefined;
   const messages = [
@@ -637,11 +643,11 @@ async function generateProxyContent(provider: 'cloudflare' | 'google', models: s
     ...(wantsJson ? { response_format: { type: 'json_object' } } : {}),
     temperature: typeof config.temperature === 'number' ? config.temperature : 0.6,
     max_tokens: Math.min(Math.max(Number.isFinite(pedidos) ? pedidos : 8000, 256), 24000),
-  }), 45000);
+  }), esperaDoProvedor({ padraoMs: 45000, alternativasRestantes, preciso: Boolean(wantsJson) }));
   return { text };
 }
 
-async function generateGroqContent(params: any): Promise<{ text: string }> {
+async function generateGroqContent(params: any, alternativasRestantes = 0): Promise<{ text: string }> {
   const config = params?.config || {};
   const systemInstruction = typeof config.systemInstruction === 'string' ? config.systemInstruction : undefined;
   const messages = [
@@ -673,7 +679,7 @@ async function generateGroqContent(params: any): Promise<{ text: string }> {
         ...(reasoningEffort ? { reasoning_effort: reasoningEffort } : {}),
         temperature: typeof config.temperature === 'number' ? config.temperature : 0.5,
         max_completion_tokens: Number.isFinite(requestedTokens) ? Math.min(Math.max(requestedTokens, 256), 24000) : 8000,
-      }, precise ? 40000 : GROQ_TIMEOUT_MS);
+      }, esperaDoProvedor({ padraoMs: precise ? 40000 : GROQ_TIMEOUT_MS, alternativasRestantes, preciso: precise }));
       console.info(`[ai] Resposta gerada pelo Groq (${model}).`);
       return { text };
     } catch (e: any) {

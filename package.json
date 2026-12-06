@@ -28,7 +28,8 @@
     "test:ritmo-mascote": "node scripts/test-ritmo-mascote.mjs",
     "test:codigo-amigo": "node scripts/test-codigo-amigo.mjs",
     "test:rolagem": "node scripts/test-rolagem.mjs",
-    "test:ajustes": "node scripts/test-ajustes.mjs"
+    "test:ajustes": "node scripts/test-ajustes.mjs",
+    "test:espera": "node scripts/test-orcamento-espera.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
