@@ -44,3 +44,39 @@ export const esperaDoProvedor = ({ padraoMs, alternativasRestantes, preciso = fa
   // Nunca aumenta o prazo de um provedor que já era mais rápido que o teto.
   return Math.min(padraoMs, teto);
 };
+
+/**
+ * Quanto tempo um provedor que falhou fica fora da fila.
+ *
+ * Medido numa Aula Guiada em 06/12: a geração faz várias chamadas e dura ~100
+ * segundos. Com o descanso de 15 s que havia para tudo, um provedor que
+ * acabava de estourar o prazo **voltava no meio da mesma aula e estourava de
+ * novo** — dá para ver na sequência medida: 12 s de timeout e, mais adiante,
+ * outros 20 s no mesmo provedor.
+ *
+ * Os motivos de falha não valem o mesmo:
+ *
+ *   - **Estourou o prazo.** É o provedor dizendo que não dá conta deste
+ *     pedido agora. Quinze segundos depois ele não vai dar. Fica fora o
+ *     bastante para não cobrar o pedágio duas vezes na mesma geração.
+ *   - **502/503/504.** Tropeço de gateway, que costuma passar rápido. Fica
+ *     fora pouco, para não perder um provedor bom por um soluço.
+ *   - **429.** Cota da conta: trocar de modelo não ajuda, e o prazo é do
+ *     provedor. Mantido como estava.
+ *   - **404 no FreeLLMAPI.** Rota que não existe; não adianta insistir.
+ */
+export const DESCANSO_TIMEOUT_MS = 90_000;
+export const DESCANSO_GATEWAY_MS = 30_000;
+export const DESCANSO_COTA_MS = 60_000;
+export const DESCANSO_ROTA_SUMIDA_MS = 5 * 60_000;
+
+export const descansoAposFalha = (providerId: string, mensagem: string): number => {
+  const texto = String(mensagem ?? '');
+  if (/\b429\b|RESOURCE_EXHAUSTED|rate[ _-]?limit/i.test(texto)) return DESCANSO_COTA_MS;
+  if (providerId === 'freellmapi' && /\b404\b|not found/i.test(texto)) return DESCANSO_ROTA_SUMIDA_MS;
+  // O prazo estourado vem antes do gateway: uma mensagem pode ter os dois, e
+  // o timeout é o sinal mais forte sobre a capacidade do provedor agora.
+  if (/TimeoutError|timed out|Failed to fetch/i.test(texto)) return DESCANSO_TIMEOUT_MS;
+  if (/\b(502|503|504)\b/.test(texto)) return DESCANSO_GATEWAY_MS;
+  return 0;
+};

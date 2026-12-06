@@ -19,7 +19,8 @@ const ok = (nome, cond, detalhe = '') => {
   else { falhas += 1; console.error(`✗ ${nome}${detalhe ? `\n     ${detalhe}` : ''}`); }
 };
 
-const { esperaDoProvedor, ESPERA_CURTA_MS, ESPERA_CURTA_PRECISA_MS } = require('../utils/orcamentoDeEspera.ts');
+const { esperaDoProvedor, ESPERA_CURTA_MS, ESPERA_CURTA_PRECISA_MS, descansoAposFalha,
+        DESCANSO_TIMEOUT_MS, DESCANSO_GATEWAY_MS, DESCANSO_COTA_MS, DESCANSO_ROTA_SUMIDA_MS } = require('../utils/orcamentoDeEspera.ts');
 
 console.log('--- com alternativa na fila, desiste cedo ---');
 ok('geração comum é cortada no teto curto',
@@ -54,6 +55,47 @@ console.log('\n--- o ganho que isto promete ---');
                + esperaDoProvedor({ padraoMs: 40000, alternativasRestantes: 1, preciso: true });
   ok(`espera no pior caso cai de ${antes / 1000}s para ${depois / 1000}s`, depois <= antes / 1.6,
     `antes ${antes}ms, depois ${depois}ms`);
+}
+
+
+console.log('\n--- quanto tempo um provedor que falhou fica fora ---');
+ok('prazo estourado tira o provedor da geração inteira',
+  descansoAposFalha('groq', 'TimeoutError: signal timed out') === DESCANSO_TIMEOUT_MS);
+ok('"timed out" em minúsculas também',
+  descansoAposFalha('cloudflare', 'Error: request timed out') === DESCANSO_TIMEOUT_MS);
+ok('rede caída conta como prazo estourado',
+  descansoAposFalha('groq', 'Failed to fetch') === DESCANSO_TIMEOUT_MS);
+ok('502 é tropeço de gateway: descanso curto, para não perder um provedor bom',
+  descansoAposFalha('cloudflare', 'cloudflare (@cf/qwen) HTTP 502') === DESCANSO_GATEWAY_MS);
+ok('503 e 504 idem',
+  descansoAposFalha('x', 'HTTP 503') === DESCANSO_GATEWAY_MS && descansoAposFalha('x', 'HTTP 504') === DESCANSO_GATEWAY_MS);
+ok('cota (429) mantém o descanso de antes',
+  descansoAposFalha('groq', 'HTTP 429 rate limit') === DESCANSO_COTA_MS);
+ok('404 no freellmapi é rota sumida, descanso longo',
+  descansoAposFalha('freellmapi', 'HTTP 404 not found') === DESCANSO_ROTA_SUMIDA_MS);
+ok('404 em outro provedor NÃO vira descanso longo',
+  descansoAposFalha('groq', 'HTTP 404 not found') === 0);
+ok('falha desconhecida não tira ninguém da fila',
+  descansoAposFalha('groq', 'alguma coisa estranha') === 0);
+ok('mensagem vazia ou ausente não quebra',
+  descansoAposFalha('groq', '') === 0 && descansoAposFalha('groq', undefined) === 0);
+
+console.log('\n--- a ordem entre os motivos importa ---');
+ok('cota ganha de prazo estourado (trocar de modelo não ajuda em 429)',
+  descansoAposFalha('groq', 'HTTP 429 after timed out') === DESCANSO_COTA_MS);
+ok('prazo estourado ganha de 502 quando a mensagem tem os dois',
+  descansoAposFalha('cloudflare', 'HTTP 502 TimeoutError') === DESCANSO_TIMEOUT_MS);
+
+console.log('\n--- o problema que isto conserta ---');
+{
+  // Medido em 06/12: a geração dura ~100 s e faz várias chamadas. Com 15 s de
+  // descanso, o provedor que estourou o prazo voltava e estourava de novo.
+  const duracaoDaGeracao = 100_000;
+  ok('quem estourou o prazo fica fora por mais tempo do que uma geração típica demora a chamá-lo de novo',
+    DESCANSO_TIMEOUT_MS >= duracaoDaGeracao * 0.8,
+    `descanso ${DESCANSO_TIMEOUT_MS}ms contra geração de ${duracaoDaGeracao}ms`);
+  ok('e o tropeço de gateway continua curto, para não custar um provedor bom',
+    DESCANSO_GATEWAY_MS <= DESCANSO_TIMEOUT_MS / 2);
 }
 
 console.log(falhas === 0 ? '\nTodos os testes passaram.' : `\n${falhas} teste(s) falharam.`);
