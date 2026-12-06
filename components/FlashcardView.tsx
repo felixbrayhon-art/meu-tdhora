@@ -679,8 +679,8 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
         )}
 
         {showAddCardModal && (
-          <div className="fixed inset-0 bg-[#473c33]/80 backdrop-blur-sm z-[1000] flex items-center justify-center px-4 pb-6 pt-40">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-[32px] border border-black/10 dark:border-white/10 bg-[#473c33] p-6 shadow-3xl sm:p-8">
+          <div className="fixed inset-0 bg-[#2a1f18]/55 backdrop-blur-sm z-[1000] flex items-center justify-center px-4 pb-6 pt-40">
+            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-[32px] border border-black/10 dark:border-black/10 dark:border-white/10 bg-[#fdfbf7] p-6 text-[#473c33] dark:bg-[#473c33] dark:text-[#473c33] dark:text-white shadow-3xl sm:p-8">
               <div className="absolute top-0 right-0 w-2 h-full bg-[#fdad74]"></div>
               <h3 className="mb-5 text-2xl font-black uppercase tracking-tighter">
                 Arquiteto de <span className="text-[#fdad74]">Cards</span>
@@ -690,24 +690,24 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                     cima, a "Resposta direta" ficava cortada embaixo e o botão de salvar,
                     que é `sticky`, flutuava no meio da lista de campos. */}
                 <div className="min-h-0 flex-1 space-y-5 overflow-y-auto pr-1">
-                <div className="flex bg-black/5 dark:bg-white/5 p-2 rounded-[30px]">
-                  <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'SIMPLE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'SIMPLE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-gray-500 hover:text-[#473c33] dark:hover:text-white'}`}>
+                <div className="flex bg-black/5 dark:bg-black/5 dark:bg-white/5 p-2 rounded-[30px]">
+                  <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'SIMPLE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'SIMPLE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-[#8f8375] hover:text-[#473c33] dark:hover:text-[#473c33] dark:hover:text-white'}`}>
                     Simples (Frente/Verso)
                   </button>
-                  <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'MULTIPLE_CHOICE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'MULTIPLE_CHOICE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-gray-500 hover:text-[#473c33] dark:hover:text-white'}`}>
+                  <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'MULTIPLE_CHOICE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'MULTIPLE_CHOICE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-[#8f8375] hover:text-[#473c33] dark:hover:text-[#473c33] dark:hover:text-white'}`}>
                     Múltipla Escolha
                   </button>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Pergunta (Enunciado)</label>
+                  <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Pergunta (Enunciado)</label>
                   <div className="editor-escuro">
                     <RichTextEditor content={newCard.question} onChange={(html) => setNewCard((prev) => ({ ...prev, question: html }))} />
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Explicação Técnica (Opcional)</label>
+                  <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Explicação Técnica (Opcional)</label>
                   <div className="editor-escuro">
                     <RichTextEditor content={newCard.explanation} onChange={(html) => setNewCard((prev) => ({ ...prev, explanation: html }))} />
                   </div>
@@ -715,14 +715,14 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
                 {newCard.type === 'SIMPLE' ? (
                   <div className="space-y-3">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Resposta Direta</label>
+                    <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Resposta Direta</label>
                     <div className="editor-escuro">
                       <RichTextEditor content={newCard.answer} onChange={(html) => setNewCard((prev) => ({ ...prev, answer: html }))} />
                     </div>
                   </div>
                 ) : (
                   <div className="space-y-6">
-                    <label className="text-[10px] font-black text-gray-500 uppercase tracking-widest ml-4">Alternativas e Gabarito</label>
+                    <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Alternativas e Gabarito</label>
                     <div className="space-y-4">
                       {[0, 1, 2, 3, 4].map((i) => (
                         <div key={i} className="flex gap-4 items-center">
@@ -747,7 +747,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                 return { ...p, options: newOptions };
                               })
                             }
-                            className="flex-1 bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/5 rounded-[20px] px-6 py-4 focus:outline-none focus:border-[#fdad74] transition-all font-bold text-sm"
+                            className="flex-1 bg-black/5 dark:bg-black/5 dark:bg-white/5 border border-black/5 dark:border-black/10 dark:border-white/5 rounded-[20px] px-6 py-4 focus:outline-none focus:border-[#fdad74] transition-all font-bold text-sm"
                             placeholder={`Alternativa ${String.fromCharCode(65 + i)}`}
                           />
                         </div>
