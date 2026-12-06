@@ -2616,14 +2616,14 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
    quase invisíveis. Este invólucro escurece só as superfícies dele ali, sem
    tocar nas outras duas telas que usam o mesmo editor (QuizPlayer e
    TDHQuestões), onde o fundo é claro e as cores originais estão certas. */
-.editor-escuro > div {
+.dark .editor-escuro > div {
     background: rgba(255, 255, 255, 0.04);
     border-color: rgba(255, 255, 255, 0.12);
     box-shadow: none;
     padding: 1rem;
 }
 
-.editor-escuro > div > div:first-child {
+.dark .editor-escuro > div > div:first-child {
     border-bottom-color: rgba(255, 255, 255, 0.12);
     margin-bottom: 1rem;
     padding-bottom: 1rem;
@@ -2634,26 +2634,26 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
    que a classe utilitária `bg-white`, e a do Tailwind entra depois na folha —
    sem isso a barra continuava branca com os ícones claros por cima, ou seja,
    invisíveis. Medido: texto rgb(228,212,189) sobre rgb(255,253,242). */
-.editor-escuro div[class*="bg-white"] {
+.dark .editor-escuro div[class*="bg-white"] {
     background: rgba(255, 255, 255, 0.08) !important;
     border-color: rgba(255, 255, 255, 0.14) !important;
 }
 
-.editor-escuro button {
+.dark .editor-escuro button {
     color: #cbbfa8;
 }
 
-.editor-escuro button:hover {
+.dark .editor-escuro button:hover {
     color: #fec868;
 }
 
 /* O texto que o aluno escreve, e o lembrete de campo vazio. */
-.editor-escuro .ProseMirror {
+.dark .editor-escuro .ProseMirror {
     color: #f4ebdd;
     min-height: 90px;
 }
 
-.editor-escuro .ProseMirror p.is-editor-empty:first-child::before {
+.dark .editor-escuro .ProseMirror p.is-editor-empty:first-child::before {
     color: #9c907c;
 }
 
@@ -2669,4 +2669,17 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
 .aula-escalada p,
 .aula-escalada li {
     line-height: var(--aula-altura-linha, 1.6);
+}
+
+/* O fundo não rola atrás de um modal.
+   Toda camada fixa (`.fixed`, que é como os modais do app são marcados) tem
+   dentro de si uma lista ou um formulário rolável. Sem contenção, chegar ao
+   fim dessa lista empurra a página lá atrás — o aluno fecha o modal e
+   descobre que perdeu o lugar onde estava lendo. `overscroll-behavior:
+   contain` só interrompe esse encadeamento; não muda a rolagem de dentro. */
+.fixed [class*="overflow-y-auto"],
+.fixed [class*="overflow-auto"],
+.fixed[class*="overflow-y-auto"],
+.fixed[class*="overflow-auto"] {
+    overscroll-behavior: contain;
 }
