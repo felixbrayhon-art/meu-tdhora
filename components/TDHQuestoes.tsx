@@ -50,6 +50,60 @@ const reindexRecordForPermutation = <T,>(record: Record<number, T>, newOrder: nu
   return result;
 };
 
+/**
+ * Um passo do formulário, sempre com a mesma cara.
+ *
+ * Os três passos estavam desenhados cada um de um jeito: o primeiro dentro de
+ * uma moldura, o segundo solto no meio da página, o terceiro numa moldura de
+ * outra cor — e o título de um saía em caixa alta e o dos outros não, porque
+ * um era <label> e os outros <h2>. Lado a lado não pareciam uma sequência de
+ * três passos, pareciam três blocos sem relação.
+ *
+ * As cores vêm de variáveis (index.css) em vez de classes: esta tela é escrita
+ * na paleta "slate" do Tailwind, que a camada de tema repinta por substring.
+ */
+const Passo: React.FC<{ numero: string; titulo: string; apoio: string; htmlFor?: string; children: React.ReactNode }> = ({ numero, titulo, apoio, htmlFor, children }) => {
+  const tituloEstilo = { color: 'var(--passo-titulo)', textTransform: 'none' as const };
+  return (
+    <section
+      className="space-y-4 rounded-2xl border p-4 text-left sm:p-5"
+      style={{ backgroundColor: 'var(--passo-fundo)', borderColor: 'var(--passo-borda)' }}
+    >
+      <div className="flex items-center gap-3">
+        <span
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[11px] font-black"
+          style={{ backgroundColor: 'var(--passo-numero-fundo)', color: 'var(--passo-numero-cor)' }}
+        >
+          {numero}
+        </span>
+        <div className="min-w-0">
+          {htmlFor ? (
+            <label htmlFor={htmlFor} className="block text-sm font-black" style={tituloEstilo}>{titulo}</label>
+          ) : (
+            <h2 className="text-sm font-black" style={tituloEstilo}>{titulo}</h2>
+          )}
+          <p className="text-[11px] font-medium" style={{ color: 'var(--passo-apoio)' }}>{apoio}</p>
+        </div>
+      </div>
+      {children}
+    </section>
+  );
+};
+
+/** Um campo dentro de um passo: mesma moldura, mesmo rótulo, para todos. */
+const Campo: React.FC<{ rotulo: string; valor?: React.ReactNode; children: React.ReactNode; className?: string }> = ({ rotulo, valor, children, className = '' }) => (
+  <div
+    className={`rounded-2xl border p-4 text-left ${className}`}
+    style={{ backgroundColor: 'var(--campo-fundo)', borderColor: 'var(--campo-borda)' }}
+  >
+    <div className="mb-2 flex items-center justify-between gap-3">
+      <span className="text-[10px] font-black uppercase tracking-widest" style={{ color: 'var(--passo-apoio)' }}>{rotulo}</span>
+      {valor}
+    </div>
+    {children}
+  </div>
+);
+
 interface TDHQuestoesProps {
   onBack: () => void;
   folders: QuizFolder[];
@@ -761,27 +815,20 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                 </div>
 
                 <div className="space-y-6">
-                  <section className="space-y-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 sm:p-5 text-left dark:bg-[#303129]">
-                    <div className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#fec868]/15 text-[11px] font-black text-[#b65f2e] dark:text-[#f3a06c]">01</span>
-                      <div>
-                        <label htmlFor="quiz-topic" className="block text-sm font-black text-slate-700">Qual assunto você quer praticar?</label>
-                        <p className="text-[11px] font-medium text-slate-400">Digite um tema ou recorte específico.</p>
-                      </div>
-                    </div>
-                    <input id="quiz-topic" value={topic} onChange={(e) => setTopic(e.target.value)} placeholder={studyProfile === 'CONCURSO' ? 'Ex.: Atos administrativos' : studyProfile === 'FACULDADE' ? 'Ex.: Cálculo I ou Patologia humana' : 'Ex.: Genética mendeliana'} className="w-full bg-white border border-slate-200 rounded-xl px-4 py-3.5 text-base focus:outline-none focus:border-[#fec868] focus:ring-2 focus:ring-[#fec868]/15 transition-all font-bold text-left text-slate-700 placeholder:text-slate-300" />
-                  </section>
+                  <Passo numero="01" titulo="Qual assunto você quer praticar?" apoio="Digite um tema ou recorte específico." htmlFor="quiz-topic">
+                    <input
+                      id="quiz-topic"
+                      value={topic}
+                      onChange={(e) => setTopic(e.target.value)}
+                      placeholder={studyProfile === 'CONCURSO' ? 'Ex.: Atos administrativos' : studyProfile === 'FACULDADE' ? 'Ex.: Cálculo I ou Patologia humana' : 'Ex.: Genética mendeliana'}
+                      className="w-full rounded-xl border px-4 py-3.5 text-base font-bold transition-all focus:border-[#fec868] focus:outline-none focus:ring-2 focus:ring-[#fec868]/15"
+                      style={{ backgroundColor: 'var(--campo-fundo)', borderColor: 'var(--campo-borda)', color: 'var(--passo-titulo)' }}
+                    />
+                  </Passo>
 
                   {!strategicMode && (
-                    <section className="space-y-3 text-left">
-                      <div className="flex items-center gap-3">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#fec868]/15 text-[11px] font-black text-[#b65f2e] dark:text-[#f3a06c]">02</span>
-                        <div>
-                          <h2 className="text-sm font-black text-slate-700">Como deseja montar as questões?</h2>
-                          <p className="text-[11px] font-medium text-slate-400">Escolha uma forma para continuar.</p>
-                        </div>
-                      </div>
-                      <div role="group" aria-label="Modo de criação das questões" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+                    <Passo numero="02" titulo="Como deseja montar as questões?" apoio="Escolha uma forma para continuar.">
+<div role="group" aria-label="Modo de criação das questões" className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
                         {([
                           { mode: 'AUTO', label: 'IA', Icon: Brain },
                           { mode: 'PASTE', label: 'Colar', Icon: FileText },
@@ -795,19 +842,16 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                           </button>
                         ))}
                       </div>
-                    </section>
+                    </Passo>
                   )}
 
                   {inputMode === 'AUTO' ? (
                     <>
-                      <section className="space-y-5 rounded-2xl border border-slate-100 bg-slate-50/50 p-4 sm:p-5 text-left">
-                        <div className="flex items-center gap-3">
-                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#fec868]/15 text-[11px] font-black text-[#b65f2e] dark:text-[#f3a06c]">{strategicMode ? '02' : '03'}</span>
-                          <div>
-                            <h2 className="text-sm font-black text-slate-700">{strategicMode ? 'Defina o foco da prática' : 'Personalize sua bateria'}</h2>
-                            <p className="text-[11px] font-medium text-slate-400">{strategicMode ? 'Selecione a matéria e o assunto.' : 'Ajuste banca, quantidade e estilo da explicação.'}</p>
-                          </div>
-                        </div>
+                      <Passo
+                        numero={strategicMode ? '02' : '03'}
+                        titulo={strategicMode ? 'Defina o foco da prática' : 'Personalize sua bateria'}
+                        apoio={strategicMode ? 'Selecione a matéria e o assunto.' : 'Ajuste banca, quantidade e estilo da explicação.'}
+                      >
                       <EditalToggle editalConfig={editalConfig} modoEdital={!!strategicMode} onModoEdital={onModoEdital} studyProfile={studyProfile} className="justify-center" />
                       {strategicMode && editalConfig?.isActive ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -850,33 +894,39 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                       ) : null}
 
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div className="bg-slate-50 p-5 rounded-2xl text-left border border-slate-100 focus-within:border-[#fec868]/50 transition-all">
-                          <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-2">Banca examinadora</label>
-                          <input value={banca} onChange={(e) => setBanca(e.target.value)} placeholder="Ex: FCC, FGV, CESPE..." className="w-full bg-transparent border-none text-lg focus:outline-none font-black text-slate-700 placeholder:text-slate-300" />
-                        </div>
-                        <div className="bg-slate-50 p-5 rounded-2xl text-left border border-slate-100">
-                          <div className="flex justify-between items-center mb-4">
-                            <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest ">Qtd. Questões</label>
-                            <span className="text-[#fec868] font-black text-xl tabular-nums">{numQuestions}</span>
-                          </div>
-                          <input type="range" min="1" max="50" value={numQuestions} onChange={(e) => setNumQuestions(Number(e.target.value))} className="w-full h-1.5 bg-slate-200 rounded-full accent-[#fec868] cursor-pointer" />
-                        </div>
+                        <Campo rotulo="Banca examinadora">
+                          <input
+                            value={banca}
+                            onChange={(e) => setBanca(e.target.value)}
+                            placeholder="Ex: FCC, FGV, CESPE..."
+                            className="w-full border-none bg-transparent text-lg font-black outline-none"
+                            style={{ color: 'var(--passo-titulo)' }}
+                          />
+                        </Campo>
+                        <Campo
+                          rotulo="Qtd. de questões"
+                          valor={<span className="text-xl font-black tabular-nums" style={{ color: 'var(--passo-numero-cor)' }}>{numQuestions}</span>}
+                        >
+                          <input type="range" min="1" max="50" value={numQuestions} onChange={(e) => setNumQuestions(Number(e.target.value))} className="mt-3 h-1.5 w-full cursor-pointer rounded-full accent-[#fec868]" style={{ backgroundColor: 'var(--passo-borda)' }} />
+                        </Campo>
                       </div>
 
-                      <div className="bg-slate-50 p-5 rounded-2xl text-left border border-slate-100 mb-2 group">
-                        <label className="text-[10px] font-black text-slate-400 uppercase tracking-widest block mb-3 text-center md:text-left group-hover:text-[#fec868] transition-colors">Estilo do mapeamento da lógica</label>
-                        <div className="relative">
-                          <textarea value={explanationStyle} onChange={(e) => setExplanationStyle(e.target.value)} placeholder="Ex: Use mnemônicos engraçados e explique de forma simples." className="w-full bg-white border-2 border-slate-100 focus:border-[#fec868] rounded-2xl p-4 text-sm font-medium text-slate-600 outline-none transition-all min-h-[78px] resize-none shadow-sm" />
-                          <div className="absolute top-4 right-6 text-lg opacity-20">✍️</div>
-                        </div>
-                        <p className="text-[9px] font-bold text-slate-300 mt-4 text-center md:text-left">Dica: Quanto mais curto o comando, mais rápido a IA responde.</p>
-                      </div>
+                      <Campo rotulo="Estilo da explicação">
+                        <textarea
+                          value={explanationStyle}
+                          onChange={(e) => setExplanationStyle(e.target.value)}
+                          placeholder="Ex: Use mnemônicos engraçados e explique de forma simples."
+                          className="min-h-[78px] w-full resize-none rounded-xl border p-3 text-sm font-medium outline-none transition-all focus:border-[#fec868]"
+                          style={{ backgroundColor: 'var(--passo-fundo)', borderColor: 'var(--campo-borda)', color: 'var(--passo-titulo)' }}
+                        />
+                        <p className="mt-2 text-[10px] font-bold" style={{ color: 'var(--passo-apoio)' }}>Quanto mais curto o comando, mais rápido a IA responde.</p>
+                      </Campo>
 
                       <button onClick={() => handleGenerate()} className="w-full bg-[#fec868] text-white py-5 rounded-2xl font-black text-base hover:bg-[#ffb22a] transition-all shadow-xl shadow-[#fec868]/10 dark:shadow-black/30 flex items-center justify-center gap-3 active:scale-95 group mt-3">
                         CONFIGURAR SIMULADO
                         <ChevronRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
                       </button>
-                      </section>
+                      </Passo>
                     </>
                   ) : inputMode === 'PASTE' ? (
                     <div className="space-y-6 text-left relative z-20 animate-in fade-in slide-in-from-bottom-4">
