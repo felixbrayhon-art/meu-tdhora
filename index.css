@@ -2709,3 +2709,30 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
   --opcoes-texto: #f4ebdd;
   --opcoes-apagado: #e0d1b8;
 }
+
+/* Cores dos passos do formulário de questões (components/TDHQuestoes.tsx).
+   A tela foi escrita com a paleta "slate" do Tailwind e quase sem variantes
+   escuras; esta camada de tema repintava cada classe por pedaço de nome, e o
+   resultado era um passo com moldura, outro sem, títulos de cores diferentes e
+   números quase invisíveis. Como as variáveis não são alcançadas por nenhuma
+   regra de substring, os dois modos ficam ditos num lugar só. */
+:root {
+  --passo-fundo: #fbf8f3;
+  --passo-borda: #ece4d8;
+  --passo-numero-fundo: #f6e7cd;
+  --passo-numero-cor: #a8541f;
+  --passo-titulo: #473c33;
+  --passo-apoio: #6f6457;
+  --campo-fundo: #ffffff;
+  --campo-borda: #e4dbcd;
+}
+.dark {
+  --passo-fundo: rgba(255, 255, 255, 0.04);
+  --passo-borda: rgba(255, 255, 255, 0.09);
+  --passo-numero-fundo: rgba(254, 200, 104, 0.18);
+  --passo-numero-cor: #f6b57e;
+  --passo-titulo: #f4ebdd;
+  --passo-apoio: #c3b29a;
+  --campo-fundo: rgba(255, 255, 255, 0.05);
+  --campo-borda: rgba(255, 255, 255, 0.12);
+}
