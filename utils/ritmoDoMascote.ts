@@ -63,3 +63,23 @@ export const deveDesenhar = (estado: EstadoDoMascote, agora: number): boolean =>
   if (!estado.ultimoDesenho) return true;
   return agora - estado.ultimoDesenho >= MS_REPOUSO;
 };
+
+/**
+ * Poses em que o boneco vira, deita ou olha para longe do descanso.
+ *
+ * Em repouso a câmera só vê metade de cada cubo: as costas e o lado escondido
+ * nunca aparecem, e as faces correspondentes não precisam existir — são 28%
+ * dos nós do boneco, numa árvore que sozinha responde por 1.016 dos 1.424
+ * elementos da página. Nestas poses, não: andar gira o boneco 76°, dormir o
+ * deita 90°, e `distraido-olhar` sozinho vira a cabeça 35°, o bastante para
+ * passar do descanso de -20° e trazer o lado cortado para a frente. Nelas o
+ * boneco é montado inteiro, com as seis faces.
+ *
+ * A face de baixo fica em todas: a cabeça inclina 16° só estudando e o pé gira
+ * caminhando, e sem ela aparece um buraco embaixo do queixo e na sola.
+ */
+export const POSES_QUE_VIRAM: ReadonlySet<VoxelPose> = new Set<VoxelPose>([
+  ...POSES_AGITADAS,
+  'dormindo',
+  'distraido-olhar',
+]);
