@@ -578,6 +578,13 @@ html.dark .glass-card {
     outline: none;
     cursor: pointer;
     touch-action: manipulation;
+    /* A altura muda ao virar a carta, quando os dois lados têm tamanhos bem
+       diferentes. Sem transição isso é um pulo no meio do giro. */
+    transition: height .34s cubic-bezier(.22, .68, .15, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .flashcard-flip-scene { transition: none; }
 }
 
 .flashcard-flip-scene:focus-visible {
@@ -633,7 +640,9 @@ html.dark .glass-card {
        primeira linha ficava acima da área visível, fora do alcance da rolagem. */
     justify-content: safe center;
     overflow-y: auto;
-    overscroll-behavior: contain;
+    /* Sem `overscroll-behavior: contain`: a carta ocupa quase a tela toda, e
+       conter a rolagem aqui criava uma zona morta — a roda do mouse em cima
+       dela não movia a página nem quando não havia mais o que rolar dentro. */
     -webkit-overflow-scrolling: touch;
 }
 

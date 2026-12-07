@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo, useEffect } from 'react';
+import React, { useState, useRef, useMemo, useEffect, useLayoutEffect, useCallback } from 'react';
 import DOMPurify from 'dompurify';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Flashcard, FlashcardFolder, StudyProfile, EditalConfig } from '../types';
@@ -89,6 +89,30 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
   }, [viewMode, reviewQueue.length, setViewMode]);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
+
+  /**
+   * A altura da carta acompanha o que está escrito nela.
+   *
+   * A carta tinha altura fixa e o conteúdo rolava dentro dela. Num enunciado
+   * comprido isso virava uma janelinha de uns 370px com dois mil pixels de
+   * texto dentro — e, como a área tinha `overscroll-behavior: contain`, a roda
+   * do mouse em cima da carta não movia a página nem quando não havia mais o
+   * que rolar dentro: a rolagem parecia travar bem no meio da tela.
+   *
+   * Agora a carta cresce com o texto até um teto, e o que passar do teto rola
+   * dentro dela — e, ao chegar na ponta, a rolagem segue na página, como em
+   * qualquer outro lugar do app.
+   *
+   * O giro em 3D exige as duas faces sobrepostas e absolutas, então a altura
+   * não pode vir do fluxo: é medida do conteúdo da face visível.
+   */
+  // Callback ref, e não `useRef`: a cena nasce bem depois, quando a revisão
+  // começa, e um efeito que depende de `ref.current` roda antes disso e não
+  // volta a rodar — foi exatamente assim que a memória de rolagem do app
+  // falhou calada uma vez. Guardar o nó em estado faz o efeito esperar por ele.
+  const [cena, setCena] = useState<HTMLDivElement | null>(null);
+  const guardarCena = useCallback((no: HTMLDivElement | null) => setCena(no), []);
+  const [alturaDaCarta, setAlturaDaCarta] = useState<number | null>(null);
   const [isReviewDone, setIsReviewDone] = useState(false);
 
   const activeFolder = useMemo(() => folders.find((f) => f.id === selectedFolderId), [folders, selectedFolderId]);
@@ -289,6 +313,40 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
       }
     }
   };
+
+  useLayoutEffect(() => {
+    if (!cena) return;
+    const medir = () => {
+      const face = cena.querySelector(showAnswer ? '.flashcard-face--answer' : '.flashcard-face--question');
+      const conteudo = face?.querySelector('.flashcard-face__content') as HTMLElement | null;
+      if (!face || !conteudo) return;
+      const estilo = getComputedStyle(face as HTMLElement);
+      const recheio = parseFloat(estilo.paddingTop) + parseFloat(estilo.paddingBottom);
+      // Somar os filhos, e não ler `scrollHeight` da caixa: a caixa é `flex: 1`
+      // dentro da face, então a altura dela é a da cena — ler dali devolveria
+      // sempre o tamanho que já está lá, e a carta nunca encolheria. A soma dos
+      // filhos é a altura que o conteúdo pede, e não depende da cena.
+      const filhos = Array.from(conteudo.children) as HTMLElement[];
+      // A dica do rodapé é presa embaixo com `margin-top: auto`, e
+      // `getComputedStyle` devolve a margem JÁ RESOLVIDA — num card curto isso
+      // vinha como 416px e fazia a carta pedir a altura toda de volta. Por isso
+      // ela é marcada e contada à parte, com um respiro fixo.
+      const somaDosFilhos = filhos.reduce((total, filho) => {
+        if (filho.dataset.rodape) return total + filho.getBoundingClientRect().height + 24;
+        const m = getComputedStyle(filho);
+        return total + filho.getBoundingClientRect().height + (parseFloat(m.marginTop) || 0) + (parseFloat(m.marginBottom) || 0);
+      }, 0);
+      const natural = somaDosFilhos + recheio + 2;
+      const teto = Math.min(Math.round(window.innerHeight * 0.72), 620);
+      setAlturaDaCarta(Math.max(300, Math.min(teto, Math.round(natural))));
+    };
+    // Duas medições: a primeira pega o texto, a segunda pega as fontes já
+    // trocadas, que mudam a altura de um parágrafo comprido.
+    medir();
+    const quadro = requestAnimationFrame(medir);
+    window.addEventListener('resize', medir);
+    return () => { cancelAnimationFrame(quadro); window.removeEventListener('resize', medir); };
+  }, [cena, showAnswer, currentReviewIndex, reviewQueue]);
 
   if (isGeneratingAI) return <LoadingFish message="Criando seus flashcards..." submessage="A IA está organizando o conteúdo para você." />;
 
@@ -537,7 +595,9 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
                             {/* Immersive Card */}
                             <div
+                              ref={guardarCena}
                               className="flashcard-flip-scene"
+                              style={alturaDaCarta ? { height: `${alturaDaCarta}px` } : undefined}
                               role="button"
                               tabIndex={0}
                               aria-label={showAnswer ? 'Mostrar pergunta do flashcard' : 'Virar flashcard e mostrar resposta'}
@@ -572,7 +632,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                       </div>
                                     )}
 
-                                    <div className="group mt-auto flex items-center justify-center gap-2.5 pt-6" style={{ color: 'var(--card-apoio)' }}>
+                                    <div data-rodape="sim" className="group mt-auto flex items-center justify-center gap-2.5 pt-6" style={{ color: 'var(--card-apoio)' }}>
                                       <Brain className="h-4 w-4 transition-colors group-hover:text-[#d9772b]" />
                                       <span className="text-[10px] font-black uppercase tracking-[0.3em]">Toque para virar</span>
                                     </div>
@@ -614,7 +674,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                         />
                                       </div>
                                     )}
-                                    <div className="mt-auto pt-2 text-center text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: 'var(--card-apoio)' }}>Toque para voltar à pergunta</div>
+                                    <div data-rodape="sim" className="mt-auto pt-2 text-center text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: 'var(--card-apoio)' }}>Toque para voltar à pergunta</div>
                                   </div>
                                   <div className="flashcard-face__edge" />
                                   <div className="flashcard-face__shine" />
