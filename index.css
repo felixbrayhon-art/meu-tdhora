@@ -550,6 +550,8 @@ html.dark .glass-card {
     --card-caixa-borda: rgba(71, 60, 51, .09);
     --card-sombra: 0 22px 54px rgba(71, 60, 51, .13);
     --card-brilho: rgba(255, 255, 255, .55);
+    /* Painel sólido (o Arquiteto de Cards), que não pode ser translúcido. */
+    --card-fundo-solido: #fdfbf7;
 }
 
 .dark {
@@ -562,6 +564,7 @@ html.dark .glass-card {
     --card-caixa-borda: rgba(255, 255, 255, .1);
     --card-sombra: 0 26px 62px rgba(0, 0, 0, .34);
     --card-brilho: rgba(255, 255, 255, .06);
+    --card-fundo-solido: #33342c;
 }
 
 .flashcard-flip-scene {

@@ -37,6 +37,17 @@ type ManagedView = 'FOLDERS' | 'FOLDER_DETAIL' | 'REVIEW';
 // Card fields come from a rich editor as HTML; lists and checks need the plain text.
 const plainText = (html: string): string => (html || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
 
+/** Um campo do Arquiteto de Cards: rótulo, uma linha de apoio e o editor. */
+const CampoDoCard: React.FC<{ rotulo: string; apoio: string; children: React.ReactNode }> = ({ rotulo, apoio, children }) => (
+  <div className="space-y-2">
+    <div>
+      <p className="text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--passo-titulo)' }}>{rotulo}</p>
+      <p className="text-[11px] font-medium" style={{ color: 'var(--passo-apoio)' }}>{apoio}</p>
+    </div>
+    {children}
+  </div>
+);
+
 const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards, folders, setFolders, onBack, studyProfile, strategicMode, editalConfig, onModoEdital, onReviewBatchComplete, selectedFolderId, setSelectedFolderId, viewMode, setViewMode }) => {
   // Quantas cartas o aluno acertou na sessão em curso (tudo que não foi "errei").
   const acertosRef = useRef(0);
@@ -115,13 +126,40 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
   };
 
   const [cardError, setCardError] = useState('');
+  /**
+   * Em que etapa do Arquiteto de Cards estamos.
+   *
+   * O painel trazia os três editores de texto rico empilhados — pergunta,
+   * explicação e resposta —, cada um com sua barra de formatação. Nem com a
+   * tela inteira ele cabia: os campos rolavam dentro de uma caixa estreita e o
+   * de baixo vivia cortado. Um campo por vez deixa o painel baixo o bastante
+   * para caber sempre, e tira a decisão de "por onde começo" de quem escreve.
+   */
+  const [etapaCard, setEtapaCard] = useState(1);
+  const TOTAL_ETAPAS = 3;
   // The message sits above the sticky footer, possibly below the visible part of the form: bring it into view.
   useEffect(() => { if (cardError) document.getElementById('card-error')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [cardError]);
   const cardHasDraft = () => Boolean(plainText(newCard.question) || plainText(newCard.answer) || plainText(newCard.explanation));
   const closeCardModal = () => {
+    setEtapaCard(1);
     if (cardHasDraft() && !window.confirm('Descartar o que você escreveu neste card?')) return;
     setCardError('');
     setShowAddCardModal(false);
+  };
+
+  /** O que falta nesta etapa, em uma frase — ou vazio, se estiver pronta. */
+  const faltaNaEtapa = (etapa: number): string => {
+    if (etapa === 1 && !plainText(newCard.question)) return 'Escreva a pergunta do card para continuar.';
+    if (etapa === 2 && newCard.type === 'SIMPLE' && !plainText(newCard.answer)) return 'Escreva a resposta do card para continuar.';
+    if (etapa === 2 && newCard.type === 'MULTIPLE_CHOICE' && (!newCard.options || newCard.options.some((o) => !o))) return 'Preencha as cinco alternativas.';
+    return '';
+  };
+
+  const avancarEtapa = () => {
+    const falta = faltaNaEtapa(etapaCard);
+    if (falta) { setCardError(falta); return; }
+    setCardError('');
+    setEtapaCard((e) => Math.min(TOTAL_ETAPAS, e + 1));
   };
 
   const handleCreateCard = (e: React.FormEvent) => {
@@ -151,6 +189,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
       correctAnswerIndex: 0,
       topic: activeFolder?.name || '',
     });
+    setEtapaCard(1);
     setShowAddCardModal(false);
   };
 
@@ -380,7 +419,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <button onClick={() => { setCardError(''); setShowAddCardModal(true); }} className="p-4 flex items-center gap-2 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#473c33] dark:text-white rounded-2xl hover:bg-white hover:text-stone-900 transition-all active:scale-90" title="Novo card" aria-label="Novo card">
+                  <button onClick={() => { setCardError(''); setEtapaCard(1); setShowAddCardModal(true); }} className="p-4 flex items-center gap-2 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#473c33] dark:text-white rounded-2xl hover:bg-white hover:text-stone-900 transition-all active:scale-90" title="Novo card" aria-label="Novo card">
                     <Plus className="w-6 h-6" />
                     <span className="hidden sm:inline text-xs font-black uppercase tracking-widest">Novo card</span>
                   </button>
@@ -680,91 +719,147 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
         )}
 
         {showAddCardModal && (
-          <div className="fixed inset-0 bg-[#2a1f18]/55 backdrop-blur-sm z-[1000] flex items-center justify-center px-4 pb-6 pt-40">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-[32px] border border-black/10 dark:border-black/10 dark:border-white/10 bg-[#fdfbf7] p-6 text-[#473c33] dark:bg-[#473c33] dark:text-[#473c33] dark:text-white shadow-3xl sm:p-8">
-              <div className="absolute top-0 right-0 w-2 h-full bg-[#fdad74]"></div>
-              <h3 className="mb-5 text-2xl font-black uppercase tracking-tighter">
-                Arquiteto de <span className="text-[#fdad74]">Cards</span>
-              </h3>
+          <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-[#2a1f18]/55 px-4 py-6 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="relative flex max-h-full w-full max-w-xl flex-col overflow-hidden rounded-3xl border shadow-2xl"
+              style={{ backgroundColor: 'var(--card-fundo-solido)', borderColor: 'var(--campo-borda)', color: 'var(--passo-titulo)' }}
+            >
+              {/* O acento era uma barra de 8px colada na lateral direita, atravessando
+                  a curva do painel. Um fio no alto não briga com o raio. */}
+              <div className="h-[3px] w-full shrink-0 bg-gradient-to-r from-[#fecc73] via-[#f06d32] to-[#b1c77b]" />
+
+              <div className="shrink-0 px-6 pb-4 pt-5 sm:px-8">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-xl font-black uppercase tracking-tight">
+                    Arquiteto de <span className="text-[#d9772b] dark:text-[#fdad74]">Cards</span>
+                  </h3>
+                  <span className="shrink-0 text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: 'var(--passo-apoio)' }}>
+                    Passo {etapaCard} de {TOTAL_ETAPAS}
+                  </span>
+                </div>
+                {/* Três traços dizem onde você está sem ocupar uma linha de texto. */}
+                <div className="mt-3 flex gap-1.5" aria-hidden="true">
+                  {[1, 2, 3].map((n) => (
+                    <span
+                      key={n}
+                      className="h-1 flex-1 rounded-full transition-colors"
+                      style={{ backgroundColor: n <= etapaCard ? '#d9772b' : 'var(--campo-borda)' }}
+                    />
+                  ))}
+                </div>
+              </div>
+
               <form onSubmit={handleCreateCard} className="flex min-h-0 flex-1 flex-col">
-                {/* Só os campos rolam. Antes o painel inteiro rolava: o título saía por
-                    cima, a "Resposta direta" ficava cortada embaixo e o botão de salvar,
-                    que é `sticky`, flutuava no meio da lista de campos. */}
-                <div className="min-h-0 flex-1 space-y-5 overflow-y-auto pr-1">
-                <div className="flex bg-black/5 dark:bg-black/5 dark:bg-white/5 p-2 rounded-[30px]">
-                  <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'SIMPLE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'SIMPLE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-[#8f8375] hover:text-[#473c33] dark:hover:text-[#473c33] dark:hover:text-white'}`}>
-                    Simples (Frente/Verso)
-                  </button>
-                  <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'MULTIPLE_CHOICE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'MULTIPLE_CHOICE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-[#8f8375] hover:text-[#473c33] dark:hover:text-[#473c33] dark:hover:text-white'}`}>
-                    Múltipla Escolha
-                  </button>
-                </div>
+                <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 pb-2 sm:px-8">
+                  {etapaCard === 1 && (
+                    <>
+                      <div className="flex gap-1 rounded-2xl p-1" style={{ backgroundColor: 'var(--campo-fundo)', border: '1px solid var(--campo-borda)' }}>
+                        {([
+                          { tipo: 'SIMPLE' as const, rotulo: 'Frente e verso' },
+                          { tipo: 'MULTIPLE_CHOICE' as const, rotulo: 'Múltipla escolha' },
+                        ]).map(({ tipo, rotulo }) => (
+                          <button
+                            key={tipo}
+                            type="button"
+                            aria-pressed={newCard.type === tipo}
+                            onClick={() => setNewCard((p) => ({ ...p, type: tipo }))}
+                            className="flex-1 rounded-xl py-2.5 text-[10px] font-black uppercase tracking-widest transition-colors"
+                            style={newCard.type === tipo
+                              ? { backgroundColor: '#d9772b', color: '#fffdf6' }
+                              : { color: 'var(--passo-apoio)' }}
+                          >
+                            {rotulo}
+                          </button>
+                        ))}
+                      </div>
 
-                <div className="space-y-3">
-                  <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Pergunta (Enunciado)</label>
-                  <div className="editor-escuro">
-                    <RichTextEditor content={newCard.question} onChange={(html) => setNewCard((prev) => ({ ...prev, question: html }))} />
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Explicação Técnica (Opcional)</label>
-                  <div className="editor-escuro">
-                    <RichTextEditor content={newCard.explanation} onChange={(html) => setNewCard((prev) => ({ ...prev, explanation: html }))} />
-                  </div>
-                </div>
-
-                {newCard.type === 'SIMPLE' ? (
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Resposta Direta</label>
-                    <div className="editor-escuro">
-                      <RichTextEditor content={newCard.answer} onChange={(html) => setNewCard((prev) => ({ ...prev, answer: html }))} />
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-6">
-                    <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Alternativas e Gabarito</label>
-                    <div className="space-y-4">
-                      {[0, 1, 2, 3, 4].map((i) => (
-                        <div key={i} className="flex gap-4 items-center">
-                          <input
-                            type="radio"
-                            checked={newCard.correctAnswerIndex === i}
-                            onChange={() =>
-                              setNewCard((p) => ({
-                                ...p,
-                                correctAnswerIndex: i,
-                              }))
-                            }
-                            className="w-6 h-6 accent-[#fdad74] cursor-pointer"
-                          />
-                          <input
-                            required
-                            value={newCard.options[i]}
-                            onChange={(e) =>
-                              setNewCard((p) => {
-                                const newOptions = [...p.options];
-                                newOptions[i] = e.target.value;
-                                return { ...p, options: newOptions };
-                              })
-                            }
-                            className="flex-1 bg-black/5 dark:bg-black/5 dark:bg-white/5 border border-black/5 dark:border-black/10 dark:border-white/5 rounded-[20px] px-6 py-4 focus:outline-none focus:border-[#fdad74] transition-all font-bold text-sm"
-                            placeholder={`Alternativa ${String.fromCharCode(65 + i)}`}
-                          />
+                      <CampoDoCard rotulo="Pergunta" apoio="O que o card vai te perguntar na revisão.">
+                        <div className="editor-escuro">
+                          <RichTextEditor content={newCard.question} onChange={(html) => setNewCard((prev) => ({ ...prev, question: html }))} />
                         </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {cardError && <p id="card-error" role="alert" className="rounded-2xl border border-[#e58a76]/40 bg-[#a94432]/20 px-5 py-3 text-sm font-bold text-[#f2b3a6]">{cardError}</p>}
+                      </CampoDoCard>
+                    </>
+                  )}
+
+                  {etapaCard === 2 && newCard.type === 'SIMPLE' && (
+                    <CampoDoCard rotulo="Resposta" apoio="O que aparece quando você vira a carta.">
+                      <div className="editor-escuro">
+                        <RichTextEditor content={newCard.answer} onChange={(html) => setNewCard((prev) => ({ ...prev, answer: html }))} />
+                      </div>
+                    </CampoDoCard>
+                  )}
+
+                  {etapaCard === 2 && newCard.type === 'MULTIPLE_CHOICE' && (
+                    <CampoDoCard rotulo="Alternativas" apoio="Escreva as cinco e marque a correta.">
+                      <div className="space-y-2">
+                        {[0, 1, 2, 3, 4].map((i) => (
+                          <label key={i} className="flex items-center gap-3 rounded-xl border px-3 py-2" style={{ backgroundColor: 'var(--campo-fundo)', borderColor: newCard.correctAnswerIndex === i ? '#b1c77b' : 'var(--campo-borda)' }}>
+                            <input
+                              type="radio"
+                              name="gabarito-do-card"
+                              checked={newCard.correctAnswerIndex === i}
+                              onChange={() => setNewCard((p) => ({ ...p, correctAnswerIndex: i }))}
+                              className="h-4 w-4 shrink-0 cursor-pointer accent-[#b1c77b]"
+                              aria-label={`Marcar a alternativa ${String.fromCharCode(65 + i)} como correta`}
+                            />
+                            <span className="w-4 shrink-0 text-[11px] font-black" style={{ color: 'var(--passo-apoio)' }}>{String.fromCharCode(65 + i)}</span>
+                            <input
+                              value={newCard.options[i]}
+                              onChange={(e) => setNewCard((p) => {
+                                const novas = [...p.options];
+                                novas[i] = e.target.value;
+                                return { ...p, options: novas };
+                              })}
+                              className="min-w-0 flex-1 border-none bg-transparent py-1.5 text-sm font-bold outline-none"
+                              style={{ color: 'var(--passo-titulo)' }}
+                              placeholder={`Alternativa ${String.fromCharCode(65 + i)}`}
+                            />
+                          </label>
+                        ))}
+                      </div>
+                    </CampoDoCard>
+                  )}
+
+                  {etapaCard === 3 && (
+                    <CampoDoCard rotulo="Explicação" apoio="Opcional. Por que a resposta é essa — é o que aparece na revisão, embaixo do gabarito.">
+                      <div className="editor-escuro">
+                        <RichTextEditor content={newCard.explanation} onChange={(html) => setNewCard((prev) => ({ ...prev, explanation: html }))} />
+                      </div>
+                    </CampoDoCard>
+                  )}
+
+                  {cardError && (
+                    <p id="card-error" role="alert" className="rounded-xl border border-[#e58a76]/50 bg-[#a94432]/15 px-4 py-2.5 text-sm font-bold text-[#a94432] dark:text-[#f2b3a6]">{cardError}</p>
+                  )}
                 </div>
-                <div className="mt-5 flex shrink-0 gap-4 border-t border-black/5 dark:border-white/5 pt-4">
-                  <button type="button" onClick={closeCardModal} className="flex-1 py-6 font-black uppercase tracking-widest text-[10px] text-gray-500 hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white transition-colors">
-                    Abortar
+
+                <div className="flex shrink-0 items-center gap-3 border-t px-6 py-4 sm:px-8" style={{ borderColor: 'var(--campo-borda)' }}>
+                  <button
+                    type="button"
+                    onClick={() => (etapaCard === 1 ? closeCardModal() : (setCardError(''), setEtapaCard((e) => e - 1)))}
+                    className="rounded-xl px-4 py-3 text-[10px] font-black uppercase tracking-widest transition-colors"
+                    style={{ color: 'var(--passo-apoio)' }}
+                  >
+                    {etapaCard === 1 ? 'Cancelar' : 'Voltar'}
                   </button>
-                  <button type="submit" className="flex-[2] bg-[#fdad74] text-white py-6 rounded-[30px] font-black uppercase tracking-widest text-xs shadow-2xl active:scale-95">
-                    Salvar Card
-                  </button>
+                  {etapaCard < TOTAL_ETAPAS ? (
+                    <button
+                      type="button"
+                      onClick={avancarEtapa}
+                      className="flex-1 rounded-xl bg-[#d9772b] py-3.5 text-xs font-black uppercase tracking-widest text-[#fffdf6] transition-transform active:scale-95"
+                    >
+                      Continuar
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      className="flex-1 rounded-xl bg-[#d9772b] py-3.5 text-xs font-black uppercase tracking-widest text-[#fffdf6] transition-transform active:scale-95"
+                    >
+                      Salvar card
+                    </button>
+                  )}
                 </div>
               </form>
             </motion.div>
