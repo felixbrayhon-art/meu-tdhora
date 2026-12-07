@@ -28,7 +28,7 @@ const TABS: Aba[] = [
   { chave: 'FLASHCARDS', label: 'Flashcards', icon: Layers, view: 'FLASHCARDS' },
   { chave: 'SMART_REVISION', label: 'Revisão IA', icon: Brain, view: 'SMART_REVISION' },
   { chave: 'VADE_MECUM', label: 'Vade Mecum', icon: Scale, view: 'VADE_MECUM' },
-  { chave: 'MATERIALS', label: 'Materiais', icon: ClipboardList, view: 'MATERIALS' },
+  { chave: 'MATERIAIS', label: 'Materiais', icon: ClipboardList, view: 'MATERIALS' },
   { chave: 'HUB', label: 'Painel', icon: Clock, view: 'HUB' },
 ];
 
@@ -46,11 +46,31 @@ const OPCOES: Record<string, Opcao[]> = {
     { label: 'Relaxe', view: 'HUB', categoria: 'RELAXE' },
     { label: 'Motivação', view: 'HUB', categoria: 'MOTIVACAO' },
   ],
+  MATERIAIS: [
+    { label: 'Meus materiais', view: 'MATERIALS' },
+    { label: 'Biblioteca Drive', view: 'DRIVE_READER' },
+  ],
+  ESCREVER: [
+    { label: 'Anotações', view: 'NOTES' },
+    { label: 'Caderno digital', view: 'DIGITAL_NOTEBOOK' },
+  ],
+  FOCO: [
+    { label: 'Pomodoro', view: 'TIMER' },
+    { label: 'Bloco imutável', view: 'DYNAMIC_TIMER' },
+  ],
+};
+
+/** Como cada item se chama, para a linha de opções dizer de quem ela é. */
+const ROTULO_DO_ITEM: Record<string, string> = {
+  AULA: 'Aula', HUB: 'Painel', MATERIAIS: 'Materiais', ESCREVER: 'Escrever', FOCO: 'Foco',
 };
 
 /** Em que item da barra uma tela mora. */
 const ITEM_DA_TELA: Partial<Record<AppView, string>> = {
   AI_DIRECT: 'AULA', GUIDED_LESSON: 'AULA', LIVING_LESSON: 'AULA', HUB: 'HUB',
+  MATERIALS: 'MATERIAIS', DRIVE_READER: 'MATERIAIS',
+  NOTES: 'ESCREVER', DIGITAL_NOTEBOOK: 'ESCREVER',
+  TIMER: 'FOCO', DYNAMIC_TIMER: 'FOCO',
 };
 
 interface ToolTabsProps {
@@ -170,27 +190,43 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
         {seta(1, temDepois)}
       </div>
       {/* As opções do item aberto. Só existem quando você está nele, que é o
-          que tira treze ícones da tela sem tirar nada do app. */}
+          que tira treze ícones da tela sem tirar nada do app.
+
+          Elas começam na mesma coluna das abas de cima — a coluna vazia de 36px
+          repete a da seta, senão "Direta" nasce desalinhada de "Aula", que era
+          o que fazia as duas linhas parecerem duas barras diferentes. E vêm
+          dentro de um seletor único, com moldura própria: assim leem como
+          "escolha uma destas" em vez de uma segunda fileira de navegação. */}
       {itemAberto && OPCOES[itemAberto] && (
-        <div className="mx-auto flex max-w-[1760px] flex-wrap gap-1 border-t border-[#f0e8dc] px-3 pb-2 lg:px-8 dark:border-white/5">
-          {OPCOES[itemAberto].map((o) => {
-            const escolhido = currentView === o.view && (!o.categoria || hubCategory === o.categoria);
-            return (
-              <button
-                key={o.label}
-                type="button"
-                aria-current={escolhido ? 'page' : undefined}
-                onClick={() => { if (o.categoria) setHubCategory(o.categoria); setView(o.view); }}
-                className={`min-h-[36px] rounded-lg px-3 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] ${
-                  escolhido
-                    ? 'bg-[#f0e8dc] text-[#473c33] dark:bg-white/10 dark:text-[#f4ebdd]'
-                    : 'text-[#8f8375] hover:text-[#473c33] dark:text-[#a89680] dark:hover:text-[#f4ebdd]'
-                }`}
-              >
-                {o.label}
-              </button>
-            );
-          })}
+        <div className="mx-auto flex max-w-[1760px] items-center pb-2">
+          <div className="hidden w-9 shrink-0 sm:block" aria-hidden="true" />
+          <div className="flex min-w-0 flex-1 px-3">
+            <div
+              role="group"
+              aria-label={`Opções de ${ROTULO_DO_ITEM[itemAberto] ?? 'ferramenta'}`}
+              className="-ml-1 inline-flex gap-0.5 rounded-xl p-1"
+              style={{ backgroundColor: 'var(--opcoes-fundo)' }}
+            >
+              {OPCOES[itemAberto].map((o) => {
+                const escolhido = currentView === o.view && (!o.categoria || hubCategory === o.categoria);
+                return (
+                  <button
+                    key={o.label}
+                    type="button"
+                    aria-current={escolhido ? 'page' : undefined}
+                    onClick={() => { if (o.categoria) setHubCategory(o.categoria); setView(o.view); }}
+                    className={`min-h-[32px] whitespace-nowrap rounded-lg px-3 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] ${escolhido ? 'shadow-sm' : ''}`}
+                    style={{
+                      backgroundColor: escolhido ? 'var(--opcoes-ativo)' : 'transparent',
+                      color: escolhido ? 'var(--opcoes-texto)' : 'var(--opcoes-apagado)',
+                    }}
+                  >
+                    {o.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       )}
     </nav>

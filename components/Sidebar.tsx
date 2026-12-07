@@ -78,33 +78,29 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
 
   // Funções agrupadas por uso: o menu mostra poucos blocos em vez de uma lista de 16 itens.
   const navGroups: { id: string; label: string; items: { id: AppView; label: string; icon: typeof Home }[] }[] = [
+    // Quatro grupos, por intenção, e cada par que fazia a mesma coisa virou um
+    // item só: Materiais guarda a Biblioteca Drive, Escrever guarda Anotações e
+    // Caderno Digital, Foco guarda Pomodoro e Bloco Imutável. As duas opções de
+    // cada um aparecem na linha que a barra de cima abre quando você está ali —
+    // o mesmo lugar onde moram os formatos de aula e as seções do Painel.
     { id: 'estudar', label: 'Estudar', items: [
+      { id: 'AI_DIRECT', label: 'Aula', icon: Zap },
       { id: 'TDH_QUESTOES', label: 'TDHQuestões', icon: FileText },
       { id: 'FLASHCARDS', label: 'Flashcards', icon: Layers },
-      { id: 'MATERIALS', label: 'Meus Materiais', icon: BookOpen },
-      { id: 'VADE_MECUM', label: 'Vade Mecum', icon: Scale },
-      { id: 'DRIVE_READER', label: 'Biblioteca Drive', icon: Folder },
-    ] },
-    { id: 'escrever', label: 'Escrever', items: [
-      { id: 'NOTES', label: 'Anotações', icon: PenLine },
-      { id: 'DIGITAL_NOTEBOOK', label: 'Caderno Digital', icon: BookOpen },
-    ] },
-    // Um item só para a aula. Os três formatos — Direta, Guiada e Viva — são
-    // escolhidos na linha que a barra de cima abre quando você está na aula;
-    // listá-los aqui também era repetir a mesma decisão em dois lugares.
-    { id: 'aulas', label: 'Aulas com IA', items: [
-      { id: 'AI_DIRECT', label: 'Aula', icon: Zap },
-      { id: 'SAVED_GUIDED_LESSONS', label: 'Aulas Salvas', icon: Bookmark },
       { id: 'SMART_REVISION', label: 'Revisão IA', icon: Brain },
     ] },
-    { id: 'organizar', label: 'Organizar', items: [
-      { id: 'TIMER', label: 'Timer Pomodoro', icon: Timer },
-      { id: 'DYNAMIC_TIMER', label: 'Bloco Imutável', icon: Clock },
+    { id: 'material', label: 'Meu material', items: [
+      { id: 'VADE_MECUM', label: 'Vade Mecum', icon: Scale },
+      { id: 'MATERIALS', label: 'Materiais', icon: BookOpen },
+      { id: 'SAVED_GUIDED_LESSONS', label: 'Aulas Salvas', icon: Bookmark },
+      { id: 'NOTES', label: 'Escrever', icon: PenLine },
+    ] },
+    { id: 'rotina', label: 'Rotina', items: [
+      { id: 'TIMER', label: 'Foco', icon: Timer },
       { id: 'PERFORMANCE', label: 'Desempenho', icon: BarChart3 },
       { id: 'SOCIAL_MODULE', label: 'Social', icon: Users },
-      // O estúdio do mascote só existia na barra de cima. Ao enxugá-la ele
-      // ficaria sem porta de entrada, então passa a morar aqui, ao lado dos
-      // ajustes — que é onde se mexe na cara do app.
+    ] },
+    { id: 'app', label: 'O app', items: [
       { id: 'MASCOTE', label: 'Meu Mascote', icon: Smile },
       { id: 'AJUSTES', label: 'Ajustes', icon: Settings },
     ] },

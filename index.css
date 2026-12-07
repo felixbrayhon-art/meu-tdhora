@@ -1866,7 +1866,14 @@ html:not(.dark) :is([class*="bg-[#FDFBF7]"], [class*="bg-[#fdfbf7]"], [class*="b
 }
 html:not(.dark) [class*="bg-white"] { background-color: var(--palette-surface); }
 
-html [class*="bg-[#473c33]"]:not([class*="bg-[#473c33]/"]) { background-color: var(--palette-dark-roast) !important; }
+/* Esta regra pintava de marrom escuro QUALQUER elemento cuja lista de classes
+   contivesse "bg-[#473c33]" — inclusive a variante `dark:bg-[#473c33]`, que só
+   deveria valer no modo escuro. Era por isso que peças desenhadas claras
+   apareciam escuras no modo claro: bastava a classe ter a versão escura
+   declarada. O casamento agora exige que a classe comece a palavra (início da
+   lista ou logo depois de um espaço), o mesmo recorte que o resto deste arquivo
+   já usa — `dark:bg-...` vem depois de dois-pontos e não entra. */
+html :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]):not([class*="bg-[#473c33]/"]) { background-color: var(--palette-dark-roast) !important; }
 html [class*="text-[#e96f34]"],
 html [class*="text-[#d9772b]"] { color: var(--palette-burnt-ink) !important; }
 html.dark [class*="text-[#e96f34]"],
@@ -2682,4 +2689,23 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
 .fixed[class*="overflow-y-auto"],
 .fixed[class*="overflow-auto"] {
     overscroll-behavior: contain;
+}
+
+/* Cores da linha de opções da barra de ferramentas.
+   Esta camada de tema repinta classes por pedaço de nome — `bg-white` vira a
+   superfície do tema, qualquer coisa com "bg-[#473c33]" vira marrom escuro —,
+   e foi assim que a opção escolhida nasceu marrom com texto marrom, ilegível.
+   Variáveis próprias não são alcançadas por nenhuma dessas regras, e dizem em
+   um lugar só como a linha se comporta nos dois modos. */
+:root {
+  --opcoes-fundo: #f3ede4;
+  --opcoes-ativo: #fffdf6;
+  --opcoes-texto: #473c33;
+  --opcoes-apagado: #6f6457;
+}
+.dark {
+  --opcoes-fundo: rgba(255, 255, 255, 0.06);
+  --opcoes-ativo: #5d4a39;
+  --opcoes-texto: #f4ebdd;
+  --opcoes-apagado: #e0d1b8;
 }
