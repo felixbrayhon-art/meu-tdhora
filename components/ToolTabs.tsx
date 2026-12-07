@@ -13,22 +13,45 @@ type Aba = { chave: string; label: string; icon: typeof Zap; view: AppView; cate
 // Barra unica: as ferramentas e as secoes do painel ficam lado a lado aqui. Antes havia duas
 // barras empilhadas — esta e a de categorias dentro do Hub — e uma grade de cards que so
 // repetia a barra lateral. A primeira aba e a Aula Direta: e onde o app abre.
+// Sete itens, e não catorze. Antes a barra listava cada formato de aula e cada
+// seção do painel lado a lado com as ferramentas, e dava uma sensação de
+// excesso: catorze ícones em cima, dezessete na lateral, oito deles repetidos
+// nas duas.
+//
+// Agora cada item traz suas opções DENTRO dele, numa linha que só aparece
+// quando você está ali. "Aula" guarda os três formatos; "Painel" guarda as
+// quatro seções. Nada ficou inalcançável — o Hub não tem seletor próprio de
+// categoria, então esta linha é o caminho para elas.
 const TABS: Aba[] = [
-  { chave: 'AI_DIRECT', label: 'Aula Direta', icon: Zap, view: 'AI_DIRECT' },
-  { chave: 'GUIDED_LESSON', label: 'Aula Guiada', icon: BookOpen, view: 'GUIDED_LESSON' },
-  { chave: 'LIVING_LESSON', label: 'Aula Viva', icon: ScrollText, view: 'LIVING_LESSON' },
+  { chave: 'AULA', label: 'Aula', icon: Zap, view: 'AI_DIRECT' },
   { chave: 'TDH_QUESTOES', label: 'TDHQuestões', icon: FileText, view: 'TDH_QUESTOES' },
   { chave: 'FLASHCARDS', label: 'Flashcards', icon: Layers, view: 'FLASHCARDS' },
   { chave: 'SMART_REVISION', label: 'Revisão IA', icon: Brain, view: 'SMART_REVISION' },
   { chave: 'VADE_MECUM', label: 'Vade Mecum', icon: Scale, view: 'VADE_MECUM' },
   { chave: 'MATERIALS', label: 'Materiais', icon: ClipboardList, view: 'MATERIALS' },
-  { chave: 'HUB_EDITAL', label: 'Edital', icon: ClipboardList, view: 'HUB', categoria: 'EDITAL' },
-  { chave: 'HUB_ORGANIZACAO', label: 'Organização', icon: Clock, view: 'HUB', categoria: 'ORGANIZACAO' },
-  { chave: 'HUB_RELAXE', label: 'Relaxe', icon: Smile, view: 'HUB', categoria: 'RELAXE' },
-  { chave: 'HUB_MOTIVACAO', label: 'Motivação', icon: Heart, view: 'HUB', categoria: 'MOTIVACAO' },
-  { chave: 'PERFORMANCE', label: 'Desempenho', icon: BarChart3, view: 'PERFORMANCE' },
-  { chave: 'MASCOTE', label: 'Meu Mascote', icon: Smile, view: 'MASCOTE' },
+  { chave: 'HUB', label: 'Painel', icon: Clock, view: 'HUB' },
 ];
+
+/** As opções de cada item, mostradas só quando ele está aberto. */
+type Opcao = { label: string; view: AppView; categoria?: HubCategory };
+const OPCOES: Record<string, Opcao[]> = {
+  AULA: [
+    { label: 'Direta', view: 'AI_DIRECT' },
+    { label: 'Guiada', view: 'GUIDED_LESSON' },
+    { label: 'Viva', view: 'LIVING_LESSON' },
+  ],
+  HUB: [
+    { label: 'Edital', view: 'HUB', categoria: 'EDITAL' },
+    { label: 'Organização', view: 'HUB', categoria: 'ORGANIZACAO' },
+    { label: 'Relaxe', view: 'HUB', categoria: 'RELAXE' },
+    { label: 'Motivação', view: 'HUB', categoria: 'MOTIVACAO' },
+  ],
+};
+
+/** Em que item da barra uma tela mora. */
+const ITEM_DA_TELA: Partial<Record<AppView, string>> = {
+  AI_DIRECT: 'AULA', GUIDED_LESSON: 'AULA', LIVING_LESSON: 'AULA', HUB: 'HUB',
+};
 
 interface ToolTabsProps {
   currentView: AppView;
@@ -102,6 +125,8 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
     </div>
   );
 
+  const itemAberto = ITEM_DA_TELA[currentView];
+
   const contagem = (aba: Aba) =>
     aba.view === 'SMART_REVISION' ? pendingRevisions : aba.view === 'FLASHCARDS' ? pendingFlashcards : 0;
 
@@ -115,7 +140,7 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
         >
         {TABS.map((aba) => {
           const { chave, label, icon: Icone, view, categoria } = aba;
-          const ativo = currentView === view && (!categoria || hubCategory === categoria);
+          const ativo = ITEM_DA_TELA[currentView] ? ITEM_DA_TELA[currentView] === chave : currentView === view;
           const pendentes = contagem(aba);
           return (
             <button
@@ -144,6 +169,30 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
         </div>
         {seta(1, temDepois)}
       </div>
+      {/* As opções do item aberto. Só existem quando você está nele, que é o
+          que tira treze ícones da tela sem tirar nada do app. */}
+      {itemAberto && OPCOES[itemAberto] && (
+        <div className="mx-auto flex max-w-[1760px] flex-wrap gap-1 border-t border-[#f0e8dc] px-3 pb-2 lg:px-8 dark:border-white/5">
+          {OPCOES[itemAberto].map((o) => {
+            const escolhido = currentView === o.view && (!o.categoria || hubCategory === o.categoria);
+            return (
+              <button
+                key={o.label}
+                type="button"
+                aria-current={escolhido ? 'page' : undefined}
+                onClick={() => { if (o.categoria) setHubCategory(o.categoria); setView(o.view); }}
+                className={`min-h-[36px] rounded-lg px-3 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] ${
+                  escolhido
+                    ? 'bg-[#f0e8dc] text-[#473c33] dark:bg-white/10 dark:text-[#f4ebdd]'
+                    : 'text-[#8f8375] hover:text-[#473c33] dark:text-[#a89680] dark:hover:text-[#f4ebdd]'
+                }`}
+              >
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </nav>
   );
 };

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { AppView, QuizFolder, FlashcardFolder, UserStats, getFishRank } from '../types';
-import { Home, Timer, Layers, BookOpen, Brain, ChevronDown, ChevronRight, ChevronLeft, Folder, FileText, Users, Plus, PanelLeftOpen, PanelLeftClose, BarChart3, Bookmark, Scale, PenLine, Zap, Clock, Trophy, Moon, Sun, Settings } from './icons';
+import { Home, Timer, Layers, BookOpen, Brain, ChevronDown, ChevronRight, ChevronLeft, Folder, FileText, Users, Plus, PanelLeftOpen, PanelLeftClose, BarChart3, Bookmark, Scale, PenLine, Zap, Clock, Trophy, Moon, Sun, Settings, Smile } from './icons';
 import { motion, AnimatePresence } from 'motion/react';
 import FishLogo from './FishLogo';
 
@@ -89,9 +89,11 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
       { id: 'NOTES', label: 'Anotações', icon: PenLine },
       { id: 'DIGITAL_NOTEBOOK', label: 'Caderno Digital', icon: BookOpen },
     ] },
+    // Um item só para a aula. Os três formatos — Direta, Guiada e Viva — são
+    // escolhidos na linha que a barra de cima abre quando você está na aula;
+    // listá-los aqui também era repetir a mesma decisão em dois lugares.
     { id: 'aulas', label: 'Aulas com IA', items: [
-      { id: 'AI_DIRECT', label: 'Aula Direta', icon: Zap },
-      { id: 'GUIDED_LESSON', label: 'Aula Guiada', icon: BookOpen },
+      { id: 'AI_DIRECT', label: 'Aula', icon: Zap },
       { id: 'SAVED_GUIDED_LESSONS', label: 'Aulas Salvas', icon: Bookmark },
       { id: 'SMART_REVISION', label: 'Revisão IA', icon: Brain },
     ] },
@@ -100,6 +102,10 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
       { id: 'DYNAMIC_TIMER', label: 'Bloco Imutável', icon: Clock },
       { id: 'PERFORMANCE', label: 'Desempenho', icon: BarChart3 },
       { id: 'SOCIAL_MODULE', label: 'Social', icon: Users },
+      // O estúdio do mascote só existia na barra de cima. Ao enxugá-la ele
+      // ficaria sem porta de entrada, então passa a morar aqui, ao lado dos
+      // ajustes — que é onde se mexe na cara do app.
+      { id: 'MASCOTE', label: 'Meu Mascote', icon: Smile },
       { id: 'AJUSTES', label: 'Ajustes', icon: Settings },
     ] },
   ];
