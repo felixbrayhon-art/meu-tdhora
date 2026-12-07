@@ -487,8 +487,12 @@ html.dark .glass-card {
 .dark [class~="text-[#d88b2f]"],
 .dark [class~="text-[#c9773e]"],
 .dark [class~="dark:text-[#d9772b]"] {
-    /* Preserve the warm accent while clearing 4.5:1 on raised brown surfaces. */
-    color: #fdad74 !important;
+    /* Preserve the warm accent while clearing 4.5:1 on raised brown surfaces.
+       Era #fdad74 enquanto a escada escura era mais baixa; com o nível `muted`
+       em #754133 esse tom caiu para 4,45 e perdeu o critério. #ffcf9c é o
+       mesmo laranja um degrau mais claro: 4,73 no `raised`, 5,72 no `muted`,
+       7,41 no `surface` e 9,68 no canvas. */
+    color: #ffcf9c !important;
 }
 
 .dark [class~="text-[#596b2a]"] {
@@ -1863,10 +1867,18 @@ html:not(.dark) body {
 }
 
 html.dark {
-    --dark-canvas: var(--palette-dark-roast);
-    --dark-surface: #523126;
-    --dark-surface-raised: #624034;
-    --dark-surface-muted: #59382c;
+    /* Escada de superfícies. Antes os degraus eram 1,21 / 1,11 / 1,14 de razão
+       de contraste — o olho não separa isso, e o app escuro lia como um marrom
+       só. Agora: 1,31 do canvas para o `surface`, 1,30 daí para o `muted` e
+       1,21 para o `raised`, 2,05 do canvas ao topo (era 1,52).
+       Mesmo matiz (13°) e mesma saturação (0,389) do canvas; só a luminosidade
+       sobe. O último degrau é o menor de propósito: acima de #874b3c o laranja
+       e o creme dos rótulos deixam de alcançar 4,5:1, e `raised` quase nunca
+       encosta no `muted` na tela, então é ali que o degrau curto custa menos. */
+    --dark-canvas: var(--palette-dark-roast);     /* #42251d */
+    --dark-surface: #5c3428;
+    --dark-surface-raised: #874b3c;
+    --dark-surface-muted: #754133;
     --dark-cream: var(--palette-buttercream);
     --dark-cream-muted: #e4dca1;
     --dark-orange: #8c2c0b;
@@ -2313,7 +2325,10 @@ html:not(.dark) :is(
     [class~="text-[#ffe6b9]"], [class~="text-[#fedf9f]"],
     [class~="text-[#fec8a2]"], [class~="text-[#f5a46f]"],
     [class~="text-[#f28a4c]"], [class~="text-[#e8894a]"],
-    [class~="text-[#e8a46f]"], [class~="text-[#e8934d]"]
+    [class~="text-[#e8a46f]"], [class~="text-[#e8934d]"],
+    /* Estes dois chegaram depois e ficaram de fora do grupo: no papel claro
+       davam 3,18 ("Moedas") e 4,22 ("Seu edital"), os dois abaixo de 4,5. */
+    [class~="text-[#c9773e]"], [class~="text-[#b65f2e]"]
 ) {
     color: var(--palette-burnt-ink) !important;
 }
@@ -2519,11 +2534,14 @@ html.dark :is(input, textarea, select)[class~="text-[#ac4800]"] {
     color: var(--dark-cream) !important;
 }
 
-/* hover:bg-[#fff6e8] was caught by the baby-blue substring rule, leaving icon buttons
-   permanently light blue. Only the hover state should tint. */
-html [class*="hover:bg-[#fff6e8]"]:not([class~="bg-[#fff6e8]"]):not(:is([class^="bg-[#fff6e8]/"], [class*=" bg-[#fff6e8]/"])) {
-    background-color: revert-layer !important;
-}
+/* Antes, `bg-[#fff6e8]` era casado por pedaço de texto e pegava também
+   `hover:bg-[#fff6e8]`, deixando botões de ícone azul-bebê o tempo todo. O
+   remendo era devolver o fundo com `background-color: revert-layer !important`
+   para quem tivesse a classe de hover. Desde que os seletores de fundo foram
+   ancorados no começo da classe, a regra do azul-bebê já não pega a variante —
+   e o remendo passou a ser o estrago: ele desfazia TAMBÉM o fundo escuro desses
+   elementos, e o botão "Entrar com o Google" no Perfil ficava branco com texto
+   creme (1,25 de contraste) no modo escuro. Só o estado de hover tinge. */
 html.dark [class~="hover:bg-[#fff6e8]"]:hover {
     background-color: rgba(240, 232, 159, .08) !important;
 }
@@ -2786,4 +2804,110 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
   --passo-apoio: #c3b29a;
   --campo-fundo: rgba(255, 255, 255, 0.05);
   --campo-borda: rgba(255, 255, 255, 0.12);
+}
+
+/* Os rótulos pequenos em laranja no modo escuro.
+ *
+ * A escada de superfícies subiu (ver o bloco html.dark): o nível `muted` saiu
+ * de #59382c para #754133 para separar o cartão do fundo. O preço é que o
+ * laranja claro da marca, que passava raspando em cima do marrom antigo,
+ * deixou de passar: `#fdad74` caiu de 5,63 para 4,45 e `#e8894a` de 4,00
+ * (já reprovado antes) para 3,17.
+ *
+ * Em vez de baixar a escada de novo, estes tons de rótulo sobem um pouco.
+ * #ffcf9c continua laranja, e dá 4,73 no `raised`, 5,72 no `muted`, 7,41 no
+ * `surface` e 9,68 no canvas — os quatro níveis passam.
+ * O modo claro não é tocado: lá estes mesmos nomes viram `--palette-burnt-ink`
+ * mais acima no arquivo. */
+html.dark :is(
+    [class~="text-[#fdad74]"], [class~="text-[#fda769]"],
+    [class~="text-[#e8894a]"], [class~="text-[#f28a4c]"],
+    [class~="text-[#f3a06c]"], [class~="text-[#e8934d]"],
+    [class~="text-[#f5a46f]"], [class~="text-[#f08a52]"],
+    [class~="dark:text-[#fdad74]"], [class~="dark:text-[#fda769]"],
+    [class~="dark:text-[#e8894a]"], [class~="dark:text-[#f3a06c]"],
+    [class~="dark:text-[#f5a46f]"], [class~="dark:text-[#f08a52]"]
+) {
+    color: #ffcf9c !important;
+}
+
+/* As superfícies escuras que ficaram para trás na troca de tema.
+ *
+ * O modo escuro deste app já foi verde-oliva (o bloco `html.dark` lá em cima,
+ * com --dark-canvas #24251f) e virou marrom. Os grupos de mapeamento pegaram
+ * quase tudo, mas uns sessenta elementos escrevem o hex oliva direto na classe
+ * (`dark:bg-[#2d2e27]` aparece 17 vezes) e nunca entraram em grupo nenhum —
+ * então o cartão do Flashcard, o modal de login e o Vade Mecum continuavam
+ * cinza-esverdeados dentro de um app marrom.
+ *
+ * Aqui eles entram na mesma escada que o resto, por proximidade de
+ * luminosidade com a escada oliva antiga. Ficam DE FORA os tons que carregam
+ * significado e não são superfície: o verde de acerto (#34392c, #2c3125), o
+ * marrom-avermelhado de erro (#3d302a) e o dourado de aviso (#362d17). */
+html.dark :is(
+    [class~="dark:bg-[#1d1d1a]"], [class~="dark:bg-[#20211c]"],
+    [class~="dark:bg-[#211c15]"], [class~="dark:bg-[#211d18]"],
+    [class~="dark:bg-[#252420]"], [class~="dark:bg-[#25261f]"],
+    [class~="dark:bg-[#2b241b]"]
+) {
+    background-color: var(--dark-canvas) !important;
+}
+
+html.dark :is(
+    [class~="dark:bg-[#2d2e27]"], [class~="dark:bg-[#292a23]"]
+) {
+    background-color: var(--dark-surface) !important;
+}
+
+html.dark [class~="dark:bg-[#303129]"] {
+    background-color: var(--dark-surface-muted) !important;
+}
+
+html.dark :is(
+    [class~="dark:bg-[#35362e]"], [class~="dark:bg-[#34342b]"],
+    [class~="dark:bg-[#34352d]"], [class~="dark:bg-[#514638]"]
+) {
+    background-color: var(--dark-surface-raised) !important;
+}
+
+/* Os dois rótulos do cartão de Flashcard ficaram com cor de modo claro em cima
+ * do cartão escuro: #705a4d dava 2,13 e #a83100 dava 2,03. */
+html.dark :is(
+    [class~="text-[#9b9183]"], [class~="text-[#aaa58e]"],
+    [class~="dark:text-[#aaa58e]"]
+) {
+    color: var(--palette-on-dark-muted) !important;
+}
+
+/* Texto escuro em cima das caixas azul-bebê do modo escuro.
+ *
+ * Mais acima, `bg-[#fff6e8]` (e as duas grafias de `#e0f2fe`) viram
+ * `--palette-baby-blue` no escuro — é o estado "selecionado" de vários chips.
+ * Só que o texto desses chips costuma ser `text-[#473c33]`, que outra regra
+ * troca por `--palette-buttercream`. Creme sobre azul-bebê dá 1,00: o rótulo
+ * some. Em "Ajustes" e no "Perfil" havia quatro assim.
+ *
+ * A cabeça do seletor repete, de propósito, a mesma guarda da regra que pinta
+ * o fundo: só vale para quem NÃO declarou um fundo escuro próprio
+ * (`dark:bg-[...]`), senão isto escureceria texto de caixa que continuou
+ * marrom. */
+html.dark :is(
+    :is([class^="bg-[#fff6e8]"], [class*=" bg-[#fff6e8]"]),
+    :is([class^="bg-[#E0F2FE]"], [class*=" bg-[#E0F2FE]"]),
+    :is([class^="bg-[#e0f2fe]"], [class*=" bg-[#e0f2fe]"])
+):not(:is(
+    :is([class^="bg-[#fff6e8]/"], [class*=" bg-[#fff6e8]/"]),
+    :is([class^="bg-[#E0F2FE]/"], [class*=" bg-[#E0F2FE]/"]),
+    :is([class^="bg-[#e0f2fe]/"], [class*=" bg-[#e0f2fe]/"])
+)):not([class*="dark:bg-["]),
+html.dark :is(
+    :is([class^="bg-[#fff6e8]"], [class*=" bg-[#fff6e8]"]),
+    :is([class^="bg-[#E0F2FE]"], [class*=" bg-[#E0F2FE]"]),
+    :is([class^="bg-[#e0f2fe]"], [class*=" bg-[#e0f2fe]"])
+):not(:is(
+    :is([class^="bg-[#fff6e8]/"], [class*=" bg-[#fff6e8]/"]),
+    :is([class^="bg-[#E0F2FE]/"], [class*=" bg-[#E0F2FE]/"]),
+    :is([class^="bg-[#e0f2fe]/"], [class*=" bg-[#e0f2fe]/"])
+)):not([class*="dark:bg-["]) * {
+    color: var(--palette-dark-roast) !important;
 }
