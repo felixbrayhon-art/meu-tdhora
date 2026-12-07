@@ -28,7 +28,7 @@ const TABS: Aba[] = [
   { chave: 'FLASHCARDS', label: 'Flashcards', icon: Layers, view: 'FLASHCARDS' },
   { chave: 'SMART_REVISION', label: 'Revisão IA', icon: Brain, view: 'SMART_REVISION' },
   { chave: 'VADE_MECUM', label: 'Vade Mecum', icon: Scale, view: 'VADE_MECUM' },
-  { chave: 'MATERIALS', label: 'Materiais', icon: ClipboardList, view: 'MATERIALS' },
+  { chave: 'MATERIAIS', label: 'Materiais', icon: ClipboardList, view: 'MATERIALS' },
   { chave: 'HUB', label: 'Painel', icon: Clock, view: 'HUB' },
 ];
 
@@ -46,11 +46,26 @@ const OPCOES: Record<string, Opcao[]> = {
     { label: 'Relaxe', view: 'HUB', categoria: 'RELAXE' },
     { label: 'Motivação', view: 'HUB', categoria: 'MOTIVACAO' },
   ],
+  MATERIAIS: [
+    { label: 'Meus materiais', view: 'MATERIALS' },
+    { label: 'Biblioteca Drive', view: 'DRIVE_READER' },
+  ],
+  ESCREVER: [
+    { label: 'Anotações', view: 'NOTES' },
+    { label: 'Caderno digital', view: 'DIGITAL_NOTEBOOK' },
+  ],
+  FOCO: [
+    { label: 'Pomodoro', view: 'TIMER' },
+    { label: 'Bloco imutável', view: 'DYNAMIC_TIMER' },
+  ],
 };
 
 /** Em que item da barra uma tela mora. */
 const ITEM_DA_TELA: Partial<Record<AppView, string>> = {
   AI_DIRECT: 'AULA', GUIDED_LESSON: 'AULA', LIVING_LESSON: 'AULA', HUB: 'HUB',
+  MATERIALS: 'MATERIAIS', DRIVE_READER: 'MATERIAIS',
+  NOTES: 'ESCREVER', DIGITAL_NOTEBOOK: 'ESCREVER',
+  TIMER: 'FOCO', DYNAMIC_TIMER: 'FOCO',
 };
 
 interface ToolTabsProps {
