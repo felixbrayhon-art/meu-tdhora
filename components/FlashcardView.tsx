@@ -518,23 +518,24 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                 <div className="flashcard-face flashcard-face--question" aria-hidden={showAnswer}>
                                   <div className="flashcard-face__content items-center text-center">
                                     <div
-                                      className="text-[15px] font-normal leading-relaxed mb-10 markdown-body overflow-y-auto max-h-[320px] custom-scrollbar selection:bg-orange-400/50 px-4"
+                                      className="markdown-body mb-8 font-normal selection:bg-orange-400/40"
                                       dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard?.question || '') }}
                                     />
 
                                     {currentCard?.type === 'MULTIPLE_CHOICE' && (
-                                      <div className="w-full space-y-4 max-w-lg">
+                                      <div className="w-full max-w-lg space-y-2.5">
                                         {currentCard?.options?.map((opt, idx) => (
-                                          <div key={idx} className="w-full text-left bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 p-5 rounded-3xl text-sm font-bold opacity-75">
-                                            <span className="font-black text-[#fdad74] mr-3 uppercase">{String.fromCharCode(65 + idx)})</span> {opt}
+                                          <div key={idx} className="flex w-full items-start gap-3 rounded-2xl border p-4 text-left text-sm font-bold" style={{ backgroundColor: 'var(--card-caixa)', borderColor: 'var(--card-caixa-borda)' }}>
+                                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-black" style={{ backgroundColor: 'var(--card-caixa-borda)', color: 'var(--card-texto)' }}>{String.fromCharCode(65 + idx)}</span>
+                                            <span className="min-w-0">{opt}</span>
                                           </div>
                                         ))}
                                       </div>
                                     )}
 
-                                    <div className="mt-auto pt-8 group flex items-center gap-3 text-white/45">
-                                      <Brain className="w-5 h-5 group-hover:text-[#fdad74] transition-colors" />
-                                      <span className="text-[10px] font-black uppercase tracking-[0.35em]">Toque para virar</span>
+                                    <div className="group mt-auto flex items-center justify-center gap-2.5 pt-6" style={{ color: 'var(--card-apoio)' }}>
+                                      <Brain className="h-4 w-4 transition-colors group-hover:text-[#d9772b]" />
+                                      <span className="text-[10px] font-black uppercase tracking-[0.3em]">Toque para virar</span>
                                     </div>
                                   </div>
                                   <div className="flashcard-face__edge" />
@@ -545,36 +546,36 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                   <div className="flashcard-face__content space-y-8">
                                     {(!currentCard?.type || currentCard.type === 'SIMPLE') && (
                                       <div className="text-center">
-                                        <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.4em] mb-6">RESPOSTA DIRETA</h4>
+                                        <h4 className="mb-5 text-[10px] font-black uppercase tracking-[0.4em]" style={{ color: 'var(--card-apoio)' }}>RESPOSTA DIRETA</h4>
                                         <div
-                                          className="text-lg md:text-xl font-normal tracking-tight text-[#473c33] markdown-body selection:bg-[#fed6ba]"
+                                          className="markdown-body text-lg font-normal tracking-tight md:text-xl" style={{ color: 'var(--card-texto)' }}
                                           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard?.answer || '') }}
                                         />
                                       </div>
                                     )}
 
                                     {currentCard?.type === 'MULTIPLE_CHOICE' && (
-                                      <div className="bg-[#b1c77b]/10 border border-[#b1c77b]/20 p-8 rounded-[40px] text-center">
+                                      <div className="rounded-2xl border border-[#b1c77b]/35 bg-[#b1c77b]/12 p-6 text-center">
                                         <h4 className="text-[10px] font-black text-[#718b3f] uppercase tracking-[0.4em] mb-4 text-center">GABARITO CONFIRMADO</h4>
-                                        <div className="text-lg md:text-xl font-normal text-[#473c33] leading-tight">
+                                        <div className="text-lg font-normal leading-tight md:text-xl" style={{ color: 'var(--card-texto)' }}>
                                           {String.fromCharCode(65 + (currentCard.correctAnswerIndex || 0))}) {currentCard.options?.[currentCard.correctAnswerIndex || 0]}
                                         </div>
                                       </div>
                                     )}
 
                                     {currentCard?.explanation && (
-                                      <div className="bg-black/[0.03] dark:bg-[#473c33]/5 p-8 md:p-10 rounded-[32px] border border-[#473c33]/5">
+                                      <div className="rounded-2xl border p-6 md:p-7" style={{ backgroundColor: 'var(--card-caixa)', borderColor: 'var(--card-caixa-borda)' }}>
                                         <div className="flex items-center gap-3 mb-5 text-[#fda769]">
                                           <HelpCircle className="w-5 h-5" />
                                           <span className="text-[10px] font-black uppercase tracking-[0.3em]">ANÁLISE TÉCNICA</span>
                                         </div>
                                         <div
-                                          className="prose prose-base text-[#473c33] font-normal leading-[1.6] markdown-body selection:bg-[#fed6ba]"
+                                          className="prose prose-base markdown-body font-normal leading-[1.6]" style={{ color: 'var(--card-texto)' }}
                                           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard.explanation) }}
                                         />
                                       </div>
                                     )}
-                                    <div className="mt-auto pt-2 text-center text-[10px] font-black uppercase tracking-[0.35em] text-[#473c33]/45">Toque para voltar à pergunta</div>
+                                    <div className="mt-auto pt-2 text-center text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: 'var(--card-apoio)' }}>Toque para voltar à pergunta</div>
                                   </div>
                                   <div className="flashcard-face__edge" />
                                   <div className="flashcard-face__shine" />

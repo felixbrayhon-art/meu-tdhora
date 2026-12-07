@@ -529,10 +529,47 @@ html.dark .glass-card {
 }
 
 /* Branded 3D flip for active-recall flashcards. */
+/* O card de flashcard.
+ *
+ * Antes as duas faces tinham tema fixo: a pergunta era sempre um bloco quase
+ * preto e a resposta sempre papel claro, com `!important` forçando texto escuro
+ * sobre ela mesmo no modo escuro. No modo claro o card virava uma lápide preta
+ * no meio de um app creme, e virar a carta trocava o app inteiro de humor.
+ *
+ * Agora as duas faces seguem o modo do app, e o que distingue pergunta de
+ * resposta é o acento — não uma inversão de tema. As cores ficam em variáveis
+ * porque a camada de tema deste arquivo repinta classes por pedaço de nome.
+ */
+:root {
+    --card-fundo-pergunta: linear-gradient(150deg, #fffdf8, #f6efe2);
+    --card-fundo-resposta: linear-gradient(150deg, #fffdf8, #f3ead9);
+    --card-texto: #473c33;
+    --card-apoio: rgba(71, 60, 51, .55);
+    --card-borda: rgba(71, 60, 51, .1);
+    --card-caixa: rgba(71, 60, 51, .045);
+    --card-caixa-borda: rgba(71, 60, 51, .09);
+    --card-sombra: 0 22px 54px rgba(71, 60, 51, .13);
+    --card-brilho: rgba(255, 255, 255, .55);
+}
+
+.dark {
+    --card-fundo-pergunta: linear-gradient(150deg, #3a3b32, #2b2c26);
+    --card-fundo-resposta: linear-gradient(150deg, #403d31, #2f2d25);
+    --card-texto: #f2efd2;
+    --card-apoio: rgba(242, 239, 210, .55);
+    --card-borda: rgba(255, 255, 255, .12);
+    --card-caixa: rgba(255, 255, 255, .055);
+    --card-caixa-borda: rgba(255, 255, 255, .1);
+    --card-sombra: 0 26px 62px rgba(0, 0, 0, .34);
+    --card-brilho: rgba(255, 255, 255, .06);
+}
+
 .flashcard-flip-scene {
     width: 100%;
-    height: min(70vh, 640px);
-    min-height: 500px;
+    /* Era min-height 500px com o texto centrado: numa pergunta de duas linhas
+       sobrava meia tela de vazio dentro da carta. */
+    height: min(48vh, 430px);
+    min-height: 300px;
     perspective: 1700px;
     -webkit-perspective: 1700px;
     outline: none;
@@ -541,7 +578,7 @@ html.dark .glass-card {
 }
 
 .flashcard-flip-scene:focus-visible {
-    border-radius: 44px;
+    border-radius: 28px;
     box-shadow: 0 0 0 3px rgba(253, 173, 116, .75);
 }
 
@@ -559,42 +596,24 @@ html.dark .glass-card {
     inset: 0;
     display: flex;
     overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, .14);
-    border-radius: 44px;
-    padding: clamp(1.5rem, 5vw, 5rem);
+    border: 1px solid var(--card-borda);
+    border-radius: 28px;
+    padding: clamp(1.5rem, 3.2vw, 2.75rem);
+    padding-top: clamp(1.75rem, 3.4vw, 3rem);
+    color: var(--card-texto);
+    box-shadow: var(--card-sombra);
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     isolation: isolate;
 }
 
 .flashcard-face--question {
-    color: #f2efd2;
-    background:
-        radial-gradient(ellipse at 82% 4%, rgba(253, 173, 116, .13), transparent 32%),
-        linear-gradient(145deg, #35362e, #292a25 76%);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .08);
+    background: var(--card-fundo-pergunta);
 }
 
 .flashcard-face--answer {
     transform: rotateY(180deg);
-    color: #473c33;
-    border-color: rgba(71, 60, 51, .12);
-    background:
-        radial-gradient(ellipse at 90% 2%, rgba(253, 173, 116, .24), transparent 36%),
-        linear-gradient(145deg, #fffefa, #f7f0e5);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, .24), inset 0 1px rgba(255, 255, 255, .9);
-}
-
-.dark .flashcard-face--answer,
-.dark .flashcard-face--answer .markdown-body,
-.dark .flashcard-face--answer .markdown-body *,
-.dark .flashcard-face--answer .prose,
-.dark .flashcard-face--answer .prose * {
-    color: #473c33 !important;
-}
-
-.dark .flashcard-face--answer .text-gray-400 {
-    color: #85776a !important;
+    background: var(--card-fundo-resposta);
 }
 
 .flashcard-face__content {
@@ -605,28 +624,46 @@ html.dark .glass-card {
     min-width: 0;
     min-height: 0;
     flex-direction: column;
-    justify-content: center;
+    /* `safe center` centra enquanto cabe e passa a alinhar pelo topo quando
+       não cabe. Com `center` puro, uma carta de múltipla escolha cortava o
+       começo do enunciado: o conteúdo transbordava para os dois lados e a
+       primeira linha ficava acima da área visível, fora do alcance da rolagem. */
+    justify-content: safe center;
     overflow-y: auto;
     overscroll-behavior: contain;
     -webkit-overflow-scrolling: touch;
 }
 
+/* A pergunta é o que se lê para pensar, e era o menor texto da carta: 15px
+   contra os 20px da resposta. A medida de linha segura a leitura. */
+.flashcard-face--question .markdown-body {
+    font-size: 1.0625rem;
+    line-height: 1.62;
+    max-width: 46ch;
+    margin-inline: auto;
+}
+
 .flashcard-face--question .markdown-body,
 .flashcard-face--question .markdown-body * {
-    color: #f2efd2;
+    color: var(--card-texto);
 }
 
 .flashcard-face--question .markdown-body a {
+    color: #d9772b;
+}
+
+.dark .flashcard-face--question .markdown-body a {
     color: #fdad74;
 }
 
+/* O acento era uma faixa dura de 8px na lateral esquerda, cortando a curva da
+   carta. Agora é um fio no alto, dentro do raio. */
 .flashcard-face__edge {
     position: absolute;
     z-index: 0;
-    inset: 0 auto 0 0;
-    width: 8px;
-    background: linear-gradient(180deg, #fecc73, #f06d32 54%, #b1c77b);
-    box-shadow: 2px 0 14px rgba(240, 109, 50, .22);
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, #fecc73, #f06d32 54%, #b1c77b);
 }
 
 .flashcard-face__shine {
@@ -634,18 +671,20 @@ html.dark .glass-card {
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background: linear-gradient(112deg, transparent 28%, rgba(255, 255, 255, .045) 49%, transparent 68%);
+    background: linear-gradient(112deg, transparent 30%, var(--card-brilho) 50%, transparent 70%);
+    opacity: .5;
 }
 
 @media (max-width: 640px) {
     .flashcard-flip-scene {
-        height: min(68vh, 620px);
-        min-height: 460px;
+        height: min(56vh, 420px);
+        min-height: 280px;
     }
 
     .flashcard-face {
-        border-radius: 32px;
-        padding: 1.5rem;
+        border-radius: 22px;
+        padding: 1.25rem;
+        padding-top: 1.5rem;
     }
 }
 
