@@ -1,4 +1,4 @@
-import React, { useState, useRef, useMemo, useEffect } from 'react';
+import React, { useState, useRef, useMemo, useEffect, useLayoutEffect, useCallback } from 'react';
 import DOMPurify from 'dompurify';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
 import { Flashcard, FlashcardFolder, StudyProfile, EditalConfig } from '../types';
@@ -36,6 +36,17 @@ type ManagedView = 'FOLDERS' | 'FOLDER_DETAIL' | 'REVIEW';
 
 // Card fields come from a rich editor as HTML; lists and checks need the plain text.
 const plainText = (html: string): string => (html || '').replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+
+/** Um campo do Arquiteto de Cards: rótulo, uma linha de apoio e o editor. */
+const CampoDoCard: React.FC<{ rotulo: string; apoio: string; children: React.ReactNode }> = ({ rotulo, apoio, children }) => (
+  <div className="space-y-2">
+    <div>
+      <p className="text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--passo-titulo)' }}>{rotulo}</p>
+      <p className="text-[11px] font-medium" style={{ color: 'var(--passo-apoio)' }}>{apoio}</p>
+    </div>
+    {children}
+  </div>
+);
 
 const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards, folders, setFolders, onBack, studyProfile, strategicMode, editalConfig, onModoEdital, onReviewBatchComplete, selectedFolderId, setSelectedFolderId, viewMode, setViewMode }) => {
   // Quantas cartas o aluno acertou na sessão em curso (tudo que não foi "errei").
@@ -78,6 +89,30 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
   }, [viewMode, reviewQueue.length, setViewMode]);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
+
+  /**
+   * A altura da carta acompanha o que está escrito nela.
+   *
+   * A carta tinha altura fixa e o conteúdo rolava dentro dela. Num enunciado
+   * comprido isso virava uma janelinha de uns 370px com dois mil pixels de
+   * texto dentro — e, como a área tinha `overscroll-behavior: contain`, a roda
+   * do mouse em cima da carta não movia a página nem quando não havia mais o
+   * que rolar dentro: a rolagem parecia travar bem no meio da tela.
+   *
+   * Agora a carta cresce com o texto até um teto, e o que passar do teto rola
+   * dentro dela — e, ao chegar na ponta, a rolagem segue na página, como em
+   * qualquer outro lugar do app.
+   *
+   * O giro em 3D exige as duas faces sobrepostas e absolutas, então a altura
+   * não pode vir do fluxo: é medida do conteúdo da face visível.
+   */
+  // Callback ref, e não `useRef`: a cena nasce bem depois, quando a revisão
+  // começa, e um efeito que depende de `ref.current` roda antes disso e não
+  // volta a rodar — foi exatamente assim que a memória de rolagem do app
+  // falhou calada uma vez. Guardar o nó em estado faz o efeito esperar por ele.
+  const [cena, setCena] = useState<HTMLDivElement | null>(null);
+  const guardarCena = useCallback((no: HTMLDivElement | null) => setCena(no), []);
+  const [alturaDaCarta, setAlturaDaCarta] = useState<number | null>(null);
   const [isReviewDone, setIsReviewDone] = useState(false);
 
   const activeFolder = useMemo(() => folders.find((f) => f.id === selectedFolderId), [folders, selectedFolderId]);
@@ -115,13 +150,40 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
   };
 
   const [cardError, setCardError] = useState('');
+  /**
+   * Em que etapa do Arquiteto de Cards estamos.
+   *
+   * O painel trazia os três editores de texto rico empilhados — pergunta,
+   * explicação e resposta —, cada um com sua barra de formatação. Nem com a
+   * tela inteira ele cabia: os campos rolavam dentro de uma caixa estreita e o
+   * de baixo vivia cortado. Um campo por vez deixa o painel baixo o bastante
+   * para caber sempre, e tira a decisão de "por onde começo" de quem escreve.
+   */
+  const [etapaCard, setEtapaCard] = useState(1);
+  const TOTAL_ETAPAS = 3;
   // The message sits above the sticky footer, possibly below the visible part of the form: bring it into view.
   useEffect(() => { if (cardError) document.getElementById('card-error')?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [cardError]);
   const cardHasDraft = () => Boolean(plainText(newCard.question) || plainText(newCard.answer) || plainText(newCard.explanation));
   const closeCardModal = () => {
+    setEtapaCard(1);
     if (cardHasDraft() && !window.confirm('Descartar o que você escreveu neste card?')) return;
     setCardError('');
     setShowAddCardModal(false);
+  };
+
+  /** O que falta nesta etapa, em uma frase — ou vazio, se estiver pronta. */
+  const faltaNaEtapa = (etapa: number): string => {
+    if (etapa === 1 && !plainText(newCard.question)) return 'Escreva a pergunta do card para continuar.';
+    if (etapa === 2 && newCard.type === 'SIMPLE' && !plainText(newCard.answer)) return 'Escreva a resposta do card para continuar.';
+    if (etapa === 2 && newCard.type === 'MULTIPLE_CHOICE' && (!newCard.options || newCard.options.some((o) => !o))) return 'Preencha as cinco alternativas.';
+    return '';
+  };
+
+  const avancarEtapa = () => {
+    const falta = faltaNaEtapa(etapaCard);
+    if (falta) { setCardError(falta); return; }
+    setCardError('');
+    setEtapaCard((e) => Math.min(TOTAL_ETAPAS, e + 1));
   };
 
   const handleCreateCard = (e: React.FormEvent) => {
@@ -151,6 +213,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
       correctAnswerIndex: 0,
       topic: activeFolder?.name || '',
     });
+    setEtapaCard(1);
     setShowAddCardModal(false);
   };
 
@@ -250,6 +313,40 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
       }
     }
   };
+
+  useLayoutEffect(() => {
+    if (!cena) return;
+    const medir = () => {
+      const face = cena.querySelector(showAnswer ? '.flashcard-face--answer' : '.flashcard-face--question');
+      const conteudo = face?.querySelector('.flashcard-face__content') as HTMLElement | null;
+      if (!face || !conteudo) return;
+      const estilo = getComputedStyle(face as HTMLElement);
+      const recheio = parseFloat(estilo.paddingTop) + parseFloat(estilo.paddingBottom);
+      // Somar os filhos, e não ler `scrollHeight` da caixa: a caixa é `flex: 1`
+      // dentro da face, então a altura dela é a da cena — ler dali devolveria
+      // sempre o tamanho que já está lá, e a carta nunca encolheria. A soma dos
+      // filhos é a altura que o conteúdo pede, e não depende da cena.
+      const filhos = Array.from(conteudo.children) as HTMLElement[];
+      // A dica do rodapé é presa embaixo com `margin-top: auto`, e
+      // `getComputedStyle` devolve a margem JÁ RESOLVIDA — num card curto isso
+      // vinha como 416px e fazia a carta pedir a altura toda de volta. Por isso
+      // ela é marcada e contada à parte, com um respiro fixo.
+      const somaDosFilhos = filhos.reduce((total, filho) => {
+        if (filho.dataset.rodape) return total + filho.getBoundingClientRect().height + 24;
+        const m = getComputedStyle(filho);
+        return total + filho.getBoundingClientRect().height + (parseFloat(m.marginTop) || 0) + (parseFloat(m.marginBottom) || 0);
+      }, 0);
+      const natural = somaDosFilhos + recheio + 2;
+      const teto = Math.min(Math.round(window.innerHeight * 0.72), 620);
+      setAlturaDaCarta(Math.max(300, Math.min(teto, Math.round(natural))));
+    };
+    // Duas medições: a primeira pega o texto, a segunda pega as fontes já
+    // trocadas, que mudam a altura de um parágrafo comprido.
+    medir();
+    const quadro = requestAnimationFrame(medir);
+    window.addEventListener('resize', medir);
+    return () => { cancelAnimationFrame(quadro); window.removeEventListener('resize', medir); };
+  }, [cena, showAnswer, currentReviewIndex, reviewQueue]);
 
   if (isGeneratingAI) return <LoadingFish message="Criando seus flashcards..." submessage="A IA está organizando o conteúdo para você." />;
 
@@ -380,7 +477,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                   </div>
                 </div>
                 <div className="flex gap-4">
-                  <button onClick={() => { setCardError(''); setShowAddCardModal(true); }} className="p-4 flex items-center gap-2 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#473c33] dark:text-white rounded-2xl hover:bg-white hover:text-stone-900 transition-all active:scale-90" title="Novo card" aria-label="Novo card">
+                  <button onClick={() => { setCardError(''); setEtapaCard(1); setShowAddCardModal(true); }} className="p-4 flex items-center gap-2 bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 text-[#473c33] dark:text-white rounded-2xl hover:bg-white hover:text-stone-900 transition-all active:scale-90" title="Novo card" aria-label="Novo card">
                     <Plus className="w-6 h-6" />
                     <span className="hidden sm:inline text-xs font-black uppercase tracking-widest">Novo card</span>
                   </button>
@@ -498,7 +595,9 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
                             {/* Immersive Card */}
                             <div
+                              ref={guardarCena}
                               className="flashcard-flip-scene"
+                              style={alturaDaCarta ? { height: `${alturaDaCarta}px` } : undefined}
                               role="button"
                               tabIndex={0}
                               aria-label={showAnswer ? 'Mostrar pergunta do flashcard' : 'Virar flashcard e mostrar resposta'}
@@ -518,23 +617,24 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                 <div className="flashcard-face flashcard-face--question" aria-hidden={showAnswer}>
                                   <div className="flashcard-face__content items-center text-center">
                                     <div
-                                      className="text-[15px] font-normal leading-relaxed mb-10 markdown-body overflow-y-auto max-h-[320px] custom-scrollbar selection:bg-orange-400/50 px-4"
+                                      className="markdown-body mb-8 font-normal selection:bg-orange-400/40"
                                       dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard?.question || '') }}
                                     />
 
                                     {currentCard?.type === 'MULTIPLE_CHOICE' && (
-                                      <div className="w-full space-y-4 max-w-lg">
+                                      <div className="w-full max-w-lg space-y-2.5">
                                         {currentCard?.options?.map((opt, idx) => (
-                                          <div key={idx} className="w-full text-left bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 p-5 rounded-3xl text-sm font-bold opacity-75">
-                                            <span className="font-black text-[#fdad74] mr-3 uppercase">{String.fromCharCode(65 + idx)})</span> {opt}
+                                          <div key={idx} className="flex w-full items-start gap-3 rounded-2xl border p-4 text-left text-sm font-bold" style={{ backgroundColor: 'var(--card-caixa)', borderColor: 'var(--card-caixa-borda)' }}>
+                                            <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-black" style={{ backgroundColor: 'var(--card-caixa-borda)', color: 'var(--card-texto)' }}>{String.fromCharCode(65 + idx)}</span>
+                                            <span className="min-w-0">{opt}</span>
                                           </div>
                                         ))}
                                       </div>
                                     )}
 
-                                    <div className="mt-auto pt-8 group flex items-center gap-3 text-white/45">
-                                      <Brain className="w-5 h-5 group-hover:text-[#fdad74] transition-colors" />
-                                      <span className="text-[10px] font-black uppercase tracking-[0.35em]">Toque para virar</span>
+                                    <div data-rodape="sim" className="group mt-auto flex items-center justify-center gap-2.5 pt-6" style={{ color: 'var(--card-apoio)' }}>
+                                      <Brain className="h-4 w-4 transition-colors group-hover:text-[#d9772b]" />
+                                      <span className="text-[10px] font-black uppercase tracking-[0.3em]">Toque para virar</span>
                                     </div>
                                   </div>
                                   <div className="flashcard-face__edge" />
@@ -545,36 +645,36 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                   <div className="flashcard-face__content space-y-8">
                                     {(!currentCard?.type || currentCard.type === 'SIMPLE') && (
                                       <div className="text-center">
-                                        <h4 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.4em] mb-6">RESPOSTA DIRETA</h4>
+                                        <h4 className="mb-5 text-[10px] font-black uppercase tracking-[0.4em]" style={{ color: 'var(--card-apoio)' }}>RESPOSTA DIRETA</h4>
                                         <div
-                                          className="text-lg md:text-xl font-normal tracking-tight text-[#473c33] markdown-body selection:bg-[#fed6ba]"
+                                          className="markdown-body text-lg font-normal tracking-tight md:text-xl" style={{ color: 'var(--card-texto)' }}
                                           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard?.answer || '') }}
                                         />
                                       </div>
                                     )}
 
                                     {currentCard?.type === 'MULTIPLE_CHOICE' && (
-                                      <div className="bg-[#b1c77b]/10 border border-[#b1c77b]/20 p-8 rounded-[40px] text-center">
+                                      <div className="rounded-2xl border border-[#b1c77b]/35 bg-[#b1c77b]/12 p-6 text-center">
                                         <h4 className="text-[10px] font-black text-[#718b3f] uppercase tracking-[0.4em] mb-4 text-center">GABARITO CONFIRMADO</h4>
-                                        <div className="text-lg md:text-xl font-normal text-[#473c33] leading-tight">
+                                        <div className="text-lg font-normal leading-tight md:text-xl" style={{ color: 'var(--card-texto)' }}>
                                           {String.fromCharCode(65 + (currentCard.correctAnswerIndex || 0))}) {currentCard.options?.[currentCard.correctAnswerIndex || 0]}
                                         </div>
                                       </div>
                                     )}
 
                                     {currentCard?.explanation && (
-                                      <div className="bg-black/[0.03] dark:bg-[#473c33]/5 p-8 md:p-10 rounded-[32px] border border-[#473c33]/5">
+                                      <div className="rounded-2xl border p-6 md:p-7" style={{ backgroundColor: 'var(--card-caixa)', borderColor: 'var(--card-caixa-borda)' }}>
                                         <div className="flex items-center gap-3 mb-5 text-[#fda769]">
                                           <HelpCircle className="w-5 h-5" />
                                           <span className="text-[10px] font-black uppercase tracking-[0.3em]">ANÁLISE TÉCNICA</span>
                                         </div>
                                         <div
-                                          className="prose prose-base text-[#473c33] font-normal leading-[1.6] markdown-body selection:bg-[#fed6ba]"
+                                          className="prose prose-base markdown-body font-normal leading-[1.6]" style={{ color: 'var(--card-texto)' }}
                                           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard.explanation) }}
                                         />
                                       </div>
                                     )}
-                                    <div className="mt-auto pt-2 text-center text-[10px] font-black uppercase tracking-[0.35em] text-[#473c33]/45">Toque para voltar à pergunta</div>
+                                    <div data-rodape="sim" className="mt-auto pt-2 text-center text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: 'var(--card-apoio)' }}>Toque para voltar à pergunta</div>
                                   </div>
                                   <div className="flashcard-face__edge" />
                                   <div className="flashcard-face__shine" />
@@ -679,91 +779,147 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
         )}
 
         {showAddCardModal && (
-          <div className="fixed inset-0 bg-[#2a1f18]/55 backdrop-blur-sm z-[1000] flex items-center justify-center px-4 pb-6 pt-40">
-            <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="relative flex max-h-full w-full max-w-2xl flex-col overflow-hidden rounded-[32px] border border-black/10 dark:border-black/10 dark:border-white/10 bg-[#fdfbf7] p-6 text-[#473c33] dark:bg-[#473c33] dark:text-[#473c33] dark:text-white shadow-3xl sm:p-8">
-              <div className="absolute top-0 right-0 w-2 h-full bg-[#fdad74]"></div>
-              <h3 className="mb-5 text-2xl font-black uppercase tracking-tighter">
-                Arquiteto de <span className="text-[#fdad74]">Cards</span>
-              </h3>
+          <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-[#2a1f18]/55 px-4 py-6 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="relative flex max-h-full w-full max-w-xl flex-col overflow-hidden rounded-3xl border shadow-2xl"
+              style={{ backgroundColor: 'var(--card-fundo-solido)', borderColor: 'var(--campo-borda)', color: 'var(--passo-titulo)' }}
+            >
+              {/* O acento era uma barra de 8px colada na lateral direita, atravessando
+                  a curva do painel. Um fio no alto não briga com o raio. */}
+              <div className="h-[3px] w-full shrink-0 bg-gradient-to-r from-[#fecc73] via-[#f06d32] to-[#b1c77b]" />
+
+              <div className="shrink-0 px-6 pb-4 pt-5 sm:px-8">
+                <div className="flex items-baseline justify-between gap-4">
+                  <h3 className="text-xl font-black uppercase tracking-tight">
+                    Arquiteto de <span className="text-[#d9772b] dark:text-[#fdad74]">Cards</span>
+                  </h3>
+                  <span className="shrink-0 text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: 'var(--passo-apoio)' }}>
+                    Passo {etapaCard} de {TOTAL_ETAPAS}
+                  </span>
+                </div>
+                {/* Três traços dizem onde você está sem ocupar uma linha de texto. */}
+                <div className="mt-3 flex gap-1.5" aria-hidden="true">
+                  {[1, 2, 3].map((n) => (
+                    <span
+                      key={n}
+                      className="h-1 flex-1 rounded-full transition-colors"
+                      style={{ backgroundColor: n <= etapaCard ? '#d9772b' : 'var(--campo-borda)' }}
+                    />
+                  ))}
+                </div>
+              </div>
+
               <form onSubmit={handleCreateCard} className="flex min-h-0 flex-1 flex-col">
-                {/* Só os campos rolam. Antes o painel inteiro rolava: o título saía por
-                    cima, a "Resposta direta" ficava cortada embaixo e o botão de salvar,
-                    que é `sticky`, flutuava no meio da lista de campos. */}
-                <div className="min-h-0 flex-1 space-y-5 overflow-y-auto pr-1">
-                <div className="flex bg-black/5 dark:bg-black/5 dark:bg-white/5 p-2 rounded-[30px]">
-                  <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'SIMPLE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'SIMPLE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-[#8f8375] hover:text-[#473c33] dark:hover:text-[#473c33] dark:hover:text-white'}`}>
-                    Simples (Frente/Verso)
-                  </button>
-                  <button type="button" onClick={() => setNewCard((p) => ({ ...p, type: 'MULTIPLE_CHOICE' }))} className={`flex-1 py-4 rounded-[24px] font-black text-[10px] uppercase tracking-widest transition-all ${newCard.type === 'MULTIPLE_CHOICE' ? 'bg-[#fdad74] text-white shadow-lg' : 'text-[#8f8375] hover:text-[#473c33] dark:hover:text-[#473c33] dark:hover:text-white'}`}>
-                    Múltipla Escolha
-                  </button>
-                </div>
+                <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-6 pb-2 sm:px-8">
+                  {etapaCard === 1 && (
+                    <>
+                      <div className="flex gap-1 rounded-2xl p-1" style={{ backgroundColor: 'var(--campo-fundo)', border: '1px solid var(--campo-borda)' }}>
+                        {([
+                          { tipo: 'SIMPLE' as const, rotulo: 'Frente e verso' },
+                          { tipo: 'MULTIPLE_CHOICE' as const, rotulo: 'Múltipla escolha' },
+                        ]).map(({ tipo, rotulo }) => (
+                          <button
+                            key={tipo}
+                            type="button"
+                            aria-pressed={newCard.type === tipo}
+                            onClick={() => setNewCard((p) => ({ ...p, type: tipo }))}
+                            className="flex-1 rounded-xl py-2.5 text-[10px] font-black uppercase tracking-widest transition-colors"
+                            style={newCard.type === tipo
+                              ? { backgroundColor: '#d9772b', color: '#fffdf6' }
+                              : { color: 'var(--passo-apoio)' }}
+                          >
+                            {rotulo}
+                          </button>
+                        ))}
+                      </div>
 
-                <div className="space-y-3">
-                  <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Pergunta (Enunciado)</label>
-                  <div className="editor-escuro">
-                    <RichTextEditor content={newCard.question} onChange={(html) => setNewCard((prev) => ({ ...prev, question: html }))} />
-                  </div>
-                </div>
-
-                <div className="space-y-3">
-                  <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Explicação Técnica (Opcional)</label>
-                  <div className="editor-escuro">
-                    <RichTextEditor content={newCard.explanation} onChange={(html) => setNewCard((prev) => ({ ...prev, explanation: html }))} />
-                  </div>
-                </div>
-
-                {newCard.type === 'SIMPLE' ? (
-                  <div className="space-y-3">
-                    <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Resposta Direta</label>
-                    <div className="editor-escuro">
-                      <RichTextEditor content={newCard.answer} onChange={(html) => setNewCard((prev) => ({ ...prev, answer: html }))} />
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-6">
-                    <label className="text-[10px] font-black text-[#8f8375] uppercase tracking-widest ml-4">Alternativas e Gabarito</label>
-                    <div className="space-y-4">
-                      {[0, 1, 2, 3, 4].map((i) => (
-                        <div key={i} className="flex gap-4 items-center">
-                          <input
-                            type="radio"
-                            checked={newCard.correctAnswerIndex === i}
-                            onChange={() =>
-                              setNewCard((p) => ({
-                                ...p,
-                                correctAnswerIndex: i,
-                              }))
-                            }
-                            className="w-6 h-6 accent-[#fdad74] cursor-pointer"
-                          />
-                          <input
-                            required
-                            value={newCard.options[i]}
-                            onChange={(e) =>
-                              setNewCard((p) => {
-                                const newOptions = [...p.options];
-                                newOptions[i] = e.target.value;
-                                return { ...p, options: newOptions };
-                              })
-                            }
-                            className="flex-1 bg-black/5 dark:bg-black/5 dark:bg-white/5 border border-black/5 dark:border-black/10 dark:border-white/5 rounded-[20px] px-6 py-4 focus:outline-none focus:border-[#fdad74] transition-all font-bold text-sm"
-                            placeholder={`Alternativa ${String.fromCharCode(65 + i)}`}
-                          />
+                      <CampoDoCard rotulo="Pergunta" apoio="O que o card vai te perguntar na revisão.">
+                        <div className="editor-escuro">
+                          <RichTextEditor content={newCard.question} onChange={(html) => setNewCard((prev) => ({ ...prev, question: html }))} />
                         </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {cardError && <p id="card-error" role="alert" className="rounded-2xl border border-[#e58a76]/40 bg-[#a94432]/20 px-5 py-3 text-sm font-bold text-[#f2b3a6]">{cardError}</p>}
+                      </CampoDoCard>
+                    </>
+                  )}
+
+                  {etapaCard === 2 && newCard.type === 'SIMPLE' && (
+                    <CampoDoCard rotulo="Resposta" apoio="O que aparece quando você vira a carta.">
+                      <div className="editor-escuro">
+                        <RichTextEditor content={newCard.answer} onChange={(html) => setNewCard((prev) => ({ ...prev, answer: html }))} />
+                      </div>
+                    </CampoDoCard>
+                  )}
+
+                  {etapaCard === 2 && newCard.type === 'MULTIPLE_CHOICE' && (
+                    <CampoDoCard rotulo="Alternativas" apoio="Escreva as cinco e marque a correta.">
+                      <div className="space-y-2">
+                        {[0, 1, 2, 3, 4].map((i) => (
+                          <label key={i} className="flex items-center gap-3 rounded-xl border px-3 py-2" style={{ backgroundColor: 'var(--campo-fundo)', borderColor: newCard.correctAnswerIndex === i ? '#b1c77b' : 'var(--campo-borda)' }}>
+                            <input
+                              type="radio"
+                              name="gabarito-do-card"
+                              checked={newCard.correctAnswerIndex === i}
+                              onChange={() => setNewCard((p) => ({ ...p, correctAnswerIndex: i }))}
+                              className="h-4 w-4 shrink-0 cursor-pointer accent-[#b1c77b]"
+                              aria-label={`Marcar a alternativa ${String.fromCharCode(65 + i)} como correta`}
+                            />
+                            <span className="w-4 shrink-0 text-[11px] font-black" style={{ color: 'var(--passo-apoio)' }}>{String.fromCharCode(65 + i)}</span>
+                            <input
+                              value={newCard.options[i]}
+                              onChange={(e) => setNewCard((p) => {
+                                const novas = [...p.options];
+                                novas[i] = e.target.value;
+                                return { ...p, options: novas };
+                              })}
+                              className="min-w-0 flex-1 border-none bg-transparent py-1.5 text-sm font-bold outline-none"
+                              style={{ color: 'var(--passo-titulo)' }}
+                              placeholder={`Alternativa ${String.fromCharCode(65 + i)}`}
+                            />
+                          </label>
+                        ))}
+                      </div>
+                    </CampoDoCard>
+                  )}
+
+                  {etapaCard === 3 && (
+                    <CampoDoCard rotulo="Explicação" apoio="Opcional. Por que a resposta é essa — é o que aparece na revisão, embaixo do gabarito.">
+                      <div className="editor-escuro">
+                        <RichTextEditor content={newCard.explanation} onChange={(html) => setNewCard((prev) => ({ ...prev, explanation: html }))} />
+                      </div>
+                    </CampoDoCard>
+                  )}
+
+                  {cardError && (
+                    <p id="card-error" role="alert" className="rounded-xl border border-[#e58a76]/50 bg-[#a94432]/15 px-4 py-2.5 text-sm font-bold text-[#a94432] dark:text-[#f2b3a6]">{cardError}</p>
+                  )}
                 </div>
-                <div className="mt-5 flex shrink-0 gap-4 border-t border-black/5 dark:border-white/5 pt-4">
-                  <button type="button" onClick={closeCardModal} className="flex-1 py-6 font-black uppercase tracking-widest text-[10px] text-gray-500 hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white transition-colors">
-                    Abortar
+
+                <div className="flex shrink-0 items-center gap-3 border-t px-6 py-4 sm:px-8" style={{ borderColor: 'var(--campo-borda)' }}>
+                  <button
+                    type="button"
+                    onClick={() => (etapaCard === 1 ? closeCardModal() : (setCardError(''), setEtapaCard((e) => e - 1)))}
+                    className="rounded-xl px-4 py-3 text-[10px] font-black uppercase tracking-widest transition-colors"
+                    style={{ color: 'var(--passo-apoio)' }}
+                  >
+                    {etapaCard === 1 ? 'Cancelar' : 'Voltar'}
                   </button>
-                  <button type="submit" className="flex-[2] bg-[#fdad74] text-white py-6 rounded-[30px] font-black uppercase tracking-widest text-xs shadow-2xl active:scale-95">
-                    Salvar Card
-                  </button>
+                  {etapaCard < TOTAL_ETAPAS ? (
+                    <button
+                      type="button"
+                      onClick={avancarEtapa}
+                      className="flex-1 rounded-xl bg-[#d9772b] py-3.5 text-xs font-black uppercase tracking-widest text-[#fffdf6] transition-transform active:scale-95"
+                    >
+                      Continuar
+                    </button>
+                  ) : (
+                    <button
+                      type="submit"
+                      className="flex-1 rounded-xl bg-[#d9772b] py-3.5 text-xs font-black uppercase tracking-widest text-[#fffdf6] transition-transform active:scale-95"
+                    >
+                      Salvar card
+                    </button>
+                  )}
                 </div>
               </form>
             </motion.div>
