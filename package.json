@@ -26,6 +26,7 @@
     "test:firebase-lazy": "node scripts/test-firebase-preguicoso.mjs",
     "test:persistencia": "node scripts/test-persistencia.mjs",
     "test:ritmo-mascote": "node scripts/test-ritmo-mascote.mjs",
+    "test:mascote-cabeca": "node scripts/test-mascote-cabeca.mjs",
     "test:codigo-amigo": "node scripts/test-codigo-amigo.mjs",
     "test:rolagem": "node scripts/test-rolagem.mjs",
     "test:ajustes": "node scripts/test-ajustes.mjs",

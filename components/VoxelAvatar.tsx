@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { POSES_ESCOLHIVEIS, VoxelConfig, VoxelPose, getVoxelConfig } from '../services/voxelCharacters';
-import { MS_ASSENTANDO, deveDesenhar } from '../utils/ritmoDoMascote';
+import { MS_ASSENTANDO, POSES_QUE_VIRAM, deveDesenhar } from '../utils/ritmoDoMascote';
 import { Mascote, aplicarMascote, configDoMascote } from '../services/mascote';
 
 // Mascote 3D feito de cubos CSS: nenhuma imagem, só divs com transform.
@@ -49,16 +49,18 @@ let faceCortada: ((lado: 'frente' | 'tras' | 'dir' | 'esq' | 'topo' | 'base') =>
 // ~110 divs a menos, ao preço de um buraco na sola do sapato e embaixo do
 // queixo — justamente nas poses em que o aluno está olhando.
 
-const cortarFacesPara = (angulo: number) => {
+const cortarFacesPara = (angulo: number, manterBase = false) => {
   const g = ((angulo % 360) + 360) % 360;
   const deCostas = g > 90 && g < 270;
   // Em CSS, rotateY negativo traz o lado +X do boneco para a frente.
   const ladoVisivel = g > 180 ? 'dir' : 'esq';
   faceCortada = (lado) =>
-    lado === 'base' ||
+    (lado === 'base' && !manterBase) ||
     (lado === 'frente' && deCostas) ||
     (lado === 'tras' && !deCostas) ||
-    (lado !== 'topo' && lado !== 'frente' && lado !== 'tras' && lado !== ladoVisivel);
+    // 'base' já foi decidida na primeira linha; sem tirá-la daqui, esta última
+    // a cortaria de novo e o `manterBase` não serviria para nada.
+    (lado !== 'topo' && lado !== 'base' && lado !== 'frente' && lado !== 'tras' && lado !== ladoVisivel);
 };
 
 const B = (p: Pai, w: number, h: number, d: number, x: number, y: number, z: number, cor: string, op = 1, rot = ''): HTMLElement => {
@@ -83,6 +85,21 @@ const J = (p: Pai, x: number, y: number, z: number): HTMLElement => {
   p.appendChild(j);
   return j;
 };
+
+// Cortes cuja mecha lateral engole a orelha.
+//
+// A orelha é um cubo de 13x20x10 em x=±46: ela ocupa x 39,5..52,5 e y -48..-28.
+// Nestes cortes a mecha lateral toma quase todo esse volume e sobra 1,5 px da
+// orelha para fora. O CSS 3D não sabe recortar dois cubos que se atravessam —
+// ele escolhe um para pintar inteiro na frente do outro —, e o que saía era um
+// retângulo cor de pele no meio do cabelo, do lado virado para quem olha.
+// Quem usa cabelo comprido, chanel ou ondulado tem a orelha coberta de
+// verdade, então ela não é desenhada.
+//
+// Encostar não basta: no afro e no cacheado a mecha pega só o alto da orelha,
+// que continua aparecendo inteira por fora e lê como orelha. `test:mascote-cabeca`
+// mede quanto da orelha cada corte cobre e cobra a lista a partir de 60%.
+const CABELO_COBRE_ORELHA = new Set(['longo', 'chanel', 'ondulado']);
 
 const CABELO: Record<string, (h: Pai, c: string) => void> = {
   curto: (h, c) => {
@@ -1353,7 +1370,9 @@ const montar = (cfg: VoxelConfig, cena: Pai, variantePescador: 1 | 2 | 3 = 3, va
       B(cabeca, 22, 16, 26, -30, -99, -12, '#392722');
       B(cabeca, 24, 16, 25, 27, -100, -12, '#392722');
     }
-    B(cabeca, 13, 20, 10, -46, -38, 4, cfg.skin); B(cabeca, 13, 20, 10, 46, -38, 4, cfg.skin);
+    // A biomédica tem a mesma mecha comprida, escrita à mão fora do CABELO.
+    const orelhaCoberta = (biomedicaOriginal && cabeloProprio) || CABELO_COBRE_ORELHA.has(cfg.estilo);
+    if (!orelhaCoberta) { B(cabeca, 13, 20, 10, -46, -38, 4, cfg.skin); B(cabeca, 13, 20, 10, 46, -38, 4, cfg.skin); }
   }
   if (cfg.bone) {
     if (pescador) {
@@ -1846,6 +1865,10 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
   saidaRef.current = onSaiuDaTela;
   const chegadaRef = useRef(onChegou);
   chegadaRef.current = onChegou;
+  // Em repouso metade de cada cubo nunca aparece. Isto diz se esta pose é das
+  // que viram o boneco: entrar ou sair desse grupo remonta a figura, e é a
+  // única coisa da pose que o efeito precisa saber — o resto ele lê do ref.
+  const facesCheias = POSES_QUE_VIRAM.has(pose);
 
   useEffect(() => {
     // O estúdio pode trocar a receita de base, então os retoques por personagem
@@ -1873,8 +1896,12 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
     sombra.style.cssText = 'position:absolute;width:132px;height:72px;left:-66px;top:-36px;background:#8f8375;opacity:.26;border-radius:50%;transform:translate3d(0,40px,0) rotateX(90deg);transition:transform 320ms ease';
     cena.appendChild(sombra);
     // Parado a câmera não muda, então as faces escondidas nem são criadas.
-    // Animado elas precisam existir: o boneco gira, anda e deita.
+    // Animado em pose de repouso ainda dá para cortar duas das seis — as
+    // costas e o lado escondido —, mantendo a de baixo, que a inclinação da
+    // cabeça e o giro do pé revelam. Nas poses que viram o boneco ele é
+    // montado inteiro; trocar de grupo remonta, e remontar custa ~1 ms.
     if (estatico) cortarFacesPara(angulo ?? -20);
+    else if (!facesCheias) cortarFacesPara(angulo ?? -20, true);
     const p = montar(cfg, cena, variantePescador, varianteNutricionista, variantePolicial, varianteRegata, varianteRaposa, varianteRoqueiro, varianteSenhor, varianteSurfista, varianteNativo, varianteCaramelo);
 
     // Só a cabeça: o corpo é montado e depois tirado do documento. Esconder
@@ -2145,7 +2172,7 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
     // `chaveAjustes` entra como dependência no lugar do objeto: a cada render o
     // pai cria um objeto novo, e comparar por identidade remontaria o boneco
     // inteiro sem nada ter mudado.
-  }, [idBase, criado, altura, chaveMascote, recorte, estatico, parado, angulo]);
+  }, [idBase, criado, altura, chaveMascote, recorte, estatico, parado, angulo, facesCheias]);
 
   if (!criado && !getVoxelConfig(idBase)) return null;
   return (
