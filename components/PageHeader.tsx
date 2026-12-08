@@ -14,6 +14,20 @@ import React from 'react';
 // informava: o acento colorido entra por `accent`, e não por classe, porque o
 // Tailwind não gera classe a partir de valor calculado em tempo de execução.
 //
+// ATENÇÃO ao acento, que já custou uma regressão. Antes deste componente cada
+// tela escrevia o acento como classe (`text-[#fec868]`) e a camada de tema do
+// index.css repintava essa classe: no modo claro ela virava `--palette-burnt-ink`,
+// porque amarelo e salmão em cima de papel creme dão 1,5 de contraste. Ao passar
+// o acento como `style` inline eu pulei essa camada e os três títulos saíram
+// lavados no modo claro (1,51 em "QUESTÕES", 1,72 em "Cards", 1,80 em "Mecum").
+//
+// Então o `accent` vale para o que é só tinta de fundo — o quadrado do ícone é
+// uma lavagem de 10% dele, e lavagem não precisa de contraste. O que é LETRA (o
+// glifo do ícone e a metade colorida do título) usa a classe `ph-acento`, que o
+// index.css resolve por tema: tinta queimada no claro, o próprio acento no
+// escuro. Quem chama escreve `<span className="ph-acento">` no título, não
+// `style={{ color: accent }}`.
+//
 // `voltar` é opcional de propósito: a barra lateral já leva a qualquer lugar, e
 // as telas que ficam a um clique dela não precisam de um botão de voltar.
 
@@ -22,7 +36,7 @@ export interface PageHeaderProps {
   icon: React.ComponentType<{ className?: string }>;
   /** A linha fina de cima; diz de que tipo de tela se trata. */
   eyebrow: string;
-  /** O nome. Use <span style={{ color: accent }}> para a segunda metade. */
+  /** O nome. Use <span className="ph-acento"> para a segunda metade. */
   title: React.ReactNode;
   /** Uma linha de apoio. Duas linhas já é um parágrafo e não cabe aqui. */
   subtitle?: React.ReactNode;
@@ -45,7 +59,10 @@ const PageHeader: React.FC<PageHeaderProps> = ({
   action,
   className = '',
 }) => (
-  <div className={`flex flex-wrap items-center gap-2 sm:gap-4 ${className}`}>
+  <div
+    className={`flex flex-wrap items-center gap-2 sm:gap-4 ${className}`}
+    style={{ '--ph-acento': accent } as React.CSSProperties}
+  >
     {onBack && (
       <button
         type="button"
@@ -60,8 +77,8 @@ const PageHeader: React.FC<PageHeaderProps> = ({
 
     <div
       aria-hidden="true"
-      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border shadow-sm sm:h-12 sm:w-12"
-      style={{ color: accent, backgroundColor: `${accent}1a`, borderColor: `${accent}33` }}
+      className="ph-acento flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border shadow-sm sm:h-12 sm:w-12"
+      style={{ backgroundColor: `${accent}1a`, borderColor: `${accent}33` }}
     >
       <Icone className="h-5 w-5" />
     </div>
