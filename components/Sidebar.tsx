@@ -126,12 +126,12 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
         <item.icon className={`w-5 h-5 shrink-0 ${currentView === item.id ? '' : 'text-[#a79c8e] dark:text-[#7d6f5c]'}`} />
         {/* Recolhida não há texto, então o número vira um ponto em cima do ícone. */}
         {pendentes > 0 && collapsed && (
-          <span aria-hidden="true" className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#e24b4a] ring-2 ring-[#FDFBF7] dark:ring-[#1c1712]" />
+          <span aria-hidden="true" className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#c93533] ring-2 ring-[#FDFBF7] dark:ring-[#1c1712]" />
         )}
       </span>
       {!collapsed && <span>{item.label}</span>}
       {pendentes > 0 && !collapsed && (
-        <span aria-hidden="true" className="ml-auto rounded-full bg-[#e24b4a] px-1.5 py-0.5 text-[10px] font-black leading-none text-white">
+        <span aria-hidden="true" className="ml-auto rounded-full bg-[#c93533] px-1.5 py-0.5 text-[10px] font-black leading-none text-white">
           {pendentes > 99 ? '99+' : pendentes}
         </span>
       )}

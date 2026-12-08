@@ -548,7 +548,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
                 <h1 className="font-logo text-3xl sm:text-4xl uppercase leading-none tracking-wide text-[#473c33] dark:text-[#f2efd2]">
                   Revisão <span className="text-[#e96f34] dark:text-[#f08a52]">espaçada</span>
                 </h1>
-                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#e96f34]/15 px-3 py-1 text-xs font-black uppercase tracking-widest text-[#bf4f1b] dark:text-[#f08a52]">
+                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#e96f34]/15 px-3 py-1 text-xs font-black uppercase tracking-widest text-[#a83100] dark:text-[#f08a52]">
                   Intervalo calculado pela sua nota
                 </p>
                 <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-[#725442] dark:text-[#c8c5a9]">
