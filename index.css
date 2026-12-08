@@ -2265,6 +2265,11 @@ html:not(.dark) [class~="text-slate-400"],
 html:not(.dark) [class~="text-slate-500"],
 html:not(.dark) [class~="text-[#a79c8e]"],
 html:not(.dark) [class~="text-[#8f8375]"],
+/* Estes dois são do cabeçalho do Vade Mecum e nunca entraram no grupo: no papel
+   creme davam 3,73 ("Formato de leitura") e 3,04 ("A escolha fica salva neste
+   dispositivo."), os dois abaixo de 4,5. */
+html:not(.dark) [class~="text-[#8e8170]"],
+html:not(.dark) [class~="text-[#9b9183]"],
 html:not(.dark) [class~="text-[#b7ac9e]"],
 html:not(.dark) [class~="text-[#c8bbaa]"],
 html:not(.dark) [class~="text-[#7d6f5c]"],
@@ -2789,7 +2794,9 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
   --passo-fundo: #fbf8f3;
   --passo-borda: #ece4d8;
   --passo-numero-fundo: #f6e7cd;
-  --passo-numero-cor: #a8541f;
+  /* 4,36 sobre #f6e7cd, abaixo de 4,5. #9c4d1c é o mesmo laranja
+     um degrau mais escuro: 4,93. */
+  --passo-numero-cor: #9c4d1c;
   --passo-titulo: #473c33;
   --passo-apoio: #6f6457;
   --campo-fundo: #ffffff;
@@ -2911,3 +2918,23 @@ html.dark :is(
 )):not([class*="dark:bg-["]) * {
     color: var(--palette-dark-roast) !important;
 }
+
+/* O acento do cabeçalho de página (components/PageHeader.tsx).
+ *
+ * As três telas unificadas escreviam o acento como classe — `text-[#fec868]`,
+ * `text-[#fdad74]` — e os grupos acima repintavam essa classe por tema. Ao
+ * passar o acento para `style` inline, o cabeçalho novo saiu dessa camada e os
+ * títulos ficaram lavados no modo claro: 1,51 em "QUESTÕES", 1,72 em "Cards" e
+ * 1,80 em "Mecum", todos abaixo dos 3 que texto grande precisa.
+ *
+ * O componente põe o acento cru numa variável no elemento de fora
+ * (`--ph-acento`) e marca com `ph-acento` o que é letra: o glifo do ícone e a
+ * metade colorida do título. Aqui a letra escolhe por tema. No claro, a tinta
+ * queimada da casa: 6,63 sobre o creme e 6,37 em cima da lavagem de 10% do
+ * próprio acento, que é o fundo do quadrado do ícone. No escuro, o acento como
+ * ele é — #fec868 dá 9,03 no fundo da página e #fdad74 dá 7,53.
+ *
+ * A lavagem de fundo e a borda continuam vindo do acento cru nos dois temas:
+ * 10% e 20% de cor não precisam alcançar contraste de texto. */
+.ph-acento { color: var(--palette-burnt-ink); }
+html.dark .ph-acento { color: var(--ph-acento, var(--dark-orange)); }

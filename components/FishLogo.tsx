@@ -61,7 +61,19 @@ const FishLogo: React.FC<FishLogoProps> = ({
             <span
               key={idx}
               className={`font-logo leading-none ${letter.small ? 'text-2xl' : 'text-4xl'}`}
-              style={{ color: letter.tone === 'dark' ? (darkBg ? '#f2efd2' : '#473c33') : '#eab308' }}
+              // As letras de "ORA" eram #eab308 nos dois fundos. Em cima do
+              // papel creme isso dá 1,88 — texto grande precisa de 3 — e o
+              // "ORA" sumia ao lado do "TDAH", que tem 10,9. No fundo escuro o
+              // amarelo vivo continua: lá ele dá de 6,5 a 7,2. No claro desce
+              // um degrau de luminosidade, mesmo matiz: 3,29 no papel mais
+              // escuro do app (#f1e9d9, a folha da escolha de perfil) e 3,90
+              // no creme do cabeçalho. O losango da bandeira não muda — é
+              // figura em cima de verde, não letra em cima de papel.
+              style={{
+                color: letter.tone === 'dark'
+                  ? (darkBg ? '#f2efd2' : '#473c33')
+                  : (darkBg ? '#eab308' : '#a07a05'),
+              }}
             >
               {letter.char}
             </span>

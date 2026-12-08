@@ -187,7 +187,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
           icon={Scale}
           accent="#fdad74"
           eyebrow="Leitura da lei"
-          title={<>Vade <span style={{ color: '#fdad74' }}>Mecum</span></>}
+          title={<>Vade <span className="ph-acento">Mecum</span></>}
           onBack={onBack}
           action={
             <select

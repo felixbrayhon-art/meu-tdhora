@@ -364,7 +364,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                 icon={Layers}
                 accent="#fdad74"
                 eyebrow="Revisão espaçada"
-                title={<>Flash<span style={{ color: '#fdad74' }}>Cards</span></>}
+                title={<>Flash<span className="ph-acento">Cards</span></>}
                 subtitle="Repetição no ponto certo"
                 onBack={onBack}
                 action={

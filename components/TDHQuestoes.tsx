@@ -808,7 +808,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                   className="mb-7"
                   icon={Scissors}
                   eyebrow={strategicMode ? 'Prática direcionada' : 'Geração e curadoria'}
-                  title={<>TDH<span style={{ color: '#fec868' }}>QUESTÕES</span></>}
+                  title={<>TDH<span className="ph-acento">QUESTÕES</span></>}
                   subtitle={strategicMode ? (studyProfile === 'FACULDADE' ? 'Alinhado à sua grade curricular' : 'Alinhado ao seu edital') : `Simulados ${studyProfile === 'CONCURSO' ? 'para concursos' : studyProfile === 'FACULDADE' ? 'universitários' : 'de vestibular'} com gabarito comentado`}
                 />
                 <div className="space-y-6">
