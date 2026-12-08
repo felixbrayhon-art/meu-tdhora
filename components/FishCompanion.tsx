@@ -490,6 +490,27 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
   const motivacaoAberta = painelMotivacao && emCena;
   const aberto = rodaAberta || painelAberto || somAberto || motivacaoAberta;
   const camadaEditor = sobreEditor && editorTelaCheia;
+  // No celular o canto de baixo é onde moram os botões principais das telas:
+  // a 375 px o mascote ficava em cima do "Configurar meu edital agora". Em vez
+  // de mudá-lo de lugar (todo canto do celular é o canto de alguma coisa), ele
+  // encosta na borda enquanto o aluno rola e volta 700 ms depois que a rolagem
+  // para. É só transform no invólucro — não mexe em layout nem na árvore 3D.
+  const [rolando, setRolando] = useState(false);
+  useEffect(() => {
+    if (typeof window === 'undefined' || aberto || isOpen || presenca !== 'aqui') { setRolando(false); return; }
+    let t = 0;
+    const aoRolar = () => {
+      if (!window.matchMedia('(max-width: 639px)').matches) return;
+      setRolando(true);
+      window.clearTimeout(t);
+      t = window.setTimeout(() => setRolando(false), 700);
+    };
+    window.addEventListener('scroll', aoRolar, { capture: true, passive: true });
+    return () => { window.clearTimeout(t); window.removeEventListener('scroll', aoRolar, true); };
+  }, [aberto, isOpen, presenca]);
+  // 62% deixa um quarto do boneco à mostra: ele continua ali, à mão de um
+  // toque, e o botão embaixo dele fica inteiro de novo.
+  const deslizado = rolando ? (lado === 'direita' ? 'translateX(62%)' : 'translateX(-62%)') : undefined;
   const fecharTudo = () => { setMenuAberto(false); setPainelTempo(false); setPainelSom(false); setPainelMotivacao(false); };
   const alternarAjuda = () => {
     const ativa = !ajudaAutomatica;
@@ -551,7 +572,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
       style={{
         bottom: `calc(${recuoRem}rem + env(safe-area-inset-bottom, 0px))`,
         left: lado === 'esquerda' ? `calc(${editorTelaCheia ? 0 : fimBarraLateral}px + 0.75rem)` : undefined,
-        transform: aberto ? `translate3d(${desloc.x}px, ${desloc.y}px, 0)` : undefined,
+        transform: aberto ? `translate3d(${desloc.x}px, ${desloc.y}px, 0)` : deslizado,
       }}
     >
       {/* Janela de Chat */}

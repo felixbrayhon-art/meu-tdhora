@@ -1581,23 +1581,23 @@ html.dark .curriculum-editor > div {
     background: #1c1712;
     color: #f4ebdd;
 }
-.dark .performance-view [class*="bg-white"],
-.dark .performance-view [class*="bg-[#fdfbf7]"],
-.dark .performance-view [class*="bg-[#f7f3ed]"] {
+.dark .performance-view :is([class^="bg-white"], [class*=" bg-white"]),
+.dark .performance-view :is([class^="bg-[#fdfbf7]"], [class*=" bg-[#fdfbf7]"]),
+.dark .performance-view :is([class^="bg-[#f7f3ed]"], [class*=" bg-[#f7f3ed]"]) {
     background-color: #272019;
 }
-.dark .performance-view [class*="bg-[#fff6e8]"] {
+.dark .performance-view :is([class^="bg-[#fff6e8]"], [class*=" bg-[#fff6e8]"]) {
     background-color: #3a2f22;
 }
-.dark .performance-view [class*="text-[#473c33]"] {
+.dark .performance-view :is([class^="text-[#473c33]"], [class*=" text-[#473c33]"]) {
     color: #f4ebdd;
 }
-.dark .performance-view [class*="text-[#a79c8e]"],
-.dark .performance-view [class*="text-[#8f8375]"] {
+.dark .performance-view :is([class^="text-[#a79c8e]"], [class*=" text-[#a79c8e]"]),
+.dark .performance-view :is([class^="text-[#8f8375]"], [class*=" text-[#8f8375]"]) {
     color: #c2b6a6;
 }
-.dark .performance-view [class*="border-[#eee6d6]"],
-.dark .performance-view [class*="border-[#e9e0d4]"] {
+.dark .performance-view :is([class^="border-[#eee6d6]"], [class*=" border-[#eee6d6]"]),
+.dark .performance-view :is([class^="border-[#e9e0d4]"], [class*=" border-[#e9e0d4]"]) {
     border-color: rgba(244, 235, 221, .14);
 }
 
@@ -1619,7 +1619,7 @@ main input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([t
 .dark [class~="bg-[#fdad74]"].text-white { background-color: #bf4f1b !important; color: #ffffff; }
 
 /* Tap height for uppercase action/back buttons and the dismiss-hint buttons. */
-main button[class*="uppercase"], button[aria-label="Dispensar dica"] { min-height: 44px; }
+main button:is([class^="uppercase"], [class*=" uppercase"]), button[aria-label="Dispensar dica"] { min-height: 44px; }
 button[aria-label="Dispensar dica"] { min-width: 44px; }
 
 /* Light theme: pale gold/peach text is meant for dark cards; on light surfaces it needs a deeper tone.
@@ -1723,10 +1723,10 @@ html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
     line-height: 1.45;
     letter-spacing: 0.1em;
 }
-.hub-module-grid[data-section="ESTUDO"] > button > p[class*="text-gray-400"] {
+.hub-module-grid[data-section="ESTUDO"] > button > p:is([class^="text-gray-400"], [class*=" text-gray-400"]) {
     color: #75695c;
 }
-.dark .hub-module-grid[data-section="ESTUDO"] > button > p[class*="text-gray-400"] {
+.dark .hub-module-grid[data-section="ESTUDO"] > button > p:is([class^="text-gray-400"], [class*=" text-gray-400"]) {
     color: #b7aa96;
 }
 .dark .hub-module-grid > * [class~="w-12"][class~="h-12"] {
@@ -1742,7 +1742,7 @@ html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
 }
 .hub-module-grid > * { grid-column: span 2; }
 .hub-module-grid > div:not(.hub-section-label) { grid-column: span 3; }
-.hub-module-grid > [class*="col-span"],
+.hub-module-grid > :is([class^="col-span"], [class*=" col-span"]),
 .hub-module-grid > .hub-section-label { grid-column: 1 / -1; }
 .hub-module-grid > div:only-child { grid-column: 1 / -1; }
 .hub-module-grid > button:has(> [class~="w-12"][class~="h-12"]) > p { margin-bottom: 0; }
@@ -1750,14 +1750,14 @@ html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
     .hub-module-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
     .hub-module-grid > * { grid-column: span 3; }
     .hub-module-grid > div:not(.hub-section-label) { grid-column: span 6; }
-    .hub-module-grid > [class*="col-span"],
+    .hub-module-grid > :is([class^="col-span"], [class*=" col-span"]),
     .hub-module-grid > .hub-section-label { grid-column: 1 / -1; }
 }
 @container hub-layout (max-width: 760px) {
     .hub-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .hub-module-grid > * { grid-column: span 1; }
     .hub-module-grid > div:not(.hub-section-label),
-    .hub-module-grid > [class*="col-span"],
+    .hub-module-grid > :is([class^="col-span"], [class*=" col-span"]),
     .hub-module-grid > .hub-section-label { grid-column: 1 / -1; }
 }
 @container hub-layout (max-width: 430px) {
@@ -1807,7 +1807,7 @@ html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
     line-height: 1.35;
     letter-spacing: 0.08em;
 }
-.hub-module-grid > button > .absolute[class*="bg-red-500"] {
+.hub-module-grid > button > .absolute:is([class^="bg-red-500"], [class*=" bg-red-500"]) {
     top: 8px;
     right: 10px;
     animation: none;
@@ -1891,31 +1891,31 @@ html.dark body {
 
 /* Shared brand colors used by existing Tailwind classes throughout the app.
  *
- * ATENÇÃO ao mexer aqui: estas regras casam a classe por PEDAÇO (`[class*="bg-[#e96f34]"]`), então
+ * ATENÇÃO ao mexer aqui: estas regras casam a classe por PEDAÇO (`:is([class^="bg-[#e96f34]"], [class*=" bg-[#e96f34]"])`), então
  * `bg-[#e96f34]/12` também casa — e um fundo de 12% virava laranja cheio, em modo claro e escuro.
  * Era o que deixava selo laranja escuro sobre fundo laranja e ícone da mesma cor do quadrado atrás dele.
  *
- * Por isso cada regra que pinta cor CHEIA traz um `:not([class*="…/"])`: a barra só aparece na variante
+ * Por isso cada regra que pinta cor CHEIA traz um `:not(:is([class^="…/"], [class*=" …/"]))`: a barra só aparece na variante
  * translúcida, então o `:not` deixa a tinta do Tailwind passar e só a cor sólida é trocada pela da paleta.
  * Regra nova que repita este padrão precisa repetir o `:not` junto. */
 /* Cor de TEXTO não leva o `:not`: trocar um texto translúcido pela tinta cheia da paleta só melhora o
  * contraste. O estrago era só nos FUNDOS. */
-html:not(.dark) [class*="text-[#473c33]"],
-html:not(.dark) [class*="text-[#f4ebdd]"],
-html:not(.dark) [class*="text-[#f2efd2]"],
-html:not(.dark) [class*="text-[#eee7cf]"] { color: var(--palette-dark-roast) !important; }
-html.dark [class*="text-[#473c33]"],
-html.dark [class*="text-[#f4ebdd]"],
-html.dark [class*="text-[#f2efd2]"],
-html.dark [class*="text-[#eee7cf]"] { color: var(--palette-buttercream) !important; }
-html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) [class*="text-[#f4ebdd]"],
-html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) [class*="text-[#f2efd2]"],
-html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) [class*="text-[#eee7cf]"] { color: var(--palette-buttercream) !important; }
+html:not(.dark) :is([class^="text-[#473c33]"], [class*=" text-[#473c33]"]),
+html:not(.dark) :is([class^="text-[#f4ebdd]"], [class*=" text-[#f4ebdd]"]),
+html:not(.dark) :is([class^="text-[#f2efd2]"], [class*=" text-[#f2efd2]"]),
+html:not(.dark) :is([class^="text-[#eee7cf]"], [class*=" text-[#eee7cf]"]) { color: var(--palette-dark-roast) !important; }
+html.dark :is([class^="text-[#473c33]"], [class*=" text-[#473c33]"]),
+html.dark :is([class^="text-[#f4ebdd]"], [class*=" text-[#f4ebdd]"]),
+html.dark :is([class^="text-[#f2efd2]"], [class*=" text-[#f2efd2]"]),
+html.dark :is([class^="text-[#eee7cf]"], [class*=" text-[#eee7cf]"]) { color: var(--palette-buttercream) !important; }
+html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) :is([class^="text-[#f4ebdd]"], [class*=" text-[#f4ebdd]"]),
+html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) :is([class^="text-[#f2efd2]"], [class*=" text-[#f2efd2]"]),
+html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) :is([class^="text-[#eee7cf]"], [class*=" text-[#eee7cf]"]) { color: var(--palette-buttercream) !important; }
 
-html:not(.dark) :is([class*="bg-[#FDFBF7]"], [class*="bg-[#fdfbf7]"], [class*="bg-[#f7f3ed]"], [class*="bg-[#fffdf9]"]):not(:is([class*="bg-[#FDFBF7]/"], [class*="bg-[#fdfbf7]/"], [class*="bg-[#f7f3ed]/"], [class*="bg-[#fffdf9]/"])) {
+html:not(.dark) :is(:is([class^="bg-[#FDFBF7]"], [class*=" bg-[#FDFBF7]"]), :is([class^="bg-[#fdfbf7]"], [class*=" bg-[#fdfbf7]"]), :is([class^="bg-[#f7f3ed]"], [class*=" bg-[#f7f3ed]"]), :is([class^="bg-[#fffdf9]"], [class*=" bg-[#fffdf9]"])):not(:is(:is([class^="bg-[#FDFBF7]/"], [class*=" bg-[#FDFBF7]/"]), :is([class^="bg-[#fdfbf7]/"], [class*=" bg-[#fdfbf7]/"]), :is([class^="bg-[#f7f3ed]/"], [class*=" bg-[#f7f3ed]/"]), :is([class^="bg-[#fffdf9]/"], [class*=" bg-[#fffdf9]/"]))) {
     background-color: var(--palette-paper) !important;
 }
-html:not(.dark) [class*="bg-white"] { background-color: var(--palette-surface); }
+html:not(.dark) :is([class^="bg-white"], [class*=" bg-white"]) { background-color: var(--palette-surface); }
 
 /* Esta regra pintava de marrom escuro QUALQUER elemento cuja lista de classes
    contivesse "bg-[#473c33]" — inclusive a variante `dark:bg-[#473c33]`, que só
@@ -1924,110 +1924,110 @@ html:not(.dark) [class*="bg-white"] { background-color: var(--palette-surface); 
    declarada. O casamento agora exige que a classe comece a palavra (início da
    lista ou logo depois de um espaço), o mesmo recorte que o resto deste arquivo
    já usa — `dark:bg-...` vem depois de dois-pontos e não entra. */
-html :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]):not([class*="bg-[#473c33]/"]) { background-color: var(--palette-dark-roast) !important; }
-html [class*="text-[#e96f34]"],
-html [class*="text-[#d9772b]"] { color: var(--palette-burnt-ink) !important; }
-html.dark [class*="text-[#e96f34]"],
-html.dark [class*="text-[#d9772b]"] { color: var(--palette-baby-blue) !important; }
+html :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]):not(:is([class^="bg-[#473c33]/"], [class*=" bg-[#473c33]/"])) { background-color: var(--palette-dark-roast) !important; }
+html :is([class^="text-[#e96f34]"], [class*=" text-[#e96f34]"]),
+html :is([class^="text-[#d9772b]"], [class*=" text-[#d9772b]"]) { color: var(--palette-burnt-ink) !important; }
+html.dark :is([class^="text-[#e96f34]"], [class*=" text-[#e96f34]"]),
+html.dark :is([class^="text-[#d9772b]"], [class*=" text-[#d9772b]"]) { color: var(--palette-baby-blue) !important; }
 
-html :is([class*="bg-[#e96f34]"], [class*="bg-[#d9772b]"]):not(:is([class*="bg-[#e96f34]/"], [class*="bg-[#d9772b]/"])) { background-color: var(--palette-burnt-orange) !important; }
+html :is(:is([class^="bg-[#e96f34]"], [class*=" bg-[#e96f34]"]), :is([class^="bg-[#d9772b]"], [class*=" bg-[#d9772b]"])):not(:is(:is([class^="bg-[#e96f34]/"], [class*=" bg-[#e96f34]/"]), :is([class^="bg-[#d9772b]/"], [class*=" bg-[#d9772b]/"]))) { background-color: var(--palette-burnt-orange) !important; }
 html [class*="dark:bg-[#d9772b]"]:not([class*="dark:bg-[#d9772b]/"]) { background-color: var(--palette-burnt-orange) !important; }
 /* Texto branco sobre laranja fica ilegível nos dois casos — no laranja cheio e no translúcido claro —
  * então esta aqui vale para os dois, sem `:not`. */
-html [class*="bg-[#e96f34]"].text-white,
-html [class*="bg-[#d9772b]"].text-white,
+html :is([class^="bg-[#e96f34]"], [class*=" bg-[#e96f34]"]).text-white,
+html :is([class^="bg-[#d9772b]"], [class*=" bg-[#d9772b]"]).text-white,
 html [class*="dark:bg-[#d9772b]"].text-white { color: #28150d !important; }
 /* O `:not([class*="dark:bg-["])` é por causa do chip de RITMO do cabeçalho: ele declara
  * `bg-[#fff6e8] dark:bg-[#523126]`, e esta regra pintava o azul-bebê por cima no escuro também,
  * deixando texto amarelo-claro sobre azul-claro. Quem diz o que quer no escuro fica com o que pediu. */
-html:not(.dark) :is([class*="bg-[#fff6e8]"], [class*="bg-[#E0F2FE]"], [class*="bg-[#e0f2fe]"]):not(:is([class*="bg-[#fff6e8]/"], [class*="bg-[#E0F2FE]/"], [class*="bg-[#e0f2fe]/"])) { background-color: var(--palette-baby-blue) !important; }
+html:not(.dark) :is(:is([class^="bg-[#fff6e8]"], [class*=" bg-[#fff6e8]"]), :is([class^="bg-[#E0F2FE]"], [class*=" bg-[#E0F2FE]"]), :is([class^="bg-[#e0f2fe]"], [class*=" bg-[#e0f2fe]"])):not(:is(:is([class^="bg-[#fff6e8]/"], [class*=" bg-[#fff6e8]/"]), :is([class^="bg-[#E0F2FE]/"], [class*=" bg-[#E0F2FE]/"]), :is([class^="bg-[#e0f2fe]/"], [class*=" bg-[#e0f2fe]/"]))) { background-color: var(--palette-baby-blue) !important; }
 /* No escuro, quem já declara o próprio `dark:bg-` fica com o que pediu. Era o chip de RITMO do
  * cabeçalho (`bg-[#fff6e8] dark:bg-[#523126]`): levava azul-bebê por cima e ficava com texto
  * amarelo-claro sobre fundo claro. */
-html.dark :is([class*="bg-[#fff6e8]"], [class*="bg-[#E0F2FE]"], [class*="bg-[#e0f2fe]"]):not(:is([class*="bg-[#fff6e8]/"], [class*="bg-[#E0F2FE]/"], [class*="bg-[#e0f2fe]/"])):not([class*="dark:bg-["]) { background-color: var(--palette-baby-blue) !important; }
+html.dark :is(:is([class^="bg-[#fff6e8]"], [class*=" bg-[#fff6e8]"]), :is([class^="bg-[#E0F2FE]"], [class*=" bg-[#E0F2FE]"]), :is([class^="bg-[#e0f2fe]"], [class*=" bg-[#e0f2fe]"])):not(:is(:is([class^="bg-[#fff6e8]/"], [class*=" bg-[#fff6e8]/"]), :is([class^="bg-[#E0F2FE]/"], [class*=" bg-[#E0F2FE]/"]), :is([class^="bg-[#e0f2fe]/"], [class*=" bg-[#e0f2fe]/"]))):not([class*="dark:bg-["]) { background-color: var(--palette-baby-blue) !important; }
 
 /* Dourado: o fundo cheio vira buttercream, o translúcido fica como o Tailwind pintou... */
-html:not(.dark) :is([class*="bg-[#fecc73]"], [class*="bg-[#fec868]"], [class*="bg-[#fed386]"], [class*="bg-[#fdad74]"]):not(:is([class*="bg-[#fecc73]/"], [class*="bg-[#fec868]/"], [class*="bg-[#fed386]/"], [class*="bg-[#fdad74]/"])) {
+html:not(.dark) :is(:is([class^="bg-[#fecc73]"], [class*=" bg-[#fecc73]"]), :is([class^="bg-[#fec868]"], [class*=" bg-[#fec868]"]), :is([class^="bg-[#fed386]"], [class*=" bg-[#fed386]"]), :is([class^="bg-[#fdad74]"], [class*=" bg-[#fdad74]"])):not(:is(:is([class^="bg-[#fecc73]/"], [class*=" bg-[#fecc73]/"]), :is([class^="bg-[#fec868]/"], [class*=" bg-[#fec868]/"]), :is([class^="bg-[#fed386]/"], [class*=" bg-[#fed386]/"]), :is([class^="bg-[#fdad74]/"], [class*=" bg-[#fdad74]/"]))) {
     background-color: var(--palette-buttercream) !important;
 }
 /* ...mas a tinta do texto vale nos dois: tanto o buttercream quanto um dourado de 10% são claros, e o
  * texto dourado por cima deles some. */
-html:not(.dark) :is([class*="bg-[#fecc73]"], [class*="bg-[#fec868]"], [class*="bg-[#fed386]"], [class*="bg-[#fdad74]"]) {
+html:not(.dark) :is(:is([class^="bg-[#fecc73]"], [class*=" bg-[#fecc73]"]), :is([class^="bg-[#fec868]"], [class*=" bg-[#fec868]"]), :is([class^="bg-[#fed386]"], [class*=" bg-[#fed386]"]), :is([class^="bg-[#fdad74]"], [class*=" bg-[#fdad74]"])) {
     color: var(--palette-dark-roast) !important;
 }
 
 /* White text on the app's pale gold chips and icon tiles had almost no
    contrast. Their light-theme fill is buttercream, so use dark roast ink. */
 html:not(.dark) :is(
-    [class*="bg-[#fecc73]"], [class*="bg-[#fec868]"],
-    [class*="bg-[#fed386]"], [class*="bg-[#fdad74]"],
-    [class*="bg-[#fda769]"]
-):is([class*="text-white"]),
+    :is([class^="bg-[#fecc73]"], [class*=" bg-[#fecc73]"]), :is([class^="bg-[#fec868]"], [class*=" bg-[#fec868]"]),
+    :is([class^="bg-[#fed386]"], [class*=" bg-[#fed386]"]), :is([class^="bg-[#fdad74]"], [class*=" bg-[#fdad74]"]),
+    :is([class^="bg-[#fda769]"], [class*=" bg-[#fda769]"])
+):is(:is([class^="text-white"], [class*=" text-white"])),
 html:not(.dark) :is(
-    [class*="bg-[#fecc73]"], [class*="bg-[#fec868]"],
-    [class*="bg-[#fed386]"], [class*="bg-[#fdad74]"],
-    [class*="bg-[#fda769]"]
-) [class*="text-white"] {
+    :is([class^="bg-[#fecc73]"], [class*=" bg-[#fecc73]"]), :is([class^="bg-[#fec868]"], [class*=" bg-[#fec868]"]),
+    :is([class^="bg-[#fed386]"], [class*=" bg-[#fed386]"]), :is([class^="bg-[#fdad74]"], [class*=" bg-[#fdad74]"]),
+    :is([class^="bg-[#fda769]"], [class*=" bg-[#fda769]"])
+) :is([class^="text-white"], [class*=" text-white"]) {
     color: var(--palette-dark-roast) !important;
 }
 
 /* Dark mode reuses these fills as a deeper orange; cream text clears contrast. */
 html.dark :is(
-    [class*="bg-[#fecc73]"], [class*="bg-[#fec868]"],
-    [class*="bg-[#fed386]"], [class*="bg-[#fdad74]"],
-    [class*="bg-[#fda769]"], [class*="dark:bg-[#d9772b]"]
-):is([class*="text-white"]),
+    :is([class^="bg-[#fecc73]"], [class*=" bg-[#fecc73]"]), :is([class^="bg-[#fec868]"], [class*=" bg-[#fec868]"]),
+    :is([class^="bg-[#fed386]"], [class*=" bg-[#fed386]"]), :is([class^="bg-[#fdad74]"], [class*=" bg-[#fdad74]"]),
+    :is([class^="bg-[#fda769]"], [class*=" bg-[#fda769]"]), [class*="dark:bg-[#d9772b]"]
+):is(:is([class^="text-white"], [class*=" text-white"])),
 html.dark :is(
-    [class*="bg-[#fecc73]"], [class*="bg-[#fec868]"],
-    [class*="bg-[#fed386]"], [class*="bg-[#fdad74]"],
-    [class*="bg-[#fda769]"], [class*="dark:bg-[#d9772b]"]
-) [class*="text-white"] {
+    :is([class^="bg-[#fecc73]"], [class*=" bg-[#fecc73]"]), :is([class^="bg-[#fec868]"], [class*=" bg-[#fec868]"]),
+    :is([class^="bg-[#fed386]"], [class*=" bg-[#fed386]"]), :is([class^="bg-[#fdad74]"], [class*=" bg-[#fdad74]"]),
+    :is([class^="bg-[#fda769]"], [class*=" bg-[#fda769]"]), [class*="dark:bg-[#d9772b]"]
+) :is([class^="text-white"], [class*=" text-white"]) {
     color: var(--dark-cream) !important;
 }
 
 /* Orange fills are bright in light mode and deep roast in dark mode. */
 html:not(.dark) :is(
-    [class*="bg-[#ff832a]"], [class*="bg-[#e96f34]"],
-    [class*="bg-[#d9772b]"], [class*="bg-[#ec6300]"],
-    [class*="bg-[#ec9700]"], [class*="bg-[#ffb22a]"]
-):is([class*="text-white"]),
+    :is([class^="bg-[#ff832a]"], [class*=" bg-[#ff832a]"]), :is([class^="bg-[#e96f34]"], [class*=" bg-[#e96f34]"]),
+    :is([class^="bg-[#d9772b]"], [class*=" bg-[#d9772b]"]), :is([class^="bg-[#ec6300]"], [class*=" bg-[#ec6300]"]),
+    :is([class^="bg-[#ec9700]"], [class*=" bg-[#ec9700]"]), :is([class^="bg-[#ffb22a]"], [class*=" bg-[#ffb22a]"])
+):is(:is([class^="text-white"], [class*=" text-white"])),
 html:not(.dark) :is(
-    [class*="bg-[#ff832a]"], [class*="bg-[#e96f34]"],
-    [class*="bg-[#d9772b]"], [class*="bg-[#ec6300]"],
-    [class*="bg-[#ec9700]"], [class*="bg-[#ffb22a]"]
-) [class*="text-white"] {
+    :is([class^="bg-[#ff832a]"], [class*=" bg-[#ff832a]"]), :is([class^="bg-[#e96f34]"], [class*=" bg-[#e96f34]"]),
+    :is([class^="bg-[#d9772b]"], [class*=" bg-[#d9772b]"]), :is([class^="bg-[#ec6300]"], [class*=" bg-[#ec6300]"]),
+    :is([class^="bg-[#ec9700]"], [class*=" bg-[#ec9700]"]), :is([class^="bg-[#ffb22a]"], [class*=" bg-[#ffb22a]"])
+) :is([class^="text-white"], [class*=" text-white"]) {
     color: #28150d !important;
 }
 
 html.dark :is(
-    [class*="bg-[#ff832a]"], [class*="bg-[#e96f34]"],
-    [class*="bg-[#d9772b]"], [class*="bg-[#ec6300]"],
-    [class*="bg-[#ec9700]"], [class*="bg-[#ffb22a]"]
-):is([class*="text-white"]),
+    :is([class^="bg-[#ff832a]"], [class*=" bg-[#ff832a]"]), :is([class^="bg-[#e96f34]"], [class*=" bg-[#e96f34]"]),
+    :is([class^="bg-[#d9772b]"], [class*=" bg-[#d9772b]"]), :is([class^="bg-[#ec6300]"], [class*=" bg-[#ec6300]"]),
+    :is([class^="bg-[#ec9700]"], [class*=" bg-[#ec9700]"]), :is([class^="bg-[#ffb22a]"], [class*=" bg-[#ffb22a]"])
+):is(:is([class^="text-white"], [class*=" text-white"])),
 html.dark :is(
-    [class*="bg-[#ff832a]"], [class*="bg-[#e96f34]"],
-    [class*="bg-[#d9772b]"], [class*="bg-[#ec6300]"],
-    [class*="bg-[#ec9700]"], [class*="bg-[#ffb22a]"]
-) [class*="text-white"] {
+    :is([class^="bg-[#ff832a]"], [class*=" bg-[#ff832a]"]), :is([class^="bg-[#e96f34]"], [class*=" bg-[#e96f34]"]),
+    :is([class^="bg-[#d9772b]"], [class*=" bg-[#d9772b]"]), :is([class^="bg-[#ec6300]"], [class*=" bg-[#ec6300]"]),
+    :is([class^="bg-[#ec9700]"], [class*=" bg-[#ec9700]"]), :is([class^="bg-[#ffb22a]"], [class*=" bg-[#ffb22a]"])
+) :is([class^="text-white"], [class*=" text-white"]) {
     color: var(--dark-cream) !important;
 }
-html.dark [class*="bg-[#fecc73]"],
-html.dark [class*="bg-[#fec868]"],
-html.dark [class*="bg-[#fed386]"],
-html.dark [class*="bg-[#fdad74]"],
+html.dark :is([class^="bg-[#fecc73]"], [class*=" bg-[#fecc73]"]),
+html.dark :is([class^="bg-[#fec868]"], [class*=" bg-[#fec868]"]),
+html.dark :is([class^="bg-[#fed386]"], [class*=" bg-[#fed386]"]),
+html.dark :is([class^="bg-[#fdad74]"], [class*=" bg-[#fdad74]"]),
 html.dark [class*="dark:bg-[#d9772b]"] {
     color: var(--palette-dark-roast) !important;
 }
 
-html:not(.dark) [class*="border-[#e9e0d4]"],
-html:not(.dark) [class*="border-[#eee6d6]"],
-html:not(.dark) [class*="border-gray-100"] {
+html:not(.dark) :is([class^="border-[#e9e0d4]"], [class*=" border-[#e9e0d4]"]),
+html:not(.dark) :is([class^="border-[#eee6d6]"], [class*=" border-[#eee6d6]"]),
+html:not(.dark) :is([class^="border-gray-100"], [class*=" border-gray-100"]) {
     border-color: var(--palette-border) !important;
 }
-html.dark [class*="bg-white"],
-html.dark [class*="bg-[#3a2f22]"],
-html.dark [class*="bg-[#272019]"],
-html.dark [class*="bg-[#2e2519]"] {
+html.dark :is([class^="bg-white"], [class*=" bg-white"]),
+html.dark :is([class^="bg-[#3a2f22]"], [class*=" bg-[#3a2f22]"]),
+html.dark :is([class^="bg-[#272019]"], [class*=" bg-[#272019]"]),
+html.dark :is([class^="bg-[#2e2519]"], [class*=" bg-[#2e2519]"]) {
     background-color: var(--dark-surface) !important;
 }
 html [role="tab"][aria-selected="true"] {
@@ -2042,17 +2042,17 @@ html.dark .text-white { color: var(--palette-buttercream) !important; }
 html [class~="bg-[#b1c77b]"] { background-color: var(--palette-baby-blue) !important; }
 html [class~="bg-[#b1c77b]/10"] { background-color: rgba(210, 232, 255, .1) !important; }
 html [class~="bg-[#b1c77b]/20"] { background-color: rgba(210, 232, 255, .2) !important; }
-html [class*="border-[#b1c77b]"] { border-color: var(--palette-baby-blue) !important; }
-html:not(.dark) [class*="text-[#b1c77b]"],
-html:not(.dark) [class*="text-[#98b847]"],
-html:not(.dark) [class*="text-[#abc270]"] { color: #31536f !important; }
-html.dark [class*="text-[#b1c77b]"],
-html.dark [class*="text-[#98b847]"],
-html.dark [class*="text-[#abc270]"] { color: var(--palette-baby-blue) !important; }
-html [class*="text-[#303b1c]"],
-html [class*="text-[#2f3a1c]"] { color: var(--palette-dark-roast) !important; }
-html:not(.dark) [class*="bg-[#f4f7ec]"] { background-color: var(--palette-baby-blue) !important; }
-html.dark [class*="bg-[#f4f7ec]"] { background-color: rgba(210, 232, 255, .13) !important; }
+html :is([class^="border-[#b1c77b]"], [class*=" border-[#b1c77b]"]) { border-color: var(--palette-baby-blue) !important; }
+html:not(.dark) :is([class^="text-[#b1c77b]"], [class*=" text-[#b1c77b]"]),
+html:not(.dark) :is([class^="text-[#98b847]"], [class*=" text-[#98b847]"]),
+html:not(.dark) :is([class^="text-[#abc270]"], [class*=" text-[#abc270]"]) { color: #31536f !important; }
+html.dark :is([class^="text-[#b1c77b]"], [class*=" text-[#b1c77b]"]),
+html.dark :is([class^="text-[#98b847]"], [class*=" text-[#98b847]"]),
+html.dark :is([class^="text-[#abc270]"], [class*=" text-[#abc270]"]) { color: var(--palette-baby-blue) !important; }
+html :is([class^="text-[#303b1c]"], [class*=" text-[#303b1c]"]),
+html :is([class^="text-[#2f3a1c]"], [class*=" text-[#2f3a1c]"]) { color: var(--palette-dark-roast) !important; }
+html:not(.dark) :is([class^="bg-[#f4f7ec]"], [class*=" bg-[#f4f7ec]"]) { background-color: var(--palette-baby-blue) !important; }
+html.dark :is([class^="bg-[#f4f7ec]"], [class*=" bg-[#f4f7ec]"]) { background-color: rgba(210, 232, 255, .13) !important; }
 
 /* Keep the active primary-navigation item clearly orange in both themes. */
 .sidebar-nav-item-active {
@@ -2447,26 +2447,26 @@ html.dark [role="tab"][aria-selected="true"] * {
 
 /* Dark-mode readability pass.
    As regras de paleta lá de cima já não pegam as variantes translúcidas (cada uma traz o seu
-   `:not([class*="…/"])`), então o que sobra aqui é só o que o modo escuro precisa de diferente:
+   `:not(:is([class^="…/"], [class*=" …/"]))`), então o que sobra aqui é só o que o modo escuro precisa de diferente:
    os acentos mais fortes ficam mais fundos para o texto creme não brilhar em cima deles. */
 html.dark {
     --palette-burnt-orange: #a83c0e;
 }
 
-html.dark :is([class*="bg-[#fff6e8]/"], [class*="bg-[#e0f2fe]/"], [class*="bg-[#E0F2FE]/"]):not([class~="bg-[#fff6e8]"]) {
+html.dark :is(:is([class^="bg-[#fff6e8]/"], [class*=" bg-[#fff6e8]/"]), :is([class^="bg-[#e0f2fe]/"], [class*=" bg-[#e0f2fe]/"]), :is([class^="bg-[#E0F2FE]/"], [class*=" bg-[#E0F2FE]/"])):not([class~="bg-[#fff6e8]"]) {
     background-color: rgba(240, 232, 159, .06) !important;
 }
 
-html.dark :is([class*="bg-[#fecc73]/"], [class*="bg-[#fec868]/"], [class*="bg-[#fed386]/"], [class*="bg-[#fdad74]/"]):not(:is([class~="bg-[#fecc73]"], [class~="bg-[#fec868]"], [class~="bg-[#fed386]"], [class~="bg-[#fdad74]"])) {
+html.dark :is(:is([class^="bg-[#fecc73]/"], [class*=" bg-[#fecc73]/"]), :is([class^="bg-[#fec868]/"], [class*=" bg-[#fec868]/"]), :is([class^="bg-[#fed386]/"], [class*=" bg-[#fed386]/"]), :is([class^="bg-[#fdad74]/"], [class*=" bg-[#fdad74]/"])):not(:is([class~="bg-[#fecc73]"], [class~="bg-[#fec868]"], [class~="bg-[#fed386]"], [class~="bg-[#fdad74]"])) {
     color: revert-layer !important;
 }
 
 /* Cream on orange fills: the deeper rust clears ~5:1 instead of ~3.8:1. */
 html.dark :is([class~="bg-[#fed386]"], [class~="bg-[#fecc73]"], [class~="bg-[#fec868]"], [class~="bg-[#fdad74]"]).text-white,
-html.dark :is([class*="bg-[#e96f34]"], [class*="bg-[#d9772b]"]):not([class*="bg-[#e96f34]/"]):not([class*="bg-[#d9772b]/"]) {
+html.dark :is(:is([class^="bg-[#e96f34]"], [class*=" bg-[#e96f34]"]), :is([class^="bg-[#d9772b]"], [class*=" bg-[#d9772b]"])):not(:is([class^="bg-[#e96f34]/"], [class*=" bg-[#e96f34]/"])):not(:is([class^="bg-[#d9772b]/"], [class*=" bg-[#d9772b]/"])) {
     background-color: var(--palette-burnt-orange) !important;
 }
-html.dark :is([class*="bg-[#e96f34]"], [class*="bg-[#d9772b]"]).text-white {
+html.dark :is(:is([class^="bg-[#e96f34]"], [class*=" bg-[#e96f34]"]), :is([class^="bg-[#d9772b]"], [class*=" bg-[#d9772b]"])).text-white {
     color: var(--dark-cream) !important;
 }
 /* The selected sidebar item keeps the strong burnt orange on purpose. */
@@ -2494,13 +2494,13 @@ html [class~="bg-[#b1c77b]"] .text-white {
 }
 
 /* Selection rings used a white offset gap that glows on dark surfaces. */
-html.dark [class*="ring-offset-"] {
+html.dark :is([class^="ring-offset-"], [class*=" ring-offset-"]) {
     --tw-ring-offset-color: var(--dark-canvas);
 }
 
 /* Pale sage tints over the green panel read as a bright film in dark mode. */
 html.dark [class~="bg-[#f4f7ec]/35"] { background-color: rgba(0, 0, 0, .16) !important; }
-html.dark [class*="border-[#f4f7ec]/"] { border-color: rgba(240, 232, 159, .25) !important; }
+html.dark :is([class^="border-[#f4f7ec]/"], [class*=" border-[#f4f7ec]/"]) { border-color: rgba(240, 232, 159, .25) !important; }
 
 /* Score colors brightened enough to read on the dark roast cards. */
 html.dark [class~="text-[#e45d5d]"] { color: #f28b8b !important; }
@@ -2509,7 +2509,7 @@ html.dark [class~="text-[#8ea865]"] { color: #b4cd86 !important; }
 /* Typed text in form fields.
    The light-theme surface rule matches bg-white by substring, so translucent fields
    (bg-white/5, /10...) inside dark modals turned solid cream under white text. */
-html:not(.dark) [class*="bg-white/"]:not([class~="bg-white"]) {
+html:not(.dark) :is([class^="bg-white/"], [class*=" bg-white/"]):not([class~="bg-white"]) {
     background-color: revert-layer;
 }
 html.dark [class~="bg-[#fffdf9]"] {
@@ -2521,7 +2521,7 @@ html.dark :is(input, textarea, select)[class~="text-[#ac4800]"] {
 
 /* hover:bg-[#fff6e8] was caught by the baby-blue substring rule, leaving icon buttons
    permanently light blue. Only the hover state should tint. */
-html [class*="hover:bg-[#fff6e8]"]:not([class~="bg-[#fff6e8]"]):not([class*="bg-[#fff6e8]/"]) {
+html [class*="hover:bg-[#fff6e8]"]:not([class~="bg-[#fff6e8]"]):not(:is([class^="bg-[#fff6e8]/"], [class*=" bg-[#fff6e8]/"])) {
     background-color: revert-layer !important;
 }
 html.dark [class~="hover:bg-[#fff6e8]"]:hover {
@@ -2692,7 +2692,7 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
    que a classe utilitária `bg-white`, e a do Tailwind entra depois na folha —
    sem isso a barra continuava branca com os ícones claros por cima, ou seja,
    invisíveis. Medido: texto rgb(228,212,189) sobre rgb(255,253,242). */
-.dark .editor-escuro div[class*="bg-white"] {
+.dark .editor-escuro div:is([class^="bg-white"], [class*=" bg-white"]) {
     background: rgba(255, 255, 255, 0.08) !important;
     border-color: rgba(255, 255, 255, 0.14) !important;
 }
@@ -2735,10 +2735,10 @@ html[style*="--font-scale"] .text-\[12px\] { font-size: calc(12px * var(--font-s
    fim dessa lista empurra a página lá atrás — o aluno fecha o modal e
    descobre que perdeu o lugar onde estava lendo. `overscroll-behavior:
    contain` só interrompe esse encadeamento; não muda a rolagem de dentro. */
-.fixed [class*="overflow-y-auto"],
-.fixed [class*="overflow-auto"],
-.fixed[class*="overflow-y-auto"],
-.fixed[class*="overflow-auto"] {
+.fixed :is([class^="overflow-y-auto"], [class*=" overflow-y-auto"]),
+.fixed :is([class^="overflow-auto"], [class*=" overflow-auto"]),
+.fixed:is([class^="overflow-y-auto"], [class*=" overflow-y-auto"]),
+.fixed:is([class^="overflow-auto"], [class*=" overflow-auto"]) {
     overscroll-behavior: contain;
 }
 
