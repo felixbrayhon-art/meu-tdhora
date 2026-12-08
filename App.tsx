@@ -1581,6 +1581,10 @@ const App: React.FC = () => {
     quizFolders: folders,
     flashcardFolders,
     stats,
+    // A fileira de ferramentas some a partir de `lg`; estes números só
+    // apareciam lá, então passam a aparecer aqui.
+    pendingRevisions: pendingRevisionCount,
+    pendingFlashcards: dueFlashcardsCount,
     onSelectNotebook: (fid: string, nid: string) => {
       setIsMenuOpen(false);
       setMaterialsSelectedFolderId(fid);

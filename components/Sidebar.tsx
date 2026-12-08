@@ -17,10 +17,14 @@ interface SidebarProps {
   onToggleDarkMode?: () => void;
   /** Modo gaveta (celular/tablet): sempre expandida e com botão de fechar no lugar de recolher. */
   drawer?: boolean;
+  /** Pendências mostradas ao lado do item. A fileira de ferramentas some a
+   *  partir de `lg`, e era só lá que esses números apareciam. */
+  pendingRevisions?: number;
+  pendingFlashcards?: number;
   onClose?: () => void;
 }
 
-const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, flashcardFolders, stats, onSelectNotebook, onSelectFlashcardFolder, questionSession = false, isDarkMode = false, onToggleDarkMode, drawer = false, onClose }) => {
+const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, flashcardFolders, stats, onSelectNotebook, onSelectFlashcardFolder, questionSession = false, isDarkMode = false, onToggleDarkMode, drawer = false, onClose, pendingRevisions = 0, pendingFlashcards = 0 }) => {
   const [expandedFolders, setExpandedFolders] = useState<Record<string, boolean>>({});
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => { try { return JSON.parse(localStorage.getItem('focus_sidebar_groups') || '{}'); } catch { return {}; } });
@@ -111,12 +115,29 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
     try { localStorage.setItem('focus_sidebar_groups', JSON.stringify(next)); } catch { /* sem armazenamento */ }
     return next;
   });
-  const navButton = (item: { id: AppView; label: string; icon: typeof Home }) => (
-    <button key={item.id} aria-label={item.label} aria-current={currentView === item.id ? 'page' : undefined} onMouseEnter={(e) => showTip(e, item.label)} onFocus={(e) => showTip(e, item.label)} onMouseLeave={hideTip} onBlur={hideTip} onClick={() => { hideTip(); setView(item.id); }} className={`sidebar-nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl font-bold text-xs transition-all ${collapsed ? 'justify-center' : ''} ${currentView === item.id ? 'sidebar-nav-item-active' : 'text-[#725442] dark:text-[#a89680] hover:bg-[#f4ebdd] dark:hover:bg-[#272019]'}`}>
-      <item.icon className={`w-5 h-5 shrink-0 ${currentView === item.id ? '' : 'text-[#a79c8e] dark:text-[#7d6f5c]'}`} />
+  const pendenciasDe = (id: AppView) =>
+    id === 'SMART_REVISION' ? pendingRevisions : id === 'FLASHCARDS' ? pendingFlashcards : 0;
+
+  const navButton = (item: { id: AppView; label: string; icon: typeof Home }) => {
+    const pendentes = pendenciasDe(item.id);
+    return (
+    <button key={item.id} aria-label={pendentes > 0 ? `${item.label} (${pendentes} pendentes)` : item.label} aria-current={currentView === item.id ? 'page' : undefined} onMouseEnter={(e) => showTip(e, item.label)} onFocus={(e) => showTip(e, item.label)} onMouseLeave={hideTip} onBlur={hideTip} onClick={() => { hideTip(); setView(item.id); }} className={`sidebar-nav-item w-full flex items-center gap-3 px-4 py-2.5 rounded-xl font-bold text-xs transition-all ${collapsed ? 'justify-center' : ''} ${currentView === item.id ? 'sidebar-nav-item-active' : 'text-[#725442] dark:text-[#a89680] hover:bg-[#f4ebdd] dark:hover:bg-[#272019]'}`}>
+      <span className="relative shrink-0">
+        <item.icon className={`w-5 h-5 shrink-0 ${currentView === item.id ? '' : 'text-[#a79c8e] dark:text-[#7d6f5c]'}`} />
+        {/* Recolhida não há texto, então o número vira um ponto em cima do ícone. */}
+        {pendentes > 0 && collapsed && (
+          <span aria-hidden="true" className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-[#e24b4a] ring-2 ring-[#FDFBF7] dark:ring-[#1c1712]" />
+        )}
+      </span>
       {!collapsed && <span>{item.label}</span>}
+      {pendentes > 0 && !collapsed && (
+        <span aria-hidden="true" className="ml-auto rounded-full bg-[#e24b4a] px-1.5 py-0.5 text-[10px] font-black leading-none text-white">
+          {pendentes > 99 ? '99+' : pendentes}
+        </span>
+      )}
     </button>
-  );
+    );
+  };
 
   const rank = getFishRank(stats.totalDaysStudied);
 
