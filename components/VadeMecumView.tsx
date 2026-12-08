@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Scale, Search, ChevronDown } from './icons';
+import PageHeader from './PageHeader';
 import { LeiFederal, VadeMecumArticle, VADE_MECUM_LAWS } from '../types';
 import { getVadeMecumArticles, searchVadeMecumArticles } from '../services/vademecumService';
 import { fonteLei, getLeiArticles, loadLeisIndex, searchLeis, siglaLei, tituloLei } from '../services/leisFederaisService';
@@ -177,27 +178,31 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
 
   return (
     <div className="flex-1 w-full flex flex-col bg-[#FDFBF7] text-[#473c33] h-full dark:bg-[#1c1712] dark:text-[#f4ebdd]" style={{ overflowY: 'auto' }}>
-      <div className="bg-white px-5 sm:px-8 py-6 md:py-10 shadow-sm border-b border-gray-100 flex-shrink-0 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30 dark:bg-[#272019] dark:border-white/[0.08]">
-        <div className="min-w-0 max-w-full">
-          <h2 className="font-logo text-2xl sm:text-3xl text-gray-900 flex items-center gap-3 dark:text-[#f4ebdd]">
-            <Scale className="w-8 h-8 text-[#fdad74]" />
-            Vade Mecum
-          </h2>
-          <select
-            value={catalogLaw ? '__catalogo__' : lawId}
-            onChange={(e) => { cancelPageTurn(); setCatalogLaw(null); setLawId(e.target.value); }}
-            className="mt-1 max-w-full min-h-[44px] text-gray-500 font-medium tracking-wide uppercase text-sm bg-transparent border-none focus:outline-none cursor-pointer hover:text-gray-700 dark:text-[#c2baa0] dark:hover:text-white"
-          >
-            {catalogLaw && <option value="__catalogo__" disabled>{currentLaw.name}</option>}
-            {VADE_MECUM_LAWS.map((law) => (
-              <option key={law.id} value={law.id}>{law.name}</option>
-            ))}
-          </select>
-        </div>
-
-        <button onClick={onBack} className="min-h-[44px] px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-colors uppercase tracking-widest text-sm dark:bg-[#3a2f22] dark:text-[#f4ebdd] dark:hover:bg-[#493a29]">
-          Voltar
-        </button>
+      {/* Mesmo cabeçalho das outras ferramentas — ver components/PageHeader.tsx.
+          Antes aqui havia um ícone solto ao lado do título e um <select> fazendo
+          as vezes de subtítulo, que não parecia um controle. O seletor de lei
+          agora fica onde ficam as ações das outras telas, com cara de campo. */}
+      <div className="bg-white px-5 sm:px-8 py-4 md:py-6 shadow-sm border-b border-gray-100 flex-shrink-0 sticky top-0 z-30 dark:bg-[#272019] dark:border-white/[0.08]">
+        <PageHeader
+          icon={Scale}
+          accent="#fdad74"
+          eyebrow="Leitura da lei"
+          title={<>Vade <span style={{ color: '#fdad74' }}>Mecum</span></>}
+          onBack={onBack}
+          action={
+            <select
+              value={catalogLaw ? '__catalogo__' : lawId}
+              onChange={(e) => { cancelPageTurn(); setCatalogLaw(null); setLawId(e.target.value); }}
+              aria-label="Lei em leitura"
+              className="min-h-[44px] max-w-[min(70vw,22rem)] cursor-pointer rounded-xl border border-[#e9e0d4] bg-[#fdfbf7] px-4 text-sm font-bold uppercase tracking-wide text-[#725442] transition-colors hover:border-[#fdad74] focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] dark:border-white/10 dark:bg-[#3a2f22] dark:text-[#c2baa0]"
+            >
+              {catalogLaw && <option value="__catalogo__" disabled>{currentLaw.name}</option>}
+              {VADE_MECUM_LAWS.map((law) => (
+                <option key={law.id} value={law.id}>{law.name}</option>
+              ))}
+            </select>
+          }
+        />
       </div>
 
       <div className="p-6 md:p-10 w-full max-w-6xl mx-auto space-y-6">

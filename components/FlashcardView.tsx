@@ -11,6 +11,7 @@ import FlashcardDeck3D from './FlashcardDeck3D';
 import StudyBook3D from './StudyBook3D';
 import CustomColorField from './CustomColorField';
 import EditalToggle from './EditalToggle';
+import PageHeader from './PageHeader';
 import { doSM2, Nota as NotaFsrs, primeiraRevisao as primeiraRevisaoCarta, revisar as revisarCarta } from '../services/fsrs';
 
 interface FlashcardViewProps {
@@ -356,23 +357,23 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
         <AnimatePresence mode="wait">
           {viewMode === 'FOLDERS' && (
             <motion.div key="folders" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="space-y-12">
-              <div className="flex flex-wrap justify-between items-center gap-4 bg-black/[0.04] dark:bg-[#473c33]/40 backdrop-blur-2xl p-5 sm:p-8 rounded-[40px] border border-black/5 dark:border-white/5 shadow-2xl">
-                <div className="flex min-w-0 items-center gap-4 sm:gap-6">
-                  <button onClick={onBack} aria-label="Voltar" title="Voltar" className="p-4 bg-black/5 dark:bg-white/5 hover:bg-black/5 dark:bg-white/10 rounded-2xl transition-all group active:scale-90">
-                    <ChevronLeft className="w-6 h-6 text-[#473c33]/50 dark:text-white/50 group-hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white" />
-                  </button>
-                  <div>
-                    <h1 className="font-logo text-3xl sm:text-4xl uppercase leading-none tracking-wide">
-                      Flash<span className="text-[#fdad74]">Cards</span>
-                    </h1>
-                    <p className="text-xs font-bold text-[#c8c5a9] uppercase tracking-widest mt-2">Revisão espaçada · repetição no ponto certo</p>
-                  </div>
-                </div>
+              {/* A caixa de 40px de raio com fundo translúcido e sombra comia 250px
+                  no celular para dizer o nome da tela. Agora é o mesmo cabeçalho
+                  do TDHQuestões e do Vade Mecum — ver components/PageHeader.tsx. */}
+              <PageHeader
+                icon={Layers}
+                accent="#fdad74"
+                eyebrow="Revisão espaçada"
+                title={<>Flash<span style={{ color: '#fdad74' }}>Cards</span></>}
+                subtitle="Repetição no ponto certo"
+                onBack={onBack}
+                action={
                 <button onClick={() => { setEditingFolderId(null); setNewFolder({ name: '', color: '#f97316' }); setShowAddFolderModal(true); }} aria-label="Nova pasta" className="bg-[#fdad74] text-white p-4 rounded-2xl hover:bg-[#fdb887] transition-all shadow-lg active:scale-90 flex items-center gap-2 group">
                   <FolderPlus className="w-6 h-6" />
                   <span className="hidden md:inline font-black text-xs uppercase tracking-widest">Nova Pasta</span>
                 </button>
-              </div>
+                }
+              />
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {/* Quick Review Card */}
