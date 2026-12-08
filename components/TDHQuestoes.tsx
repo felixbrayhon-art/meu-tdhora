@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import DOMPurify from 'dompurify';
 import { Scissors, Trash2, ChevronLeft, ChevronRight, Save, HelpCircle, FileText, CheckCircle2, RotateCcw, Brain, Copy, Maximize2, Minimize2, Flag, Bookmark, Share2, Shuffle, LogOut, Highlighter, PenLine, Eraser, Undo2, Image as ImageIcon, X, MessageSquarePlus, BookOpen, Database, ClipboardList } from './icons';
+import PageHeader from './PageHeader';
 import { generateExamQuestionsFast, verifyExamQuestions, parsePastedQuestions, identifyQuestionCount } from '../services/geminiService';
 import { fetchEnemExams, fetchEnemQuestions, enemDisciplineLabel, EnemExamInfo } from '../services/enemService';
 import { ExamFilter, fetchExamQuestionsByFilter } from '../services/questionBankService';
@@ -801,19 +802,15 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
               </div>
 
               <div className={`relative z-10 ${wideBoard ? 'max-w-none' : 'max-w-4xl'} mx-auto`}>
-                <div className="mb-7 flex items-center gap-4 text-left">
-                  <div className="w-12 h-12 shrink-0 bg-[#fec868]/10 text-[#fec868] border border-[#fec868]/20 rounded-2xl flex items-center justify-center shadow-sm">
-                    <Scissors className="w-5 h-5" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-[9px] font-black uppercase tracking-[0.2em] text-slate-400">{strategicMode ? 'Prática direcionada' : 'Geração e curadoria'}</p>
-                    <h1 className="font-logo text-2xl sm:text-3xl leading-tight uppercase text-slate-800">
-                      TDH<span className="text-[#fec868]">QUESTÕES</span>
-                    </h1>
-                    <p className="text-[10px] sm:text-xs font-bold text-slate-400">{strategicMode ? (studyProfile === 'FACULDADE' ? 'Alinhado à sua grade curricular' : 'Alinhado ao seu edital') : `Simulados ${studyProfile === 'CONCURSO' ? 'para concursos' : studyProfile === 'FACULDADE' ? 'universitários' : 'de vestibular'} com gabarito comentado`}</p>
-                  </div>
-                </div>
-
+                {/* Esta tela era o modelo dos outros cabeçalhos; agora os três
+                    usam o mesmo componente — ver components/PageHeader.tsx. */}
+                <PageHeader
+                  className="mb-7"
+                  icon={Scissors}
+                  eyebrow={strategicMode ? 'Prática direcionada' : 'Geração e curadoria'}
+                  title={<>TDH<span style={{ color: '#fec868' }}>QUESTÕES</span></>}
+                  subtitle={strategicMode ? (studyProfile === 'FACULDADE' ? 'Alinhado à sua grade curricular' : 'Alinhado ao seu edital') : `Simulados ${studyProfile === 'CONCURSO' ? 'para concursos' : studyProfile === 'FACULDADE' ? 'universitários' : 'de vestibular'} com gabarito comentado`}
+                />
                 <div className="space-y-6">
                   <Passo numero="01" titulo="Qual assunto você quer praticar?" apoio="Digite um tema ou recorte específico." htmlFor="quiz-topic">
                     <input

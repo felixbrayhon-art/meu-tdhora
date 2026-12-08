@@ -150,9 +150,21 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
   const contagem = (aba: Aba) =>
     aba.view === 'SMART_REVISION' ? pendingRevisions : aba.view === 'FLASHCARDS' ? pendingFlashcards : 0;
 
+  // A partir de `lg` a barra lateral fica aberta na tela e lista exatamente
+  // estes mesmos sete itens. Eram, então, quatro camadas de navegação antes de
+  // qualquer conteúdo: lateral, cabeçalho, esta fileira e a linha de opções.
+  // No desktop esta fileira sai — a lateral já faz o trabalho dela — e sobra a
+  // linha de opções, que a lateral NÃO tem (os formatos de aula e as seções do
+  // Painel só existem aqui). No celular a lateral é uma gaveta fechada, então
+  // a fileira continua sendo a navegação principal e fica.
+  const temOpcoes = Boolean(itemAberto && OPCOES[itemAberto]);
+
   return (
-    <nav aria-label="Ferramentas" className="border-b border-[#e9e0d4] bg-[#fdfbf7] dark:border-white/10 dark:bg-[#1c1712]">
-      <div className="mx-auto flex max-w-[1760px] items-center">
+    <nav
+      aria-label="Ferramentas"
+      className={`border-b border-[#e9e0d4] bg-[#fdfbf7] dark:border-white/10 dark:bg-[#1c1712] ${temOpcoes ? '' : 'lg:hidden'}`}
+    >
+      <div className="mx-auto flex max-w-[1760px] items-center lg:hidden">
         {seta(-1, temAntes)}
         <div
           ref={barra}
@@ -198,7 +210,7 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
           dentro de um seletor único, com moldura própria: assim leem como
           "escolha uma destas" em vez de uma segunda fileira de navegação. */}
       {itemAberto && OPCOES[itemAberto] && (
-        <div className="mx-auto flex max-w-[1760px] items-center pb-2">
+        <div className="mx-auto flex max-w-[1760px] items-center pb-2 lg:pt-2">
           <div className="hidden w-9 shrink-0 sm:block" aria-hidden="true" />
           <div className="flex min-w-0 flex-1 px-3">
             <div
