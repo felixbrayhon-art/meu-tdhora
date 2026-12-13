@@ -2938,3 +2938,12 @@ html.dark :is(
  * 10% e 20% de cor não precisam alcançar contraste de texto. */
 .ph-acento { color: var(--palette-burnt-ink); }
 html.dark .ph-acento { color: var(--ph-acento, var(--dark-orange)); }
+
+/* ---------------------------------------------------------------------------
+   Mascote 3D: faces que a câmera não alcança na pose de descanso.
+   Elas existem no documento, mas nascem desligadas. Apagar uma folha com
+   `display:none` a tira da árvore de caixas inteira — sem layout, sem pintura,
+   sem camada de composição — e é o que permite trocar de pose sem remontar os
+   mil nós do boneco. Ver `faceSuave` em components/VoxelAvatar.tsx.
+   --------------------------------------------------------------------------- */
+.voxel-palco-cortado .voxel-face-oculta { display: none; }
