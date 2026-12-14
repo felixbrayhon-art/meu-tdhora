@@ -2081,7 +2081,14 @@ html:not(.dark) :is([class^="border-[#eee6d6]"], [class*=" border-[#eee6d6]"]),
 html:not(.dark) :is([class^="border-gray-100"], [class*=" border-gray-100"]) {
     border-color: var(--palette-border) !important;
 }
-html.dark :is([class^="bg-white"], [class*=" bg-white"]),
+/* O `bg-white` aqui é a superfície CHEIA. As variantes translúcidas
+   (bg-white/5, /10, /20, /50...) têm regra própria mais acima e precisam
+   continuar translúcidas: elas são véu por cima de outra cor, não painel.
+   Pintá-las com a superfície sólida apagava o que estava embaixo — era o que
+   punha um borrão marrom no canto do cartão "Dica de memória" e enchia de
+   marrom os quadrados de ícone e os selos. O modo claro já tinha essa
+   ressalva desde 03/12; o escuro ficou sem ela até 14/12/2026. */
+html.dark :is([class^="bg-white"], [class*=" bg-white"]):not([class^="bg-white/"]):not([class*=" bg-white/"]),
 html.dark :is([class^="bg-[#3a2f22]"], [class*=" bg-[#3a2f22]"]),
 html.dark :is([class^="bg-[#272019]"], [class*=" bg-[#272019]"]),
 html.dark :is([class^="bg-[#2e2519]"], [class*=" bg-[#2e2519]"]) {

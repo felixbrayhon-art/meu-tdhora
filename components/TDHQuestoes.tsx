@@ -1465,8 +1465,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                     {(showImageArea || (currentQ.explanationImages && currentQ.explanationImages.length > 0)) && <p className="text-[8px] font-bold text-slate-300 uppercase tracking-widest text-center mt-4">Aumente sua retenção com imagens, mapas mentais ou prints.</p>}
 
                     {currentQ.memoryHint && (
-                      <div className="bg-[#fec868] p-10 rounded-[45px] border border-[#fec868]/10 shadow-2xl relative overflow-hidden mt-12 group transition-all hover:">
-                        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full -mr-32 -mt-32 blur-3xl group-hover:scale-110 transition-transform duration-700"></div>
+                      <div className="bg-[#fec868] p-10 rounded-[45px] border border-[#fec868]/10 shadow-2xl dark:shadow-none relative overflow-hidden mt-12">
                         <p className="text-[11px] font-black text-white uppercase tracking-[0.5em] mb-6 flex items-center gap-4">
                           <span className="text-2xl animate-bounce">⚡</span> DICA DE MEMÓRIA
                         </p>

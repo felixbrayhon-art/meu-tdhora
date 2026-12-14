@@ -37,6 +37,21 @@ linhas.forEach((linha, i) => {
   }
 });
 
+// Um caso que o teste acima NÃO pega, porque o seletor está ancorado como
+// manda a regra: `[class*=" bg-white"]` casa também as variantes de opacidade
+// (bg-white/5, /10, /20...). Elas são VÉU por cima de outra cor e têm regra
+// própria mais acima; pintá-las com a superfície sólida apagava o que estava
+// embaixo — foi o que pôs um borrão marrom no cartão "Dica de memória" e
+// encheu de marrom os quadrados de ícone. O modo claro já tinha a ressalva;
+// o escuro ganhou a dele em 14/12/2026. Se alguém tirar, isso volta.
+const inicioSuperficie = css.indexOf('html.dark :is([class^="bg-white"]');
+const regraSuperficie = inicioSuperficie < 0 ? '' : css.slice(inicioSuperficie, css.indexOf('}', inicioSuperficie));
+if (!regraSuperficie.includes('[class*=" bg-white"]):not([class^="bg-white/"]):not([class*=" bg-white/"])')) {
+  console.error('\n\u2717 a superfície sólida do escuro voltou a pegar bg-white/5, /10, /20...');
+  process.exit(1);
+}
+console.log('bg-white translúcido continua de fora da superfície sólida do escuro');
+
 const ancorados = [...css.matchAll(/\[class\*=" [^"]+"\]/g)].length;
 const explicitos = [...css.matchAll(/\[class\*="[^"]*:[^"]*"\]/g)].length;
 
