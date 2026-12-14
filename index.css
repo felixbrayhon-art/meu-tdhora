@@ -103,9 +103,9 @@ body {
 }
 
 .font-logo { font-family: 'Gilroy', sans-serif; font-weight: 800; }
-.gradient-yellow { background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%); }
-.gradient-orange { background: linear-gradient(135deg, #F97316 0%, #EA580C 100%); }
-.gradient-dark { background: linear-gradient(135deg, #0A0F1E 0%, #1A2235 100%); }
+.gradient-yellow { background: #FACC15; }
+.gradient-orange { background: #F97316; }
+.gradient-dark { background: #0A0F1E; }
 .bg-baby-blue { background-color: #E0F2FE; }
 
 .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
@@ -1891,14 +1891,18 @@ html.dark body {
     color: var(--dark-cream);
 }
 
-.gradient-yellow { background: linear-gradient(135deg, #f0e89f, #e6d96e); }
-.gradient-orange { background: linear-gradient(135deg, #c83b00, #963000); }
-.gradient-dark { background: linear-gradient(135deg, #42251d, #59382c); }
+.gradient-yellow { background: #f0e89f; }
+.gradient-orange { background: #c83b00; }
+.gradient-dark { background: #42251d; }
 .bg-baby-blue { background-color: #d2e8ff; }
 
-/* Keep the yellow feature card and its foreground in the same contrast mode. */
+/* Keep the yellow feature card and its foreground in the same contrast mode.
+ *
+ * Cor chapada, não degradê: pedido do Brayhon em 14/12/2026. O degradê destes
+ * cartões ia de #8c2c0b até #42251d no modo escuro — e #42251d é quase o fundo
+ * da tela, então o cartão se dissolvia pela metade. Ver scripts/test-cores-solidas.mjs. */
 .dark .gradient-yellow {
-    background: linear-gradient(135deg, #8c2c0b, #42251d);
+    background: #8c2c0b;
 }
 
 /* Shared brand colors used by existing Tailwind classes throughout the app.
@@ -2434,12 +2438,12 @@ html textarea.ph-on-dark::placeholder {
 /* Keep the focus card on the same dark-roast / buttercream contrast system
    as the rest of the dashboard in both themes. */
 .hub-focus-card {
-    background: linear-gradient(135deg, #f0e89f, #e6d96e);
+    background: #f0e89f;
     color: #42251d;
 }
 
 html.dark .hub-focus-card {
-    background: linear-gradient(135deg, #8c2c0b, #42251d);
+    background: #8c2c0b;
     color: #f0e89f;
 }
 
