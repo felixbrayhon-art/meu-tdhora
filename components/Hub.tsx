@@ -102,7 +102,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
           <>
             {pendingRevisions > 0 && (
               <div className="lg:col-span-3">
-                <button onClick={() => setView('SMART_REVISION')} className="w-full bg-gradient-to-r from-[#ffb22a] via-[#ec9700] to-[#473c33] p-1 text-white rounded-[40px] group transition-all hover:scale-[1.01] active:scale-95 shadow-2xl relative overflow-hidden">
+                <button onClick={() => setView('SMART_REVISION')} className="w-full bg-[#ec9700] p-1 text-white rounded-[40px] group transition-all hover:scale-[1.01] active:scale-95 shadow-2xl relative overflow-hidden">
                   <div className="bg-[#473c33] rounded-[38px] p-6 md:p-8 flex flex-col md:flex-row items-center justify-between gap-8 relative z-10">
                     <div className="flex items-center gap-6">
                       <div className="w-16 h-16 bg-[#fec868] rounded-3xl flex items-center justify-center shadow-inner group-hover:scale-110 transition-transform">
@@ -193,7 +193,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
 
                 {editalConfig.isActive && (
                   <div className="lg:col-span-3">
-                    <button onClick={() => setView('STUDY_CYCLE')} className="w-full bg-gradient-to-r from-[#fecc73] to-[#ffb22a] text-[#42251d] dark:from-[#8c2c0b] dark:to-[#42251d] dark:text-[#f4ebdd] p-6 rounded-[30px] flex items-center justify-between group transition-all hover:scale-[1.01] hover:shadow-2xl shadow-[#ffe6b9]/60 dark:shadow-black/30">
+                    <button onClick={() => setView('STUDY_CYCLE')} className="w-full bg-[#ffb22a] text-[#42251d] dark:bg-[#8c2c0b] dark:text-[#f4ebdd] p-6 rounded-[30px] flex items-center justify-between group transition-all hover:scale-[1.01] hover:shadow-2xl shadow-[#ffe6b9]/60 dark:shadow-black/30">
                       <div className="flex items-center gap-6">
                         <div className="w-16 h-16 bg-white/20 rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform backdrop-blur-md">
                           <RotateCcw className="w-8 h-8 font-black" />
@@ -306,7 +306,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                 </button>
 
 
-                <div className={`text-white p-6 rounded-[30px] text-left relative overflow-hidden group transition-all animate-in zoom-in-95 duration-300 delay-200 shadow-2xl dark:shadow-none bg-gradient-to-br from-[#473c33] to-[#473c33] dark:from-[#2e2519] dark:to-[#2e2519] dark:border dark:border-white/[0.06]`}>
+                <div className={`text-white p-6 rounded-[30px] text-left relative overflow-hidden group transition-all animate-in zoom-in-95 duration-300 delay-200 shadow-2xl dark:shadow-none bg-[#473c33] dark:bg-[#2e2519] dark:border dark:border-white/[0.06]`}>
                   <div className="mb-6 w-12 h-12 bg-white/10 text-[#fed386] rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/10">
                     <BookOpen className="w-7 h-7" />
                   </div>
@@ -359,7 +359,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                   </div>
                 </div>
 
-                <div className="text-white p-6 rounded-[30px] text-left relative overflow-hidden group transition-all animate-in zoom-in-95 duration-300 delay-200 shadow-2xl dark:shadow-none bg-gradient-to-br from-[#473c33] to-[#473c33] dark:from-[#d9772b] dark:to-[#d9772b]">
+                <div className="text-white p-6 rounded-[30px] text-left relative overflow-hidden group transition-all animate-in zoom-in-95 duration-300 delay-200 shadow-2xl dark:shadow-none bg-[#473c33] dark:bg-[#d9772b]">
                   <div className="mb-6 w-12 h-12 bg-white/10 text-[#fed386] rounded-2xl flex items-center justify-center backdrop-blur-md border border-white/10">
                     <ScrollText className="w-7 h-7" />
                   </div>
