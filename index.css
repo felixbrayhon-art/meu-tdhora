@@ -1697,6 +1697,37 @@ html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
     transform: translateY(-2px);
     box-shadow: 0 8px 16px rgba(82, 52, 27, 0.14);
 }
+/* Sombra de tamanho padrão do Tailwind, no modo escuro: desligada.
+ *
+ * Pedido do Brayhon em 14/12/2026, depois de apontar a "rebarba" nos cartões
+ * do Painel. A sombra é preta, e preto sobre o marrom da tela (#754133) não
+ * lê como profundidade: lê como rastro. Medido nos Flashcards, descendo da
+ * borda do cartão: #351e16 encostado, voltando ao #40251e do painel só 55px
+ * depois.
+ *
+ * Em vez de caçar as 272 classes de sombra uma a uma — já havia 22 lugares
+ * com dark:shadow-none escritos à mão, um por um —, a regra desliga todas de
+ * uma vez no escuro. Ficam de fora, de propósito:
+ *
+ *   - sombra INTERNA (inset), que faz a dobra do caderno e o vinco do livro:
+ *     shadow-inner não está na lista de classes abaixo;
+ *   - o que FLUTUA sobre um fundo escurecido (modal, menu), marcado com a
+ *     classe `fixed`: ali a sombra ainda separa os planos.
+ *
+ * As sombras escritas à mão (shadow-[0_14px_34px_...]) não casam com estas
+ * classes e levaram `dark:shadow-none` no próprio componente.
+ *
+ * As classes são nomeadas uma a uma, inclusive a variante de hover, em vez de
+ * casar a classe por pedaço solto de texto: é a regra da casa, que
+ * scripts/test-css-variantes.mjs tranca — casar por pedaço pegaria a variante
+ * de hover o tempo todo, inclusive com o cartão parado.
+ *
+ * No modo claro nada muda: ali a sombra lê como papel. */
+html.dark :is(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl):not([class~="fixed"]),
+html.dark :is(.hover\:shadow-md, .hover\:shadow-lg, .hover\:shadow-xl, .hover\:shadow-2xl):hover:not([class~="fixed"]) {
+    box-shadow: none;
+}
+
 /* Sem sombra no modo escuro.
  *
  * Pedido do Brayhon em 14/12/2026: "esse brilho de fundo deixa umas rebarba".

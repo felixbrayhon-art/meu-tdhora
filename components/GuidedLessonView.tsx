@@ -349,7 +349,7 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
       <div className="absolute inset-0 z-[200] overflow-y-auto bg-[#f7f3ed] p-4 sm:p-6 md:p-8 text-[#473c33]">
         {/* max-w-7xl: o mesmo teto das telas de começo da Aula Direta e da Aula Viva. */}
         <div className="mx-auto flex min-h-full w-full max-w-7xl items-center justify-center">
-          <section className="w-full overflow-hidden rounded-[32px] border border-[#e9e0d4] bg-white shadow-[0_18px_48px_rgba(71,60,51,0.14)]">
+          <section className="w-full overflow-hidden rounded-[32px] border border-[#e9e0d4] bg-white shadow-[0_18px_48px_rgba(71,60,51,0.14)] dark:shadow-none">
             <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eee6d6] px-5 py-4 sm:px-7">
               <button onClick={onBack} className="min-h-[44px] inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#8f8375] transition-colors hover:bg-[#f7f3ed] hover:text-[#473c33]">
                 <ChevronLeft className="h-4 w-4" />
@@ -405,7 +405,7 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
                 <button
                   onClick={() => startLesson(setupSubject.trim(), setupTopic.trim())}
                   disabled={!setupSubject.trim() || !setupTopic.trim()}
-                  className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#473c33] px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-white shadow-[0_10px_20px_rgba(71,60,51,0.18)] transition-all hover:bg-[#5a493f] disabled:cursor-not-allowed disabled:bg-[#d9d0c4] disabled:text-[#a79c8e] disabled:shadow-none"
+                  className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#473c33] px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-white shadow-[0_10px_20px_rgba(71,60,51,0.18)] dark:shadow-none transition-all hover:bg-[#5a493f] disabled:cursor-not-allowed disabled:bg-[#d9d0c4] disabled:text-[#a79c8e] disabled:shadow-none"
                 >
                   Começar aula
                   <ChevronRight className="h-4 w-4" />
@@ -600,7 +600,7 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
           <div className="mx-auto w-full max-w-[46rem]">
             {/* O cabeçalho já diz qual é o assunto, então aqui não se repete o título: ficam só a matéria
                 (que some do topo no celular), o que esperar da leitura e o selo das fontes. */}
-            <div className="guided-highlight-intro mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-[#e5d9c8] bg-white px-4 py-3 shadow-[0_6px_18px_rgba(71,60,51,0.06)] sm:mb-7">
+            <div className="guided-highlight-intro mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-[#e5d9c8] bg-white px-4 py-3 shadow-[0_6px_18px_rgba(71,60,51,0.06)] dark:shadow-none sm:mb-7">
               <p className="guided-highlight-label text-[10px] font-black uppercase tracking-[0.24em] text-[#bd5628]">{activeSubject}</p>
               <span className="guided-highlight-count rounded-full border border-[#efdbb9] bg-[#fff6e7] px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-[#80531b]">{lessonSteps.length} etapas</span>
               <ConsensoBadge consenso={lesson?.consenso} />
@@ -612,7 +612,7 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
                 const estilo = apresentacaoDe(step.type);
                 const pontos = getKeyPoints(step).length;
                 return (
-                  <article key={`${step.type}-${index}`} className={`${estilo.cartao ? 'guided-highlight-card shadow-[0_4px_14px_rgba(71,60,51,0.05)]' : ''} rounded-3xl border ${estilo.caixa}`}>
+                  <article key={`${step.type}-${index}`} className={`${estilo.cartao ? 'guided-highlight-card shadow-[0_4px_14px_rgba(71,60,51,0.05)] dark:shadow-none' : ''} rounded-3xl border ${estilo.caixa}`}>
                     <div className="mb-2.5 flex items-center gap-2.5">
                       <span className="guided-highlight-badge inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-lg bg-[#f4ecdf] px-1.5 text-[10px] font-black tabular-nums text-[#80531b]">{index + 1}</span>
                       <p className="guided-highlight-label text-[10px] font-black uppercase tracking-[0.22em] text-[#b64f26]">{stepLabels[step.type] || 'Explicação'}</p>

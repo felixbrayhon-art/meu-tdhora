@@ -770,7 +770,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                 <button
                   type="button"
                   onClick={() => pedirFrase()}
-                  className="mb-3 flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-[#e96f34] px-4 text-xs font-black uppercase tracking-wide text-white shadow-[0_6px_14px_rgba(233,111,52,0.3)] transition-all hover:bg-[#d55f27] active:scale-95"
+                  className="mb-3 flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-[#e96f34] px-4 text-xs font-black uppercase tracking-wide text-white shadow-[0_6px_14px_rgba(233,111,52,0.3)] dark:shadow-none transition-all hover:bg-[#d55f27] active:scale-95"
                 >
                   Quero uma frase
                 </button>
@@ -919,7 +919,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                 <button
                   type="button"
                   onClick={() => { setPainelTempo(false); setMenuAberto(false); if (timerAtivo) pararTimer(); else ligarTimer(); }}
-                  className="flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-[#e96f34] px-4 text-xs font-black uppercase tracking-wide text-white shadow-[0_6px_14px_rgba(233,111,52,0.3)] transition-all hover:bg-[#d55f27] active:scale-95"
+                  className="flex min-h-[48px] w-full items-center justify-center rounded-2xl bg-[#e96f34] px-4 text-xs font-black uppercase tracking-wide text-white shadow-[0_6px_14px_rgba(233,111,52,0.3)] dark:shadow-none transition-all hover:bg-[#d55f27] active:scale-95"
                 >
                   {timerAtivo ? 'Parar agora' : 'Começar agora'}
                 </button>

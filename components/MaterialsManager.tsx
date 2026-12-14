@@ -288,7 +288,7 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
               return (
                 <div
                   key={folder.id}
-                  className={`group relative flex flex-col ${SHEET_CARD} border ${SHEET_RULE} transition-shadow hover:shadow-[0_10px_24px_rgba(71,60,51,0.10)]`}
+                  className={`group relative flex flex-col ${SHEET_CARD} border ${SHEET_RULE} transition-shadow hover:shadow-[0_10px_24px_rgba(71,60,51,0.10)] dark:shadow-none`}
                   style={{ borderLeft: `4px solid ${cor}` }}
                 >
                   {/* O cartão inteiro abre a pasta, menos os controles: por isso
@@ -407,7 +407,7 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                 const aproveitamento = tentativas.length > 0 && total > 0 ? Math.round((acertos / total) * 100) : null;
                 const cor = notebook.color || '#d9772b';
                 return (
-                  <div key={notebook.id} className={`flex flex-col overflow-hidden rounded-2xl border ${SHEET_RULE} ${SHEET_CARD} transition-shadow hover:shadow-[0_10px_24px_rgba(71,60,51,0.10)]`}>
+                  <div key={notebook.id} className={`flex flex-col overflow-hidden rounded-2xl border ${SHEET_RULE} ${SHEET_CARD} transition-shadow hover:shadow-[0_10px_24px_rgba(71,60,51,0.10)] dark:shadow-none`}>
                     <span aria-hidden="true" className="block h-1.5 w-full" style={{ backgroundColor: cor }} />
                     <button
                       type="button"

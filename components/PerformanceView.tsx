@@ -136,14 +136,14 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
             <h1 className="mt-1 text-2xl md:text-3xl font-black tracking-tight text-[#473c33]">Desempenho</h1>
             <p className="mt-1 text-sm font-medium text-[#8f8375]">Veja sua evolução e escolha onde concentrar o próximo treino.</p>
           </div>
-          <button onClick={onBack} className="min-h-[44px] flex items-center gap-2 text-[#725442] hover:text-[#473c33] transition-colors font-black uppercase text-[10px] tracking-[0.16em] bg-white px-4 py-3 rounded-2xl border border-[#e9e0d4] shadow-[0_6px_18px_rgba(71,60,51,0.06)]">
+          <button onClick={onBack} className="min-h-[44px] flex items-center gap-2 text-[#725442] hover:text-[#473c33] transition-colors font-black uppercase text-[10px] tracking-[0.16em] bg-white px-4 py-3 rounded-2xl border border-[#e9e0d4] shadow-[0_6px_18px_rgba(71,60,51,0.06)] dark:shadow-none">
             <ChevronLeft className="w-5 h-5" />
             Voltar
           </button>
         </div>
 
         {/* Section 1: Overall Performance */}
-        <div className="bg-white rounded-[28px] shadow-[0_14px_34px_rgba(71,60,51,0.08)] border border-[#e9e0d4] overflow-hidden mb-6">
+        <div className="bg-white rounded-[28px] shadow-[0_14px_34px_rgba(71,60,51,0.08)] dark:shadow-none border border-[#e9e0d4] overflow-hidden mb-6">
           <div className="flex flex-wrap items-center justify-between gap-3 px-5 md:px-7 py-5 border-b border-[#eee6d6]">
             <div>
               <h2 className="text-lg font-black text-[#473c33] uppercase tracking-tight">Desempenho geral</h2>
@@ -238,7 +238,7 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
         </div>
 
         {/* Section 2: Performance by Subject */}
-        <div className="bg-white rounded-[28px] shadow-[0_14px_34px_rgba(71,60,51,0.07)] border border-[#e9e0d4] overflow-hidden">
+        <div className="bg-white rounded-[28px] shadow-[0_14px_34px_rgba(71,60,51,0.07)] dark:shadow-none border border-[#e9e0d4] overflow-hidden">
           <div className="px-5 md:px-7 py-5 border-b border-[#eee6d6]">
             <h2 className="text-lg font-black text-[#473c33] uppercase tracking-tight">Desempenho por matéria e assunto</h2>
             <p className="mt-1 text-xs font-medium text-[#a79c8e]">Organize os resultados para encontrar seus próximos focos.</p>
@@ -346,7 +346,7 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
 
         {/* Section 3: Extra Insights */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white p-5 md:p-6 rounded-[28px] border border-[#e9e0d4] shadow-[0_12px_28px_rgba(71,60,51,0.06)]">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-white p-5 md:p-6 rounded-[28px] border border-[#e9e0d4] shadow-[0_12px_28px_rgba(71,60,51,0.06)] dark:shadow-none">
             <div className="flex items-center justify-between gap-3 mb-5">
               <div className="flex items-center gap-3">
                 <TrendingUp className="w-5 h-5 text-[#e5a83e]" />
@@ -374,7 +374,7 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
             </div>
           </motion.div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-[#473c33] p-5 md:p-6 rounded-[28px] shadow-[0_16px_32px_rgba(71,60,51,0.16)] text-white relative overflow-hidden">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="bg-[#473c33] p-5 md:p-6 rounded-[28px] shadow-[0_16px_32px_rgba(71,60,51,0.16)] dark:shadow-none text-white relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#fecc73]/10 blur-3xl rounded-full"></div>
             <div className="flex items-center gap-3 mb-5 text-[#fed386]">
               <Brain className="w-5 h-5" />
