@@ -7,19 +7,21 @@
  * no escuro; dois outros cartões do Hub tinham degradê de uma cor para ela
  * mesma, que é nome de efeito sem efeito nenhum.
  *
+ * Em 14/12/2026 ele apontou que a parte das explicações do TDHQuestões
+ * continuava com degradê: o botão de Aula Guiada que fica logo abaixo da
+ * explicação, e o botão redondo do rodapé.
+ *
  * Este teste tranca as telas já convertidas. As que ainda têm degradê estão
  * listadas em PENDENTES: quando uma for convertida, mova-a para LIMPAS.
  */
 import { readFileSync } from 'node:fs';
 
-const LIMPAS = ['components/Hub.tsx'];
+const LIMPAS = ['components/Hub.tsx', 'components/TDHQuestoes.tsx', 'components/QuizPlayer.tsx'];
 
 // Ainda com degradê, à espera da decisão do Brayhon.
 const PENDENTES = [
-  'components/TDHQuestoes.tsx',
   'components/FlashcardView.tsx',
   'components/VadeMecumView.tsx',
-  'components/QuizPlayer.tsx',
   'components/ProfileView.tsx',
   'components/LoadingFish.tsx',
   'components/LivingLessonView.tsx',
