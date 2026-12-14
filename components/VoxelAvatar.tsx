@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { POSES_ESCOLHIVEIS, VoxelConfig, VoxelPose, getVoxelConfig } from '../services/voxelCharacters';
 import { MS_ASSENTANDO, POSES_QUE_VIRAM, deveDesenhar } from '../utils/ritmoDoMascote';
 import { Mascote, aplicarMascote, configDoMascote } from '../services/mascote';
@@ -21,9 +21,13 @@ const tom = (hex: string, k: number): string => {
 // porque as partes giram em juntas próprias — a cabeça inclina, as pernas
 // abrem e dormindo o corpo inteiro deita a 82°, e aí a face que faltava era
 // justamente a que apontava para quem olha.
-const criarFace = (w: number, h: number, t: string, cor: string, op: number) => {
+const criarFace = (w: number, h: number, t: string, cor: string, op: number, oculta = false) => {
   const f = document.createElement('div');
   f.style.cssText = `position:absolute;width:${w}px;height:${h}px;left:${-w / 2}px;top:${-h / 2}px;background:${cor};transform:${t};opacity:${op};backface-visibility:hidden`;
+  // Face que a câmera não alcança na pose de descanso. Ela entra no documento
+  // mas nasce desligada por CSS: trocar de grupo de pose vira o acender de uma
+  // classe no palco, e não a demolição dos mil nós do boneco. Ver `faceSuave`.
+  if (oculta) f.className = 'voxel-face-oculta';
   return f;
 };
 
@@ -41,6 +45,10 @@ type Pai = HTMLElement;
 // uma receita linear e síncrona de 500 linhas, e enfiar o modo em cada uma das
 // centenas de chamadas de B() só ia esconder a regra.
 let faceCortada: ((lado: 'frente' | 'tras' | 'dir' | 'esq' | 'topo' | 'base') => boolean) | null = null;
+// No modo suave a face cortada é criada mesmo assim, só que marcada para o CSS
+// escondê-la. Custa ~280 divs de memória e economiza uma remontagem inteira a
+// cada vez que o boneco adormece, acorda, anda ou dá uma olhada de lado.
+let faceSuave = false;
 
 // Cortar a face de baixo também no boneco animado foi testado e recusado. A
 // câmera inclina 10 graus (rotateX(-10deg) no pivô), então qualquer junta que
@@ -49,7 +57,8 @@ let faceCortada: ((lado: 'frente' | 'tras' | 'dir' | 'esq' | 'topo' | 'base') =>
 // ~110 divs a menos, ao preço de um buraco na sola do sapato e embaixo do
 // queixo — justamente nas poses em que o aluno está olhando.
 
-const cortarFacesPara = (angulo: number, manterBase = false) => {
+const cortarFacesPara = (angulo: number, manterBase = false, suave = false) => {
+  faceSuave = suave;
   const g = ((angulo % 360) + 360) % 360;
   const deCostas = g > 90 && g < 270;
   // Em CSS, rotateY negativo traz o lado +X do boneco para a frente.
@@ -68,12 +77,19 @@ const B = (p: Pai, w: number, h: number, d: number, x: number, y: number, z: num
   b.style.cssText = 'position:absolute;transform-style:preserve-3d';
   b.style.transform = `translate3d(${x}px,${y}px,${z}px)${rot}`;
   const corta = faceCortada;
-  if (!corta || !corta('frente')) b.appendChild(criarFace(w, h, `translateZ(${d / 2}px)`, cor, op));
-  if (!corta || !corta('tras')) b.appendChild(criarFace(w, h, `rotateY(180deg) translateZ(${d / 2}px)`, tom(cor, 0.8), op));
-  if (!corta || !corta('dir')) b.appendChild(criarFace(d, h, `rotateY(90deg) translateZ(${w / 2}px)`, tom(cor, 0.88), op));
-  if (!corta || !corta('esq')) b.appendChild(criarFace(d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, tom(cor, 0.72), op));
-  if (!corta || !corta('topo')) b.appendChild(criarFace(w, d, `rotateX(90deg) translateZ(${h / 2}px)`, tom(cor, 1.16), op));
-  if (!corta || !corta('base')) b.appendChild(criarFace(w, d, `rotateX(-90deg) translateZ(${h / 2}px)`, tom(cor, 0.58), op));
+  // `pular` é o corte de verdade (boneco parado, muitos na tela): a face nem
+  // nasce. `faceSuave` é o corte reversível: nasce desligada.
+  const por = (lado: 'frente' | 'tras' | 'dir' | 'esq' | 'topo' | 'base', fw: number, fh: number, t: string, c: string) => {
+    const pular = Boolean(corta && corta(lado));
+    if (pular && !faceSuave) return;
+    b.appendChild(criarFace(fw, fh, t, c, op, pular));
+  };
+  por('frente', w, h, `translateZ(${d / 2}px)`, cor);
+  por('tras', w, h, `rotateY(180deg) translateZ(${d / 2}px)`, tom(cor, 0.8));
+  por('dir', d, h, `rotateY(90deg) translateZ(${w / 2}px)`, tom(cor, 0.88));
+  por('esq', d, h, `rotateY(-90deg) translateZ(${w / 2}px)`, tom(cor, 0.72));
+  por('topo', w, d, `rotateX(90deg) translateZ(${h / 2}px)`, tom(cor, 1.16));
+  por('base', w, d, `rotateX(-90deg) translateZ(${h / 2}px)`, tom(cor, 0.58));
   p.appendChild(b);
   return b;
 };
@@ -1848,7 +1864,10 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
   // peças que o aluno escolheu no estúdio.
   const criado = mascote?.modo === 'criado';
   const idBase = criado ? undefined : mascote?.base || characterId;
-  const chaveMascote = JSON.stringify(mascote || {});
+  // Serializado uma vez por mudança de verdade, e não a cada render: é a chave
+  // que evita remontar o boneco só porque o pai criou um objeto novo, então ela
+  // própria não pode custar um JSON.stringify por render.
+  const chaveMascote = useMemo(() => JSON.stringify(mascote || {}), [mascote]);
   const mascoteRef = useRef(mascote);
   mascoteRef.current = mascote;
   const variantePescador = 3, varianteNutricionista = 1, variantePolicial = 1, varianteRegata = 1, varianteRaposa = 1, varianteRoqueiro = 1, varianteSenhor = 1, varianteSurfista = 1, varianteNativo = 1, varianteCaramelo = 1;
@@ -1895,13 +1914,20 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
     const sombra = document.createElement('div');
     sombra.style.cssText = 'position:absolute;width:132px;height:72px;left:-66px;top:-36px;background:#8f8375;opacity:.26;border-radius:50%;transform:translate3d(0,40px,0) rotateX(90deg);transition:transform 320ms ease';
     cena.appendChild(sombra);
-    // Parado a câmera não muda, então as faces escondidas nem são criadas.
-    // Animado em pose de repouso ainda dá para cortar duas das seis — as
-    // costas e o lado escondido —, mantendo a de baixo, que a inclinação da
-    // cabeça e o giro do pé revelam. Nas poses que viram o boneco ele é
-    // montado inteiro; trocar de grupo remonta, e remontar custa ~1 ms.
+    // Parado a câmera não muda, então as faces escondidas nem são criadas:
+    // este é o corte de verdade, e é ele que segura uma tela com 23 bonecos.
+    //
+    // Animado, o corte é reversível. Antes a montagem dependia da pose: nas
+    // poses que viram o boneco ele nascia inteiro, nas demais cortado, e
+    // *trocar de grupo remontava os mil nós*. Isso acontecia ao adormecer aos
+    // 90 s parado, ao acordar no primeiro movimento de quem volta para a aba,
+    // ao andar e a cada olhada de lado — medido: 721 nós viravam 1001 e
+    // voltavam. Era a travada que se sentia ao voltar para o app.
+    //
+    // Agora ele nasce sempre com as mesmas faces, as escondidas desligadas por
+    // CSS, e a pose só acende ou apaga a classe do palco. Nenhuma remontagem.
     if (estatico) cortarFacesPara(angulo ?? -20);
-    else if (!facesCheias) cortarFacesPara(angulo ?? -20, true);
+    else cortarFacesPara(angulo ?? -20, true, true);
     const p = montar(cfg, cena, variantePescador, varianteNutricionista, variantePolicial, varianteRegata, varianteRaposa, varianteRoqueiro, varianteSenhor, varianteSurfista, varianteNativo, varianteCaramelo);
 
     // Só a cabeça: o corpo é montado e depois tirado do documento. Esconder
@@ -1919,6 +1945,7 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
       Array.from(p.corpo.children).forEach((filho) => { if (filho !== p.cabeca) filho.remove(); });
     }
     faceCortada = null;
+    faceSuave = false;
     palco.appendChild(pivot);
 
     const menosMovimento = typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2172,7 +2199,17 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
     // `chaveAjustes` entra como dependência no lugar do objeto: a cada render o
     // pai cria um objeto novo, e comparar por identidade remontaria o boneco
     // inteiro sem nada ter mudado.
-  }, [idBase, criado, altura, chaveMascote, recorte, estatico, parado, angulo, facesCheias]);
+    // `facesCheias` NÃO entra aqui: ela não muda o que é montado, só quais
+    // faces ficam acesas, e isso é o efeito logo abaixo.
+  }, [idBase, criado, altura, chaveMascote, recorte, estatico, parado, angulo]);
+
+  // As poses que viram o boneco precisam das seis faces; as de descanso, não.
+  // Uma classe no palco resolve, sem tocar na árvore.
+  useEffect(() => {
+    const palco = palcoRef.current;
+    if (!palco) return;
+    palco.classList.toggle('voxel-palco-cortado', !estatico && !facesCheias);
+  }, [estatico, facesCheias, idBase, criado, altura, chaveMascote, recorte, parado, angulo]);
 
   if (!criado && !getVoxelConfig(idBase)) return null;
   return (
@@ -2208,4 +2245,8 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
   );
 };
 
-export default VoxelAvatar;
+// O boneco monta a árvore de mil nós à mão, dentro de um efeito: o render do
+// React devolve só o palco vazio. Mesmo assim, re-renderizar à toa reexecuta a
+// comparação de todas as dependências do efeito. Com o pai estabilizado, memo
+// tira o boneco inteiro do caminho do relógio que tiquetaqueia por segundo.
+export default React.memo(VoxelAvatar);

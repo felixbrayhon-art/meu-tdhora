@@ -135,13 +135,47 @@ console.log('\n--- o corte de faces em repouso ---');
   ok('parado é cortada', !POSES_QUE_VIRAM.has('parado'));
 
   ok('o corte em repouso pede para manter a base',
-    /cortarFacesPara\(angulo \?\? -20, true\)/.test(fonte),
+    /cortarFacesPara\(angulo \?\? -20, true, true\)/.test(fonte),
     'o boneco animado em repouso tem de ser montado com manterBase');
+  ok('o corte do boneco animado é reversível (modo suave)',
+    /cortarFacesPara\(angulo \?\? -20, true, true\)/.test(fonte),
+    'o terceiro argumento liga o modo suave: a face cortada nasce desligada em vez de não nascer');
   ok('e a última regra de cortarFacesPara não derruba a base de novo',
     /lado !== 'topo' && lado !== 'base'/.test(fonte),
     "sem tirar 'base' dessa linha o manterBase não serve para nada");
   ok('o boneco parado de verdade continua cortando as três faces',
     /if \(estatico\) cortarFacesPara\(angulo \?\? -20\);/.test(fonte));
+}
+
+// --- a pose não pode remontar o boneco --------------------------------------
+//
+// A árvore de mil nós é construída à mão dentro de um efeito que, ao limpar,
+// faz `palco.textContent = ''`. Enquanto `facesCheias` (derivada da pose) foi
+// dependência desse efeito, TODA troca entre um grupo de poses e outro demolia
+// e reconstruía o boneco inteiro: ao adormecer aos 90 s parado, ao acordar no
+// primeiro movimento de quem volta para a aba, ao andar e a cada olhada de
+// lado. Medido no app: 721 nós viravam 1001 e voltavam, quatro vezes em pouco
+// mais de um minuto. Era a travada que se sentia ao voltar para o aplicativo.
+//
+// Se alguém devolver `facesCheias` à lista de dependências, a travada volta
+// junto e ninguém vai ligar uma coisa à outra. Por isso este teste existe.
+{
+  console.log('\n--- a pose não remonta o boneco ---');
+  const efeito = fonte.match(/\}, \[idBase, criado, altura, chaveMascote[^\]]*\]\);/);
+  ok('o efeito que monta o boneco foi encontrado', Boolean(efeito));
+  ok('facesCheias NÃO é dependência do efeito que monta o boneco',
+    Boolean(efeito) && !/facesCheias/.test(efeito[0]),
+    'com facesCheias na lista, trocar de pose demole e reconstrói os mil nós do boneco');
+  ok('a pose acende ou apaga as faces por classe, sem tocar na árvore',
+    /classList\.toggle\('voxel-palco-cortado'/.test(fonte),
+    'é a classe no palco que troca o grupo de faces agora');
+  ok('a face cortada do modo suave nasce marcada para o CSS',
+    /f\.className = 'voxel-face-oculta'/.test(fonte));
+
+  const css = readFileSync(new URL('../index.css', import.meta.url), 'utf8');
+  ok('o CSS apaga mesmo a face marcada',
+    /\.voxel-palco-cortado \.voxel-face-oculta \{ display: none; \}/.test(css),
+    'sem a regra, as faces de dentro do boneco aparecem por cima dele');
 }
 
 console.log(falhas === 0 ? '\nTodos os testes passaram.' : `\n${falhas} teste(s) falharam.`);

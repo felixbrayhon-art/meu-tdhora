@@ -1498,6 +1498,36 @@ const App: React.FC = () => {
     });
   };
 
+  // Funções do mascote, criadas uma vez. Em linha no JSX elas nasciam de novo a
+  // cada render do App — e o App re-renderiza a cada segundo enquanto o
+  // cronômetro roda e no instante em que a aba volta ao primeiro plano. Como
+  // identidade nova anula o React.memo, o mascote era arrastado junto em todas
+  // essas vezes. Ver components/FishCompanion.tsx.
+  //
+  // Ficam ACIMA das saídas antecipadas da splash e do onboarding, logo abaixo:
+  // embaixo delas, a splash renderizava com seis hooks a menos e o render
+  // seguinte derrubava o app com o erro 310 do React.
+  const abrirRevisoes = useCallback(() => setCurrentView('SMART_REVISION'), [setCurrentView]);
+  const abrirFlashcards = useCallback(() => {
+    setFlashcardsSelectedFolderId(null);
+    setFlashcardsViewMode('FOLDERS');
+    setCurrentView('FLASHCARDS');
+  }, [setCurrentView]);
+  const abrirEstudio = useCallback(() => setCurrentView('MASCOTE'), [setCurrentView]);
+  const ligarTimerDoMascote = useCallback(() => {
+    setTimerMode(TimerMode.POMODORO);
+    setGlobalTimerSeconds(minutosPomodoro * 60);
+    setGlobalTimerActive(true);
+  }, [minutosPomodoro]);
+  const pararTimerDoMascote = useCallback(() => setGlobalTimerActive(false), []);
+  const ajustarMinutosDoMascote = useCallback((min: number) => {
+    setMinutosPomodoro(min);
+    safeSetItem(`tdh_timer_minutes_${TimerMode.POMODORO}`, String(min));
+    // Com o cronômetro parado o novo tempo já vale; rodando, mexer no
+    // relógio no meio da contagem seria tirar o chão de quem está focado.
+    if (!globalTimerActive) { setTimerMode(TimerMode.POMODORO); setGlobalTimerSeconds(min * 60); }
+  }, [globalTimerActive]);
+
   const finishInitialization = useCallback(() => {
     setSplashDone(true);
   }, []);
@@ -2155,9 +2185,9 @@ const App: React.FC = () => {
           revisoesPendentes={pendingRevisionCount}
           flashcardsPendentes={dueFlashcardsCount}
           emQuestao={isQuestionSession}
-          onAbrirRevisoes={() => setCurrentView('SMART_REVISION')}
-          onAbrirFlashcards={() => { setFlashcardsSelectedFolderId(null); setFlashcardsViewMode('FOLDERS'); setCurrentView('FLASHCARDS'); }}
-          onAbrirEstudio={() => setCurrentView('MASCOTE')}
+          onAbrirRevisoes={abrirRevisoes}
+          onAbrirFlashcards={abrirFlashcards}
+          onAbrirEstudio={abrirEstudio}
           recuoRem={currentView === 'NOTES' || currentView === 'DIGITAL_NOTEBOOK' ? 5.5 : isFocusLesson ? 10 : isQuestionSession ? 8.5 : 1}
           sobreEditor={currentView === 'NOTES' || currentView === 'DIGITAL_NOTEBOOK'}
           sobreAula={currentView === 'GUIDED_LESSON'}
@@ -2166,20 +2196,10 @@ const App: React.FC = () => {
           isPlayingRain={isPlayingRain} setIsPlayingRain={setIsPlayingRain}
           audioVolume={audioVolume} setAudioVolume={setAudioVolume}
           timerAtivo={globalTimerActive}
-          onLigarTimer={() => {
-            setTimerMode(TimerMode.POMODORO);
-            setGlobalTimerSeconds(minutosPomodoro * 60);
-            setGlobalTimerActive(true);
-          }}
+          onLigarTimer={ligarTimerDoMascote}
           minutosPomodoro={minutosPomodoro}
-          onAjustarMinutos={(min) => {
-            setMinutosPomodoro(min);
-            safeSetItem(`tdh_timer_minutes_${TimerMode.POMODORO}`, String(min));
-            // Com o cronômetro parado o novo tempo já vale; rodando, mexer no
-            // relógio no meio da contagem seria tirar o chão de quem está focado.
-            if (!globalTimerActive) { setTimerMode(TimerMode.POMODORO); setGlobalTimerSeconds(min * 60); }
-          }}
-          onPararTimer={() => setGlobalTimerActive(false)}
+          onAjustarMinutos={ajustarMinutosDoMascote}
+          onPararTimer={pararTimerDoMascote}
           timerTerminouEm={timerTerminouEm}
           timerSegundos={globalTimerSeconds}
         />}

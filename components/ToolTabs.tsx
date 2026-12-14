@@ -190,7 +190,7 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
               <Icone className="h-4 w-4 shrink-0" aria-hidden="true" />
               {label}
               {pendentes > 0 && (
-                <span className="ml-0.5 rounded-full bg-[#e24b4a] px-1.5 py-0.5 text-[10px] font-black leading-none text-white">
+                <span className="ml-0.5 rounded-full bg-[#c93533] px-1.5 py-0.5 text-[10px] font-black leading-none text-white">
                   {pendentes > 99 ? '99+' : pendentes}
                   <span className="sr-only"> pendentes</span>
                 </span>

@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { chatWithFish, getMotivacao, EstiloMotivacao } from '../services/geminiService';
 import { AppView, StudyProfile } from '../types';
 import { getCharacter } from '../services/avatarService';
@@ -496,21 +496,48 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
   // encosta na borda enquanto o aluno rola e volta 700 ms depois que a rolagem
   // para. É só transform no invólucro — não mexe em layout nem na árvore 3D.
   const [rolando, setRolando] = useState(false);
+  // Só o celular encolhe o mascote ao rolar. Antes o ouvinte era registrado em
+  // qualquer tela e desistia na primeira linha — em fase de captura, em toda
+  // rolagem da página. Agora o telefone é consultado antes de assinar, e a
+  // própria consulta avisa quando a largura muda (girar o aparelho, redimensionar).
+  const [noCelular, setNoCelular] = useState(() => typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches);
   useEffect(() => {
-    if (typeof window === 'undefined' || aberto || isOpen || presenca !== 'aqui') { setRolando(false); return; }
+    if (typeof window === 'undefined') return;
+    const consulta = window.matchMedia('(max-width: 639px)');
+    const aplicar = () => setNoCelular(consulta.matches);
+    aplicar();
+    consulta.addEventListener('change', aplicar);
+    return () => consulta.removeEventListener('change', aplicar);
+  }, []);
+  useEffect(() => {
+    if (typeof window === 'undefined' || !noCelular || aberto || isOpen || presenca !== 'aqui') { setRolando(false); return; }
     let t = 0;
     const aoRolar = () => {
-      if (!window.matchMedia('(max-width: 639px)').matches) return;
       setRolando(true);
       window.clearTimeout(t);
       t = window.setTimeout(() => setRolando(false), 700);
     };
     window.addEventListener('scroll', aoRolar, { capture: true, passive: true });
     return () => { window.clearTimeout(t); window.removeEventListener('scroll', aoRolar, true); };
-  }, [aberto, isOpen, presenca]);
+  }, [aberto, isOpen, presenca, noCelular]);
   // 62% deixa um quarto do boneco à mostra: ele continua ali, à mão de um
   // toque, e o botão embaixo dele fica inteiro de novo.
   const deslizado = rolando ? (lado === 'direita' ? 'translateX(62%)' : 'translateX(-62%)') : undefined;
+  // Entregues ao boneco 3D: precisam de identidade fixa, senão o React.memo
+  // dele não vale de nada e todo render do mascote chega até lá.
+  const aoSairDaTela = useCallback(() => {
+    // Foi buscar o fone: nos bastidores ele coloca e já volta andando,
+    // então não passa pelo estado 'fora' nem pede para ser chamado.
+    if (missaoRef.current === 'fone') { setComFone(true); setPresenca('chegando'); }
+    else if (missaoRef.current === 'relogio') { setComRelogio(true); setPresenca('chegando'); }
+    else setPresenca('fora');
+  }, []);
+  const aoChegar = useCallback(() => {
+    setPresenca('aqui');
+    if (missaoRef.current === 'fone') { missaoRef.current = 'sair'; setActiveChannel?.(canalDesejadoRef.current); }
+    else if (missaoRef.current === 'relogio') { missaoRef.current = 'sair'; onLigarTimer?.(); }
+  }, [setActiveChannel, onLigarTimer]);
+
   const fecharTudo = () => { setMenuAberto(false); setPainelTempo(false); setPainelSom(false); setPainelMotivacao(false); };
   const alternarAjuda = () => {
     const ativa = !ajudaAutomatica;
@@ -932,18 +959,8 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                 fone={comFone}
                 cronometro={comRelogio}
                 alarme={alarme}
-                onSaiuDaTela={() => {
-                  // Foi buscar o fone: nos bastidores ele coloca e já volta andando,
-                  // então não passa pelo estado 'fora' nem pede para ser chamado.
-                  if (missaoRef.current === 'fone') { setComFone(true); setPresenca('chegando'); }
-                  else if (missaoRef.current === 'relogio') { setComRelogio(true); setPresenca('chegando'); }
-                  else setPresenca('fora');
-                }}
-                onChegou={() => {
-                  setPresenca('aqui');
-                  if (missaoRef.current === 'fone') { missaoRef.current = 'sair'; setActiveChannel?.(canalDesejadoRef.current); }
-                  else if (missaoRef.current === 'relogio') { missaoRef.current = 'sair'; onLigarTimer?.(); }
-                }}
+                onSaiuDaTela={aoSairDaTela}
+                onChegou={aoChegar}
               />
             </button>
           </div>
@@ -954,4 +971,9 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
   );
 };
 
-export default FishCompanion;
+// O App re-renderiza a cada segundo enquanto o cronômetro roda e no instante em
+// que a aba volta. Sem memo, o mascote era refeito junto em todas essas vezes.
+// Ele continua recebendo `timerSegundos`, então durante uma sessão de foco o
+// render por segundo é legítimo — mas aí o React.memo do boneco 3D segura a
+// árvore pesada, e o que re-renderiza é só a casquinha ao redor.
+export default React.memo(FishCompanion);
