@@ -58,7 +58,13 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, isLoading, error, onClo
               <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-7 w-px bg-[#e96f34]/55 dark:bg-[#f3a06c]/35" />
 
               <div className="relative z-10 pl-2">
-                <FishLogo className="origin-left scale-[0.78]" days={0} darkBg />
+                <FishLogo
+                  className="origin-left scale-[0.78]"
+                  days={0}
+                  // A folha da esquerda é creme no claro e quase preta no escuro: a
+                  // marca de uma tinta precisa saber em qual das duas está, ou some.
+                  darkBg={document.documentElement.classList.contains('dark')}
+                />
               </div>
 
               <div className="relative z-10 py-10 pl-2">
