@@ -16,6 +16,24 @@
 //
 // Todos os caminhos usam fill-rule="evenodd": é o que abre o furo do O e do D.
 
+/**
+ * Onde a cor pode trocar sem cortar o lápis ao meio.
+ *
+ * A arte é um desenho de contorno só: as letras e o lápis se tocam e formam
+ * uma peça única (conferido — 529.977 pixels num só componente conexo). Por
+ * isso não dá para pintar "o lápis" de uma cor: o que dá para escolher é a
+ * ALTURA em que a tinta troca.
+ *
+ * O lápis ocupa a faixa y 300–580. Trocar a cor dentro dela — como a arte
+ * original fazia, em y 418 — corta a borracha e o corpo do lápis pela metade,
+ * e em tamanho pequeno isso lê como erro de impressão. Estas duas alturas
+ * passam rente ao lápis, por fora:
+ */
+/** Troca acima do lápis: "TODA" de uma cor, lápis e "HORA" da outra. */
+export const CORTE_ACIMA_DO_LAPIS = 300;
+/** Troca abaixo do lápis: "TODA" e o lápis de uma cor, "HORA" da outra. */
+export const CORTE_ABAIXO_DO_LAPIS = 580;
+
 /** Largura da marca, sem o lema. */
 export const MARCA_LARGURA = 1299;
 /** Altura só da marca ("TODA" + lápis + "HORA"). */
