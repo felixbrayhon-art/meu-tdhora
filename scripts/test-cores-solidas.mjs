@@ -41,5 +41,18 @@ for (const arquivo of PENDENTES) {
   if (!temDegrade(ler(arquivo))) console.log(`aviso ${arquivo} já está limpo — mova para LIMPAS`);
 }
 
+// O degradê também mora no CSS, não só nas classes do Tailwind: a primeira
+// limpeza passou batido por aqui e o cartão de foco do Painel continuou com
+// degradê no modo escuro. Estas regras pintam superfície e têm de ser chapadas.
+const css = ler('index.css');
+const REGRAS_CHAPADAS = ['.gradient-yellow', '.gradient-orange', '.gradient-dark', '.hub-focus-card'];
+for (const regra of REGRAS_CHAPADAS) {
+  // Pega cada bloco que começa por esse seletor, inclusive os prefixados
+  // (`.dark .gradient-yellow`, `html.dark .hub-focus-card`).
+  const blocos = [...css.matchAll(new RegExp(`[^{}\\n]*\\${regra}\\b[^{}]*\\{([^}]*)\\}`, 'g'))];
+  ok(`${regra} existe no CSS`, blocos.length > 0);
+  ok(`${regra} sem degradê em nenhum modo`, blocos.every((b) => !temDegrade(b[1])));
+}
+
 console.log(falhas ? `\n${falhas} falha(s)` : '\ntudo certo');
 process.exit(falhas ? 1 : 0);
