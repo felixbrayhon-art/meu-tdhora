@@ -174,7 +174,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
               <>
                 {activeTab === 'EDITAL' && editalConfig.isActive && (
                   <div className="lg:col-span-3">
-                    <button onClick={() => setView('EDITAL_VIEW')} className="w-full bg-[#473c33] text-white p-6 rounded-[30px] flex items-center justify-between group transition-all hover:scale-[1.01] hover:shadow-2xl border-2 border-[#fec868]/30">
+                    <button onClick={() => setView('EDITAL_VIEW')} className="w-full bg-[#473c33] text-white p-6 rounded-[30px] flex items-center justify-between group transition-all hover:scale-[1.01] border-2 border-[#fec868]/30">
                       <div className="flex items-center gap-6">
                         <div className="w-16 h-16 bg-[#fec868] rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform">
                           <PenLine className="w-8 h-8" />
@@ -193,7 +193,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
 
                 {editalConfig.isActive && (
                   <div className="lg:col-span-3">
-                    <button onClick={() => setView('STUDY_CYCLE')} className="w-full bg-[#ffb22a] text-[#42251d] dark:bg-[#8c2c0b] dark:text-[#f4ebdd] p-6 rounded-[30px] flex items-center justify-between group transition-all hover:scale-[1.01] hover:shadow-2xl shadow-[#ffe6b9]/60 dark:shadow-black/30">
+                    <button onClick={() => setView('STUDY_CYCLE')} className="w-full bg-[#ffb22a] text-[#42251d] dark:bg-[#8c2c0b] dark:text-[#f4ebdd] p-6 rounded-[30px] flex items-center justify-between group transition-all hover:scale-[1.01] shadow-[#ffe6b9]/60">
                       <div className="flex items-center gap-6">
                         <div className="w-16 h-16 bg-white/20 rounded-3xl flex items-center justify-center group-hover:scale-110 transition-transform backdrop-blur-md">
                           <RotateCcw className="w-8 h-8 font-black" />

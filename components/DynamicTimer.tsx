@@ -207,7 +207,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 md:px-6 md:py-8">
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#e9e0d4] bg-white px-5 py-4 shadow-[0_8px_24px_rgba(71,60,51,0.06)]">
+      <header className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#e9e0d4] bg-white px-5 py-4 shadow-[0_8px_24px_rgba(71,60,51,0.06)] dark:shadow-none">
         <button onClick={onBack} className="min-h-[44px] inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#8f8375] transition-colors hover:bg-[#f7f3ed] hover:text-[#473c33]">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
@@ -222,7 +222,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
         </div>
       </header>
 
-      <section className={`relative min-h-[560px] overflow-hidden rounded-[32px] p-5 shadow-[0_18px_42px_rgba(71,60,51,0.1)] transition-colors duration-1000 md:p-8 ${styles.light}`}>
+      <section className={`relative min-h-[560px] overflow-hidden rounded-[32px] p-5 shadow-[0_18px_42px_rgba(71,60,51,0.1)] dark:shadow-none transition-colors duration-1000 md:p-8 ${styles.light}`}>
         {/* Phase Indicator */}
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
           <span className={`rounded-full px-4 py-2 font-black text-[10px] tracking-widest text-white shadow-sm ${styles.bg}`}>{styles.label}</span>
@@ -625,7 +625,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
             desc: 'Analisar o erro impede a repetição.',
           },
         ].map((item, idx) => (
-          <div key={idx} className="rounded-[24px] border border-[#e9e0d4] bg-white p-5 text-center shadow-[0_8px_22px_rgba(71,60,51,0.05)]">
+          <div key={idx} className="rounded-[24px] border border-[#e9e0d4] bg-white p-5 text-center shadow-[0_8px_22px_rgba(71,60,51,0.05)] dark:shadow-none">
             <span className="text-3xl block mb-2">{item.icon}</span>
             <p className="mb-1 text-[10px] font-black uppercase tracking-widest text-[#e5a83e]">{item.label}</p>
             <p className="text-[10px] font-medium leading-tight text-[#8f8375]">{item.desc}</p>

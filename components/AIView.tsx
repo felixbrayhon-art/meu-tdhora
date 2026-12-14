@@ -190,7 +190,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
              cartão flutuava no meio de uma tela larga. 1280px é onde a linha
              de texto do painel verde ainda se lê sem esforço. */
           <div className="mx-auto flex min-h-full w-full max-w-7xl items-center justify-center">
-            <section className="w-full overflow-hidden rounded-[32px] border border-[#e9e0d4] bg-white shadow-[0_18px_48px_rgba(71,60,51,0.14)]">
+            <section className="w-full overflow-hidden rounded-[32px] border border-[#e9e0d4] bg-white shadow-[0_18px_48px_rgba(71,60,51,0.14)] dark:shadow-none">
               <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[#eee6d6] px-5 py-2 sm:px-7">
                 <button onClick={onBack} className="inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 text-xs font-black uppercase tracking-[0.16em] text-[#8f8375] transition-colors hover:bg-[#f7f3ed] hover:text-[#473c33]">
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" /></svg>
@@ -287,7 +287,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                     <textarea value={explanationStyle} onChange={(e) => setExplanationStyle(e.target.value)} placeholder="Ex.: Explique de forma simples, técnica e analítica." className="min-h-[64px] w-full resize-none rounded-2xl border border-[#e3d9ca] bg-[#fdfbf7] px-4 py-3 text-sm font-medium text-[#473c33] outline-none transition-all placeholder:text-[#b7ac9e] focus:border-[#f5b84b] focus:ring-4 focus:ring-[#f5b84b]/15" />
                   </label>
 
-                  <button onClick={() => handleGenerate()} disabled={!canGenerate} className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#473c33] px-5 py-3.5 text-xs font-black uppercase tracking-[0.18em] text-white shadow-[0_10px_20px_rgba(71,60,51,0.18)] transition-all hover:bg-[#5a493f] disabled:cursor-not-allowed disabled:bg-[#d9d0c4] disabled:text-[#a79c8e] disabled:shadow-none">
+                  <button onClick={() => handleGenerate()} disabled={!canGenerate} className="mt-5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#473c33] px-5 py-3.5 text-xs font-black uppercase tracking-[0.18em] text-white shadow-[0_10px_20px_rgba(71,60,51,0.18)] dark:shadow-none transition-all hover:bg-[#5a493f] disabled:cursor-not-allowed disabled:bg-[#d9d0c4] disabled:text-[#a79c8e] disabled:shadow-none">
                     Gerar material
                     <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" /></svg>
                   </button>

@@ -89,17 +89,17 @@ body {
     opacity: 0.13;
 }
 
+/* O brilho diagonal que passava por cima do cabeçalho era degradê puro:
+   chapado ele não é efeito nenhum, então foi removido em 14/12/2026. O
+   pseudo-elemento continua aqui, sem pintura, porque o ::before do padrão
+   depende da mesma pilha de camadas. */
 .app-header-pattern::after {
     content: "";
     position: absolute;
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background: linear-gradient(105deg, rgba(217, 119, 43, 0.055), transparent 38%, transparent 72%, rgba(254, 178, 42, 0.025));
-}
-
-.dark .app-header-pattern::after {
-    background: linear-gradient(105deg, rgba(217, 119, 43, 0.08), transparent 38%, transparent 72%, rgba(254, 178, 42, 0.035));
+    background: none;
 }
 
 .font-logo { font-family: 'Gilroy', sans-serif; font-weight: 800; }
@@ -1670,7 +1670,7 @@ html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
     width: 42px;
     height: 3px;
     border-radius: 0 0 999px 999px;
-    background: linear-gradient(90deg, #e96f34, #fec868);
+    background: #e96f34;
     opacity: 0.72;
     pointer-events: none;
     transition: width 180ms ease, opacity 180ms ease;
@@ -1697,13 +1697,54 @@ html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
     transform: translateY(-2px);
     box-shadow: 0 8px 16px rgba(82, 52, 27, 0.14);
 }
+/* Sombra de tamanho padrão do Tailwind, no modo escuro: desligada.
+ *
+ * Pedido do Brayhon em 14/12/2026, depois de apontar a "rebarba" nos cartões
+ * do Painel. A sombra é preta, e preto sobre o marrom da tela (#754133) não
+ * lê como profundidade: lê como rastro. Medido nos Flashcards, descendo da
+ * borda do cartão: #351e16 encostado, voltando ao #40251e do painel só 55px
+ * depois.
+ *
+ * Em vez de caçar as 272 classes de sombra uma a uma — já havia 22 lugares
+ * com dark:shadow-none escritos à mão, um por um —, a regra desliga todas de
+ * uma vez no escuro. Ficam de fora, de propósito:
+ *
+ *   - sombra INTERNA (inset), que faz a dobra do caderno e o vinco do livro:
+ *     shadow-inner não está na lista de classes abaixo;
+ *   - o que FLUTUA sobre um fundo escurecido (modal, menu), marcado com a
+ *     classe `fixed`: ali a sombra ainda separa os planos.
+ *
+ * As sombras escritas à mão (shadow-[0_14px_34px_...]) não casam com estas
+ * classes e levaram `dark:shadow-none` no próprio componente.
+ *
+ * As classes são nomeadas uma a uma, inclusive a variante de hover, em vez de
+ * casar a classe por pedaço solto de texto: é a regra da casa, que
+ * scripts/test-css-variantes.mjs tranca — casar por pedaço pegaria a variante
+ * de hover o tempo todo, inclusive com o cartão parado.
+ *
+ * No modo claro nada muda: ali a sombra lê como papel. */
+html.dark :is(.shadow-sm, .shadow-md, .shadow-lg, .shadow-xl, .shadow-2xl):not([class~="fixed"]),
+html.dark :is(.hover\:shadow-md, .hover\:shadow-lg, .hover\:shadow-xl, .hover\:shadow-2xl):hover:not([class~="fixed"]) {
+    box-shadow: none;
+}
+
+/* Sem sombra no modo escuro.
+ *
+ * Pedido do Brayhon em 14/12/2026: "esse brilho de fundo deixa umas rebarba".
+ * Sobre o marrom da tela (#754133) a sombra preta não lê como profundidade —
+ * lê como sujeira em volta do cartão, uma borda desbotando por uns 30px.
+ * Medido: abaixo do cartão o fundo caía para #643d31 e só voltava ao #6e4436
+ * da tela 30px depois. No claro a sombra fica, que ali ela é papel.
+ *
+ * Quem marca o cartão no escuro é a borda, e o aviso de hover é ela mudando
+ * de cor. */
 .dark .hub-module-grid > * {
     border-color: rgba(244, 235, 221, 0.12);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    box-shadow: none;
 }
 .dark .hub-module-grid > *:hover {
     border-color: rgba(233, 111, 52, 0.48);
-    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.24);
+    box-shadow: none;
 }
 .hub-module-grid > .hub-section-label,
 .hub-module-grid > .hub-section-label:hover,

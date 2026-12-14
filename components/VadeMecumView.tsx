@@ -296,7 +296,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
                     </button>
                   </div>
                 </div>
-                <div className="overflow-clip rounded-[24px] border-[9px] border-[#473c33] bg-[#f4ead8] p-1 shadow-[0_18px_40px_rgba(71,60,51,.18)] dark:border-[#171812] dark:bg-[#25261f] sm:rounded-[30px] sm:border-[12px]">
+                <div className="overflow-clip rounded-[24px] border-[9px] border-[#473c33] bg-[#f4ead8] p-1 shadow-[0_18px_40px_rgba(71,60,51,.18)] dark:shadow-none dark:border-[#171812] dark:bg-[#25261f] sm:rounded-[30px] sm:border-[12px]">
                   <div className="vade-book-spread relative grid overflow-clip rounded-[15px] border border-[#ddcfb9] md:grid-cols-2 dark:border-[#414136]">
                     <div className="pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-5 -translate-x-1/2 bg-gradient-to-r from-[#4f4438]/15 via-[#fffaf0]/45 to-[#4f4438]/15 md:block dark:from-black/25 dark:via-[#292a23]/50 dark:to-black/25" />
                     {renderBookPage(pageTurn === 'previous' ? previousSpread[0] : currentSpread[0], pageTurn === 'previous' ? (spreadIndex - 1) * 2 + 1 : spreadIndex * 2 + 1)}

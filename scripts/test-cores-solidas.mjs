@@ -47,13 +47,24 @@ for (const arquivo of PENDENTES) {
 // limpeza passou batido por aqui e o cartão de foco do Painel continuou com
 // degradê no modo escuro. Estas regras pintam superfície e têm de ser chapadas.
 const css = ler('index.css');
-const REGRAS_CHAPADAS = ['.gradient-yellow', '.gradient-orange', '.gradient-dark', '.hub-focus-card'];
+// A varredura que eu fazia no navegador olhava só os elementos, e
+// pseudo-elemento não aparece em querySelectorAll: foi assim que a listra do
+// alto dos cartões e o brilho do cabeçalho passaram por duas correções
+// seguidas. Os dois entram aqui pelo nome.
+const REGRAS_CHAPADAS = ['.gradient-yellow', '.gradient-orange', '.gradient-dark', '.hub-focus-card',
+  '.hub-module-grid > *::before', '.app-header-pattern::after'];
+// Lê todos os blocos "seletor { ... }" do CSS uma vez e procura cada regra
+// pelo nome, sem montar expressão regular com o seletor dentro (um ">" ou um
+// "*" no seletor viraria quantificador e o teste passaria à toa).
+const blocos = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].map((m) => ({
+  seletor: m[1].replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s+/g, ' ').trim(),
+  corpo: m[2],
+}));
+
 for (const regra of REGRAS_CHAPADAS) {
-  // Pega cada bloco que começa por esse seletor, inclusive os prefixados
-  // (`.dark .gradient-yellow`, `html.dark .hub-focus-card`).
-  const blocos = [...css.matchAll(new RegExp(`[^{}\\n]*\\${regra}\\b[^{}]*\\{([^}]*)\\}`, 'g'))];
-  ok(`${regra} existe no CSS`, blocos.length > 0);
-  ok(`${regra} sem degradê em nenhum modo`, blocos.every((b) => !temDegrade(b[1])));
+  const alvo = blocos.filter((b) => b.seletor.includes(regra));
+  ok(`${regra} existe no CSS`, alvo.length > 0);
+  ok(`${regra} sem degradê em nenhum modo`, alvo.every((b) => !temDegrade(b.corpo)));
 }
 
 console.log(falhas ? `\n${falhas} falha(s)` : '\ntudo certo');
