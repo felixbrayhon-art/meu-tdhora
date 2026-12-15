@@ -55,7 +55,7 @@ const AjustesView: React.FC<AjustesViewProps> = ({ ajustes, onChange, onBack }) 
           type="button"
           onClick={() => onChange(PADRAO)}
           disabled={padraoDeTudo}
-          className={`rounded-xl px-3 py-2 text-[10px] font-black uppercase tracking-widest transition-colors disabled:opacity-40 ${MUTED} hover:bg-[#f7f3ed] hover:text-[#473c33] dark:hover:bg-white/5`}
+          className={`rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-widest transition-colors disabled:opacity-40 ${MUTED} hover:bg-[#f7f3ed] hover:text-[#473c33] dark:hover:bg-white/5`}
         >
           Voltar ao padrão
         </button>

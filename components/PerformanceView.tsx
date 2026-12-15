@@ -132,11 +132,11 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <div>
-            <p className="text-[10px] font-black uppercase tracking-[0.28em] text-[#a79c8e]">Acompanhamento de estudos</p>
+            <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[#a79c8e]">Acompanhamento de estudos</p>
             <h1 className="mt-1 text-2xl md:text-3xl font-black tracking-tight text-[#473c33]">Desempenho</h1>
             <p className="mt-1 text-sm font-medium text-[#8f8375]">Veja sua evolução e escolha onde concentrar o próximo treino.</p>
           </div>
-          <button onClick={onBack} className="min-h-[44px] flex items-center gap-2 text-[#725442] hover:text-[#473c33] transition-colors font-black uppercase text-[10px] tracking-[0.16em] bg-white px-4 py-3 rounded-2xl border border-[#e9e0d4] shadow-[0_6px_18px_rgba(71,60,51,0.06)] dark:shadow-none">
+          <button onClick={onBack} className="min-h-[44px] flex items-center gap-2 text-[#725442] hover:text-[#473c33] transition-colors font-black uppercase text-[11px] tracking-[0.16em] bg-white px-4 py-3 rounded-2xl border border-[#e9e0d4] shadow-[0_6px_18px_rgba(71,60,51,0.06)] dark:shadow-none">
             <ChevronLeft className="w-5 h-5" />
             Voltar
           </button>
@@ -149,7 +149,7 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
               <h2 className="text-lg font-black text-[#473c33] uppercase tracking-tight">Desempenho geral</h2>
               <p className="mt-1 text-xs font-medium text-[#a79c8e]">Um resumo do seu histórico de respostas.</p>
             </div>
-            <span className="rounded-full bg-[#fff6e8] px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-[#e8934d]">
+            <span className="rounded-full bg-[#fff6e8] px-3 py-1.5 text-[11px] font-black uppercase tracking-widest text-[#e8934d]">
               {overallStats.totalAttempts} {overallStats.totalAttempts === 1 ? 'treino' : 'treinos'}
             </span>
           </div>
@@ -157,19 +157,19 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
           <div className="p-5 md:p-7">
             <div className="grid grid-cols-2 xl:grid-cols-4 gap-3">
               <div className="rounded-2xl border border-[#eee6d6] bg-[#fdfbf7] p-4">
-                <p className="text-[10px] font-black text-[#a79c8e] uppercase tracking-widest">Questões resolvidas</p>
+                <p className="text-[11px] font-black text-[#a79c8e] uppercase tracking-widest">Questões resolvidas</p>
                 <h3 className="mt-3 text-3xl font-black text-[#473c33] tracking-tight">{overallStats.totalQuestions}</h3>
               </div>
               <div className="rounded-2xl border border-[#e4edd7] bg-[#f7fbf1] p-4">
-                <p className="text-[10px] font-black text-[#8ea865] uppercase tracking-widest">Acertos</p>
+                <p className="text-[11px] font-black text-[#8ea865] uppercase tracking-widest">Acertos</p>
                 <h3 className="mt-3 text-3xl font-black text-[#94b866] tracking-tight">{overallStats.totalCorrect}</h3>
               </div>
               <div className="rounded-2xl border border-[#eee6d6] bg-[#fdfbf7] p-4">
-                <p className="text-[10px] font-black text-[#a79c8e] uppercase tracking-widest">Pastas com treino</p>
+                <p className="text-[11px] font-black text-[#a79c8e] uppercase tracking-widest">Pastas com treino</p>
                 <h3 className="mt-3 text-3xl font-black text-[#473c33] tracking-tight">{overallStats.uniqueFolders}</h3>
               </div>
               <div className="rounded-2xl border border-[#f4dede] bg-[#fff8f8] p-4">
-                <p className="text-[10px] font-black text-[#ea9393] uppercase tracking-widest">Erros</p>
+                <p className="text-[11px] font-black text-[#ea9393] uppercase tracking-widest">Erros</p>
                 <h3 className="mt-3 text-3xl font-black text-[#e45d5d] tracking-tight">{overallStats.totalErrors}</h3>
               </div>
             </div>
@@ -201,7 +201,7 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
                   <div className="absolute inset-0 flex items-center justify-center text-center">
                     <div>
                       <span className="block text-3xl font-black text-[#473c33]">{overallStats.accuracy}{hasPerformanceData ? '%' : ''}</span>
-                      <span className="text-[10px] font-black uppercase tracking-widest text-[#a79c8e]">{hasPerformanceData ? 'aproveitamento' : 'sem treinos ainda'}</span>
+                      <span className="text-[11px] font-black uppercase tracking-widest text-[#a79c8e]">{hasPerformanceData ? 'aproveitamento' : 'sem treinos ainda'}</span>
                     </div>
                   </div>
                 </div>
@@ -245,7 +245,7 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
           </div>
 
           {/* Table Header / Toolbar */}
-          <div className="px-5 md:px-7 py-4 border-b border-[#eee6d6] bg-[#fdfbf7] flex flex-wrap items-center justify-between gap-4 text-[10px] font-black text-[#8f8375] uppercase tracking-wider">
+          <div className="px-5 md:px-7 py-4 border-b border-[#eee6d6] bg-[#fdfbf7] flex flex-wrap items-center justify-between gap-4 text-[11px] font-black text-[#8f8375] uppercase tracking-wider">
             <div className="flex flex-wrap items-center gap-4 md:gap-6">
               <span className="text-[#473c33]">Ordenar por</span>
               <label className="flex items-center gap-2 cursor-pointer text-[#d88b2f]">
@@ -283,9 +283,9 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
           <div className="px-5 md:px-7 py-3 bg-white flex items-center justify-between border-b border-[#eee6d6]">
             <div className="flex items-center gap-3">
               <input type="checkbox" className="w-4 h-4 border-[#d8cec0] rounded accent-[#e5a83e]" />
-              <span className="text-[10px] font-black text-[#8f8375] uppercase tracking-wider">Selecionar todos</span>
+              <span className="text-[11px] font-black text-[#8f8375] uppercase tracking-wider">Selecionar todos</span>
             </div>
-            <div className="hidden md:flex items-center gap-12 text-[10px] font-black text-[#8f8375] uppercase tracking-wider mr-4">
+            <div className="hidden md:flex items-center gap-12 text-[11px] font-black text-[#8f8375] uppercase tracking-wider mr-4">
               <span>Questões Resolvidas</span>
               <span className="w-40 text-center">Desempenho</span>
               <span>Peso</span>
@@ -322,7 +322,7 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
                     <div className="bg-[#a9c878] h-full transition-all duration-1000" style={{ width: `${item.accuracy}%` }} />
                     <div className="bg-[#e98989] h-full transition-all duration-1000" style={{ width: `${100 - item.accuracy}%` }} />
                     {/* Floating Labels Effect */}
-                    <div className="absolute inset-0 flex items-center justify-between px-2 text-[10px] font-black pointer-events-none">
+                    <div className="absolute inset-0 flex items-center justify-between px-2 text-[11px] font-black pointer-events-none">
                       <span className={item.accuracy > 20 ? 'text-white' : 'text-transparent'}>{item.accuracy}%</span>
                       <span className={item.accuracy < 80 ? 'text-white' : 'text-transparent'}>{100 - Math.round(item.accuracy)}%</span>
                     </div>
@@ -352,7 +352,7 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
                 <TrendingUp className="w-5 h-5 text-[#e5a83e]" />
                 <h3 className="font-black text-[#473c33] uppercase tracking-tight">Curva de evolução</h3>
               </div>
-              <span className="text-[10px] font-black uppercase tracking-widest text-[#a79c8e]">Por dia</span>
+              <span className="text-[11px] font-black uppercase tracking-widest text-[#a79c8e]">Por dia</span>
             </div>
             <div className="h-52">
               {timelineData.length > 0 ? (

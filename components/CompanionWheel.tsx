@@ -132,7 +132,7 @@ const CompanionWheel: React.FC<CompanionWheelProps> = ({ itens, rotulo }) => {
               /* O estado fica na peça: sem isso "Som" e "Cronômetro" só mudavam
                  de cor, e a roda não dizia o que estava tocando nem quanto
                  faltava — era preciso abrir cada painel para descobrir. */
-              <span className="block text-[9px] font-bold leading-[1.1] opacity-80">{item.detalhe}</span>
+              <span className="block text-[11px] font-bold leading-[1.1] opacity-80">{item.detalhe}</span>
             )}
           </span>
         </button>
@@ -140,7 +140,7 @@ const CompanionWheel: React.FC<CompanionWheelProps> = ({ itens, rotulo }) => {
       {nomeApontado && (
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 -translate-y-3 whitespace-nowrap rounded-full bg-[#2a1f18] px-3 py-1.5 text-[10px] font-black uppercase tracking-widest text-[#f7f1e6] shadow-lg"
+          className="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 -translate-y-3 whitespace-nowrap rounded-full bg-[#2a1f18] px-3 py-1.5 text-[11px] font-black uppercase tracking-widest text-[#f7f1e6] shadow-lg"
         >
           {nomeApontado}
         </span>

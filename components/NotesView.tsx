@@ -527,8 +527,8 @@ const NoteEditor: React.FC<{
 
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="text-[10px] font-black uppercase tracking-wider text-[#8a7968]">Cor da caneta</span>
-                    <label className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#e8deca] px-2 text-[10px] font-bold text-[#725442] touch-manipulation">
+                    <span className="text-[11px] font-black uppercase tracking-wider text-[#8a7968]">Cor da caneta</span>
+                    <label className="inline-flex h-10 items-center gap-2 rounded-lg border border-[#e8deca] px-2 text-[11px] font-bold text-[#725442] touch-manipulation">
                       <input type="color" value={strokeColor} onChange={e => updateStrokeColor(e.target.value)} aria-label="Escolher cor personalizada" className="h-7 w-7 cursor-pointer rounded-md border-0 bg-transparent p-0" />
                       Personalizar
                     </label>
@@ -556,17 +556,17 @@ const NoteEditor: React.FC<{
                     <output htmlFor="note-stroke-width" className="min-w-12 rounded-full bg-white px-2 py-1 text-center text-[11px] font-black tabular-nums">{strokeWidth}px</output>
                   </div>
                   <input id="note-stroke-width" type="range" min="1" max="16" step="1" value={strokeWidth} onChange={e => updateStrokeWidth(Number(e.target.value))} className="h-11 w-full accent-[#ec6300] touch-manipulation" />
-                  <div className="mt-1 flex items-center justify-between text-[10px] text-[#8a7968]"><span>Fina</span><span>Grossa</span></div>
+                  <div className="mt-1 flex items-center justify-between text-[11px] text-[#8a7968]"><span>Fina</span><span>Grossa</span></div>
                   <div className="mt-3 mb-2 flex items-center justify-between gap-3">
                     <label htmlFor="note-stroke-opacity" className="text-xs font-bold">Opacidade</label>
                     <output htmlFor="note-stroke-opacity" className="min-w-12 rounded-full bg-white px-2 py-1 text-center text-[11px] font-black tabular-nums">{strokeOpacity}%</output>
                   </div>
                   <input id="note-stroke-opacity" type="range" min="10" max="100" step="5" value={strokeOpacity} onChange={e => updateStrokeOpacity(Number(e.target.value))} className="h-11 w-full accent-[#ec6300] touch-manipulation" />
-                  <div className="mt-1 flex items-center justify-between text-[10px] text-[#8a7968]"><span>Transparente</span><span>Sólida</span></div>
+                  <div className="mt-1 flex items-center justify-between text-[11px] text-[#8a7968]"><span>Transparente</span><span>Sólida</span></div>
                 </div>
                 <div className="mt-3 flex min-h-10 items-center gap-3 rounded-xl border border-[#eee6d6] px-3 py-2.5">
                   <span className="flex-1 rounded-full" style={{ backgroundColor: strokeColor, opacity: strokeOpacity / 100, height: `${Math.min(strokeWidth, 14)}px` }} />
-                  <span className="text-[10px] font-bold text-[#8a7968]">Prévia</span>
+                  <span className="text-[11px] font-bold text-[#8a7968]">Prévia</span>
                 </div>
               </section>
             )}
@@ -601,7 +601,7 @@ const NoteEditor: React.FC<{
                       </span>
                       <span className="min-w-0">
                         <span className="block text-xs font-black">{preset.label}</span>
-                        <span className="mt-0.5 block text-[10px] leading-snug text-gray-400">{preset.description}</span>
+                        <span className="mt-0.5 block text-[11px] leading-snug text-gray-400">{preset.description}</span>
                       </span>
                     </button>
                   ))}
@@ -634,8 +634,8 @@ const NoteEditor: React.FC<{
                         className="w-full h-12 rounded-xl border border-gray-200"
                         style={{ backgroundImage: p.backgroundImage, backgroundSize: `${p.tileSize}px ${p.tileSize}px`, backgroundColor: 'var(--note-paper-bg)' }}
                       />
-                      <span className="text-[10px] font-black uppercase tracking-wide text-gray-700">{p.label}</span>
-                      <span className="text-[9px] text-gray-400 leading-tight">{p.description}</span>
+                      <span className="text-[11px] font-black uppercase tracking-wide text-gray-700">{p.label}</span>
+                      <span className="text-[11px] text-gray-400 leading-tight">{p.description}</span>
                     </button>
                   ))}
                 </div>
@@ -1060,7 +1060,7 @@ const NotesView: React.FC<NotesViewProps> = ({ notes, folders, onSave, onDelete:
                   <StudyBook3D title={note.title || 'Sem título'} color={note.color || '#f97316'} className="min-h-0 flex-1 study-book--saved-note study-book--compact" preview={note.thumbnail ? <img src={note.thumbnail} alt="Prévia da anotação" /> : undefined} />
                   <div className="pt-2 text-left">
                     <p className="font-black text-[#473c33] text-xs truncate">{note.title || 'Sem título'}</p>
-                    <p className="text-[10px] text-[#725442] mt-0.5">{formatDate(note.updatedAt)}</p>
+                    <p className="text-[11px] text-[#725442] mt-0.5">{formatDate(note.updatedAt)}</p>
                   </div>
                 </button>
                 {selectionMode ? (
@@ -1103,7 +1103,7 @@ const NotesView: React.FC<NotesViewProps> = ({ notes, folders, onSave, onDelete:
               className="aspect-[3/4] rounded-[20px] border-2 border-dashed border-[#ddd2c2] flex flex-col items-center justify-center gap-2 text-[#725442] hover:border-[#fdb887]/50 hover:text-[#fdb887] transition-colors touch-manipulation"
             >
               <Plus className="w-8 h-8" />
-              <span className="font-black uppercase tracking-widest text-[10px]">Nova anotação</span>
+              <span className="font-black uppercase tracking-widest text-[11px]">Nova anotação</span>
             </button>
           </div>
         )}
@@ -1141,7 +1141,7 @@ const NotesView: React.FC<NotesViewProps> = ({ notes, folders, onSave, onDelete:
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-[10px] uppercase tracking-[.2em] font-black text-[#ec6300]">Caderno salvo</p>
+                <p className="text-[11px] uppercase tracking-[.2em] font-black text-[#ec6300]">Caderno salvo</p>
                 <h3 id="edit-note-cover-title" className="mt-1 text-xl font-black">Editar caderno</h3>
               </div>
               <button type="button" aria-label="Fechar edição da capa" onClick={() => setEditingCoverNote(null)} className="inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#725442] dark:text-[#c9bea5] hover:bg-[#f4ebdd] dark:hover:bg-white/5 touch-manipulation">

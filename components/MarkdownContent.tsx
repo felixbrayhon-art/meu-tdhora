@@ -17,11 +17,11 @@ const MarkdownContent: React.FC<MarkdownContentProps> = ({ content, className = 
       <ReactMarkdown
         components={{
           h3: ({ node, ...props }) => (
-            <h3 className={`font-black uppercase tracking-[0.2em] mt-10 mb-6 pb-2 border-b-2 flex items-center gap-2 ${isDark ? 'text-[#fed386] border-white/5' : 'text-[#fec868] border-[#fff0d5]'}`} style={{ fontSize: `${12 * fontSizeMultiplier}px` }} {...props}>
+            <h3 className={`font-black uppercase tracking-[0.08em] mt-10 mb-6 pb-2 border-b-2 flex items-center gap-2 ${isDark ? 'text-[#fed386] border-white/5' : 'text-[#fec868] border-[#fff0d5]'}`} style={{ fontSize: `${19 * fontSizeMultiplier}px` }} {...props}>
               {props.children}
             </h3>
           ),
-          h4: ({ node, ...props }) => <h4 className={`font-black uppercase tracking-wider mt-8 mb-4 ${isDark ? 'text-slate-100' : 'text-slate-800'}`} style={{ fontSize: `${11 * fontSizeMultiplier}px` }} {...props} />,
+          h4: ({ node, ...props }) => <h4 className={`font-black uppercase tracking-wider mt-8 mb-4 ${isDark ? 'text-slate-100' : 'text-slate-800'}`} style={{ fontSize: `${17 * fontSizeMultiplier}px` }} {...props} />,
           p: ({ node, ...props }) => <p className={`mb-5 leading-relaxed font-medium ${isDark ? 'text-slate-300' : 'text-slate-600'}`} style={{ fontSize: `${16 * fontSizeMultiplier}px` }} {...props} />,
           strong: ({ node, ...props }) => <strong className={`font-black px-1.5 rounded-[4px] shadow-sm ${isDark ? 'text-white bg-[#ac6e00]/40 border border-white/5' : 'text-slate-900 bg-[#fff6e8] border-b border-[#ffe6b9]'}`} style={{ fontSize: `${16 * fontSizeMultiplier}px` }} {...props} />,
           ul: ({ node, ...props }) => <ul className="list-none pl-0 space-y-4 mb-8" {...props} />,

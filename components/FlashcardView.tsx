@@ -413,7 +413,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                       {getFolderDueCount(folder.id) > 0 && (
                         <div className="mt-8 flex items-center gap-2">
                           <div className="w-2 h-2 rounded-full bg-[#fdad74] animate-pulse"></div>
-                          <span className="text-[#fdad74] font-black text-[10px] uppercase tracking-widest">{getFolderDueCount(folder.id)} PENDENTES</span>
+                          <span className="text-[#fdad74] font-black text-[11px] uppercase tracking-widest">{getFolderDueCount(folder.id)} PENDENTES</span>
                         </div>
                       )}
 
@@ -474,7 +474,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                     <h2 className="text-4xl font-black tracking-tighter uppercase leading-none" style={{ color: activeFolder.color }}>
                       {activeFolder.name}
                     </h2>
-                    <p className="text-[10px] font-black text-[#e4d4bd] uppercase tracking-[0.2em] mt-1">{folderCards.length} CARDS NO MÓDULO</p>
+                    <p className="text-[11px] font-black text-[#e4d4bd] uppercase tracking-[0.2em] mt-1">{folderCards.length} CARDS NO MÓDULO</p>
                   </div>
                 </div>
                 <div className="flex gap-4">
@@ -489,11 +489,11 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                 <button onClick={() => startReview(activeFolder.id)} className="lg:col-span-1 bg-[#9a3412] text-[#473c33] dark:text-white p-12 rounded-[50px] flex flex-col justify-between hover:scale-[1.02] transition-all shadow-3xl shadow-[#733000]/20 group relative overflow-hidden">
                   <div className="relative z-10">
                     <h3 className="text-4xl font-black uppercase tracking-tighter leading-none mb-2">REVISAR AGORA</h3>
-                    <p className="text-[#473c33] dark:text-white text-[10px] uppercase font-black tracking-widest leading-tight">REVISÃO PROGRAMADA</p>
+                    <p className="text-[#473c33] dark:text-white text-[11px] uppercase font-black tracking-widest leading-tight">REVISÃO PROGRAMADA</p>
                   </div>
                   <div className="flex items-end justify-between mt-16 relative z-10">
                     <span className="text-8xl font-black tabular-nums">{getFolderDueCount(activeFolder.id)}</span>
-                    <div className="text-[10px] font-black uppercase leading-tight mb-4 opacity-80">
+                    <div className="text-[11px] font-black uppercase leading-tight mb-4 opacity-80">
                       Cards Para
                       <br />
                       Revisão
@@ -511,18 +511,18 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                     </div>
                     <div className="text-center">
                       <h4 className="text-2xl font-black uppercase tracking-tight mb-2">Gerar com IA</h4>
-                      <p className="text-[#d8c9b3] text-[10px] font-black uppercase tracking-widest">Criar flashcards prontos com a IA</p>
+                      <p className="text-[#d8c9b3] text-[11px] font-black uppercase tracking-widest">Criar flashcards prontos com a IA</p>
                     </div>
                   </button>
 
                   <div className="space-y-4">
                     <div className="flex justify-between items-center px-4">
-                      <h3 className="text-[10px] font-black text-[#e4d4bd] uppercase tracking-[0.4em]">ACERVO DE CARDS ({folderCards.length})</h3>
+                      <h3 className="text-[11px] font-black text-[#e4d4bd] uppercase tracking-[0.3em]">ACERVO DE CARDS ({folderCards.length})</h3>
                     </div>
                     <div className="grid grid-cols-1 gap-4 overflow-y-auto max-h-[400px] pr-2 custom-scrollbar">
                       {folderCards.length === 0 ? (
                         <div className="p-16 text-center bg-white/2 border-2 border-dashed border-black/5 dark:border-white/5 rounded-[40px]">
-                          <p className="text-[#d8c9b3] font-black text-[10px] uppercase tracking-widest">Nenhum card cadastrado</p>
+                          <p className="text-[#d8c9b3] font-black text-[11px] uppercase tracking-widest">Nenhum card cadastrado</p>
                         </div>
                       ) : (
                         folderCards.map((card) => (
@@ -530,8 +530,8 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                             <div className="flex-1 min-w-0 pr-6">
                               <p className="text-[#473c33] dark:text-white font-bold text-lg truncate ">{plainText(card.question)}</p>
                               <div className="flex items-center gap-4 mt-2">
-                                <span className="text-[#d8c9b3] text-[9px] font-black uppercase tracking-widest">PRÓXIMA REVISÃO:</span>
-                                <span className="text-orange-300/80 font-black text-[9px] uppercase tracking-widest">{card.nextReview ? new Date(card.nextReview).toLocaleDateString() : 'IMEDIATA'}</span>
+                                <span className="text-[#d8c9b3] text-[11px] font-black uppercase tracking-widest">PRÓXIMA REVISÃO:</span>
+                                <span className="text-orange-300/80 font-black text-[11px] uppercase tracking-widest">{card.nextReview ? new Date(card.nextReview).toLocaleDateString() : 'IMEDIATA'}</span>
                               </div>
                             </div>
                             <button
@@ -573,13 +573,13 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                   ) : (
                     <>
                       <div className="w-full flex justify-between items-center mb-12 bg-black/[0.04] dark:bg-[#473c33]/40 backdrop-blur-2xl p-6 rounded-[35px] border border-black/5 dark:border-white/5">
-                        <button onClick={() => setViewMode('FOLDERS')} className="text-gray-500 font-black text-[10px] tracking-[0.4em] uppercase flex items-center gap-3 hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white transition-all group">
+                        <button onClick={() => setViewMode('FOLDERS')} className="text-gray-500 font-black text-[11px] tracking-[0.3em] uppercase flex items-center gap-3 hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white transition-all group">
                           <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
                           ABORTAR
                         </button>
                         <div className="flex items-center gap-6">
-                          <span className="text-[10px] font-black uppercase tracking-[0.4em] text-[#473c33]/30 dark:text-white/30 ">REVISÃO TÉCNICA EM CURSO</span>
-                          <div className="px-4 py-2 bg-[#fdad74] text-white rounded-xl text-[10px] font-black tabular-nums">
+                          <span className="text-[11px] font-black uppercase tracking-[0.3em] text-[#473c33]/30 dark:text-white/30 ">REVISÃO TÉCNICA EM CURSO</span>
+                          <div className="px-4 py-2 bg-[#fdad74] text-white rounded-xl text-[11px] font-black tabular-nums">
                             {currentReviewIndex + 1} / {reviewQueue.length}
                           </div>
                         </div>
@@ -590,8 +590,8 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                           <>
                             {/* Card Info Bar */}
                             <div className="flex justify-between items-center mb-6 px-4">
-                              <span className="uppercase font-black text-[10px] tracking-[0.4em] text-[#fdad74]/50">{currentCard?.topic}</span>
-                              <span className="uppercase font-black text-[10px] tracking-[0.4em] text-[#473c33]/50 dark:text-white/50 bg-black/5 dark:bg-white/5 px-4 py-1 rounded-full">{showAnswer ? 'RESOLUÇÃO' : 'ENUNCIADO'}</span>
+                              <span className="uppercase font-black text-[11px] tracking-[0.3em] text-[#fdad74]/50">{currentCard?.topic}</span>
+                              <span className="uppercase font-black text-[11px] tracking-[0.3em] text-[#473c33]/50 dark:text-white/50 bg-black/5 dark:bg-white/5 px-4 py-1 rounded-full">{showAnswer ? 'RESOLUÇÃO' : 'ENUNCIADO'}</span>
                             </div>
 
                             {/* Immersive Card */}
@@ -635,7 +635,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
                                     <div data-rodape="sim" className="group mt-auto flex items-center justify-center gap-2.5 pt-6" style={{ color: 'var(--card-apoio)' }}>
                                       <Brain className="h-4 w-4 transition-colors group-hover:text-[#d9772b]" />
-                                      <span className="text-[10px] font-black uppercase tracking-[0.3em]">Toque para virar</span>
+                                      <span className="text-[11px] font-black uppercase tracking-[0.3em]">Toque para virar</span>
                                     </div>
                                   </div>
                                   <div className="flashcard-face__edge" />
@@ -646,7 +646,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                   <div className="flashcard-face__content space-y-8">
                                     {(!currentCard?.type || currentCard.type === 'SIMPLE') && (
                                       <div className="text-center">
-                                        <h4 className="mb-5 text-[10px] font-black uppercase tracking-[0.4em]" style={{ color: 'var(--card-apoio)' }}>RESPOSTA DIRETA</h4>
+                                        <h4 className="mb-5 text-[11px] font-black uppercase tracking-[0.3em]" style={{ color: 'var(--card-apoio)' }}>RESPOSTA DIRETA</h4>
                                         <div
                                           className="markdown-body text-lg font-normal tracking-tight md:text-xl" style={{ color: 'var(--card-texto)' }}
                                           dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(currentCard?.answer || '') }}
@@ -656,7 +656,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
                                     {currentCard?.type === 'MULTIPLE_CHOICE' && (
                                       <div className="rounded-2xl border border-[#b1c77b]/35 bg-[#b1c77b]/12 p-6 text-center">
-                                        <h4 className="text-[10px] font-black text-[#718b3f] uppercase tracking-[0.4em] mb-4 text-center">GABARITO CONFIRMADO</h4>
+                                        <h4 className="text-[11px] font-black text-[#718b3f] uppercase tracking-[0.3em] mb-4 text-center">GABARITO CONFIRMADO</h4>
                                         <div className="text-lg font-normal leading-tight md:text-xl" style={{ color: 'var(--card-texto)' }}>
                                           {String.fromCharCode(65 + (currentCard.correctAnswerIndex || 0))}) {currentCard.options?.[currentCard.correctAnswerIndex || 0]}
                                         </div>
@@ -667,7 +667,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                       <div className="rounded-2xl border p-6 md:p-7" style={{ backgroundColor: 'var(--card-caixa)', borderColor: 'var(--card-caixa-borda)' }}>
                                         <div className="flex items-center gap-3 mb-5 text-[#fda769]">
                                           <HelpCircle className="w-5 h-5" />
-                                          <span className="text-[10px] font-black uppercase tracking-[0.3em]">ANÁLISE TÉCNICA</span>
+                                          <span className="text-[11px] font-black uppercase tracking-[0.3em]">ANÁLISE TÉCNICA</span>
                                         </div>
                                         <div
                                           className="prose prose-base markdown-body font-normal leading-[1.6]" style={{ color: 'var(--card-texto)' }}
@@ -675,7 +675,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                         />
                                       </div>
                                     )}
-                                    <div data-rodape="sim" className="mt-auto pt-2 text-center text-[10px] font-black uppercase tracking-[0.3em]" style={{ color: 'var(--card-apoio)' }}>Toque para voltar à pergunta</div>
+                                    <div data-rodape="sim" className="mt-auto pt-2 text-center text-[11px] font-black uppercase tracking-[0.3em]" style={{ color: 'var(--card-apoio)' }}>Toque para voltar à pergunta</div>
                                   </div>
                                   <div className="flashcard-face__edge" />
                                   <div className="flashcard-face__shine" />
@@ -689,24 +689,24 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                                 <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 animate-in slide-in-from-bottom-4">
                                   <button onClick={() => handleRate(0)} className="flex flex-col items-center gap-3 bg-[#a94432]/15 border border-[#a94432]/35 p-8 rounded-[40px] hover:bg-[#a94432] hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white transition-all group active:scale-95">
                                     <span className="text-3xl group-hover:scale-125 transition-transform">😫</span>
-                                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#e58a76] group-hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white">ERREI</span>
+                                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#e58a76] group-hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white">ERREI</span>
                                   </button>
                                   <button onClick={() => handleRate(1)} className="flex flex-col items-center gap-3 bg-[#fdad74]/10 border border-[#fdad74]/20 p-8 rounded-[40px] hover:bg-[#fdad74] hover:text-[#473c33] dark:hover:text-white transition-all group active:scale-95">
                                     <span className="text-3xl group-hover:scale-125 transition-transform">🫤</span>
-                                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#fdad74] group-hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white">DIFÍCIL</span>
+                                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#fdad74] group-hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white">DIFÍCIL</span>
                                   </button>
                                   <button onClick={() => handleRate(2)} className="flex flex-col items-center gap-3 bg-[#fecc73]/10 border border-[#fecc73]/20 p-8 rounded-[40px] hover:bg-[#fecc73] hover:text-[#473c33] transition-all group active:scale-95">
                                     <span className="text-3xl group-hover:scale-125 transition-transform">🙂</span>
-                                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#fecc73] group-hover:text-[#473c33]">BOM</span>
+                                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#fecc73] group-hover:text-[#473c33]">BOM</span>
                                   </button>
                                   <button onClick={() => handleRate(3)} className="flex flex-col items-center gap-3 bg-[#b1c77b]/10 border border-[#b1c77b]/20 p-8 rounded-[40px] hover:bg-[#b1c77b] hover:text-[#2f3a1c] transition-all group active:scale-95">
                                     <span className="text-3xl group-hover:scale-125 transition-transform">😎</span>
-                                    <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#b1c77b] group-hover:text-[#2f3a1c]">FÁCIL</span>
+                                    <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#b1c77b] group-hover:text-[#2f3a1c]">FÁCIL</span>
                                   </button>
                                 </motion.div>
                               ) : (
                                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-12 flex justify-center">
-                                  <button onClick={() => setShowAnswer(true)} className="bg-white text-[#473c33] px-20 py-8 rounded-full font-black text-sm uppercase tracking-[0.4em] shadow-3xl hover:scale-105 active:scale-95 transition-all flex items-center gap-4 group">
+                                  <button onClick={() => setShowAnswer(true)} className="bg-white text-[#473c33] px-20 py-8 rounded-full font-black text-sm uppercase tracking-[0.3em] shadow-3xl hover:scale-105 active:scale-95 transition-all flex items-center gap-4 group">
                                     REVELAR <RotateCcw className="w-5 h-5 group-hover:rotate-180 transition-transform duration-500" />
                                   </button>
                                 </motion.div>
@@ -736,7 +736,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                 <div className="grid grid-cols-[minmax(100px,130px)_1fr] items-center gap-4">
                   <StudyBook3D title={newFolder.name || 'Novo caderno'} color={newFolder.color} />
                   <div className="space-y-3">
-                  <label className="text-[10px] font-black text-[#e4d4bd] uppercase tracking-widest ml-4">Nome da Pasta</label>
+                  <label className="text-[11px] font-black text-[#e4d4bd] uppercase tracking-widest ml-4">Nome da Pasta</label>
                   <input
                     required
                     autoFocus
@@ -767,7 +767,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                   ))}
                 </div>
                 <div className="flex gap-4 pt-6">
-                  <button type="button" onClick={() => { setShowAddFolderModal(false); setEditingFolderId(null); }} className="flex-1 py-6 font-black uppercase tracking-widest text-[10px] text-[#e4d4bd] hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white transition-colors uppercase">
+                  <button type="button" onClick={() => { setShowAddFolderModal(false); setEditingFolderId(null); }} className="flex-1 py-6 font-black uppercase tracking-widest text-[11px] text-[#e4d4bd] hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white transition-colors uppercase">
                     Cancelar
                   </button>
                   <button type="submit" className="flex-[2] bg-orange-300 text-[#2b1810] py-6 rounded-[30px] font-black uppercase tracking-widest text-xs shadow-2xl shadow-orange-300/20 dark:shadow-black/30 active:scale-95">
@@ -796,7 +796,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                   <h3 className="text-xl font-black uppercase tracking-tight">
                     Arquiteto de <span className="text-[#d9772b] dark:text-[#fdad74]">Cards</span>
                   </h3>
-                  <span className="shrink-0 text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: 'var(--passo-apoio)' }}>
+                  <span className="shrink-0 text-[11px] font-black uppercase tracking-[0.2em]" style={{ color: 'var(--passo-apoio)' }}>
                     Passo {etapaCard} de {TOTAL_ETAPAS}
                   </span>
                 </div>
@@ -826,7 +826,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                             type="button"
                             aria-pressed={newCard.type === tipo}
                             onClick={() => setNewCard((p) => ({ ...p, type: tipo }))}
-                            className="flex-1 rounded-xl py-2.5 text-[10px] font-black uppercase tracking-widest transition-colors"
+                            className="flex-1 rounded-xl py-2.5 text-[11px] font-black uppercase tracking-widest transition-colors"
                             style={newCard.type === tipo
                               ? { backgroundColor: '#d9772b', color: '#fffdf6' }
                               : { color: 'var(--passo-apoio)' }}
@@ -900,7 +900,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                   <button
                     type="button"
                     onClick={() => (etapaCard === 1 ? closeCardModal() : (setCardError(''), setEtapaCard((e) => e - 1)))}
-                    className="rounded-xl px-4 py-3 text-[10px] font-black uppercase tracking-widest transition-colors"
+                    className="rounded-xl px-4 py-3 text-[11px] font-black uppercase tracking-widest transition-colors"
                     style={{ color: 'var(--passo-apoio)' }}
                   >
                     {etapaCard === 1 ? 'Cancelar' : 'Voltar'}
@@ -946,7 +946,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                 {strategicMode && editalConfig?.isActive ? (
                   <div className="space-y-6">
                     <div className="space-y-3">
-                      <label className="text-[10px] font-black text-[#e4d4bd] uppercase tracking-widest ml-4">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Matéria do Edital'}</label>
+                      <label className="text-[11px] font-black text-[#e4d4bd] uppercase tracking-widest ml-4">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Matéria do Edital'}</label>
                       <select
                         value={selectedSubject}
                         onChange={(e) => {
@@ -966,7 +966,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                       </select>
                     </div>
                     <div className="space-y-3">
-                      <label className="text-[10px] font-black text-[#e4d4bd] uppercase tracking-widest ml-4">Assunto Específico</label>
+                      <label className="text-[11px] font-black text-[#e4d4bd] uppercase tracking-widest ml-4">Assunto Específico</label>
                       <select value={selectedTopic} onChange={(e) => setSelectedTopic(e.target.value)} disabled={!selectedSubject} className="w-full bg-black/5 dark:bg-white/5 border-2 border-black/5 dark:border-white/5 rounded-[30px] px-8 py-6 focus:outline-none focus:border-orange-300 transition-all font-black text-lg appearance-none cursor-pointer disabled:opacity-20 text-[#473c33] dark:text-white">
                         <option value="" className="bg-[#473c33]">
                           Selecionar Assunto...
@@ -983,13 +983,13 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <label className="text-[10px] font-black text-[#e4d4bd] uppercase tracking-widest ml-4">Tema do Card</label>
+                    <label className="text-[11px] font-black text-[#e4d4bd] uppercase tracking-widest ml-4">Tema do Card</label>
                     <input required autoFocus value={aiTopic} onChange={(e) => setAiTopic(e.target.value)} className="w-full bg-black/5 dark:bg-white/5 border-2 border-black/5 dark:border-white/5 rounded-[30px] px-10 py-8 focus:outline-none focus:border-orange-300 transition-all font-black text-2xl text-center text-[#473c33] dark:text-white ph-on-dark" placeholder="Ex: Mitose vs Meiose" onKeyPress={(e) => e.key === 'Enter' && generateAICards()} />
                   </div>
                 )}
 
                 <div className="flex gap-4 pt-6">
-                  <button onClick={() => setShowAIModal(false)} className="flex-1 py-6 font-black uppercase tracking-widest text-[10px] text-[#e4d4bd] hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white transition-colors">
+                  <button onClick={() => setShowAIModal(false)} className="flex-1 py-6 font-black uppercase tracking-widest text-[11px] text-[#e4d4bd] hover:text-[#473c33] dark:hover:text-[#473c33] dark:text-white transition-colors">
                     Cancelar
                   </button>
                   <button onClick={() => generateAICards()} disabled={strategicMode ? !selectedSubject || !selectedTopic : !aiTopic.trim()} className="flex-[2] bg-orange-300 text-[#2b1810] py-6 rounded-[30px] font-black uppercase tracking-widest text-xs shadow-3xl shadow-orange-300/20 dark:shadow-black/30 hover:scale-105 active:scale-95 transition-all disabled:opacity-20 disabled:cursor-not-allowed">

@@ -38,7 +38,7 @@ const QP_CARD = 'bg-white dark:bg-[#2d2e27]';
 const QP_RULE = 'border-[#e8dcc8] dark:border-white/10';
 const QP_ICON_BTN = 'text-[#725442] dark:text-[#c8c5a9] hover:text-[#473c33] dark:hover:text-[#f2efd2] hover:bg-black/5 dark:hover:bg-white/10';
 const QP_TOOL_BTN = 'text-[#725442] dark:text-[#c8c5a9] hover:text-[#a8431a] dark:hover:text-[#f2efd2]';
-const QP_SECONDARY_BTN = `border text-[10px] font-black uppercase tracking-wide transition-all active:scale-95 enabled:hover:border-[#e96f34] disabled:cursor-not-allowed disabled:opacity-40 ${QP_RULE} ${QP_CARD} ${QP_INK}`;
+const QP_SECONDARY_BTN = `border text-[11px] font-black uppercase tracking-wide transition-all active:scale-95 enabled:hover:border-[#e96f34] disabled:cursor-not-allowed disabled:opacity-40 ${QP_RULE} ${QP_CARD} ${QP_INK}`;
 const INK_COLORS = [
   { value: '#c0392b', label: 'Vermelho' },
   { value: '#1f5fa8', label: 'Azul' },
@@ -49,7 +49,7 @@ const isTypingTarget = (target: EventTarget | null) => {
   return !!el && (el.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName));
 };
 
-const QP_PRIMARY_BTN = 'bg-[#a8431a] text-white text-[10px] font-black uppercase tracking-wide transition-all enabled:hover:bg-[#bf4f1b] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40';
+const QP_PRIMARY_BTN = 'bg-[#a8431a] text-white text-[11px] font-black uppercase tracking-wide transition-all enabled:hover:bg-[#bf4f1b] active:scale-95 disabled:cursor-not-allowed disabled:opacity-40';
 
 const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBack, onComplete, onUpdateQuestions, onMoveQuestion, onTriggerGuidedLesson, initialFontSizeMultiplier = 1, isAdmin = false }) => {
   if (!notebook || !folder) {
@@ -561,12 +561,12 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
 
           <div className="bg-white/5 border border-white/10 p-10 rounded-[40px] flex justify-around backdrop-blur-3xl shadow-3xl">
             <div className="text-center">
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Precisão</p>
+              <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">Precisão</p>
               <p className="text-4xl font-black text-[#fecc73] leading-none">{Math.round((score / questions.length) * 100)}%</p>
             </div>
             <div className="w-px h-16 bg-white/10 self-center"></div>
             <div className="text-center">
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">Acertos</p>
+              <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">Acertos</p>
               <p className="text-4xl font-black text-white leading-none">
                 {score}
                 <span className="text-xl text-slate-500">/{questions.length}</span>
@@ -574,7 +574,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
             </div>
             <div className="w-px h-16 bg-white/10 self-center"></div>
             <div className="text-center">
-              <p className="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-2">XP Ganho</p>
+              <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">XP Ganho</p>
               <p className="text-4xl font-black text-[#fdad74] leading-none">+{score * 50}</p>
             </div>
           </div>
@@ -601,13 +601,13 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
             </button>
             <div className="min-w-0">
               <h1 className={`font-logo text-sm uppercase truncate ${QP_INK}`} title={notebook.name}>{notebook.name}</h1>
-              <p className={`text-[10px] font-black uppercase tracking-widest leading-none mt-1 truncate ${QP_MUTED}`}>Sessão {folder.name}</p>
+              <p className={`text-[11px] font-black uppercase tracking-widest leading-none mt-1 truncate ${QP_MUTED}`}>Sessão {folder.name}</p>
             </div>
           </div>
 
           <div className="flex-1 min-w-[180px] max-w-md flex flex-col gap-1.5">
             <div className="flex items-center justify-between">
-              <span className={`text-[10px] font-black uppercase tracking-widest ${QP_MUTED}`}>Questão {currentIndex + 1} de {questions.length}</span>
+              <span className={`text-[11px] font-black uppercase tracking-widest ${QP_MUTED}`}>Questão {currentIndex + 1} de {questions.length}</span>
               <span className="font-logo text-sm text-[#e96f34]">{Math.round(((currentIndex + 1) / questions.length) * 100)}%</span>
             </div>
             <div className="w-full h-2 bg-[#efe6d6] dark:bg-white/10 rounded-full overflow-hidden">
@@ -623,10 +623,10 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
           <div className="flex items-center gap-1.5 shrink-0">
               <button onClick={prevQuestion} disabled={currentIndex === 0} className={`flex min-h-[40px] items-center gap-1.5 px-3 rounded-full ${QP_SECONDARY_BTN}`} aria-label="Questão anterior" title="Questão anterior">
                 <ChevronLeft className="w-4 h-4" />
-                <span className="hidden sm:inline text-[10px] font-black uppercase tracking-wide">Anterior</span>
+                <span className="hidden sm:inline text-[11px] font-black uppercase tracking-wide">Anterior</span>
               </button>
               <button onClick={nextQuestion} disabled={currentIndex === questions.length - 1} className={`flex min-h-[40px] items-center gap-1.5 px-3 rounded-full ${QP_PRIMARY_BTN}`} aria-label="Próxima questão" title="Próxima questão">
-                <span className="hidden sm:inline text-[10px] font-black uppercase tracking-wide">Próxima</span>
+                <span className="hidden sm:inline text-[11px] font-black uppercase tracking-wide">Próxima</span>
                 <ChevronRight className="w-4 h-4" />
               </button>
           </div>
@@ -649,7 +649,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
               <div className="flex flex-wrap items-center gap-2">
                 <div className={`flex p-1 rounded-xl border items-center ${QP_RULE} ${QP_PAPER}`}>
                   <div className={`flex items-center gap-2 px-3 border-r mr-2 ${QP_RULE}`}>
-                    <span className={`text-[10px] font-black uppercase tracking-wide ${QP_MUTED}`}>Texto</span>
+                    <span className={`text-[11px] font-black uppercase tracking-wide ${QP_MUTED}`}>Texto</span>
                     <input type="range" min="0.8" max="2.5" step="0.1" value={questionFontSize} onChange={(e) => setQuestionFontSize(parseFloat(e.target.value))} className="w-16 accent-[#e96f34] h-1" title="Aumentar/Diminuir letra da questão" />
                   </div>
                   <button onClick={() => copyQuestionToClipboard(currentQ)} className={`p-2 rounded-lg transition-all active:scale-90 mr-1 ${copiedId === currentQ.id ? 'bg-[#4c6324] text-white shadow-lg' : QP_TOOL_BTN}`} title="Copiar questão inteira" aria-label="Copiar questão inteira">
@@ -683,7 +683,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                     aria-pressed={inkOpen}
                   >
                     <Pencil className="w-4 h-4" />
-                    <span className="hidden sm:inline text-[10px] font-black uppercase tracking-wide">Caneta</span>
+                    <span className="hidden sm:inline text-[11px] font-black uppercase tracking-wide">Caneta</span>
                   </button>
                 </div>
               </div>
@@ -715,12 +715,12 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
           </div>
 
           <div className="flex flex-wrap items-center justify-end gap-2 mb-6 pt-1">
-            <span className={`mr-auto text-[10px] font-black uppercase tracking-widest ${QP_MUTED}`}>Ações da questão</span>
-            <button onClick={() => setShowMoveModal(true)} className={`flex min-h-[40px] items-center gap-1.5 px-3 rounded-full text-[10px] font-black uppercase tracking-wide transition-all ${QP_ICON_BTN}`} title="Mover questão">
+            <span className={`mr-auto text-[11px] font-black uppercase tracking-widest ${QP_MUTED}`}>Ações da questão</span>
+            <button onClick={() => setShowMoveModal(true)} className={`flex min-h-[40px] items-center gap-1.5 px-3 rounded-full text-[11px] font-black uppercase tracking-wide transition-all ${QP_ICON_BTN}`} title="Mover questão">
               <Move className="w-4 h-4" />
               <span className="hidden sm:inline">Mover</span>
             </button>
-            <button onClick={handleDeleteQuestion} className={`flex min-h-[40px] items-center gap-1.5 px-3 rounded-full text-[10px] font-black uppercase tracking-wide transition-all ${QP_ICON_BTN}`} title="Excluir questão">
+            <button onClick={handleDeleteQuestion} className={`flex min-h-[40px] items-center gap-1.5 px-3 rounded-full text-[11px] font-black uppercase tracking-wide transition-all ${QP_ICON_BTN}`} title="Excluir questão">
               <Trash2 className="w-4 h-4" />
               <span className="hidden sm:inline">Excluir</span>
             </button>
@@ -874,19 +874,19 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                 <div className="flex flex-wrap items-center gap-2">
                 <button onClick={prevQuestion} disabled={currentIndex === 0} className={`flex min-h-[44px] items-center gap-1.5 px-3 rounded-full ${QP_SECONDARY_BTN}`} aria-label="Questão anterior" title="Questão anterior">
                   <ChevronLeft className="w-6 h-6" />
-                  <span className="hidden sm:inline text-[10px] font-black uppercase">Anterior</span>
+                  <span className="hidden sm:inline text-[11px] font-black uppercase">Anterior</span>
                 </button>
                 <button onClick={nextQuestion} disabled={currentIndex === questions.length - 1} className={`flex min-h-[44px] items-center gap-1.5 px-3 rounded-full ${QP_SECONDARY_BTN}`} aria-label="Próxima questão" title="Próxima questão">
-                  <span className="hidden sm:inline text-[10px] font-black uppercase">Próxima</span>
+                  <span className="hidden sm:inline text-[11px] font-black uppercase">Próxima</span>
                   <ChevronRight className="w-6 h-6" />
                 </button>
                 <button onClick={shuffleQuestions} className={`flex min-h-[44px] items-center gap-1.5 px-3 rounded-full ${QP_SECONDARY_BTN}`} title="Embaralhar questões">
                   <Shuffle className="w-6 h-6" />
-                  <span className="hidden sm:inline text-[10px] font-black uppercase">Embaralhar</span>
+                  <span className="hidden sm:inline text-[11px] font-black uppercase">Embaralhar</span>
                 </button>
                 <button onClick={handleResetNotebook} className={`flex min-h-[44px] items-center gap-1.5 px-3 rounded-full ${QP_SECONDARY_BTN}`} title="Zerar caderno (apaga todas as respostas salvas)">
                   <Trash2 className="w-6 h-6" />
-                  <span className="hidden sm:inline text-[10px] font-black uppercase">Zerar caderno</span>
+                  <span className="hidden sm:inline text-[11px] font-black uppercase">Zerar caderno</span>
                 </button>
                 <button
                   onClick={() => {
@@ -897,7 +897,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                   title="Sair do simulado"
                 >
                   <LogOut className="w-5 h-5" />
-                  <span className="hidden sm:inline text-[10px] font-black uppercase">Sair</span>
+                  <span className="hidden sm:inline text-[11px] font-black uppercase">Sair</span>
                 </button>
                 </div>
               </div>
@@ -908,14 +908,14 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                 <div className="flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white font-black text-xl ${selectedAnswer === currentQ.correctAnswer ? 'bg-[#4c6324]' : 'bg-[#9a3b26]'}`}>{selectedAnswer === currentQ.correctAnswer ? '✓' : '✗'}</div>
                   <div>
-                    <p className={`text-[10px] font-black uppercase tracking-[0.4em] mb-1 ${selectedAnswer === currentQ.correctAnswer ? 'text-[#596b2a] dark:text-[#c4d99a]' : 'text-[#984b39] dark:text-[#f1a58b]'}`}>{selectedAnswer === currentQ.correctAnswer ? 'RESPOSTA CORRETA' : 'RESPOSTA INCORRETA'}</p>
+                    <p className={`text-[11px] font-black uppercase tracking-[0.3em] mb-1 ${selectedAnswer === currentQ.correctAnswer ? 'text-[#596b2a] dark:text-[#c4d99a]' : 'text-[#984b39] dark:text-[#f1a58b]'}`}>{selectedAnswer === currentQ.correctAnswer ? 'RESPOSTA CORRETA' : 'RESPOSTA INCORRETA'}</p>
                     <p className={`text-[17px] font-bold ${selectedAnswer === currentQ.correctAnswer ? 'text-[#46523a] dark:text-[#f2efd2]' : 'text-[#713a2e] dark:text-[#f1c5b4]'}`}>{selectedAnswer === currentQ.correctAnswer ? 'Resposta correta! Você consolidou este conhecimento.' : `A resposta correta é a alternativa ${String.fromCharCode(65 + currentQ.correctAnswer)}.`}</p>
                   </div>
                 </div>
               </div>
 
               <div className={`flex flex-wrap items-center gap-2 mb-5 p-3 rounded-2xl border ${QP_RULE} ${QP_CARD}`}>
-                <span className={`mr-1 text-[10px] font-black uppercase tracking-widest ${QP_MUTED}`}>Apoio</span>
+                <span className={`mr-1 text-[11px] font-black uppercase tracking-widest ${QP_MUTED}`}>Apoio</span>
                 <button
                   onClick={() => {
                     setShowNoteSection(!showNoteSection);
@@ -926,7 +926,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                       }, 100);
                     }
                   }}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wide transition-all ${showNoteSection ? 'bg-[#a8431a] text-white' : QP_ICON_BTN}`}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-black uppercase tracking-wide transition-all ${showNoteSection ? 'bg-[#a8431a] text-white' : QP_ICON_BTN}`}
                   title="Alternar nota estratégica"
                 >
                   <MessageSquarePlus className="w-4 h-4" /> Nota
@@ -938,17 +938,17 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                       setTimeout(() => imageInputRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 100);
                     }
                   }}
-                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wide transition-all ${showImageArea ? 'bg-[#a8431a] text-white' : QP_ICON_BTN}`}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-black uppercase tracking-wide transition-all ${showImageArea ? 'bg-[#a8431a] text-white' : QP_ICON_BTN}`}
                   title="Alternar anexo de imagem"
                 >
                   <ImageIcon className="w-4 h-4" /> Imagem
                 </button>
                 {onTriggerGuidedLesson && (
-                  <button onClick={() => onTriggerGuidedLesson(currentQ.topic?.includes(':') ? currentQ.topic.split(':')[0] : folder.name, currentQ.topic?.includes(':') ? currentQ.topic.split(':')[1] : currentQ.topic || notebook.name)} className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wide bg-[#fff0e5] text-[#a8431a] hover:bg-[#ffe3cf] dark:bg-[#35362e] dark:text-[#f2efd2] dark:hover:bg-white/10 transition-all" title="Abrir aula guiada">
+                  <button onClick={() => onTriggerGuidedLesson(currentQ.topic?.includes(':') ? currentQ.topic.split(':')[0] : folder.name, currentQ.topic?.includes(':') ? currentQ.topic.split(':')[1] : currentQ.topic || notebook.name)} className="flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-black uppercase tracking-wide bg-[#fff0e5] text-[#a8431a] hover:bg-[#ffe3cf] dark:bg-[#35362e] dark:text-[#f2efd2] dark:hover:bg-white/10 transition-all" title="Abrir aula guiada">
                     <BookOpen className="w-4 h-4" /> Aula guiada
                   </button>
                 )}
-                <button onClick={irAoTopo} className={`ml-auto flex items-center gap-1.5 px-3 py-2 rounded-xl text-[10px] font-black uppercase tracking-wide transition-all ${QP_ICON_BTN}`} title="Voltar ao enunciado">
+                <button onClick={irAoTopo} className={`ml-auto flex items-center gap-1.5 px-3 py-2 rounded-xl text-[11px] font-black uppercase tracking-wide transition-all ${QP_ICON_BTN}`} title="Voltar ao enunciado">
                   <HelpCircle className="w-4 h-4 rotate-180" /> Enunciado
                 </button>
               </div>
@@ -962,17 +962,17 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                           <FileText className="w-5 h-5" />
                         </div>
                         <div>
-                          <h4 className={`text-[10px] font-black uppercase tracking-widest leading-none mb-1 ${QP_INK}`}>SUA NOTA ESTRATÉGICA</h4>
-                          <p className={`text-[9px] font-bold uppercase tracking-tight ${QP_MUTED}`}>Refine seu conhecimento aqui</p>
+                          <h4 className={`text-[11px] font-black uppercase tracking-widest leading-none mb-1 ${QP_INK}`}>SUA NOTA ESTRATÉGICA</h4>
+                          <p className={`text-[11px] font-bold uppercase tracking-tight ${QP_MUTED}`}>Refine seu conhecimento aqui</p>
                         </div>
                       </div>
 
                       <div className="flex items-center gap-3">
                         <div className="flex items-center gap-3 mr-4">
-                          <span className={`text-[10px] font-black uppercase tracking-widest ${QP_MUTED}`}>Tamanho</span>
+                          <span className={`text-[11px] font-black uppercase tracking-widest ${QP_MUTED}`}>Tamanho</span>
                           <input type="range" min="0.5" max="6" step="0.1" value={noteFontSize} onChange={(e) => setNoteFontSize(parseFloat(e.target.value))} className="w-20 accent-[#e96f34] h-1" />
                         </div>
-                        <button onClick={() => setIsNoteExpanded(true)} className="flex items-center gap-2 px-4 py-2 bg-[#fff0e5] text-[#a8431a] hover:bg-[#ffe3cf] dark:bg-[#35362e] dark:text-[#f2efd2] dark:hover:bg-white/10 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all active:scale-95">
+                        <button onClick={() => setIsNoteExpanded(true)} className="flex items-center gap-2 px-4 py-2 bg-[#fff0e5] text-[#a8431a] hover:bg-[#ffe3cf] dark:bg-[#35362e] dark:text-[#f2efd2] dark:hover:bg-white/10 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all active:scale-95">
                           <Maximize2 className="w-3.5 h-3.5" />
                           ABRIR EDITOR
                         </button>
@@ -1026,7 +1026,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                     <h4 className="font-logo text-sm uppercase tracking-wide text-[#e96f34]">Explicação passo a passo</h4>
                   </div>
                   {canEditExplanation && !editingExplanation && (
-                    <button onClick={handleStartEditExplanation} className="flex items-center gap-2 px-3 py-2 bg-[#473c33]/5 hover:bg-[#473c33]/10 text-[#473c33] rounded-xl text-[9px] font-black uppercase tracking-widest transition-all">
+                    <button onClick={handleStartEditExplanation} className="flex items-center gap-2 px-3 py-2 bg-[#473c33]/5 hover:bg-[#473c33]/10 text-[#473c33] rounded-xl text-[11px] font-black uppercase tracking-widest transition-all">
                       <PenLine className="w-3.5 h-3.5" />
                       Editar (admin)
                     </button>
@@ -1040,7 +1040,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                         <BookOpen className="w-6 h-6" />
                       </div>
                       <div>
-                        <p className="text-[9px] font-black uppercase tracking-widest opacity-70">Sentiu dificuldade?</p>
+                        <p className="text-[11px] font-black uppercase tracking-widest opacity-70">Sentiu dificuldade?</p>
                         <h4 className="font-black text-sm uppercase ">ACIONAR AULA GUIADA SOBRE ESSE ASSUNTO</h4>
                       </div>
                     </div>
@@ -1058,10 +1058,10 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                     />
                     {explanationSaveError && <p className="text-xs font-bold text-red-500">{explanationSaveError}</p>}
                     <div className="flex items-center gap-3">
-                      <button onClick={handleSaveExplanation} disabled={savingExplanation} className="px-6 py-3 bg-[#473c33] hover:bg-[#5a4b3f] text-white rounded-xl text-[10px] font-black uppercase tracking-widest transition-all disabled:opacity-40">
+                      <button onClick={handleSaveExplanation} disabled={savingExplanation} className="px-6 py-3 bg-[#473c33] hover:bg-[#5a4b3f] text-white rounded-xl text-[11px] font-black uppercase tracking-widest transition-all disabled:opacity-40">
                         {savingExplanation ? 'Salvando...' : 'Salvar explicação'}
                       </button>
-                      <button onClick={() => setEditingExplanation(false)} disabled={savingExplanation} className="px-6 py-3 text-slate-400 hover:text-slate-600 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all">
+                      <button onClick={() => setEditingExplanation(false)} disabled={savingExplanation} className="px-6 py-3 text-slate-400 hover:text-slate-600 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all">
                         Cancelar
                       </button>
                     </div>
@@ -1095,7 +1095,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                           <div className="absolute inset-x-0 bottom-0 bg-[#473c33]/60 backdrop-blur-sm p-4 translate-y-full group-hover:translate-y-0 transition-all flex items-center justify-between">
                             <div className="flex gap-2">
                               {['sm', 'md', 'lg', 'full'].map((s) => (
-                                <button key={s} onClick={() => handleUpdateImageSize(i, s)} className={`px-3 py-1.5 rounded-lg text-[9px] font-black uppercase transition-all ${currentSize === s ? 'bg-[#fecc73] text-white shadow-lg' : 'bg-white/10 text-white/60 hover:bg-white/20'}`}>
+                                <button key={s} onClick={() => handleUpdateImageSize(i, s)} className={`px-3 py-1.5 rounded-lg text-[11px] font-black uppercase transition-all ${currentSize === s ? 'bg-[#fecc73] text-white shadow-lg' : 'bg-white/10 text-white/60 hover:bg-white/20'}`}>
                                   {s}
                                 </button>
                               ))}
@@ -1115,16 +1115,16 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                   <div className="mt-10 flex flex-col items-center gap-4">
                     <label className="flex items-center gap-3 px-10 py-5 bg-white border-2 border-dashed border-[#fff0d5] hover:border-[#fedda1] text-[#fed386] hover:text-[#fec868] rounded-[30px] cursor-pointer transition-all active:scale-95 shadow-sm group">
                       <ImageIcon className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                      <span className="text-[10px] font-black uppercase tracking-[0.2em]">ANEXAR COMPLEMENTO VISUAL</span>
+                      <span className="text-[11px] font-black uppercase tracking-[0.2em]">ANEXAR COMPLEMENTO VISUAL</span>
                       <input ref={imageInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
                     </label>
                   </div>
                 )}
-                {(showImageArea || (currentQ.explanationImages && currentQ.explanationImages.length > 0)) && <p className={`text-[10px] font-bold uppercase tracking-widest text-center mt-4 ${QP_MUTED}`}>Aumente sua retenção com imagens, mapas mentais ou prints.</p>}
+                {(showImageArea || (currentQ.explanationImages && currentQ.explanationImages.length > 0)) && <p className={`text-[11px] font-bold uppercase tracking-widest text-center mt-4 ${QP_MUTED}`}>Aumente sua retenção com imagens, mapas mentais ou prints.</p>}
 
                 {currentQ.memoryHint && (
                   <div className="bg-[#fec868] p-10 rounded-[45px] border border-[#fecc73]/10 shadow-2xl dark:shadow-none relative overflow-hidden mt-12">
-                    <p className="text-[11px] font-black text-white uppercase tracking-[0.5em] mb-6 flex items-center gap-4">
+                    <p className="text-[11px] font-black text-white uppercase tracking-[0.3em] mb-6 flex items-center gap-4">
                       <span className="text-2xl animate-bounce">⚡</span> DICA DE MEMÓRIA
                     </p>
                     <MarkdownContent content={currentQ.memoryHint} isDark />
@@ -1133,7 +1133,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
               </div>
 
               <div className={`flex flex-wrap items-center justify-between gap-3 mt-10 pt-5 border-t ${QP_RULE}`}>
-                <button onClick={handleReviewAnswer} className={`flex min-h-[44px] items-center gap-2 px-3 rounded-full text-[10px] font-black uppercase tracking-wide transition-all active:scale-95 ${QP_ICON_BTN}`}>
+                <button onClick={handleReviewAnswer} className={`flex min-h-[44px] items-center gap-2 px-3 rounded-full text-[11px] font-black uppercase tracking-wide transition-all active:scale-95 ${QP_ICON_BTN}`}>
                   <ChevronLeft className="w-4 h-4" /> REVISAR RESPOSTA
                 </button>
 
@@ -1181,7 +1181,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                 </div>
                 <div>
                   <h2 className="text-2xl font-black text-white tracking-tight uppercase ">MODO EDIÇÃO</h2>
-                  <p className="text-white/40 text-[10px] font-black tracking-[0.3em] uppercase">Refine sua anotação estratégica</p>
+                  <p className="text-white/40 text-[11px] font-black tracking-[0.3em] uppercase">Refine sua anotação estratégica</p>
                 </div>
               </div>
               <button
@@ -1220,7 +1220,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
               handleSaveUserCommentary();
               onBack();
             }}
-            className={`flex min-h-[44px] items-center gap-3 px-4 rounded-full text-[10px] font-black tracking-[0.2em] transition-all group active:scale-95 ${QP_ICON_BTN}`}
+            className={`flex min-h-[44px] items-center gap-3 px-4 rounded-full text-[11px] font-black tracking-[0.2em] transition-all group active:scale-95 ${QP_ICON_BTN}`}
           >
             <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1" />
             ABANDONAR SIMULADO

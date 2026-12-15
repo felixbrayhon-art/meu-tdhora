@@ -89,10 +89,10 @@ const PageHeader: React.FC<PageHeaderProps> = ({
         linha de baixo em vez de espremer o nome da tela. 9rem é o que deixa
         voltar + ícone + nome na mesma linha num celular de 375px. */}
     <div className="min-w-[9rem] flex-1">
-      <p className="text-[9px] font-black uppercase tracking-[0.2em] text-[#a79c8e] dark:text-[#a8a188]">{eyebrow}</p>
+      <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e] dark:text-[#a8a188]">{eyebrow}</p>
       <h1 className="font-logo text-2xl uppercase leading-tight sm:text-3xl">{title}</h1>
       {subtitle && (
-        <p className="text-[10px] font-bold text-[#8f8375] dark:text-[#a8a188] sm:text-xs">{subtitle}</p>
+        <p className="text-[11px] font-bold text-[#8f8375] dark:text-[#a8a188] sm:text-xs">{subtitle}</p>
       )}
     </div>
 

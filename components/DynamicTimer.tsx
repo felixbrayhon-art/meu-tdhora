@@ -208,7 +208,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 md:px-6 md:py-8">
       <header className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-[24px] border border-[#e9e0d4] bg-white px-5 py-4 shadow-[0_8px_24px_rgba(71,60,51,0.06)] dark:shadow-none">
-        <button onClick={onBack} className="min-h-[44px] inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[10px] font-black uppercase tracking-[0.16em] text-[#8f8375] transition-colors hover:bg-[#f7f3ed] hover:text-[#473c33]">
+        <button onClick={onBack} className="min-h-[44px] inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#8f8375] transition-colors hover:bg-[#f7f3ed] hover:text-[#473c33]">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
           </svg>
@@ -218,15 +218,15 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
           <h1 className="text-xl font-black uppercase tracking-tight text-[#473c33] md:text-2xl">
             Timer <span className="text-[#e5a83e]">Dinâmico</span>
           </h1>
-          <span className="text-[10px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Blocos imutáveis</span>
+          <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Blocos imutáveis</span>
         </div>
       </header>
 
       <section className={`relative min-h-[560px] overflow-hidden rounded-[32px] p-5 shadow-[0_18px_42px_rgba(71,60,51,0.1)] dark:shadow-none transition-colors duration-1000 md:p-8 ${styles.light}`}>
         {/* Phase Indicator */}
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
-          <span className={`rounded-full px-4 py-2 font-black text-[10px] tracking-widest text-white shadow-sm ${styles.bg}`}>{styles.label}</span>
-          <span className="rounded-full border border-black/5 bg-white/55 px-3 py-2 text-[10px] font-black uppercase tracking-widest text-[#8f8375]">{isActive ? 'Em andamento' : 'Pronto para iniciar'}</span>
+          <span className={`rounded-full px-4 py-2 font-black text-[11px] tracking-widest text-white shadow-sm ${styles.bg}`}>{styles.label}</span>
+          <span className="rounded-full border border-black/5 bg-white/55 px-3 py-2 text-[11px] font-black uppercase tracking-widest text-[#8f8375]">{isActive ? 'Em andamento' : 'Pronto para iniciar'}</span>
         </div>
 
         <AnimatePresence mode="wait">
@@ -250,7 +250,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
 
                 <div className="space-y-4 text-left">
                   <div className="bg-[#f4f7ec]/50 p-4 rounded-2xl border border-[#e9efda]">
-                    <p className="text-[10px] font-black text-[#abc270] uppercase tracking-widest mb-2">Pontos Identificados</p>
+                    <p className="text-[11px] font-black text-[#abc270] uppercase tracking-widest mb-2">Pontos Identificados</p>
                     <ul className="list-disc list-inside text-sm font-bold text-[#799339] space-y-1">
                       {evocationAnalysis.pointsIdentified.map((p: string, i: number) => (
                         <li key={i}>{p}</li>
@@ -260,7 +260,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
 
                   {evocationAnalysis.errorsFound.length > 0 && (
                     <div className="bg-red-50/50 p-4 rounded-2xl border border-red-100">
-                      <p className="text-[10px] font-black text-red-600 uppercase tracking-widest mb-2">Possíveis Erros/Confusões</p>
+                      <p className="text-[11px] font-black text-red-600 uppercase tracking-widest mb-2">Possíveis Erros/Confusões</p>
                       <ul className="list-disc list-inside text-sm font-bold text-red-800 space-y-1">
                         {evocationAnalysis.errorsFound.map((p: string, i: number) => (
                           <li key={i}>{p}</li>
@@ -270,7 +270,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
                   )}
 
                   <div className="bg-[#fff6e8]/50 p-4 rounded-2xl border border-[#fff0d5]">
-                    <p className="text-[10px] font-black text-[#fec868] uppercase tracking-widest mb-2">Ficou de fora</p>
+                    <p className="text-[11px] font-black text-[#fec868] uppercase tracking-widest mb-2">Ficou de fora</p>
                     <ul className="list-disc list-inside text-sm font-bold text-[#ec9700] space-y-1">
                       {evocationAnalysis.missedPoints.map((p: string, i: number) => (
                         <li key={i}>{p}</li>
@@ -295,7 +295,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
           ) : phase === 'EVOCATION' ? (
             <motion.div key="evocation" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} className="mx-auto w-full max-w-4xl text-center">
               <div className="mb-7">
-                <p className="text-[10px] font-black uppercase tracking-[0.28em] text-[#8f8375]">Fase de evocação</p>
+                <p className="text-[11px] font-black uppercase tracking-[0.28em] text-[#8f8375]">Fase de evocação</p>
                 <h2 className="mx-auto mt-3 max-w-3xl text-3xl font-black uppercase leading-[1.05] tracking-tight text-[#473c33] md:text-5xl">Feche tudo. O que você lembra do estudo de {strategicMode && selectedTopic ? <span className="mt-2 block text-[#b0632a] underline decoration-2 underline-offset-4">{selectedTopic}?</span> : <span className={`${styles.text} block`}>ontem?</span>}</h2>
               </div>
 
@@ -303,7 +303,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
               {strategicMode && editalConfig?.isActive && !isActive && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto w-full mb-6">
                   <div className="space-y-1 text-left">
-                    <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-3">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Matéria do Edital'}</label>
+                    <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest ml-3">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Matéria do Edital'}</label>
                     <select
                       value={selectedSubject}
                       onChange={(e) => {
@@ -321,7 +321,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
                     </select>
                   </div>
                   <div className="space-y-1 text-left">
-                    <label className="text-[9px] font-black text-gray-400 uppercase tracking-widest ml-3">Assunto Específico</label>
+                    <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest ml-3">Assunto Específico</label>
                     <select value={selectedTopic} onChange={(e) => setSelectedTopic(e.target.value)} disabled={!selectedSubject} className="w-full bg-white border border-gray-100 rounded-2xl px-5 py-3 text-sm focus:outline-none focus:border-[#fdad74] font-bold appearance-none cursor-pointer disabled:opacity-30">
                       <option value="">Escolher Assunto...</option>
                       {editalConfig.subjects
@@ -338,12 +338,12 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
 
               <div className="grid items-end gap-5 lg:grid-cols-[1fr_220px]">
                 <label className="block text-left">
-                  <span className="mb-2 ml-2 block text-[10px] font-black uppercase tracking-widest text-[#8f8375]">Escreva o que já sabe</span>
+                  <span className="mb-2 ml-2 block text-[11px] font-black uppercase tracking-widest text-[#8f8375]">Escreva o que já sabe</span>
                   <textarea value={evocationText} onChange={(e) => setEvocationText(e.target.value)} placeholder="Escreva livremente aqui tudo o que você lembra... Não consulte nada!" className="min-h-[148px] w-full rounded-[24px] border-2 border-[#fed6ba] bg-white/65 p-5 font-semibold text-[#ac4800] placeholder:text-[#e8bda1] backdrop-blur-sm transition-all focus:border-[#fdad74] focus:outline-none focus:ring-4 focus:ring-[#fdad74]/15" />
                 </label>
 
                 <div className="rounded-[24px] border border-black/5 bg-white/55 p-5 text-center">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-[#8f8375]">Tempo restante</p>
+                  <p className="text-[11px] font-black uppercase tracking-widest text-[#8f8375]">Tempo restante</p>
                   <div className="mt-2 text-5xl font-black tabular-nums tracking-tighter text-[#473c33]">{formatTime(seconds)}</div>
                   <div className="mt-3 h-2 overflow-hidden rounded-full bg-black/10">
                     <div className={`h-full rounded-full transition-all ${styles.bg}`} style={{ width: `${Math.max(0, Math.min(100, (seconds / 300) * 100))}%` }} />
@@ -374,7 +374,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
               <div className="flex justify-between items-center bg-white/50 p-6 rounded-[30px] border border-[#fff0d5]">
                 <div className="text-left">
                   <h2 className="text-3xl font-black uppercase tracking-tighter text-[#fec868]">FASE DE PRÁTICA</h2>
-                  <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest leading-none mt-1">Questões baseadas na sua evocação</p>
+                  <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest leading-none mt-1">Questões baseadas na sua evocação</p>
                 </div>
                 <div className="text-5xl font-black tabular-nums tracking-tighter text-[#fec868]">{formatTime(seconds)}</div>
               </div>
@@ -393,7 +393,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
                       </div>
 
                       <div className="mb-8 flex justify-between items-center">
-                        <span className="bg-[#fff6e8] text-[#fec868] px-4 py-1.5 rounded-full font-black text-[10px] tracking-widest uppercase">
+                        <span className="bg-[#fff6e8] text-[#fec868] px-4 py-1.5 rounded-full font-black text-[11px] tracking-widest uppercase">
                           Questão {currentQuestionIndex + 1} de {practiceQuestions.length}
                         </span>
                       </div>
@@ -445,18 +445,18 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
                           <div className={`p-5 rounded-2xl mb-6 flex items-center gap-4 ${selectedOption === practiceQuestions[currentQuestionIndex].correctAnswer ? 'bg-[#f4f7ec] border border-[#dae4bf] text-[#98b847]' : 'bg-red-50 border border-red-200 text-red-700'}`}>
                             <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-black ${selectedOption === practiceQuestions[currentQuestionIndex].correctAnswer ? 'bg-[#b1c77b]' : 'bg-red-500'}`}>{selectedOption === practiceQuestions[currentQuestionIndex].correctAnswer ? '✓' : '✗'}</div>
                             <div>
-                              <p className="text-[10px] font-black uppercase tracking-widest leading-none mb-1">{selectedOption === practiceQuestions[currentQuestionIndex].correctAnswer ? 'Correto' : 'Incorreto'}</p>
+                              <p className="text-[11px] font-black uppercase tracking-widest leading-none mb-1">{selectedOption === practiceQuestions[currentQuestionIndex].correctAnswer ? 'Correto' : 'Incorreto'}</p>
                               <p className="text-sm font-bold">Gabarito: {practiceQuestions[currentQuestionIndex].options[practiceQuestions[currentQuestionIndex].correctAnswer]}</p>
                             </div>
                           </div>
 
                           <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm leading-relaxed text-left">
-                            <p className="text-[10px] font-black text-[#fecc73] uppercase tracking-widest mb-4">Por que essa é a resposta?</p>
+                            <p className="text-[11px] font-black text-[#fecc73] uppercase tracking-widest mb-4">Por que essa é a resposta?</p>
                             <p className="text-sm font-medium text-gray-600 mb-6">{practiceQuestions[currentQuestionIndex].explanation}</p>
 
                             {practiceQuestions[currentQuestionIndex].memoryHint && (
                               <div className="bg-[#fff6e8] p-4 rounded-2xl border border-[#fff0d5] mt-4">
-                                <p className="text-[10px] font-black text-[#fec868] uppercase tracking-widest mb-2 flex items-center gap-2">
+                                <p className="text-[11px] font-black text-[#fec868] uppercase tracking-widest mb-2 flex items-center gap-2">
                                   <span className="text-sm">🧠</span> DICA DE MEMORIZAÇÃO
                                 </p>
                                 <p className="text-sm font-bold text-[#ec9700] ">{practiceQuestions[currentQuestionIndex].memoryHint}</p>
@@ -464,7 +464,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
                             )}
                           </div>
 
-                          <button onClick={() => setIsAnswerRevealed(false)} className="mt-6 text-gray-400 hover:text-[#fecc73] font-bold text-[10px] uppercase tracking-widest flex items-center gap-2 mx-auto">
+                          <button onClick={() => setIsAnswerRevealed(false)} className="mt-6 text-gray-400 hover:text-[#fecc73] font-bold text-[11px] uppercase tracking-widest flex items-center gap-2 mx-auto">
                             ← VER ALTERNATIVAS
                           </button>
                         </div>
@@ -544,11 +544,11 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
                         </button>
                       </div>
                     </div>
-                    <p className="text-[10px] font-bold text-gray-400 leading-tight uppercase tracking-widest">Cada erro marcado agora exigirá uma análise no modo detetive.</p>
+                    <p className="text-[11px] font-bold text-gray-400 leading-tight uppercase tracking-widest">Cada erro marcado agora exigirá uma análise no modo detetive.</p>
                   </div>
 
                   <div className="bg-[#fec868] rounded-[40px] p-8 text-white space-y-4 shadow-xl text-left">
-                    <p className="text-[10px] font-black uppercase tracking-widest opacity-60">Dica Progressiva</p>
+                    <p className="text-[11px] font-black uppercase tracking-widest opacity-60">Dica Progressiva</p>
                     <p className="font-bold leading-relaxed text-sm ">"Não tenha medo do erro. O erro marcado aqui é a vacina para o erro na prova."</p>
                   </div>
                 </div>
@@ -559,7 +559,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
               <div className="flex justify-between items-end text-left">
                 <div>
                   <h2 className="text-4xl font-black uppercase tracking-tighter leading-none text-[#abc270]">MODO DETETIVE</h2>
-                  <p className="text-gray-400 font-bold text-[10px] uppercase tracking-widest mt-2">Analise cada um dos {errorsCount} erros</p>
+                  <p className="text-gray-400 font-bold text-[11px] uppercase tracking-widest mt-2">Analise cada um dos {errorsCount} erros</p>
                 </div>
                 <div className="text-4xl font-black tabular-nums tracking-tighter opacity-30">{formatTime(seconds)}</div>
               </div>
@@ -576,19 +576,19 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
                     <div key={analysis.id} className="bg-white/80 backdrop-blur-sm p-8 rounded-[35px] border border-[#e9efda] shadow-sm space-y-6 text-left">
                       <div className="flex items-center gap-3">
                         <span className="w-8 h-8 bg-[#abc270] text-white rounded-lg flex items-center justify-center font-black text-sm"># {index + 1}</span>
-                        <h4 className="font-black text-gray-400 uppercase tracking-widest text-[10px]">Análise de Erro</h4>
+                        <h4 className="font-black text-gray-400 uppercase tracking-widest text-[11px]">Análise de Erro</h4>
                       </div>
                       <div className="grid grid-cols-1 gap-4">
                         <div>
-                          <label className="text-[10px] font-black text-gray-300 uppercase tracking-widest ml-2 mb-1 block">O que eu achei que era?</label>
+                          <label className="text-[11px] font-black text-gray-300 uppercase tracking-widest ml-2 mb-1 block">O que eu achei que era?</label>
                           <input value={analysis.field1} onChange={(e) => handleAnalysisChange(analysis.id, 'field1', e.target.value)} className="w-full bg-gray-50/50 border-2 border-transparent rounded-2xl px-5 py-3 focus:outline-none focus:border-[#ccdaa8] font-bold" placeholder="Anote seu raciocínio errado..." />
                         </div>
                         <div>
-                          <label className="text-[10px] font-black text-gray-300 uppercase tracking-widest ml-2 mb-1 block">Por que eu errei?</label>
+                          <label className="text-[11px] font-black text-gray-300 uppercase tracking-widest ml-2 mb-1 block">Por que eu errei?</label>
                           <input value={analysis.field2} onChange={(e) => handleAnalysisChange(analysis.id, 'field2', e.target.value)} className="w-full bg-gray-50/50 border-2 border-transparent rounded-2xl px-5 py-3 focus:outline-none focus:border-[#ccdaa8] font-bold" placeholder="Identifique a falha..." />
                         </div>
                         <div>
-                          <label className="text-[10px] font-black text-gray-300 uppercase tracking-widest ml-2 mb-1 block">Como não errar de novo?</label>
+                          <label className="text-[11px] font-black text-gray-300 uppercase tracking-widest ml-2 mb-1 block">Como não errar de novo?</label>
                           <input value={analysis.field3} onChange={(e) => handleAnalysisChange(analysis.id, 'field3', e.target.value)} className="w-full bg-gray-50/50 border-2 border-transparent rounded-2xl px-5 py-3 focus:outline-none focus:border-[#ccdaa8] font-bold" placeholder="Defina a estratégia de prevenção..." />
                         </div>
                       </div>
@@ -627,8 +627,8 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
         ].map((item, idx) => (
           <div key={idx} className="rounded-[24px] border border-[#e9e0d4] bg-white p-5 text-center shadow-[0_8px_22px_rgba(71,60,51,0.05)] dark:shadow-none">
             <span className="text-3xl block mb-2">{item.icon}</span>
-            <p className="mb-1 text-[10px] font-black uppercase tracking-widest text-[#e5a83e]">{item.label}</p>
-            <p className="text-[10px] font-medium leading-tight text-[#8f8375]">{item.desc}</p>
+            <p className="mb-1 text-[11px] font-black uppercase tracking-widest text-[#e5a83e]">{item.label}</p>
+            <p className="text-[11px] font-medium leading-tight text-[#8f8375]">{item.desc}</p>
           </div>
         ))}
       </div>

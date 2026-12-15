@@ -128,7 +128,7 @@ const StudyCycleView: React.FC<StudyCycleViewProps> = ({ onBack, edital, current
 
           <div className="bg-gray-50 p-6 rounded-3xl mb-8">
             <div className="flex justify-between items-center mb-4">
-              <span className="text-[10px] font-black uppercase text-gray-400 tracking-widest">Tamanho do Ciclo</span>
+              <span className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Tamanho do Ciclo</span>
               <span className="text-[#fec868] font-bold">{totalHours} Horas</span>
             </div>
             <input type="range" min="5" max="50" step="5" value={totalHours} onChange={(e) => setTotalHours(Number(e.target.value))} className="w-full h-2 bg-gray-200 rounded-full accent-[#fecc73] cursor-pointer" />
@@ -211,13 +211,13 @@ const StudyCycleView: React.FC<StudyCycleViewProps> = ({ onBack, edital, current
                     <div className="flex items-center gap-3">
                       {isEditing ? (
                         <div className="flex items-center gap-2">
-                          <input type="number" value={step.durationMinutes} onChange={(e) => updateStepDuration(idx, Number(e.target.value))} className="w-16 bg-gray-100 border-none rounded px-2 py-1 text-[10px] font-black focus:ring-2 focus:ring-[#fecc73]" />
-                          <span className="text-[10px] font-black text-gray-400">MIN</span>
+                          <input type="number" value={step.durationMinutes} onChange={(e) => updateStepDuration(idx, Number(e.target.value))} className="w-16 bg-gray-100 border-none rounded px-2 py-1 text-[11px] font-black focus:ring-2 focus:ring-[#fecc73]" />
+                          <span className="text-[11px] font-black text-gray-400">MIN</span>
                         </div>
                       ) : (
-                        <span className="text-[10px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded-md uppercase tracking-widest">{step.durationMinutes} min</span>
+                        <span className="text-[11px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded-md uppercase tracking-widest">{step.durationMinutes} min</span>
                       )}
-                      {currentCycle.currentStepIndex === idx && !step.completed && !isEditing && <span className="text-[10px] font-black text-[#fec868] uppercase tracking-widest animate-pulse">PRÓXIMA META</span>}
+                      {currentCycle.currentStepIndex === idx && !step.completed && !isEditing && <span className="text-[11px] font-black text-[#fec868] uppercase tracking-widest animate-pulse">PRÓXIMA META</span>}
                     </div>
                   </div>
                 </div>

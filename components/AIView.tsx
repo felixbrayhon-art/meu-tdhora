@@ -145,7 +145,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
           <BookLoader className="scale-[2.4] sm:scale-[3]" />
           <div className="text-center px-6 mt-4">
             <p className="text-white font-black text-xl tracking-tight drop-shadow-md">Preparando seu material...</p>
-            <p className="text-white/70 text-[10px] font-bold uppercase tracking-[0.22em] leading-relaxed mt-2">A IA está organizando a explicação e os exemplos.</p>
+            <p className="text-white/70 text-[11px] font-bold uppercase tracking-[0.22em] leading-relaxed mt-2">A IA está organizando a explicação e os exemplos.</p>
           </div>
           <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 p-4 sm:p-5 bg-[#473c33]/55 backdrop-blur-md border-b border-white/10">
             <button onClick={onBack} className="shrink-0 p-2.5 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all" aria-label="Voltar ao painel" title="Voltar">
@@ -154,10 +154,10 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
               </svg>
             </button>
             <div className="min-w-0 flex-1 text-center sm:text-left">
-              <p className="text-[9px] font-black uppercase tracking-[0.3em] text-[#fed386]">{strategicMode ? (studyProfile === 'FACULDADE' ? 'ESTUDO PELA GRADE' : 'ESTUDO PELO EDITAL') : 'ESTUDO POR TEMA'}</p>
+              <p className="text-[11px] font-black uppercase tracking-[0.3em] text-[#fed386]">{strategicMode ? (studyProfile === 'FACULDADE' ? 'ESTUDO PELA GRADE' : 'ESTUDO PELO EDITAL') : 'ESTUDO POR TEMA'}</p>
               <h1 className="mt-1 text-sm sm:text-base font-black text-white truncate">Preparando seu material</h1>
             </div>
-            <div className="hidden sm:flex items-center gap-2 shrink-0 text-[9px] font-black uppercase tracking-widest text-white/60">
+            <div className="hidden sm:flex items-center gap-2 shrink-0 text-[11px] font-black uppercase tracking-widest text-white/60">
               <span className="w-2 h-2 rounded-full bg-[#fecc73] animate-pulse" />
               Processando
             </div>
@@ -196,7 +196,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                   <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" /></svg>
                   Voltar
                 </button>
-                <div className="flex items-center gap-2 rounded-full bg-[#fff6e8] px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#8f5614] dark:text-[#f5a46f]">
+                <div className="flex items-center gap-2 rounded-full bg-[#fff6e8] px-3 py-2 text-[11px] font-black uppercase tracking-[0.18em] text-[#8f5614] dark:text-[#f5a46f]">
                   <span className="h-2 w-2 animate-pulse rounded-full bg-[#f5b84b]" />
                   {strategicMode ? (studyProfile === 'FACULDADE' ? 'Estudo pela grade' : 'Estudo pelo edital') : 'Estudo por tema'}
                 </div>
@@ -213,18 +213,18 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                   <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#fecc73] text-[#473c33] shadow-lg shadow-black/10">
                     <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18.5 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
                   </div>
-                  <p className="mt-5 text-[10px] font-black uppercase tracking-[0.3em] text-[#3e4a1d] dark:text-[#dbeab8]">Material de estudo</p>
+                  <p className="mt-5 text-[11px] font-black uppercase tracking-[0.3em] text-[#3e4a1d] dark:text-[#dbeab8]">Material de estudo</p>
                   <h1 className="mt-2 max-w-md text-3xl font-black uppercase leading-[0.98] tracking-tight text-[#473c33]">{strategicMode ? (studyProfile === 'FACULDADE' ? 'Estudo pela grade' : 'Estudo pelo edital') : 'Estudo por tema'}</h1>
                   <p className="mt-3 max-w-md text-sm font-semibold leading-relaxed text-[#473c33]">{strategicMode ? (studyProfile === 'FACULDADE' ? 'Escolha uma disciplina da sua grade e um assunto para montar o material.' : 'Escolha uma matéria do seu edital e um assunto para montar o material.') : `Informe um tema para criar um material de estudo para ${studyProfile.toLowerCase()}, com resumo, análise e bizu de memória.`}</p>
                   {/* Os dois passos são orientação, não comando: numa janela
                       baixa eles saem para o formulário caber sem rolagem. */}
                   <div className="mt-5 grid gap-3 sm:grid-cols-2 [@media(max-height:780px)]:hidden">
                     <div className="rounded-2xl border border-[#f4f7ec]/70 bg-[#f4f7ec]/35 px-4 py-3">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-[#596b2a]">01 · Escolha o foco</p>
+                      <p className="text-[11px] font-black uppercase tracking-widest text-[#596b2a]">01 · Escolha o foco</p>
                       <p className="mt-1 text-xs font-medium text-[#596b2a]">Defina o tema ou selecione no edital.</p>
                     </div>
                     <div className="rounded-2xl border border-[#f4f7ec]/70 bg-[#f4f7ec]/35 px-4 py-3">
-                      <p className="text-[10px] font-black uppercase tracking-widest text-[#596b2a]">02 · Crie seu material</p>
+                      <p className="text-[11px] font-black uppercase tracking-widest text-[#596b2a]">02 · Crie seu material</p>
                       <p className="mt-1 text-xs font-medium text-[#596b2a]">Resumo, análise e bizu de memória.</p>
                     </div>
                   </div>
@@ -244,7 +244,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                   {strategicMode && editalConfig?.isActive ? (
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <label className="block">
-                        <span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-[#725442]">{studyProfile === 'FACULDADE' ? 'Disciplina da grade' : 'Matéria do edital'}</span>
+                        <span className="mb-2 block text-[11px] font-black uppercase tracking-widest text-[#725442]">{studyProfile === 'FACULDADE' ? 'Disciplina da grade' : 'Matéria do edital'}</span>
                         <select
                           value={selectedSubject}
                           onChange={(e) => {
@@ -258,7 +258,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                         </select>
                       </label>
                       <label className="block">
-                        <span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-[#725442]">Assunto específico</span>
+                        <span className="mb-2 block text-[11px] font-black uppercase tracking-widest text-[#725442]">Assunto específico</span>
                         <select value={selectedTopic} onChange={(e) => setSelectedTopic(e.target.value)} disabled={!selectedSubject} className="w-full appearance-none rounded-2xl border border-[#e3d9ca] bg-[#fdfbf7] px-4 py-3 text-sm font-semibold text-[#473c33] outline-none transition-all focus:border-[#f5b84b] focus:ring-4 focus:ring-[#f5b84b]/15 disabled:cursor-not-allowed disabled:opacity-50">
                           <option value="">Selecionar assunto...</option>
                           {editalConfig.subjects.find((s) => s.name === selectedSubject)?.topics.map((t, i) => <option key={i} value={t}>{t}</option>)}
@@ -271,11 +271,11 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                        dois campos curtos. */
                     <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
                       <label className="block">
-                        <span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-[#725442]">Matéria <span className="font-bold normal-case tracking-normal text-[#a79c8e]">(opcional)</span></span>
+                        <span className="mb-2 block text-[11px] font-black uppercase tracking-widest text-[#725442]">Matéria <span className="font-bold normal-case tracking-normal text-[#a79c8e]">(opcional)</span></span>
                         <input value={subject} onChange={(e) => setSubject(e.target.value)} placeholder="Ex.: Direito Penal" className="w-full rounded-2xl border border-[#e3d9ca] bg-[#fdfbf7] px-4 py-3 text-sm font-semibold text-[#473c33] outline-none transition-all placeholder:text-[#b7ac9e] focus:border-[#f5b84b] focus:ring-4 focus:ring-[#f5b84b]/15" onKeyDown={(e) => e.key === 'Enter' && canGenerate && handleGenerate()} />
                       </label>
                       <label className="block">
-                        <span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-[#725442]">Assunto</span>
+                        <span className="mb-2 block text-[11px] font-black uppercase tracking-widest text-[#725442]">Assunto</span>
                         <input value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="Ex.: Legítima defesa" className="w-full rounded-2xl border border-[#e3d9ca] bg-[#fdfbf7] px-4 py-3 text-sm font-semibold text-[#473c33] outline-none transition-all placeholder:text-[#b7ac9e] focus:border-[#f5b84b] focus:ring-4 focus:ring-[#f5b84b]/15" onKeyDown={(e) => e.key === 'Enter' && canGenerate && handleGenerate()} />
                       </label>
                     </div>
@@ -283,7 +283,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
 
 
                   <label className="group mt-4 block">
-                    <span className="mb-2 block text-[10px] font-black uppercase tracking-widest text-[#725442]">Estilo da explicação</span>
+                    <span className="mb-2 block text-[11px] font-black uppercase tracking-widest text-[#725442]">Estilo da explicação</span>
                     <textarea value={explanationStyle} onChange={(e) => setExplanationStyle(e.target.value)} placeholder="Ex.: Explique de forma simples, técnica e analítica." className="min-h-[64px] w-full resize-none rounded-2xl border border-[#e3d9ca] bg-[#fdfbf7] px-4 py-3 text-sm font-medium text-[#473c33] outline-none transition-all placeholder:text-[#b7ac9e] focus:border-[#f5b84b] focus:ring-4 focus:ring-[#f5b84b]/15" />
                   </label>
 
@@ -302,7 +302,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                 página, depois da comparação, longe de quem acabou de ler. E salvar no caderno não tinha
                 botão nenhum: o modal e o handler existiam, mas nada chamava setShowSaveModal(true). */}
             <div className={`sticky top-0 z-10 mb-6 flex flex-wrap items-center gap-2 rounded-2xl border px-3 py-2.5 backdrop-blur-xl ${caixa}`}>
-              <button onClick={() => setResult(null)} className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl px-3 text-[10px] font-black uppercase tracking-widest transition-colors ${isDark ? 'text-slate-400 hover:bg-white/10 hover:text-white' : 'text-[#8f8375] hover:bg-[#f0e8dc] hover:text-[#473c33]'}`}>
+              <button onClick={() => setResult(null)} className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl px-3 text-[11px] font-black uppercase tracking-widest transition-colors ${isDark ? 'text-slate-400 hover:bg-white/10 hover:text-white' : 'text-[#8f8375] hover:bg-[#f0e8dc] hover:text-[#473c33]'}`}>
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" /></svg>
                 Nova pesquisa
               </button>
@@ -312,16 +312,16 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
               {/* No celular as ações viram uma tira que rola de lado: em quatro linhas empilhadas a barra
                   passava de 180 px e, sendo grudada no topo, comia um quarto da tela de leitura. */}
               <div className="flex w-full items-center gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] sm:w-auto sm:overflow-visible sm:pb-0 [&::-webkit-scrollbar]:hidden">
-                <button onClick={() => onPracticeTopic?.(temaGerado || topic)} className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl bg-[#fec868] px-4 text-[10px] font-black uppercase tracking-widest text-[#473c33] transition-all hover:bg-[#ffb22a] active:scale-95">
+                <button onClick={() => onPracticeTopic?.(temaGerado || topic)} className="inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl bg-[#fec868] px-4 text-[11px] font-black uppercase tracking-widest text-[#473c33] transition-all hover:bg-[#ffb22a] active:scale-95">
                   Praticar questões
                 </button>
-                <button onClick={handleGenerateFlashcards} disabled={generatingCards} className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl border px-4 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95 disabled:opacity-50 ${isDark ? 'border-white/15 text-white hover:bg-white/10' : 'border-[#e3d9ca] text-[#473c33] hover:bg-[#f0e8dc]'}`}>
+                <button onClick={handleGenerateFlashcards} disabled={generatingCards} className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl border px-4 text-[11px] font-black uppercase tracking-widest transition-all active:scale-95 disabled:opacity-50 ${isDark ? 'border-white/15 text-white hover:bg-white/10' : 'border-[#e3d9ca] text-[#473c33] hover:bg-[#f0e8dc]'}`}>
                   {generatingCards ? 'Criando...' : 'Criar flashcards'}
                 </button>
-                <button onClick={() => setShowSaveModal(true)} className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl border px-4 text-[10px] font-black uppercase tracking-widest transition-all active:scale-95 ${saved ? 'border-[#b1c77b] text-[#5d7336]' : isDark ? 'border-white/15 text-white hover:bg-white/10' : 'border-[#e3d9ca] text-[#473c33] hover:bg-[#f0e8dc]'}`}>
+                <button onClick={() => setShowSaveModal(true)} className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl border px-4 text-[11px] font-black uppercase tracking-widest transition-all active:scale-95 ${saved ? 'border-[#b1c77b] text-[#5d7336]' : isDark ? 'border-white/15 text-white hover:bg-white/10' : 'border-[#e3d9ca] text-[#473c33] hover:bg-[#f0e8dc]'}`}>
                   {saved ? 'Salvo no caderno' : 'Salvar no caderno'}
                 </button>
-                <button onClick={onBack} className={`inline-flex min-h-[40px] shrink-0 items-center rounded-xl px-3 text-[10px] font-black uppercase tracking-widest transition-colors ${isDark ? 'text-slate-500 hover:text-white' : 'text-[#a79c8e] hover:text-[#473c33]'}`}>
+                <button onClick={onBack} className={`inline-flex min-h-[40px] shrink-0 items-center rounded-xl px-3 text-[11px] font-black uppercase tracking-widest transition-colors ${isDark ? 'text-slate-500 hover:text-white' : 'text-[#a79c8e] hover:text-[#473c33]'}`}>
                   Sair
                 </button>
               </div>
@@ -332,7 +332,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                 {/* Resumo e ponto em destaque */}
                 <article className={`overflow-hidden rounded-3xl border ${caixa}`}>
                   <div className={`border-b px-5 py-4 sm:px-7 ${isDark ? 'border-white/10' : 'border-[#efe6d6]'}`}>
-                    <p className={`text-[10px] font-black uppercase tracking-[0.28em] ${rotulo}`}>Resumo executivo</p>
+                    <p className={`text-[11px] font-black uppercase tracking-[0.28em] ${rotulo}`}>Resumo executivo</p>
                     <h2 className={`mt-1.5 text-xl font-black uppercase leading-tight tracking-tight sm:text-2xl ${tinta}`}>{temaGerado || topic}</h2>
                   </div>
                   {/* Coluna de leitura: o texto vinha em corpo 24 numa largura de até 1280 px. */}
@@ -343,7 +343,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                   </div>
 
                   <div className={`border-t px-5 py-5 sm:px-7 sm:py-6 ${isDark ? 'border-white/10 bg-white/[0.03]' : 'border-[#efe6d6] bg-[#fdfbf7]'}`}>
-                    <p className={`mb-3 text-[10px] font-black uppercase tracking-[0.28em] ${rotulo}`}>Ponto em destaque</p>
+                    <p className={`mb-3 text-[11px] font-black uppercase tracking-[0.28em] ${rotulo}`}>Ponto em destaque</p>
                     <div className={`max-w-[46rem] text-[1.05rem] leading-[1.8] ${isDark ? 'text-slate-100' : 'text-[#40372f]'}`}>
                       <MarkdownContent content={result.deepDive} isDark={isDark} />
                     </div>
@@ -354,7 +354,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                 {result.comparison && (
                   <article className={`overflow-hidden rounded-3xl border ${caixa}`}>
                     <div className={`border-b px-5 py-4 sm:px-7 ${isDark ? 'border-white/10' : 'border-[#efe6d6]'}`}>
-                      <p className={`text-[10px] font-black uppercase tracking-[0.28em] ${rotulo}`}>Um ao lado do outro</p>
+                      <p className={`text-[11px] font-black uppercase tracking-[0.28em] ${rotulo}`}>Um ao lado do outro</p>
                     </div>
                     <div className="grid gap-px sm:grid-cols-2" style={{ backgroundColor: isDark ? 'rgba(255,255,255,0.08)' : '#efe6d6' }}>
                       {[
@@ -368,7 +368,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                           </div>
                           {lado.dados?.example && (
                             <div className={`rounded-2xl border px-4 py-3 text-sm leading-relaxed ${isDark ? 'border-white/10 bg-white/5 text-slate-100' : 'border-[#efdbb9] bg-[#fff6e7] text-[#473c33]'}`}>
-                              <span className={`mb-1 block text-[9px] font-black uppercase tracking-widest ${rotulo}`}>Exemplo prático</span>
+                              <span className={`mb-1 block text-[11px] font-black uppercase tracking-widest ${rotulo}`}>Exemplo prático</span>
                               {lado.dados.example}
                             </div>
                           )}
@@ -382,7 +382,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
               {/* Mapas de conexão: agora ao lado a partir de 1024 px, não só em telas de 1536. */}
               {result.explorationMenu?.length > 0 && (
                 <aside className={`rounded-3xl border p-4 lg:sticky lg:top-20 ${caixa}`}>
-                  <h3 className={`mb-3 px-1 text-[10px] font-black uppercase tracking-[0.28em] ${sutil}`}>Mapas de conexão</h3>
+                  <h3 className={`mb-3 px-1 text-[11px] font-black uppercase tracking-[0.28em] ${sutil}`}>Mapas de conexão</h3>
                   <div className="space-y-2">
                     {result.explorationMenu.map((item: any, idx: number) => (
                       <button key={idx} onClick={() => handleGenerate(item.topic)} className={`w-full rounded-2xl border p-3.5 text-left transition-all active:scale-[0.98] ${isDark ? 'border-white/10 bg-white/[0.04] hover:bg-white/10' : 'border-[#eee6d6] bg-[#fdfbf7] hover:bg-[#f0e8dc]'}`}>

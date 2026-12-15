@@ -53,7 +53,7 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
           {settings.waterReminder && (
             <div className="animate-in slide-in-from-top-2">
               <div className="flex justify-between mb-4">
-                <label className="text-[10px] font-black text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest">Lembrete a cada</label>
+                <label className="text-[11px] font-black text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest">Lembrete a cada</label>
                 <span className="text-[#fec868] font-black">{settings.waterInterval} min</span>
               </div>
               <input aria-label="Intervalo do lembrete de hidratação" type="range" min="15" max="120" step="15" value={settings.waterInterval} onChange={(e) => handleChange('waterInterval', Number(e.target.value))} className="w-full h-2 bg-gray-100 dark:bg-white/10 rounded-full accent-[#fecc73] cursor-pointer" />
@@ -82,7 +82,7 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
 
           {settings.medicationReminder && (
             <div className="animate-in slide-in-from-top-2">
-              <label className="text-[10px] font-black text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest block mb-3">Definir Horário</label>
+              <label className="text-[11px] font-black text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest block mb-3">Definir Horário</label>
               <input aria-label="Horário do lembrete de medicamento" type="time" value={settings.medicationTime} onChange={(e) => handleChange('medicationTime', e.target.value)} className="w-full bg-gray-50 dark:bg-[#1c1712] dark:text-[#f4ebdd] border-2 border-transparent rounded-2xl px-6 py-4 text-xl font-bold focus:outline-none focus:border-[#fdad74] transition-all" />
             </div>
           )}
@@ -111,11 +111,11 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
           {settings.workTransition && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10 animate-in slide-in-from-top-2">
               <div>
-                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-3">Horário de Início</label>
+                <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest block mb-3">Horário de Início</label>
                 <input aria-label="Horário de início do lembrete de trabalho" type="time" value={settings.workStartTime} onChange={(e) => handleChange('workStartTime', e.target.value)} className="w-full bg-white/5 border-2 border-transparent rounded-2xl px-6 py-4 text-xl font-bold focus:outline-none focus:border-[#fed386] transition-all text-white" />
               </div>
               <div>
-                <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-3">Tempo de Preparo</label>
+                <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest block mb-3">Tempo de Preparo</label>
                 <div className="flex gap-4">
                   {[15, 30, 45].map((time) => (
                     <button key={time} onClick={() => handleChange('prepTime', time)} className={`flex-1 py-4 rounded-2xl font-black text-xs transition-all ${settings.prepTime === time ? 'bg-[#fed386] text-[#473c33]' : 'bg-white/5 text-gray-400'}`}>

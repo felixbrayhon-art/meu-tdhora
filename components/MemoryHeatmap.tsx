@@ -33,11 +33,11 @@ const MemoryHeatmap: React.FC<MemoryHeatmapProps> = ({ subjects, notas, studyPro
           <div key={subject.id} className="bg-white p-6 rounded-[32px] border border-gray-100 shadow-sm relative overflow-hidden group dark:bg-[#272019] dark:border-white/[0.06]">
             <div className="flex justify-between items-start mb-4 relative z-10">
               <div className="min-w-0">
-                <h4 className="font-black text-gray-400 text-[10px] uppercase tracking-[0.2em] mb-1">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Disciplina do Edital'}</h4>
+                <h4 className="font-black text-gray-400 text-[11px] uppercase tracking-[0.2em] mb-1">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Disciplina do Edital'}</h4>
                 <h3 className="font-black text-xl text-[#473c33] dark:text-[#f2efd2] leading-tight uppercase tracking-tighter">{subject.name}</h3>
               </div>
               {faixa && (
-                <span className="shrink-0 rounded-xl px-2.5 py-1 text-[9px] font-black uppercase tracking-widest text-white" style={{ backgroundColor: faixa.cor }}>
+                <span className="shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-black uppercase tracking-widest text-white" style={{ backgroundColor: faixa.cor }}>
                   {faixa.rotulo}
                 </span>
               )}
@@ -50,7 +50,7 @@ const MemoryHeatmap: React.FC<MemoryHeatmapProps> = ({ subjects, notas, studyPro
             ) : (
               <>
                 <div className="space-y-2 relative z-10">
-                  <div className="flex justify-between text-[10px] font-black uppercase tracking-widest mb-1">
+                  <div className="flex justify-between text-[11px] font-black uppercase tracking-widest mb-1">
                     <span className="text-[#8f8375]">Nota da matéria</span>
                     <span className="text-[#473c33] dark:text-[#f2efd2]">{nota}/100</span>
                   </div>
@@ -59,7 +59,7 @@ const MemoryHeatmap: React.FC<MemoryHeatmapProps> = ({ subjects, notas, studyPro
                   </div>
                 </div>
 
-                <p className="mt-4 text-[9px] font-bold text-gray-400 uppercase tracking-widest relative z-10">
+                <p className="mt-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest relative z-10">
                   {vencidos.length > 0
                     ? `${vencidos.length} ${vencidos.length === 1 ? 'assunto vencido' : 'assuntos vencidos'}`
                     : `${dela.length} ${dela.length === 1 ? 'assunto em dia' : 'assuntos em dia'}`}

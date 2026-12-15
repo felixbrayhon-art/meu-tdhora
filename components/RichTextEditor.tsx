@@ -67,7 +67,7 @@ export const RichTextEditor = ({ content, onChange, fontSize = 18 }: RichTextEdi
         <div className="relative">
           <button type="button" onClick={() => setShowColorMenu(showColorMenu === 'text' ? null : 'text')} className={`flex items-center gap-2 p-2.5 rounded-xl transition-all border ${showColorMenu === 'text' ? 'bg-[#fff6e8] border-[#ffe6b9] text-[#fec868] shadow-sm' : 'bg-white border-slate-200 text-slate-400 hover:text-[#fec868] hover:border-[#ffe6b9]'}`}>
             <Palette className="w-4 h-4" />
-            <span className="text-[10px] font-black uppercase tracking-widest hidden sm:inline">Cor</span>
+            <span className="text-[11px] font-black uppercase tracking-widest hidden sm:inline">Cor</span>
           </button>
 
           {showColorMenu === 'text' && (
@@ -103,7 +103,7 @@ export const RichTextEditor = ({ content, onChange, fontSize = 18 }: RichTextEdi
         <div className="relative">
           <button type="button" onClick={() => setShowColorMenu(showColorMenu === 'highlight' ? null : 'highlight')} className={`flex items-center gap-2 p-2.5 rounded-xl transition-all border ${showColorMenu === 'highlight' ? 'bg-[#fff6e8] border-[#ffe6b9] text-[#fec868] shadow-sm' : 'bg-white border-slate-200 text-slate-400 hover:text-[#fec868] hover:border-[#ffe6b9]'}`}>
             <Highlighter className="w-4 h-4" />
-            <span className="text-[10px] font-black uppercase tracking-widest hidden sm:inline">Realce</span>
+            <span className="text-[11px] font-black uppercase tracking-widest hidden sm:inline">Realce</span>
           </button>
 
           {showColorMenu === 'highlight' && (
@@ -127,7 +127,7 @@ export const RichTextEditor = ({ content, onChange, fontSize = 18 }: RichTextEdi
                   editor.chain().focus().unsetHighlight().run();
                   setShowColorMenu(null);
                 }}
-                className="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center hover:scale-110 transition-transform font-black text-[8px] text-slate-400"
+                className="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center hover:scale-110 transition-transform font-black text-[11px] text-slate-400"
                 title="Clear Highlight"
               >
                 OFF

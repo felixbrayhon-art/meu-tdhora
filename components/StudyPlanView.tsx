@@ -242,13 +242,13 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
           )}
           <div className="bg-[#473c33] p-6 sm:p-8 rounded-[40px] text-white flex flex-col sm:flex-row gap-5 sm:justify-between sm:items-center group relative overflow-hidden">
             <div className="relative z-10">
-              <span className="text-[#fed386] text-[10px] font-black uppercase tracking-widest mb-2 block">SEU PLANO DE ESTUDOS</span>
+              <span className="text-[#fed386] text-[11px] font-black uppercase tracking-widest mb-2 block">SEU PLANO DE ESTUDOS</span>
               <h2 className="text-3xl font-black tracking-tighter uppercase leading-none">
                 CRONOGRAMA <span className="text-[#fed386]">PERSONALIZADO</span>
               </h2>
               <div className="mt-4 flex gap-4">
-                <div className="bg-white/10 px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest backdrop-blur-md">{daysToExam !== null ? `${daysToExam} dias até a prova` : 'Sem data de prova'}</div>
-                <div className="bg-white/10 px-4 py-2 rounded-xl text-[10px] font-bold uppercase tracking-widest backdrop-blur-md">{editalConfig.dailyHours}h diárias</div>
+                <div className="bg-white/10 px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-widest backdrop-blur-md">{daysToExam !== null ? `${daysToExam} dias até a prova` : 'Sem data de prova'}</div>
+                <div className="bg-white/10 px-4 py-2 rounded-xl text-[11px] font-bold uppercase tracking-widest backdrop-blur-md">{editalConfig.dailyHours}h diárias</div>
               </div>
             </div>
             <button onClick={handleAIPlan} disabled={isOptimizing} className="bg-[#fec868] text-white px-8 py-5 rounded-3xl font-black uppercase text-xs tracking-widest shadow-2xl hover:scale-105 active:scale-95 transition-all relative z-10 self-start sm:self-auto shrink-0 disabled:opacity-50">
@@ -264,13 +264,13 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
           {/* Summary Section */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-white p-8 rounded-[40px] border border-gray-100 shadow-sm flex flex-col justify-between h-44">
-              <span className="text-gray-400 text-[10px] font-black uppercase tracking-[0.2em]">Foco Hoje</span>
+              <span className="text-gray-400 text-[11px] font-black uppercase tracking-[0.2em]">Foco Hoje</span>
               <div>
                 <span className="text-5xl font-black text-gray-800">{cycleStats.todayMinutes}</span>
                 <span className="text-gray-400 font-bold ml-1 text-sm">min</span>
               </div>
               <div className="space-y-2">
-                <div className="flex justify-between text-[10px] font-bold text-gray-400">
+                <div className="flex justify-between text-[11px] font-bold text-gray-400">
                   <span>Progresso Diário</span>
                   <span>{Math.round((cycleStats.todayMinutes / plan.dailyGoalMinutes) * 100)}%</span>
                 </div>
@@ -287,14 +287,14 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
 
             <div className="bg-[#473c33] p-8 rounded-[40px] shadow-2xl flex flex-col justify-between h-44 text-white relative overflow-hidden group">
               <div className="absolute -right-10 -top-10 w-32 h-32 bg-[#fed386]/10 blur-[50px] rounded-full group-hover:bg-[#fed386]/20 transition-all"></div>
-              <span className="text-[#fed386] text-[10px] font-black uppercase tracking-[0.2em]">Meta Diária</span>
+              <span className="text-[#fed386] text-[11px] font-black uppercase tracking-[0.2em]">Meta Diária</span>
               <div>
                 <span className="text-5xl font-black">{Math.floor(plan.dailyGoalMinutes / 60)}h</span>
                 <span className="text-[#fed386] font-black ml-1 text-2xl">{plan.dailyGoalMinutes % 60}m</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#b1c77b] animate-pulse"></div>
-                <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">Ritmo TDAH ORA Ativo</p>
+                <p className="text-[11px] text-gray-400 font-bold uppercase tracking-widest">Ritmo TDAH ORA Ativo</p>
               </div>
             </div>
           </div>
@@ -307,7 +307,7 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                   FOCO
                 </div>
                 <div>
-                  <p className="text-[10px] font-black text-[#fec868] uppercase tracking-widest mb-1">Sugestão do Ciclo</p>
+                  <p className="text-[11px] font-black text-[#fec868] uppercase tracking-widest mb-1">Sugestão do Ciclo</p>
                   <h3 className="text-xl font-black text-gray-800 uppercase leading-none">{suggestedSubject.name}</h3>
                 </div>
               </div>
@@ -341,7 +341,7 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                     <div className="flex-1">
                       <div className="flex justify-between items-end mb-2">
                         <h4 className="font-black text-gray-800 uppercase text-sm tracking-tight">{sub.name}</h4>
-                        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-tighter">
+                        <span className="text-[11px] font-bold text-gray-400 uppercase tracking-tighter">
                           {sub.completedMinutesTotal} / {sub.targetMinutes} MIN
                         </span>
                       </div>
@@ -391,7 +391,7 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
             {!plan.schedule || plan.schedule.length === 0 ? (
               <div className="bg-gray-50 rounded-[40px] p-20 text-center border-2 border-dashed border-gray-200">
                 <p className="text-gray-400 font-bold uppercase tracking-widest text-xs mb-6">Nenhum cronograma ativo.</p>
-                <button onClick={() => setActiveTab('DASHBOARD')} className="bg-[#fed386] text-white px-8 py-4 rounded-2xl font-black text-[10px] uppercase tracking-widest shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30">
+                <button onClick={() => setActiveTab('DASHBOARD')} className="bg-[#fed386] text-white px-8 py-4 rounded-2xl font-black text-[11px] uppercase tracking-widest shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30">
                   GERAR COM IA NO DASHBOARD
                 </button>
               </div>
@@ -411,7 +411,7 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                   <div className="flex gap-3 flex-wrap justify-center">
                     {day.sessions.map((session, sidx) => (
                       <div key={sidx} className="bg-gray-50 px-6 py-4 rounded-3xl border border-gray-100 text-center min-w-[150px] group/session relative">
-                        <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1 truncate max-w-[120px] mx-auto">{session.subjectName}</p>
+                        <p className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-1 truncate max-w-[120px] mx-auto">{session.subjectName}</p>
                         <p className="text-xl font-black text-[#473c33] uppercase leading-none mb-2">
                           {Math.floor(session.minutes / 60)}h {session.minutes % 60}m
                         </p>
@@ -419,7 +419,7 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                         {session.topics && session.topics.length > 0 && (
                           <div className="flex flex-col gap-1">
                             {session.topics.map((t, tidx) => (
-                              <span key={tidx} className="text-[8px] font-black bg-[#fff0d5] text-[#fec868] px-2 py-0.5 rounded-md uppercase tracking-tighter truncate max-w-[120px]">
+                              <span key={tidx} className="text-[11px] font-black bg-[#fff0d5] text-[#fec868] px-2 py-0.5 rounded-md uppercase tracking-tighter truncate max-w-[120px]">
                                 🎯 {t}
                               </span>
                             ))}
@@ -444,7 +444,7 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
               </span>
             </div>
             <input type="range" min="30" max="600" step="15" value={plan.dailyGoalMinutes} onChange={(e) => updateDailyGoal(Number(e.target.value))} className="w-full h-2 bg-gray-100 rounded-full accent-[#fed386] cursor-pointer appearance-none" />
-            <div className="flex justify-between mt-3 text-[9px] font-bold text-gray-300 uppercase tracking-widest">
+            <div className="flex justify-between mt-3 text-[11px] font-bold text-gray-300 uppercase tracking-widest">
               <span>30 min</span>
               <span>10 horas</span>
             </div>
@@ -454,11 +454,11 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-10">
               <div>
                 <h3 className="text-lg font-black text-gray-800 uppercase tracking-tighter">GERENCIAR CICLO</h3>
-                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mt-1">Configure suas matérias e pesos</p>
+                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-1">Configure suas matérias e pesos</p>
               </div>
               <div className="flex gap-2">
                 {plan.subjects.some((s) => s.editalSubjectId) && (
-                  <button onClick={syncAllTopicsWithEdital} className="bg-[#fff6e8] text-[#fec868] px-6 py-3 rounded-2xl text-[9px] font-black uppercase tracking-widest border border-[#fff0d5] hover:bg-[#fff0d5] transition-all">
+                  <button onClick={syncAllTopicsWithEdital} className="bg-[#fff6e8] text-[#fec868] px-6 py-3 rounded-2xl text-[11px] font-black uppercase tracking-widest border border-[#fff0d5] hover:bg-[#fff0d5] transition-all">
                     {studyProfile === 'FACULDADE' ? 'VINCULAR TÓPICOS DA GRADE' : 'VINCULAR TÓPICOS DO EDITAL'}
                   </button>
                 )}
@@ -470,7 +470,7 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                       setFormWeight(3);
                       setIsAdding(true);
                     }}
-                    className="bg-[#fed386] text-white px-8 py-3 rounded-2xl text-[10px] font-black shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30 transition-all hover:bg-[#fecc73]"
+                    className="bg-[#fed386] text-white px-8 py-3 rounded-2xl text-[11px] font-black shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30 transition-all hover:bg-[#fecc73]"
                   >
                     + ADICIONAR NOVA
                   </button>
@@ -492,13 +492,13 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                 <input autoFocus value={formName} onChange={(e) => setFormName(e.target.value)} placeholder="Nome da Disciplina..." className="w-full bg-white rounded-2xl px-6 py-4 mb-6 text-base font-bold border border-gray-100 focus:outline-none focus:ring-2 focus:ring-[#fed386] transition-all shadow-sm" />
 
                 <div className="flex items-center justify-between mb-3 px-1">
-                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest">Importância (Peso)</span>
+                  <span className="text-[11px] font-black text-gray-400 uppercase tracking-widest">Importância (Peso)</span>
                   <span className="text-[#fec868] font-black text-lg">{formWeight}x</span>
                 </div>
                 <input type="range" min="1" max="5" value={formWeight} onChange={(e) => setFormWeight(Number(e.target.value))} className="w-full h-1.5 bg-gray-200 rounded-full accent-[#fed386] cursor-pointer mb-8" />
 
                 <div className="mb-8">
-                  <span className="text-[10px] font-black text-gray-400 uppercase tracking-widest block mb-3">{studyProfile === 'FACULDADE' ? 'Vincular Disciplina da Grade Curricular' : 'Vincular Matéria do Edital'}</span>
+                  <span className="text-[11px] font-black text-gray-400 uppercase tracking-widest block mb-3">{studyProfile === 'FACULDADE' ? 'Vincular Disciplina da Grade Curricular' : 'Vincular Matéria do Edital'}</span>
                   <select
                     value={formEditalId}
                     onChange={(e) => {
@@ -542,13 +542,13 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                       <div>
                         <span className="font-black text-gray-700 uppercase text-base tracking-tight">{sub.name}</span>
                         <div className="flex gap-2 mt-0.5">
-                          <span className="text-[9px] font-black text-gray-400 uppercase tracking-tighter">PESO {sub.weight}</span>
-                          <span className="text-[9px] font-black text-gray-400 uppercase tracking-tighter">•</span>
-                          <span className="text-[9px] font-black text-gray-400 uppercase tracking-tighter">{sub.targetMinutes} MIN/CICLO</span>
+                          <span className="text-[11px] font-black text-gray-400 uppercase tracking-tighter">PESO {sub.weight}</span>
+                          <span className="text-[11px] font-black text-gray-400 uppercase tracking-tighter">•</span>
+                          <span className="text-[11px] font-black text-gray-400 uppercase tracking-tighter">{sub.targetMinutes} MIN/CICLO</span>
                           {sub.targetTopics && sub.targetTopics.length > 0 && (
                             <>
-                              <span className="text-[9px] font-black text-gray-400 uppercase tracking-tighter">•</span>
-                              <span className="text-[9px] font-black text-[#fecc73] uppercase tracking-tighter">
+                              <span className="text-[11px] font-black text-gray-400 uppercase tracking-tighter">•</span>
+                              <span className="text-[11px] font-black text-[#fecc73] uppercase tracking-tighter">
                                 {sub.completedTopics?.length || 0}/{sub.targetTopics.length} TÓPICOS
                               </span>
                             </>
@@ -583,9 +583,9 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                           {sub.targetTopics && sub.targetTopics.length > 0 ? (
                             <>
                               <div className="flex justify-between items-center">
-                                <h5 className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">{studyProfile === 'FACULDADE' ? 'TÓPICOS DA GRADE CURRICULAR' : 'TÓPICOS DO EDITAL'}</h5>
+                                <h5 className="text-[11px] font-black text-gray-400 uppercase tracking-[0.2em]">{studyProfile === 'FACULDADE' ? 'TÓPICOS DA GRADE CURRICULAR' : 'TÓPICOS DO EDITAL'}</h5>
                                 {sub.editalSubjectId && (
-                                  <button onClick={() => syncTopicsWithEdital(sub.id)} className="text-[9px] font-black text-[#fecc73] uppercase tracking-widest hover:underline">
+                                  <button onClick={() => syncTopicsWithEdital(sub.id)} className="text-[11px] font-black text-[#fecc73] uppercase tracking-widest hover:underline">
                                     {studyProfile === 'FACULDADE' ? 'Sincronizar com Grade' : 'Sincronizar com Edital'}
                                   </button>
                                 )}
@@ -608,7 +608,7 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                             </>
                           ) : (
                             <div className="text-center py-10 bg-gray-50 rounded-[30px] border-2 border-dashed border-gray-100">
-                              <p className="text-gray-400 font-bold text-[10px] uppercase tracking-widest px-10">{studyProfile === 'FACULDADE' ? 'Nenhum tópico vinculado. Edite a matéria para vincular à grade curricular e carregar os tópicos.' : 'Nenhum tópico vinculado. Edite a matéria para vincular ao edital e carregar os tópicos.'}</p>
+                              <p className="text-gray-400 font-bold text-[11px] uppercase tracking-widest px-10">{studyProfile === 'FACULDADE' ? 'Nenhum tópico vinculado. Edite a matéria para vincular à grade curricular e carregar os tópicos.' : 'Nenhum tópico vinculado. Edite a matéria para vincular ao edital e carregar os tópicos.'}</p>
                             </div>
                           )}
                         </div>
