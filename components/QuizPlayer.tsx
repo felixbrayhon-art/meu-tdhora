@@ -153,9 +153,9 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
     if (container && (container.contains(range.commonAncestorContainer) || container === range.commonAncestorContainer)) {
       const span = document.createElement('span');
       if (type === 'strike') {
-        span.className = 'line-through decoration-red-500/30 decoration-2 text-slate-400 opacity-80';
+        span.className = 'line-through decoration-red-500/30 decoration-2 text-slate-400 dark:text-creme-apagado opacity-80';
       } else {
-        span.className = 'bg-[#ffe6b9]/60 rounded-sm px-0.5 text-slate-900 border-b border-[#fedda1]';
+        span.className = 'bg-[#ffe6b9]/60 rounded-sm px-0.5 text-slate-900 dark:text-creme border-b border-[#fedda1]';
       }
 
       try {
@@ -556,25 +556,25 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
             <h2 className="text-5xl font-black mb-4 tracking-tighter text-white uppercase">
               Ciclo <span className="text-[#fecc73]">Concluído</span>
             </h2>
-            <p className="text-slate-400 text-lg font-bold uppercase tracking-[0.2em] opacity-60">Consolidação de Conhecimento Finalizada</p>
+            <p className="text-slate-400 dark:text-creme-apagado text-lg font-bold uppercase tracking-[0.2em] opacity-60">Consolidação de Conhecimento Finalizada</p>
           </div>
 
           <div className="bg-white/5 border border-white/10 p-10 rounded-[40px] flex justify-around backdrop-blur-3xl shadow-3xl">
             <div className="text-center">
-              <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">Precisão</p>
+              <p className="text-[11px] font-black text-slate-500 dark:text-creme-apagado uppercase tracking-widest mb-2">Precisão</p>
               <p className="text-4xl font-black text-[#fecc73] leading-none">{Math.round((score / questions.length) * 100)}%</p>
             </div>
             <div className="w-px h-16 bg-white/10 self-center"></div>
             <div className="text-center">
-              <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">Acertos</p>
+              <p className="text-[11px] font-black text-slate-500 dark:text-creme-apagado uppercase tracking-widest mb-2">Acertos</p>
               <p className="text-4xl font-black text-white leading-none">
                 {score}
-                <span className="text-xl text-slate-500">/{questions.length}</span>
+                <span className="text-xl text-slate-500 dark:text-creme-apagado">/{questions.length}</span>
               </p>
             </div>
             <div className="w-px h-16 bg-white/10 self-center"></div>
             <div className="text-center">
-              <p className="text-[11px] font-black text-slate-500 uppercase tracking-widest mb-2">XP Ganho</p>
+              <p className="text-[11px] font-black text-slate-500 dark:text-creme-apagado uppercase tracking-widest mb-2">XP Ganho</p>
               <p className="text-4xl font-black text-[#fdad74] leading-none">+{score * 50}</p>
             </div>
           </div>
@@ -1054,7 +1054,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
                       value={explanationDraft}
                       onChange={(e) => setExplanationDraft(e.target.value)}
                       rows={12}
-                      className="w-full bg-white border-2 border-[#fec868]/40 focus:border-[#fec868] rounded-2xl p-5 text-sm font-medium text-slate-700 outline-none transition-all resize-y shadow-inner"
+                      className="w-full bg-white border-2 border-[#fec868]/40 focus:border-[#fec868] rounded-2xl p-5 text-sm font-medium text-slate-700 dark:text-creme-fraco outline-none transition-all resize-y shadow-inner"
                     />
                     {explanationSaveError && <p className="text-xs font-bold text-red-500">{explanationSaveError}</p>}
                     <div className="flex items-center gap-3">

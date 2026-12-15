@@ -171,7 +171,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
   // resultado — era assim que ela estava, e por isso qualquer ajuste virava uma caçada.
   const caixa = isDark ? 'border-white/10 bg-white/5' : 'border-[#e9e0d4] bg-white';
   const tinta = isDark ? 'text-[#f2efd2]' : 'text-[#473c33]';
-  const sutil = isDark ? 'text-slate-400' : 'text-[#6b5e50]';
+  const sutil = isDark ? 'text-slate-400 dark:text-creme-apagado' : 'text-[#6b5e50]';
   const rotulo = isDark ? 'text-[#fecc73]' : 'text-[#bd5628]';
 
   return (
@@ -302,7 +302,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                 página, depois da comparação, longe de quem acabou de ler. E salvar no caderno não tinha
                 botão nenhum: o modal e o handler existiam, mas nada chamava setShowSaveModal(true). */}
             <div className={`sticky top-0 z-10 mb-6 flex flex-wrap items-center gap-2 rounded-2xl border px-3 py-2.5 backdrop-blur-xl ${caixa}`}>
-              <button onClick={() => setResult(null)} className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl px-3 text-[11px] font-black uppercase tracking-widest transition-colors ${isDark ? 'text-slate-400 hover:bg-white/10 hover:text-white' : 'text-[#8f8375] hover:bg-[#f0e8dc] hover:text-[#473c33]'}`}>
+              <button onClick={() => setResult(null)} className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl px-3 text-[11px] font-black uppercase tracking-widest transition-colors ${isDark ? 'text-slate-400 dark:text-creme-apagado hover:bg-white/10 hover:text-white' : 'text-[#8f8375] hover:bg-[#f0e8dc] hover:text-[#473c33]'}`}>
                 <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" /></svg>
                 Nova pesquisa
               </button>
@@ -321,7 +321,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
                 <button onClick={() => setShowSaveModal(true)} className={`inline-flex min-h-[40px] shrink-0 items-center gap-2 rounded-xl border px-4 text-[11px] font-black uppercase tracking-widest transition-all active:scale-95 ${saved ? 'border-[#b1c77b] text-[#5d7336]' : isDark ? 'border-white/15 text-white hover:bg-white/10' : 'border-[#e3d9ca] text-[#473c33] hover:bg-[#f0e8dc]'}`}>
                   {saved ? 'Salvo no caderno' : 'Salvar no caderno'}
                 </button>
-                <button onClick={onBack} className={`inline-flex min-h-[40px] shrink-0 items-center rounded-xl px-3 text-[11px] font-black uppercase tracking-widest transition-colors ${isDark ? 'text-slate-500 hover:text-white' : 'text-[#a79c8e] hover:text-[#473c33]'}`}>
+                <button onClick={onBack} className={`inline-flex min-h-[40px] shrink-0 items-center rounded-xl px-3 text-[11px] font-black uppercase tracking-widest transition-colors ${isDark ? 'text-slate-500 dark:text-creme-apagado hover:text-white' : 'text-[#a79c8e] hover:text-[#473c33]'}`}>
                   Sair
                 </button>
               </div>

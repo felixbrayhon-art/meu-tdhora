@@ -209,7 +209,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
         <div className="rounded-2xl border border-[#eadfce] bg-white p-3 dark:border-[#454438] dark:bg-[#292a23]">
           <button type="button" aria-expanded={catalogOpen} onClick={() => setCatalogOpen((open) => !open)} className="flex min-h-[44px] w-full items-center justify-between gap-3 rounded-xl px-3 text-left font-bold text-[#473c33] dark:text-[#f4ebdd]">
             <span>Outras leis federais vigentes{catalogIndex ? ` (${catalogIndex.length.toLocaleString('pt-BR')})` : ''}</span>
-            <ChevronDown className={`h-5 w-5 shrink-0 text-gray-400 transition-transform ${catalogOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown className={`h-5 w-5 shrink-0 text-gray-400 dark:text-creme-apagado transition-transform ${catalogOpen ? 'rotate-180' : ''}`} />
           </button>
           {catalogOpen && (
             <div className="space-y-3 px-1 pb-2 pt-3">
@@ -246,7 +246,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
         )}
 
         <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-gray-400 dark:text-creme-apagado" />
           <input value={query} onChange={(e) => { cancelPageTurn(); setQuery(e.target.value); }} placeholder="Número do artigo ou palavra..." className="w-full bg-white border-2 border-gray-200 rounded-2xl pl-12 pr-4 py-4 text-base font-medium focus:outline-none focus:border-[#fdb887] transition-colors dark:bg-[#292a23] dark:border-white/10 dark:text-[#f4ebdd] dark:placeholder:text-[#aaa58e]" />
         </div>
 
@@ -359,7 +359,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
                       <p className="font-black text-gray-900 dark:text-[#f4ebdd]">Art. {article.numero}</p>
                       {context && <p className="text-xs text-gray-400 font-bold uppercase tracking-wide truncate dark:text-[#aaa58e]">{context}</p>}
                     </div>
-                    <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-gray-400 dark:text-creme-apagado flex-shrink-0" />
                   </button>
                 );
               })}

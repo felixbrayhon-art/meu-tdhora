@@ -47,16 +47,16 @@ const VRMethodView: React.FC<VRMethodViewProps> = ({ uid, onBack }) => {
         <button
           onClick={() => (selectedSubject ? setSelectedSubject(null) : onBack())}
           aria-label="Voltar"
-          className="p-3 -ml-2 rounded-xl text-gray-500 hover:bg-gray-100"
+          className="p-3 -ml-2 rounded-xl text-gray-500 dark:text-creme-apagado hover:bg-gray-100"
         >
           <ChevronLeft className="w-6 h-6" />
         </button>
         <div>
-          <h2 className="font-logo text-2xl text-gray-900 flex items-center gap-2">
+          <h2 className="font-logo text-2xl text-gray-900 dark:text-creme flex items-center gap-2">
             <Search className="w-6 h-6 text-[#fecc73]" />
             Método <span className="text-[#fecc73]">VR</span>
           </h2>
-          <p className="text-gray-400 text-xs font-bold uppercase tracking-wide mt-0.5">
+          <p className="text-gray-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-wide mt-0.5">
             Aprenda desmontando cada questão e descobrindo como a banca cobra
           </p>
         </div>
@@ -64,15 +64,15 @@ const VRMethodView: React.FC<VRMethodViewProps> = ({ uid, onBack }) => {
 
       <div className="p-6 md:p-10 max-w-3xl mx-auto w-full">
         {!uid && (
-          <p className="text-center text-gray-400 font-bold py-16">
+          <p className="text-center text-gray-400 dark:text-creme-apagado font-bold py-16">
             Faça login para usar o Método VR — ele lê o banco de questões, que exige uma conta conectada.
           </p>
         )}
 
         {uid && !selectedSubject && (
           <>
-            <h3 className="font-black text-gray-900 mb-1">Escolha a matéria</h3>
-            <p className="text-sm text-gray-400 mb-6">Vamos aplicar a engenharia reversa nas questões dessa matéria.</p>
+            <h3 className="font-black text-gray-900 dark:text-creme mb-1">Escolha a matéria</h3>
+            <p className="text-sm text-gray-400 dark:text-creme-apagado mb-6">Vamos aplicar a engenharia reversa nas questões dessa matéria.</p>
 
             {loadingSubjects && <LoadingFish />}
 
@@ -81,7 +81,7 @@ const VRMethodView: React.FC<VRMethodViewProps> = ({ uid, onBack }) => {
             )}
 
             {!loadingSubjects && !error && subjects.length === 0 && (
-              <p className="text-center text-gray-400 font-bold py-16">
+              <p className="text-center text-gray-400 dark:text-creme-apagado font-bold py-16">
                 Nenhuma questão disponível no banco ainda.
               </p>
             )}
@@ -94,8 +94,8 @@ const VRMethodView: React.FC<VRMethodViewProps> = ({ uid, onBack }) => {
                     onClick={() => setSelectedSubject(s.value)}
                     className="w-full flex items-center justify-between gap-3 bg-white rounded-2xl border border-gray-100 px-5 py-4 hover:shadow-md hover:border-[#ffe6b9] transition-all text-left"
                   >
-                    <p className="font-black text-gray-900 truncate">{s.value}</p>
-                    <span className="text-xs text-gray-400 font-bold uppercase tracking-wide flex-shrink-0">
+                    <p className="font-black text-gray-900 dark:text-creme truncate">{s.value}</p>
+                    <span className="text-xs text-gray-400 dark:text-creme-apagado font-bold uppercase tracking-wide flex-shrink-0">
                       {s.count} questões
                     </span>
                   </button>
@@ -110,8 +110,8 @@ const VRMethodView: React.FC<VRMethodViewProps> = ({ uid, onBack }) => {
             <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#fff6e8] text-[#fec868] flex items-center justify-center">
               <Search className="w-7 h-7" />
             </div>
-            <h3 className="font-black text-gray-900 mb-1">{selectedSubject}</h3>
-            <p className="text-sm text-gray-400 max-w-sm mx-auto">
+            <h3 className="font-black text-gray-900 dark:text-creme mb-1">{selectedSubject}</h3>
+            <p className="text-sm text-gray-400 dark:text-creme-apagado max-w-sm mx-auto">
               O fluxo completo do Método VR ainda está em desenvolvimento para esta matéria.
             </p>
           </div>

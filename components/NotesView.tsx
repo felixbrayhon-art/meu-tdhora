@@ -481,15 +481,15 @@ const NoteEditor: React.FC<{
     <div data-editor-tela-cheia className="fixed inset-0 z-[1100] bg-white flex flex-col">
       <div className="relative bg-white px-3 sm:px-4 lg:px-6 py-3 shadow-sm border-b border-gray-100 flex-shrink-0 flex flex-wrap lg:flex-nowrap items-center gap-2 sm:gap-3">
         <button aria-label="Salvar e fechar anotação" title="Salvar e fechar" onClick={handleSaveAndClose} className="order-1 inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-xl px-2.5 hover:bg-gray-100 transition-colors flex-shrink-0 touch-manipulation">
-          <X className="w-6 h-6 text-gray-600" />
-          <span className="hidden text-xs font-black uppercase tracking-wide text-gray-600 sm:inline">Salvar e fechar</span>
+          <X className="w-6 h-6 text-gray-600 dark:text-creme-fraco" />
+          <span className="hidden text-xs font-black uppercase tracking-wide text-gray-600 dark:text-creme-fraco sm:inline">Salvar e fechar</span>
         </button>
         <input
           value={title}
           onChange={e => setTitle(e.target.value)}
           placeholder="Título da anotação"
           aria-label="Título da anotação"
-          className="order-2 flex-1 xl:flex-none xl:w-44 2xl:w-64 min-w-[7rem] text-lg sm:text-xl font-black text-gray-900 focus:outline-none bg-transparent truncate"
+          className="order-2 flex-1 xl:flex-none xl:w-44 2xl:w-64 min-w-[7rem] text-lg sm:text-xl font-black text-gray-900 dark:text-creme focus:outline-none bg-transparent truncate"
         />
         <div ref={toolbarSlotRef} aria-hidden="true" className="order-2 hidden xl:block flex-1 min-w-0 self-stretch" />
         <div className="order-4 lg:order-3 basis-full lg:basis-auto min-w-0 flex flex-wrap items-center gap-2 pb-1 lg:pb-0">
@@ -513,7 +513,7 @@ const NoteEditor: React.FC<{
               title="Cor, espessura e opacidade da caneta"
             >
               <span className="h-5 w-5 rounded-full border border-black/15 shadow-inner" style={{ backgroundColor: strokeColor }} />
-              <span className="hidden sm:inline text-[11px] font-bold text-gray-600">Traço</span>
+              <span className="hidden sm:inline text-[11px] font-bold text-gray-600 dark:text-creme-fraco">Traço</span>
             </button>
             {showColorPanel && (
               <section id="note-pen-settings-panel" role="dialog" aria-label="Ajustes do traço" className="absolute left-0 top-full z-[1170] mt-2 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-[#e8deca] bg-white p-4 text-[#473c33] shadow-2xl sm:w-80">
@@ -577,7 +577,7 @@ const NoteEditor: React.FC<{
               onClick={() => setShowPenMenu(v => !v)}
               aria-label={`Tipo de caneta: ${PEN_PRESETS.find(p => p.id === penPreset)?.label ?? 'Esferográfica'}`}
               aria-expanded={showPenMenu}
-              className={`inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-xl border px-2.5 text-xs font-bold transition-colors sm:px-3 touch-manipulation ${showPenMenu ? 'border-[#fdad74] bg-[#fff1e8] text-[#c85d27]' : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-50'}`}
+              className={`inline-flex h-11 min-w-11 items-center justify-center gap-2 rounded-xl border px-2.5 text-xs font-bold transition-colors sm:px-3 touch-manipulation ${showPenMenu ? 'border-[#fdad74] bg-[#fff1e8] text-[#c85d27]' : 'border-gray-200 bg-white text-gray-600 dark:text-creme-fraco hover:bg-gray-50'}`}
               title="Escolher tipo de caneta"
             >
               <PenLine className="h-4 w-4" />
@@ -594,14 +594,14 @@ const NoteEditor: React.FC<{
                       role="menuitemradio"
                       aria-checked={penPreset === preset.id}
                       onClick={() => applyPenPreset(preset)}
-                      className={`flex min-h-11 w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors touch-manipulation ${penPreset === preset.id ? 'bg-[#fff1e8] text-[#9f491f]' : 'text-gray-700 hover:bg-gray-50'}`}
+                      className={`flex min-h-11 w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition-colors touch-manipulation ${penPreset === preset.id ? 'bg-[#fff1e8] text-[#9f491f]' : 'text-gray-700 dark:text-creme-fraco hover:bg-gray-50'}`}
                     >
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100">
                         <span className="block rounded-full bg-current" style={{ width: 20, height: Math.max(2, Math.min(preset.width, 8)), opacity: preset.opacity / 100 }} />
                       </span>
                       <span className="min-w-0">
                         <span className="block text-xs font-black">{preset.label}</span>
-                        <span className="mt-0.5 block text-[11px] leading-snug text-gray-400">{preset.description}</span>
+                        <span className="mt-0.5 block text-[11px] leading-snug text-gray-400 dark:text-creme-apagado">{preset.description}</span>
                       </span>
                     </button>
                   ))}
@@ -634,8 +634,8 @@ const NoteEditor: React.FC<{
                         className="w-full h-12 rounded-xl border border-gray-200"
                         style={{ backgroundImage: p.backgroundImage, backgroundSize: `${p.tileSize}px ${p.tileSize}px`, backgroundColor: 'var(--note-paper-bg)' }}
                       />
-                      <span className="text-[11px] font-black uppercase tracking-wide text-gray-700">{p.label}</span>
-                      <span className="text-[11px] text-gray-400 leading-tight">{p.description}</span>
+                      <span className="text-[11px] font-black uppercase tracking-wide text-gray-700 dark:text-creme-fraco">{p.label}</span>
+                      <span className="text-[11px] text-gray-400 dark:text-creme-apagado leading-tight">{p.description}</span>
                     </button>
                   ))}
                 </div>
@@ -646,7 +646,7 @@ const NoteEditor: React.FC<{
             value={folderId}
             onChange={e => setFolderId(e.target.value)}
             aria-label="Pasta da anotação"
-            className="min-h-11 min-w-32 xl:min-w-0 xl:w-36 flex-1 sm:flex-none bg-gray-100 rounded-xl px-3 py-2 text-xs font-bold text-gray-600 uppercase tracking-wide focus:outline-none touch-manipulation"
+            className="min-h-11 min-w-32 xl:min-w-0 xl:w-36 flex-1 sm:flex-none bg-gray-100 rounded-xl px-3 py-2 text-xs font-bold text-gray-600 dark:text-creme-fraco uppercase tracking-wide focus:outline-none touch-manipulation"
           >
             <option value="">Sem pasta</option>
             {folders.map(f => (
@@ -698,7 +698,7 @@ const NoteEditor: React.FC<{
         {mainMenuOpen && (
           <button
             onClick={() => excalidrawWrapperRef.current?.querySelector<HTMLButtonElement>('.main-menu-trigger')?.click()}
-            className="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center bg-white rounded-full shadow-md border border-gray-200 text-gray-600 hover:text-red-500 hover:border-red-200 transition-colors touch-manipulation"
+            className="absolute top-3 right-3 z-10 inline-flex h-11 w-11 items-center justify-center bg-white rounded-full shadow-md border border-gray-200 text-gray-600 dark:text-creme-fraco hover:text-red-500 hover:border-red-200 transition-colors touch-manipulation"
             title="Fechar menu"
           >
             <X className="w-5 h-5" />

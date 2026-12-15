@@ -491,8 +491,8 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
         </h1>
 
         <div className="inline-flex shrink-0 rounded-lg border border-white/10 bg-black/15 p-0.5" role="group" aria-label="Visualização da aula">
-          <button type="button" aria-pressed={studyView === 'immersive'} onClick={() => setStudyView('immersive')} className={`rounded-md px-2 py-1 text-[11px] font-black uppercase tracking-wider transition-colors sm:px-2.5 sm:text-[11px] ${studyView === 'immersive' ? 'bg-amber-300 text-stone-900' : 'text-white/70 hover:text-white'}`}>Imersão</button>
-          <button type="button" aria-pressed={studyView === 'highlights'} onClick={() => setStudyView('highlights')} className={`rounded-md px-2 py-1 text-[11px] font-black uppercase tracking-wider transition-colors sm:px-2.5 sm:text-[11px] ${studyView === 'highlights' ? 'bg-amber-300 text-stone-900' : 'text-white/70 hover:text-white'}`}>Destaques</button>
+          <button type="button" aria-pressed={studyView === 'immersive'} onClick={() => setStudyView('immersive')} className={`rounded-md px-2 py-1 text-[11px] font-black uppercase tracking-wider transition-colors sm:px-2.5 sm:text-[11px] ${studyView === 'immersive' ? 'bg-amber-300 text-stone-900 dark:text-creme' : 'text-white/70 hover:text-white'}`}>Imersão</button>
+          <button type="button" aria-pressed={studyView === 'highlights'} onClick={() => setStudyView('highlights')} className={`rounded-md px-2 py-1 text-[11px] font-black uppercase tracking-wider transition-colors sm:px-2.5 sm:text-[11px] ${studyView === 'highlights' ? 'bg-amber-300 text-stone-900 dark:text-creme' : 'text-white/70 hover:text-white'}`}>Destaques</button>
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
@@ -540,7 +540,7 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
               <p
                 className={`
  ${step.type === 'OPENING' ? 'text-4xl font-black leading-none text-white tracking-tighter' : ''}
- ${step.type === 'OVERVIEW' ? 'text-2xl font-bold text-slate-400 leading-tight' : ''}
+ ${step.type === 'OVERVIEW' ? 'text-2xl font-bold text-slate-400 dark:text-creme-apagado leading-tight' : ''}
  ${step.type === 'QUESTION_PAUSE' ? 'text-2xl font-black text-amber-50 ' : ''}
  ${step.type === 'CONCEPT' ? 'text-xl leading-relaxed text-slate-200 border-l-4 border-amber-300/30 pl-8' : ''}
  ${step.type === 'REINFORCEMENT' ? 'text-2xl font-black text-[#bcce8d] uppercase ' : ''}
@@ -579,7 +579,7 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
             </div>
             <div>
               <h3 className="text-4xl font-black uppercase tracking-tighter leading-none mb-4">Aula concluída</h3>
-              <p className="text-slate-400 font-bold text-sm uppercase tracking-widest">Você terminou esta aula.</p>
+              <p className="text-slate-400 dark:text-creme-apagado font-bold text-sm uppercase tracking-widest">Você terminou esta aula.</p>
             </div>
             <button
               onClick={() => onComplete(5)} // Give a small reward for completion

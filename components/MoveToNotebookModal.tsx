@@ -28,14 +28,14 @@ export const MoveToNotebookModal: React.FC<MoveToNotebookModalProps> = ({ folder
         <div className="p-10">
           <div className="flex justify-between items-center mb-10">
             <h3 className="text-2xl font-black tracking-tighter text-white">MOVER QUESTÃO</h3>
-            <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-xl text-gray-500 hover:text-white transition-colors">
+            <button onClick={onClose} className="p-2 hover:bg-white/5 rounded-xl text-gray-500 dark:text-creme-apagado hover:text-white transition-colors">
               ✕
             </button>
           </div>
 
           <div className="space-y-8">
             <div className="space-y-4">
-              <label className="text-[11px] font-black text-gray-500 uppercase tracking-[0.3em] block ml-2">Escolha a Pasta</label>
+              <label className="text-[11px] font-black text-gray-500 dark:text-creme-apagado uppercase tracking-[0.3em] block ml-2">Escolha a Pasta</label>
               <select
                 value={selectedFolderId}
                 onChange={(e) => {
@@ -54,7 +54,7 @@ export const MoveToNotebookModal: React.FC<MoveToNotebookModalProps> = ({ folder
 
             {selectedFolder && (
               <div className="space-y-4">
-                <label className="text-[11px] font-black text-gray-500 uppercase tracking-[0.3em] block ml-2">Escolha o Caderno</label>
+                <label className="text-[11px] font-black text-gray-500 dark:text-creme-apagado uppercase tracking-[0.3em] block ml-2">Escolha o Caderno</label>
                 <div className="space-y-2 max-h-40 overflow-y-auto">
                   {selectedFolder.notebooks.map((n) => (
                     <button key={n.id} onClick={() => setSelectedNotebookId(n.id)} disabled={selectedFolderId === currentFolderId && n.id === currentNotebookId} className={`w-full p-4 rounded-xl text-left border ${selectedNotebookId === n.id ? 'bg-[#fdad74]/20 border-[#fdad74]' : 'bg-white/5 border-white/5 disabled:opacity-30'}`}>

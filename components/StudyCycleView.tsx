@@ -124,11 +124,11 @@ const StudyCycleView: React.FC<StudyCycleViewProps> = ({ onBack, edital, current
             </svg>
           </div>
           <h2 className="text-2xl font-black mb-4">Você ainda não tem um ciclo ativo.</h2>
-          <p className="text-gray-400 mb-8 max-w-md mx-auto">{studyProfile === 'FACULDADE' ? 'Um ciclo de estudos intercala matérias para manter seu cérebro TDAH engajado e garante que você cubra toda a grade curricular proporcionalmente aos pesos.' : 'Um ciclo de estudos intercala matérias para manter seu cérebro TDAH engajado e garante que você cubra todo o edital proporcionalmente aos pesos.'}</p>
+          <p className="text-gray-400 dark:text-creme-apagado mb-8 max-w-md mx-auto">{studyProfile === 'FACULDADE' ? 'Um ciclo de estudos intercala matérias para manter seu cérebro TDAH engajado e garante que você cubra toda a grade curricular proporcionalmente aos pesos.' : 'Um ciclo de estudos intercala matérias para manter seu cérebro TDAH engajado e garante que você cubra todo o edital proporcionalmente aos pesos.'}</p>
 
           <div className="bg-gray-50 p-6 rounded-3xl mb-8">
             <div className="flex justify-between items-center mb-4">
-              <span className="text-[11px] font-black uppercase text-gray-400 tracking-widest">Tamanho do Ciclo</span>
+              <span className="text-[11px] font-black uppercase text-gray-400 dark:text-creme-apagado tracking-widest">Tamanho do Ciclo</span>
               <span className="text-[#fec868] font-bold">{totalHours} Horas</span>
             </div>
             <input type="range" min="5" max="50" step="5" value={totalHours} onChange={(e) => setTotalHours(Number(e.target.value))} className="w-full h-2 bg-gray-200 rounded-full accent-[#fecc73] cursor-pointer" />
@@ -145,7 +145,7 @@ const StudyCycleView: React.FC<StudyCycleViewProps> = ({ onBack, edital, current
               <div className="flex justify-between items-center mb-6">
                 <div>
                   <h3 className="text-2xl font-black uppercase tracking-tighter">{currentCycle.name}</h3>
-                  <p className="text-gray-400 text-xs font-bold uppercase tracking-widest">Progresso do Ciclo: {Math.round((currentCycle.steps.filter((s) => s.completed).length / currentCycle.steps.length) * 100)}%</p>
+                  <p className="text-gray-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-widest">Progresso do Ciclo: {Math.round((currentCycle.steps.filter((s) => s.completed).length / currentCycle.steps.length) * 100)}%</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button onClick={() => setIsEditing(!isEditing)} className={`p-3 rounded-2xl transition-colors ${isEditing ? 'bg-[#fdad74] text-white' : 'bg-white/10 text-white hover:bg-white/20'}`} title={isEditing ? 'Salvar Edições' : 'Editar Passos'}>
@@ -197,7 +197,7 @@ const StudyCycleView: React.FC<StudyCycleViewProps> = ({ onBack, edital, current
             {currentCycle.steps.map((step, idx) => (
               <div key={step.id} className={`group bg-white p-5 rounded-[25px] border-2 transition-all flex items-center justify-between ${step.completed ? 'opacity-50 border-transparent grayscale' : currentCycle.currentStepIndex === idx ? 'border-[#fecc73] shadow-lg shadow-[#fff6e8]/60 dark:shadow-black/30 ring-4 ring-[#fff6e8]/50' : 'border-gray-50 hover:border-gray-200'}`}>
                 <div className="flex items-center gap-5">
-                  <button onClick={() => toggleStep(idx)} className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all ${step.completed ? 'bg-[#b1c77b] text-white' : 'bg-gray-100 text-gray-400 group-hover:bg-[#fff6e8] group-hover:text-[#fecc73]'}`}>
+                  <button onClick={() => toggleStep(idx)} className={`w-10 h-10 rounded-2xl flex items-center justify-center transition-all ${step.completed ? 'bg-[#b1c77b] text-white' : 'bg-gray-100 text-gray-400 dark:text-creme-apagado group-hover:bg-[#fff6e8] group-hover:text-[#fecc73]'}`}>
                     {step.completed ? (
                       <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
@@ -212,10 +212,10 @@ const StudyCycleView: React.FC<StudyCycleViewProps> = ({ onBack, edital, current
                       {isEditing ? (
                         <div className="flex items-center gap-2">
                           <input type="number" value={step.durationMinutes} onChange={(e) => updateStepDuration(idx, Number(e.target.value))} className="w-16 bg-gray-100 border-none rounded px-2 py-1 text-[11px] font-black focus:ring-2 focus:ring-[#fecc73]" />
-                          <span className="text-[11px] font-black text-gray-400">MIN</span>
+                          <span className="text-[11px] font-black text-gray-400 dark:text-creme-apagado">MIN</span>
                         </div>
                       ) : (
-                        <span className="text-[11px] font-bold text-gray-400 bg-gray-50 px-2 py-1 rounded-md uppercase tracking-widest">{step.durationMinutes} min</span>
+                        <span className="text-[11px] font-bold text-gray-400 dark:text-creme-apagado bg-gray-50 px-2 py-1 rounded-md uppercase tracking-widest">{step.durationMinutes} min</span>
                       )}
                       {currentCycle.currentStepIndex === idx && !step.completed && !isEditing && <span className="text-[11px] font-black text-[#fec868] uppercase tracking-widest animate-pulse">PRÓXIMA META</span>}
                     </div>
@@ -231,7 +231,7 @@ const StudyCycleView: React.FC<StudyCycleViewProps> = ({ onBack, edital, current
                     </button>
                   )}
                   {!step.completed && !isEditing && (
-                    <button onClick={() => onStartSession(step)} className="p-4 bg-gray-50 rounded-2xl text-gray-400 hover:bg-[#fecc73] hover:text-white transition-all shadow-sm">
+                    <button onClick={() => onStartSession(step)} className="p-4 bg-gray-50 rounded-2xl text-gray-400 dark:text-creme-apagado hover:bg-[#fecc73] hover:text-white transition-all shadow-sm">
                       <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M8 5v14l11-7z" />
                       </svg>
@@ -246,7 +246,7 @@ const StudyCycleView: React.FC<StudyCycleViewProps> = ({ onBack, edital, current
             onClick={() => {
               if (confirm('Deseja gerar um NOVO ciclo? O atual será perdido.')) handleGenerate();
             }}
-            className="w-full py-4 text-gray-400 font-bold text-xs uppercase tracking-widest hover:text-[#fecc73] transition-colors"
+            className="w-full py-4 text-gray-400 dark:text-creme-apagado font-bold text-xs uppercase tracking-widest hover:text-[#fecc73] transition-colors"
           >
             {studyProfile === 'FACULDADE' ? 'Regerar Ciclo com Novos Ajustes da Grade Curricular' : 'Regerar Ciclo com Novos Ajustes do Edital'}
           </button>

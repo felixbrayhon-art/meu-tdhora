@@ -41,11 +41,11 @@ const SavedGuidedLessonsView: React.FC<SavedGuidedLessonsViewProps> = ({ onOpenL
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="text-4xl font-black uppercase tracking-tighter text-[#473c33]">Aulas salvas</h2>
-          <p className="text-slate-500 font-bold text-sm tracking-widest uppercase mt-1">Suas aulas guiadas para consultar quando quiser.</p>
+          <p className="text-slate-500 dark:text-creme-apagado font-bold text-sm tracking-widest uppercase mt-1">Suas aulas guiadas para consultar quando quiser.</p>
         </div>
 
         <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-creme-apagado w-4 h-4" />
           <input type="text" placeholder="Buscar por matéria ou assunto..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-11 pr-6 py-4 bg-white border-2 border-slate-100 rounded-2xl w-full md:w-80 font-bold text-sm focus:border-[#fecc73] outline-none transition-all shadow-sm" />
         </div>
       </div>
@@ -56,8 +56,8 @@ const SavedGuidedLessonsView: React.FC<SavedGuidedLessonsViewProps> = ({ onOpenL
             <Bookmark className="w-10 h-10" />
           </div>
           <div>
-            <h3 className="text-xl font-black uppercase text-slate-400">Nenhuma aula salva</h3>
-            <p className="text-slate-500 text-sm font-bold mt-2">Salve uma aula guiada enquanto estuda para que ela apareça aqui.</p>
+            <h3 className="text-xl font-black uppercase text-slate-400 dark:text-creme-apagado">Nenhuma aula salva</h3>
+            <p className="text-slate-500 dark:text-creme-apagado text-sm font-bold mt-2">Salve uma aula guiada enquanto estuda para que ela apareça aqui.</p>
           </div>
         </div>
       ) : (
@@ -74,7 +74,7 @@ const SavedGuidedLessonsView: React.FC<SavedGuidedLessonsViewProps> = ({ onOpenL
                 <div>
                   <div className="flex items-center gap-2 mb-3">
                     <span className="px-3 py-1 bg-[#fff6e8] text-[#fec868] text-[11px] font-black uppercase tracking-widest rounded-lg">{item.subject}</span>
-                    <span className="flex items-center gap-1 text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-none">
+                    <span className="flex items-center gap-1 text-[11px] font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest leading-none">
                       <Clock className="w-3 h-3" /> {item.lesson.steps.length} blocos
                     </span>
                   </div>
@@ -82,7 +82,7 @@ const SavedGuidedLessonsView: React.FC<SavedGuidedLessonsViewProps> = ({ onOpenL
                 </div>
 
                 <div className="flex items-center justify-between pt-6 border-t border-slate-50">
-                  <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                  <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest">
                     <Calendar className="w-3 h-3" />
                     Salvo em {new Date(item.savedAt).toLocaleDateString()}
                   </div>

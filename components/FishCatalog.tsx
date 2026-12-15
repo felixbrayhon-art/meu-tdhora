@@ -113,13 +113,13 @@ const FishCatalog: React.FC<FishCatalogProps> = ({ onBack }) => {
     <div className="flex-1 w-full flex flex-col bg-[#FDFBF7] h-full" style={{ overflowY: 'auto' }}>
       <div className="bg-white px-8 py-8 md:py-10 shadow-sm border-b border-gray-100 flex-shrink-0 flex items-center justify-between sticky top-0 z-30">
         <div>
-          <h2 className="text-3xl font-black text-gray-900 tracking-tighter uppercase flex items-center gap-3">
+          <h2 className="text-3xl font-black text-gray-900 dark:text-creme tracking-tighter uppercase flex items-center gap-3">
             Catálogo de Peixes
           </h2>
-          <p className="text-gray-500 mt-1 font-medium tracking-wide uppercase text-sm">TDAH Ora Study</p>
+          <p className="text-gray-500 dark:text-creme-apagado mt-1 font-medium tracking-wide uppercase text-sm">TDAH Ora Study</p>
         </div>
 
-        <button onClick={onBack} className="min-h-[44px] px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-bold hover:bg-gray-200 transition-colors uppercase tracking-widest text-sm">
+        <button onClick={onBack} className="min-h-[44px] px-6 py-3 bg-gray-100 text-gray-700 dark:text-creme-fraco rounded-xl font-bold hover:bg-gray-200 transition-colors uppercase tracking-widest text-sm">
           Voltar
         </button>
       </div>
@@ -136,9 +136,9 @@ const FishCatalog: React.FC<FishCatalogProps> = ({ onBack }) => {
                 <div className={`${fish.colorClass} drop-shadow-md`}>{fish.icon}</div>
               </div>
 
-              <h3 className="text-xl font-black text-gray-900 mb-2 leading-tight uppercase tracking-tight">{fish.name}</h3>
+              <h3 className="text-xl font-black text-gray-900 dark:text-creme mb-2 leading-tight uppercase tracking-tight">{fish.name}</h3>
               <span className={`inline-block px-3 py-1 bg-white/60 rounded-full text-xs font-bold uppercase tracking-widest ${fish.colorClass} mb-4`}>{fish.source}</span>
-              <p className="text-gray-700 text-sm font-medium leading-relaxed">{fish.description}</p>
+              <p className="text-gray-700 dark:text-creme-fraco text-sm font-medium leading-relaxed">{fish.description}</p>
             </div>
           ))}
         </div>

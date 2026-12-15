@@ -13,7 +13,7 @@ const MarkdownContent: React.FC<MarkdownContentProps> = ({ content, className = 
   const cleanContent = (content || '').replace(/\\n/g, '\n');
 
   return (
-    <div className={`markdown-content ${className} ${isDark ? 'text-slate-300' : 'text-slate-700'}`}>
+    <div className={`markdown-content ${className} ${isDark ? 'text-slate-300' : 'text-slate-700 dark:text-creme-fraco'}`}>
       <ReactMarkdown
         components={{
           h3: ({ node, ...props }) => (
@@ -21,9 +21,9 @@ const MarkdownContent: React.FC<MarkdownContentProps> = ({ content, className = 
               {props.children}
             </h3>
           ),
-          h4: ({ node, ...props }) => <h4 className={`font-black uppercase tracking-wider mt-8 mb-4 ${isDark ? 'text-slate-100' : 'text-slate-800'}`} style={{ fontSize: `${17 * fontSizeMultiplier}px` }} {...props} />,
-          p: ({ node, ...props }) => <p className={`mb-5 leading-relaxed font-medium ${isDark ? 'text-slate-300' : 'text-slate-600'}`} style={{ fontSize: `${16 * fontSizeMultiplier}px` }} {...props} />,
-          strong: ({ node, ...props }) => <strong className={`font-black px-1.5 rounded-[4px] shadow-sm ${isDark ? 'text-white bg-[#ac6e00]/40 border border-white/5' : 'text-slate-900 bg-[#fff6e8] border-b border-[#ffe6b9]'}`} style={{ fontSize: `${16 * fontSizeMultiplier}px` }} {...props} />,
+          h4: ({ node, ...props }) => <h4 className={`font-black uppercase tracking-wider mt-8 mb-4 ${isDark ? 'text-slate-100' : 'text-slate-800 dark:text-creme'}`} style={{ fontSize: `${17 * fontSizeMultiplier}px` }} {...props} />,
+          p: ({ node, ...props }) => <p className={`mb-5 leading-relaxed font-medium ${isDark ? 'text-slate-300' : 'text-slate-600 dark:text-creme-fraco'}`} style={{ fontSize: `${16 * fontSizeMultiplier}px` }} {...props} />,
+          strong: ({ node, ...props }) => <strong className={`font-black px-1.5 rounded-[4px] shadow-sm ${isDark ? 'text-white bg-[#ac6e00]/40 border border-white/5' : 'text-slate-900 dark:text-creme bg-[#fff6e8] border-b border-[#ffe6b9]'}`} style={{ fontSize: `${16 * fontSizeMultiplier}px` }} {...props} />,
           ul: ({ node, ...props }) => <ul className="list-none pl-0 space-y-4 mb-8" {...props} />,
           li: ({ node, ...props }) => (
             <li className="flex items-start gap-4 pl-0 group" {...props}>
@@ -35,7 +35,7 @@ const MarkdownContent: React.FC<MarkdownContentProps> = ({ content, className = 
               </span>
             </li>
           ),
-          blockquote: ({ node, ...props }) => <blockquote className={`border-l-4 p-8 rounded-r-3xl mb-10 font-medium shadow-sm transition-all hover:shadow-md ${isDark ? 'border-[#fecc73] bg-[#ac6e00]/20 text-slate-300' : 'border-[#fecc73] bg-[#fff6e8]/50 text-slate-700'}`} style={{ fontSize: `${16 * fontSizeMultiplier}px` }} {...props} />,
+          blockquote: ({ node, ...props }) => <blockquote className={`border-l-4 p-8 rounded-r-3xl mb-10 font-medium shadow-sm transition-all hover:shadow-md ${isDark ? 'border-[#fecc73] bg-[#ac6e00]/20 text-slate-300' : 'border-[#fecc73] bg-[#fff6e8]/50 text-slate-700 dark:text-creme-fraco'}`} style={{ fontSize: `${16 * fontSizeMultiplier}px` }} {...props} />,
           code: ({ node, ...props }) => <code className={`px-2 py-0.5 rounded-md font-mono border ${isDark ? 'bg-white/5 text-[#fedda1] border-white/10' : 'bg-slate-100 text-[#fec868] border-slate-200'}`} style={{ fontSize: `${14 * fontSizeMultiplier}px` }} {...props} />,
         }}
       >

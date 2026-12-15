@@ -25,7 +25,7 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
   return (
     <div className="max-w-3xl mx-auto py-10 animate-in fade-in duration-700">
       <div className="flex justify-between items-center mb-12">
-        <button onClick={onBack} className="min-h-[44px] text-gray-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+        <button onClick={onBack} className="min-h-[44px] text-gray-400 dark:text-creme-apagado font-bold text-xs uppercase tracking-widest flex items-center gap-2">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" />
           </svg>
@@ -40,7 +40,7 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
           {/* Postagem Manual */}
           <div className="bg-white rounded-[40px] p-8 border border-gray-100 shadow-xl mb-10 relative overflow-hidden group">
             <div className="absolute top-0 left-0 w-2 h-full bg-[#fed386]"></div>
-            <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest mb-4">O que você está estudando agora?</h3>
+            <h3 className="text-xs font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4">O que você está estudando agora?</h3>
             <textarea value={statusText} onChange={(e) => setStatusText(e.target.value)} placeholder="Ex.: Revisei furto e roubo hoje." className="w-full bg-gray-50 rounded-2xl p-4 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#fed386] transition-all resize-none h-24" />
             <div className="flex justify-end mt-4">
               <button onClick={handlePost} disabled={!statusText.trim()} className="min-h-[44px] bg-[#fed386] text-white px-8 py-3 rounded-xl font-black text-xs shadow-lg shadow-[#fff0d5]/60 dark:shadow-black/30 hover:scale-105 active:scale-95 transition-all disabled:opacity-30 disabled:grayscale">
@@ -69,8 +69,8 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                 <div className="flex-1">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h4 className="font-black text-gray-800 uppercase text-sm tracking-tight">{act.userName}</h4>
-                      <p className="text-[11px] text-gray-400 font-bold uppercase tracking-widest">
+                      <h4 className="font-black text-gray-800 dark:text-creme uppercase text-sm tracking-tight">{act.userName}</h4>
+                      <p className="text-[11px] text-gray-400 dark:text-creme-apagado font-bold uppercase tracking-widest">
                         {new Date(act.timestamp).toLocaleTimeString([], {
                           hour: '2-digit',
                           minute: '2-digit',
@@ -82,10 +82,10 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                   </div>
 
                   <div className="mt-6 mb-8">
-                    <h3 className="text-2xl font-black text-gray-800 leading-none mb-2">{act.subject}</h3>
+                    <h3 className="text-2xl font-black text-gray-800 dark:text-creme leading-none mb-2">{act.subject}</h3>
                     {act.duration > 0 && (
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-bold text-gray-500">{act.duration} minutos de foco ininterrupto</span>
+                        <span className="text-sm font-bold text-gray-500 dark:text-creme-apagado">{act.duration} minutos de foco ininterrupto</span>
                       </div>
                     )}
                   </div>
@@ -95,7 +95,7 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                       <svg className={`w-5 h-5 transition-transform active:scale-150 ${act.bubbles > 0 ? 'text-[#fecc73] fill-[#fecc73]' : 'text-gray-300'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 21a9.003 9.003 0 008.34-12.66A9.003 9.003 0 0012 3a9.003 9.003 0 00-8.34 5.34A9.003 9.003 0 0012 21z" />
                       </svg>
-                      <span className={`text-xs font-black ${act.bubbles > 0 ? 'text-[#fec868]' : 'text-gray-400'}`}>{act.bubbles === 0 ? 'SOLTAR BOLHAS' : `${act.bubbles} BOLHAS`}</span>
+                      <span className={`text-xs font-black ${act.bubbles > 0 ? 'text-[#fec868]' : 'text-gray-400 dark:text-creme-apagado'}`}>{act.bubbles === 0 ? 'SOLTAR BOLHAS' : `${act.bubbles} BOLHAS`}</span>
                     </button>
                     <button className="flex items-center gap-2 bg-gray-50 px-6 py-3 rounded-2xl text-gray-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -137,7 +137,7 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                       <div className="bg-[#fed386] h-full" style={{ width: `${(user.xp / 5000) * 100}%` }}></div>
                     </div>
                   </div>
-                  <span className="text-[11px] font-bold text-gray-400">{user.xp} XP</span>
+                  <span className="text-[11px] font-bold text-gray-400 dark:text-creme-apagado">{user.xp} XP</span>
                 </div>
               ))}
             </div>

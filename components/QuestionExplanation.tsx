@@ -33,14 +33,14 @@ const QuestionExplanation: React.FC<QuestionExplanationProps> = ({ explanation, 
         <p className="mt-2 text-sm font-bold leading-relaxed">{answer}</p>
       </div>}
       {sections.length ? <div className="space-y-3">{sections.map((section, index) => (
-        <section key={section.title} className="flex items-start gap-4 rounded-2xl border border-[#eee8dd] bg-white px-5 py-5 text-slate-700">
+        <section key={section.title} className="flex items-start gap-4 rounded-2xl border border-[#eee8dd] bg-white px-5 py-5 text-slate-700 dark:text-creme-fraco">
           <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fff2d6] text-sm font-bold text-[#8a5a10]">{index + 1}</span>
           <div className="min-w-0 flex-1">
             <h5 className="mb-3 text-sm font-bold text-[#473c33]">{section.title}</h5>
             <MarkdownContent content={section.content} fontSizeMultiplier={fontSizeMultiplier} />
           </div>
         </section>
-      ))}</div> : <p className="text-sm text-slate-600">Esta questão ainda não tem uma explicação disponível.</p>}
+      ))}</div> : <p className="text-sm text-slate-600 dark:text-creme-fraco">Esta questão ainda não tem uma explicação disponível.</p>}
     </div>
   );
 };

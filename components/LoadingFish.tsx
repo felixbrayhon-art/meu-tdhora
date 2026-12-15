@@ -65,7 +65,7 @@ const LoadingFish: React.FC<LoadingFishProps> = ({ message = 'Ajustando o foco..
 
       <div className="text-center space-y-2">
         <p className="text-[#473c33] font-black text-xl tracking-tight ">{message}</p>
-        <p className="text-gray-400 text-[11px] font-bold uppercase tracking-[0.3em]">{submessage}</p>
+        <p className="text-gray-400 dark:text-creme-apagado text-[11px] font-bold uppercase tracking-[0.3em]">{submessage}</p>
       </div>
     </div>
   );

@@ -237,11 +237,11 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                       </svg>
                       Resumo do Caderno
                     </div>
-                    <p className="text-lg leading-relaxed text-gray-700 font-medium whitespace-pre-wrap">{selectedNotebook.summary}</p>
+                    <p className="text-lg leading-relaxed text-gray-700 dark:text-creme-fraco font-medium whitespace-pre-wrap">{selectedNotebook.summary}</p>
                   </div>
                 ) : (
                   <div className="py-12 text-center bg-gray-50 rounded-[35px] border border-dashed border-gray-200">
-                    <p className="text-gray-400 font-bold ">Este caderno não possui um resumo salvo.</p>
+                    <p className="text-gray-400 dark:text-creme-apagado font-bold ">Este caderno não possui um resumo salvo.</p>
                   </div>
                 )}
                 </div>
@@ -477,8 +477,8 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
               </div>
-              <p className="text-gray-400 font-bold text-xl tracking-tight ">Nenhum conteúdo encontrado aqui.</p>
-              <p className="text-gray-400 text-xs mt-2 uppercase tracking-widest font-black">Use os botões acima para começar!</p>
+              <p className="text-gray-400 dark:text-creme-apagado font-bold text-xl tracking-tight ">Nenhum conteúdo encontrado aqui.</p>
+              <p className="text-gray-400 dark:text-creme-apagado text-xs mt-2 uppercase tracking-widest font-black">Use os botões acima para começar!</p>
             </div>
           )}
         </div>

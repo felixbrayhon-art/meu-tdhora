@@ -564,7 +564,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                       </div>
                       <div>
                         <h2 className="text-3xl font-black tracking-tight uppercase mb-4">Missão Cumprida</h2>
-                        <p className="text-gray-400 font-bold uppercase tracking-widest text-xs max-w-sm mx-auto leading-relaxed">Sessão de reforço sináptico concluída com sucesso. Seu cérebro está mais denso!</p>
+                        <p className="text-gray-400 dark:text-creme-apagado font-bold uppercase tracking-widest text-xs max-w-sm mx-auto leading-relaxed">Sessão de reforço sináptico concluída com sucesso. Seu cérebro está mais denso!</p>
                       </div>
                       <button onClick={() => setViewMode('FOLDERS')} className="bg-orange-300 text-[#2b1810] px-16 py-8 rounded-full font-black uppercase tracking-[0.3em] text-xs hover:scale-105 active:scale-95 transition-all shadow-2xl shadow-orange-300/20 dark:shadow-black/30">
                         Voltar ao HUB

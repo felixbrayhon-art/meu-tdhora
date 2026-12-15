@@ -169,7 +169,7 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
                 <h3 className="mt-3 text-3xl font-black text-[#473c33] tracking-tight">{overallStats.uniqueFolders}</h3>
               </div>
               <div className="rounded-2xl border border-[#f4dede] bg-[#fff8f8] p-4">
-                <p className="text-[11px] font-black text-[#ea9393] uppercase tracking-widest">Erros</p>
+                <p className="text-[11px] font-black text-red-700 dark:text-red-300 uppercase tracking-widest">Erros</p>
                 <h3 className="mt-3 text-3xl font-black text-[#e45d5d] tracking-tight">{overallStats.totalErrors}</h3>
               </div>
             </div>

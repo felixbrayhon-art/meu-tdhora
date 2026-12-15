@@ -100,7 +100,7 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
               </div>
               <div>
                 <h3 className="text-xl font-black uppercase leading-none">Virada para o trabalho</h3>
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Sair do Hiperfoco</p>
+                <p className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mt-1">Sair do Hiperfoco</p>
               </div>
             </div>
             <button type="button" onClick={() => handleChange('workTransition', !settings.workTransition)} aria-label="Lembrete de transição para o trabalho" aria-pressed={settings.workTransition} className={`w-14 h-8 rounded-full transition-all relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fed386] ${settings.workTransition ? 'bg-[#fed386]' : 'bg-white/10'}`}>
@@ -111,14 +111,14 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
           {settings.workTransition && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10 animate-in slide-in-from-top-2">
               <div>
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest block mb-3">Horário de Início</label>
+                <label className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest block mb-3">Horário de Início</label>
                 <input aria-label="Horário de início do lembrete de trabalho" type="time" value={settings.workStartTime} onChange={(e) => handleChange('workStartTime', e.target.value)} className="w-full bg-white/5 border-2 border-transparent rounded-2xl px-6 py-4 text-xl font-bold focus:outline-none focus:border-[#fed386] transition-all text-white" />
               </div>
               <div>
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest block mb-3">Tempo de Preparo</label>
+                <label className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest block mb-3">Tempo de Preparo</label>
                 <div className="flex gap-4">
                   {[15, 30, 45].map((time) => (
-                    <button key={time} onClick={() => handleChange('prepTime', time)} className={`flex-1 py-4 rounded-2xl font-black text-xs transition-all ${settings.prepTime === time ? 'bg-[#fed386] text-[#473c33]' : 'bg-white/5 text-gray-400'}`}>
+                    <button key={time} onClick={() => handleChange('prepTime', time)} className={`flex-1 py-4 rounded-2xl font-black text-xs transition-all ${settings.prepTime === time ? 'bg-[#fed386] text-[#473c33]' : 'bg-white/5 text-gray-400 dark:text-creme-apagado'}`}>
                       {time}min
                     </button>
                   ))}

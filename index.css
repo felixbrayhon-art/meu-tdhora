@@ -81,6 +81,197 @@
    em 800, que é onde ela aparece e funciona. */
 @theme {
     --font-sans: 'Atkinson Hyperlegible', 'Plus Jakarta Sans', sans-serif;
+
+    /* ===================================================================
+       PALETA — 15/12/2026
+       -------------------------------------------------------------------
+       O app tinha 754 hex soltos nos .tsx e 1.287 usos das escalas padrão
+       do Tailwind (gray 766x, slate 264x, red 152x, purple 20x, rose, pink).
+       `gray` e `slate` são cinzas FRIOS; o fundo do app é marrom quente.
+       Era daí que vinha a maior parte dos blocos abaixo de 3:1 no escuro.
+
+       Duas partes:
+
+       1) OS NOMES. A paleta já existia como `--palette-*` lá embaixo, mas
+          só em CSS — nenhum .tsx conseguia escrevê-la, então todo mundo
+          caía em `text-gray-500`. Aqui ela vira utilitário: `bg-papel`,
+          `text-tinta`, `border-acento`. Código novo usa estes nomes.
+
+       2) AS ESCALAS. Em vez de reescrever 1.287 classes em 50 arquivos,
+          as escalas do Tailwind foram redefinidas para tons quentes
+          MANTENDO O L* DE CADA DEGRAU (medido em CIELAB, só matiz e croma
+          mudam). Consequência: nenhuma razão de contraste existente piora
+          — a troca é puramente de temperatura. As matizes vieram da
+          própria paleta, medidas em LCH:
+             barro   h=75   C<=10   (#473c33 h=67, #a89680 h=78, #f4ebdd h=85)
+             tijolo  h=38   C<=52   (#a94432)
+             mel     h=81   C<=58   (#fec868)
+             laranja h=50   C<=70   (#e96f34)
+             oliva   h=118  C<=42   (#b1c77b, #596b2a)
+             ameixa  h=355  C<=28   (sem âncora no app; escolhida quente
+                                     para não brigar com o resto)
+          Gerado por scripts/gerar-paleta.mjs — não editar degrau a degrau
+          à mão; mexa nas âncoras e rode de novo.
+       =================================================================== */
+
+    /* --- nomes (espelham os --palette-* / --dark-* mais abaixo) --- */
+    --color-papel: #fbf8e6;          /* --palette-paper       fundo claro */
+    --color-superficie: #fffdf2;     /* --palette-surface     cartão claro */
+    --color-tinta: #42251d;          /* --palette-dark-roast  texto claro */
+    --color-tinta-fraca: #705a4d;    /* --palette-text-muted  texto secundário */
+    --color-acento: #fb4d00;         /* --palette-burnt-orange */
+    --color-acento-escuro: #a83100;  /* --palette-burnt-ink */
+    --color-creme: #f0e89f;          /* --palette-buttercream texto no escuro */
+    --color-creme-fraco: #e4d4bd;    /* --palette-on-dark-muted */
+    --color-creme-apagado: #c9ad96;  /* texto terciario no escuro; 5,0:1 sobre --dark-surface */
+    --color-escuro: #42251d;         /* --dark-canvas         fundo escuro */
+    --color-escuro-2: #5c3428;       /* --dark-surface */
+    --color-escuro-3: #754133;       /* --dark-surface-muted */
+    --color-escuro-4: #874b3c;       /* --dark-surface-raised */
+
+    /* --- escalas do Tailwind, reaquecidas (L* preservado) --- */
+    /* gray -> barro */
+    --color-gray-50: #fbfaf9;
+    --color-gray-100: #f5f4f2;
+    --color-gray-200: #eae6e3;
+    --color-gray-300: #d9d4ce;
+    --color-gray-400: #aba196;
+    --color-gray-500: #7b7064;
+    --color-gray-600: #5e5246;
+    --color-gray-700: #4a3f32;
+    --color-gray-800: #31271b;
+    --color-gray-900: #201607;
+    --color-gray-950: #100600;
+
+    /* slate -> barro */
+    --color-slate-50: #fbf9f7;
+    --color-slate-100: #f8f4f0;
+    --color-slate-200: #eee6df;
+    --color-slate-300: #ddd2c7;
+    --color-slate-400: #aea091;
+    --color-slate-500: #7e7163;
+    --color-slate-600: #5e5245;
+    --color-slate-700: #4a3e32;
+    --color-slate-800: #31271b;
+    --color-slate-900: #201606;
+    --color-slate-950: #140400;
+
+    /* zinc -> barro */
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f4f3;
+    --color-zinc-200: #e6e4e1;
+    --color-zinc-300: #d7d4d1;
+    --color-zinc-400: #a8a199;
+    --color-zinc-500: #787169;
+    --color-zinc-600: #59524a;
+    --color-zinc-700: #443f39;
+    --color-zinc-800: #292724;
+    --color-zinc-900: #1a1815;
+    --color-zinc-950: #0b0907;
+
+    /* stone -> barro */
+    --color-stone-50: #fbfaf9;
+    --color-stone-100: #f6f5f4;
+    --color-stone-200: #e7e5e4;
+    --color-stone-300: #d6d3d1;
+    --color-stone-400: #a7a29e;
+    --color-stone-500: #77716c;
+    --color-stone-600: #57534e;
+    --color-stone-700: #44403c;
+    --color-stone-800: #282523;
+    --color-stone-900: #1c1917;
+    --color-stone-950: #0c0a09;
+
+    /* red -> tijolo */
+    --color-red-50: #fef2f0;
+    --color-red-100: #fde3dd;
+    --color-red-200: #fcccc0;
+    --color-red-300: #f8a896;
+    --color-red-400: #eb7c65;
+    --color-red-500: #cf644e;
+    --color-red-600: #ba513e;
+    --color-red-700: #a23d2c;
+    --color-red-800: #8e2b1d;
+    --color-red-900: #7c2216;
+    --color-red-950: #430e00;
+
+    /* rose -> tijolo */
+    --color-rose-50: #fff1ee;
+    --color-rose-100: #fee5df;
+    --color-rose-200: #fdcfc4;
+    --color-rose-300: #f9a896;
+    --color-rose-400: #ee7e67;
+    --color-rose-500: #d26550;
+    --color-rose-600: #bc5340;
+    --color-rose-700: #a53f2e;
+    --color-rose-800: #912e1f;
+    --color-rose-900: #812417;
+    --color-rose-950: #480e02;
+
+    /* pink -> tijolo */
+    --color-pink-50: #fff2ef;
+    --color-pink-100: #ffe7e1;
+    --color-pink-200: #ffd0c4;
+    --color-pink-300: #ffab97;
+    --color-pink-400: #ef7f68;
+    --color-pink-500: #d56853;
+    --color-pink-600: #be5541;
+    --color-pink-700: #a84230;
+    --color-pink-800: #932f20;
+    --color-pink-900: #7e261a;
+    --color-pink-950: #4c1206;
+
+    /* amber -> mel */
+    --color-amber-50: #fff9eb;
+    --color-amber-100: #ffefc7;
+    --color-amber-200: #ffdf8c;
+    --color-amber-300: #ffce68;
+    --color-amber-400: #f6c05a;
+    --color-amber-500: #dca944;
+    --color-amber-600: #b88822;
+    --color-amber-700: #926800;
+    --color-amber-800: #765200;
+    --color-amber-900: #614300;
+    --color-amber-950: #372300;
+
+    /* orange -> laranja */
+    --color-orange-50: #fff5f0;
+    --color-orange-100: #ffe9db;
+    --color-orange-200: #ffd0b5;
+    --color-orange-300: #ffb085;
+    --color-orange-400: #ff884d;
+    --color-orange-500: #f4763b;
+    --color-orange-600: #de6329;
+    --color-orange-700: #bc470b;
+    --color-orange-800: #963809;
+    --color-orange-900: #79300d;
+    --color-orange-950: #401700;
+
+    /* green -> oliva */
+    --color-green-50: #f8fbee;
+    --color-green-100: #f1f8d9;
+    --color-green-200: #e2f0b7;
+    --color-green-300: #cee292;
+    --color-green-400: #b8cd7e;
+    --color-green-500: #9fb467;
+    --color-green-600: #81964a;
+    --color-green-700: #62772d;
+    --color-green-800: #4a5f18;
+    --color-green-900: #3e4e16;
+    --color-green-950: #212b04;
+
+    /* purple -> ameixa */
+    --color-purple-50: #fff3f8;
+    --color-purple-100: #ffe4ef;
+    --color-purple-200: #ffcee1;
+    --color-purple-300: #f3b0c8;
+    --color-purple-400: #cd8da4;
+    --color-purple-500: #ac6e85;
+    --color-purple-600: #94586f;
+    --color-purple-700: #81475e;
+    --color-purple-800: #723950;
+    --color-purple-900: #622a41;
+    --color-purple-950: #48132b;
 }
 
 body {
@@ -2979,6 +3170,22 @@ html.dark :is(
     [class~="dark:text-[#aaa58e]"]
 ) {
     color: var(--palette-on-dark-muted) !important;
+}
+
+/* Balão claro dentro das caixas azul-bebê do escuro.
+ *
+ * A regra de superfície pinta todo `bg-white` de `--dark-surface`. Dentro de
+ * uma caixa azul-bebê isso dava marrom escuro, e a regra logo abaixo põe
+ * tinta escura em tudo que mora ali: 1,04 de contraste — o balão da Revisão
+ * Espaçada ficava invisível. Ali o painel é claro, então o balão também fica:
+ * fundo `--palette-surface` com a tinta escura que a regra de baixo já dá.
+ * Precisa vir depois da regra de superfície e ganhar dela em especificidade. */
+html.dark :is(
+    :is([class^="bg-[#fff6e8]"], [class*=" bg-[#fff6e8]"]),
+    :is([class^="bg-[#E0F2FE]"], [class*=" bg-[#E0F2FE]"]),
+    :is([class^="bg-[#e0f2fe]"], [class*=" bg-[#e0f2fe]"])
+):not([class*="dark:bg-["]) :is([class^="bg-white"], [class*=" bg-white"]):not([class^="bg-white/"]):not([class*=" bg-white/"]):not([class*="dark:bg-"]) {
+    background-color: var(--palette-surface) !important;
 }
 
 /* Texto escuro em cima das caixas azul-bebê do modo escuro.

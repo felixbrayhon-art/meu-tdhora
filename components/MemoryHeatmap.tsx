@@ -33,7 +33,7 @@ const MemoryHeatmap: React.FC<MemoryHeatmapProps> = ({ subjects, notas, studyPro
           <div key={subject.id} className="bg-white p-6 rounded-[32px] border border-gray-100 shadow-sm relative overflow-hidden group dark:bg-[#272019] dark:border-white/[0.06]">
             <div className="flex justify-between items-start mb-4 relative z-10">
               <div className="min-w-0">
-                <h4 className="font-black text-gray-400 text-[11px] uppercase tracking-[0.2em] mb-1">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Disciplina do Edital'}</h4>
+                <h4 className="font-black text-gray-400 dark:text-creme-apagado text-[11px] uppercase tracking-[0.2em] mb-1">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Disciplina do Edital'}</h4>
                 <h3 className="font-black text-xl text-[#473c33] dark:text-[#f2efd2] leading-tight uppercase tracking-tighter">{subject.name}</h3>
               </div>
               {faixa && (
@@ -44,7 +44,7 @@ const MemoryHeatmap: React.FC<MemoryHeatmapProps> = ({ subjects, notas, studyPro
             </div>
 
             {nota === null ? (
-              <p className="relative z-10 text-[11px] font-bold leading-relaxed text-gray-400">
+              <p className="relative z-10 text-[11px] font-bold leading-relaxed text-gray-400 dark:text-creme-apagado">
                 Sem nota ainda. Ela aparece depois da primeira atividade desta matéria — questões, flashcards ou revisão.
               </p>
             ) : (
@@ -59,7 +59,7 @@ const MemoryHeatmap: React.FC<MemoryHeatmapProps> = ({ subjects, notas, studyPro
                   </div>
                 </div>
 
-                <p className="mt-4 text-[11px] font-bold text-gray-400 uppercase tracking-widest relative z-10">
+                <p className="mt-4 text-[11px] font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest relative z-10">
                   {vencidos.length > 0
                     ? `${vencidos.length} ${vencidos.length === 1 ? 'assunto vencido' : 'assuntos vencidos'}`
                     : `${dela.length} ${dela.length === 1 ? 'assunto em dia' : 'assuntos em dia'}`}

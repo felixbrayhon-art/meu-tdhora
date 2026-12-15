@@ -31,7 +31,7 @@ const ForgettingCurve: React.FC = () => {
             <h3 className="text-xl font-black tracking-tighter uppercase">Curva de Ebbinghaus</h3>
           </div>
 
-          <p className="text-gray-500 font-medium max-w-2xl mb-12 leading-relaxed">
+          <p className="text-gray-500 dark:text-creme-apagado font-medium max-w-2xl mb-12 leading-relaxed">
             Sem revisões estratégicas, seu cérebro descarta até <span className="text-red-500 font-black">70%</span> do que você aprendeu em apenas 24 horas. Nossa IA combate essa curva aplicando revisões exatamente nos pontos de queda.
           </p>
 
@@ -79,11 +79,11 @@ const ForgettingCurve: React.FC = () => {
             </div>
 
             <div className="bg-gray-50 p-6 rounded-3xl border border-gray-100">
-              <div className="flex items-center gap-2 mb-3 text-gray-600">
+              <div className="flex items-center gap-2 mb-3 text-gray-600 dark:text-creme-fraco">
                 <Info size={18} />
                 <span className="text-[11px] font-black uppercase tracking-widest">A Meta</span>
               </div>
-              <p className="text-sm font-bold text-gray-900/60 leading-relaxed">O objetivo da nossa Regra de Revisão Espaçada 24/7/30 é mover as informações de aula e provas para a sua Memória de Longo Prazo de forma sólida.</p>
+              <p className="text-sm font-bold text-gray-900 dark:text-creme/60 leading-relaxed">O objetivo da nossa Regra de Revisão Espaçada 24/7/30 é mover as informações de aula e provas para a sua Memória de Longo Prazo de forma sólida.</p>
             </div>
           </div>
         </div>
