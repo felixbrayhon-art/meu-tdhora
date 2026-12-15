@@ -310,7 +310,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
               <span>{stats.xp % 1000}/1000</span>
             </div>
             <div className="w-full h-1 bg-[#eee6d6] dark:bg-[#3a2f22] rounded-full overflow-hidden">
-              <div className="h-full bg-[#c9773e] dark:bg-[#d9772b] transition-all duration-500" style={{ width: `${(stats.xp % 1000) / 10}%` }} />
+              <div className="h-full bg-[#c9773e] dark:bg-[#d9772b] transition-all duration-300" style={{ width: `${(stats.xp % 1000) / 10}%` }} />
             </div>
             <div className="flex justify-between items-center bg-[#fdfbf7] dark:bg-[#1c1712] p-3 rounded-xl border border-[#eee6d6] dark:border-white/[0.06]">
               <div className="flex flex-col">

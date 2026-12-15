@@ -591,7 +591,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
     {aberto && (
       /* Escurece o fundo porque o boneco sai do canto e passa por cima do
          conteúdo: sem isso a roda disputaria leitura com a tela inteira. */
-      <div className={`fixed inset-0 ${camadaEditor ? 'z-[1400]' : sobreAula ? 'z-[249]' : 'z-[55]'} bg-[#2a1f18]/40 backdrop-blur-[2px] animate-in fade-in duration-200`} onClick={fecharTudo} aria-hidden="true" />
+      <div className={`fixed inset-0 ${camadaEditor ? 'z-[1400]' : sobreAula ? 'z-[249]' : 'z-[55]'} bg-[#2a1f18]/40 backdrop-blur-[2px] animate-in fade-in duration-150`} onClick={fecharTudo} aria-hidden="true" />
     )}
     <div
       ref={cantoRef}
@@ -711,7 +711,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
 
       {/* Botão Flutuante (O Peixe / Personagem) */}
       {isOpen ? (
-        <button onClick={() => setIsOpen(false)} aria-label="Fechar conversa" className="w-14 h-14 lg:w-16 lg:h-16 rounded-full shadow-2xl flex items-center justify-center transition-all duration-500 hover:scale-110 active:scale-95 bg-[#473c33]">
+        <button onClick={() => setIsOpen(false)} aria-label="Fechar conversa" className="w-14 h-14 lg:w-16 lg:h-16 rounded-full shadow-2xl flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 bg-[#473c33]">
           <svg className="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" />
           </svg>

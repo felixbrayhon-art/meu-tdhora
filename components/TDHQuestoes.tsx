@@ -766,7 +766,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
               </div>
               <div className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-[#fdad74] transition-all duration-1000 ease-out"
+                  className="h-full bg-[#fdad74] transition-all duration-700 ease-out"
                   style={{
                     width: `${(batchStatus.current / batchStatus.total) * 100}%`,
                   }}
@@ -936,7 +936,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                         <textarea value={pastedText} onChange={(e) => setPastedText(e.target.value)} placeholder="Cole aqui o texto de uma prova, pdf ou site contendo as questões e alternativas..." className="w-full bg-slate-50 border-2 border-slate-100 rounded-[32px] p-8 text-lg focus:outline-none focus:border-[#fec868] transition-all font-medium text-slate-700 dark:text-creme-fraco placeholder:text-slate-300 min-h-[300px] resize-y shadow-inner" />
                       </div>
 
-                      <div className="space-y-3 animate-in fade-in slide-in-from-top-4 duration-500">
+                      <div className="space-y-3 animate-in fade-in slide-in-from-top-4 duration-300">
                         <div className="flex items-center justify-between px-4">
                           <label className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest leading-none">Gabarito (Opcional)</label>
                         </div>
@@ -1224,7 +1224,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
  `}</style>
                 <div
                   ref={questionTextRef}
-                  className={`font-bold leading-[1.6] tracking-tight markdown-body transition-all duration-500 question-container ${questionScratched.includes(currentIdx) ? 'text-slate-300 line-through grayscale blur-[0.5px] opacity-40 ' : questionHighlighted.includes(currentIdx) ? 'text-slate-800 bg-[#fff0d5]/50 p-6 rounded-2xl border-l-[6px] border-l-yellow-400' : 'text-slate-700'}`}
+                  className={`font-bold leading-[1.6] tracking-tight markdown-body transition-all duration-300 question-container ${questionScratched.includes(currentIdx) ? 'text-slate-300 line-through grayscale blur-[0.5px] opacity-40 ' : questionHighlighted.includes(currentIdx) ? 'text-slate-800 bg-[#fff0d5]/50 p-6 rounded-2xl border-l-[6px] border-l-yellow-400' : 'text-slate-700'}`}
                   dangerouslySetInnerHTML={{
                     __html: DOMPurify.sanitize(currentQ.question),
                   }}
@@ -1310,7 +1310,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                   </button>
                 </div>
               ) : (
-                <div className="animate-in fade-in slide-in-from-bottom-5 duration-500">
+                <div className="animate-in fade-in slide-in-from-bottom-5 duration-300">
                   <div className={`p-8 rounded-[45px] mb-10 border ${selectedOpt === currentQ.correctAnswer ? 'bg-[#f1f6e8] dark:bg-[#34392c] border-[#abc270]/40 dark:border-[#82965b] shadow-sm dark:shadow-none' : 'bg-[#fff1ec] dark:bg-[#3d302a] border-[#df9278] dark:border-[#b96b50] shadow-sm dark:shadow-none'}`}>
                     <div className="flex items-center gap-6">
                       <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg dark:shadow-none ${selectedOpt === currentQ.correctAnswer ? 'bg-[#82995a]' : 'bg-[#c96f53]'}`}>{selectedOpt === currentQ.correctAnswer ? '✓' : '✗'}</div>

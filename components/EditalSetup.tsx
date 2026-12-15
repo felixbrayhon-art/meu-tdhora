@@ -291,7 +291,7 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                     const per = perItem as MedicinaPeriod;
                     return (
                       <button type="button" key={num} onClick={() => handleLoadMedicinaPeriod(num)} className="group bg-white rounded-3xl p-5 border border-purple-100 hover:border-purple-400 hover:shadow-xl hover:shadow-purple-50/50 transition-all text-left flex flex-col justify-between min-h-[140px] relative overflow-hidden">
-                        <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-50 rounded-full scale-0 group-hover:scale-100 transition-transform duration-500 opacity-30" />
+                        <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-50 rounded-full scale-0 group-hover:scale-100 transition-transform duration-300 opacity-30" />
 
                         <div className="space-y-1">
                           <span className="bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider">{num}º Período</span>

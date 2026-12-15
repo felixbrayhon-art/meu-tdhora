@@ -276,7 +276,7 @@ const StudyPlanView: React.FC<StudyPlanViewProps> = ({ onBack, plan, history, on
                 </div>
                 <div className="w-full bg-gray-50 h-2 rounded-full overflow-hidden">
                   <div
-                    className="bg-[#fed386] h-full transition-all duration-1000"
+                    className="bg-[#fed386] h-full transition-all duration-700"
                     style={{
                       width: `${Math.min((cycleStats.todayMinutes / plan.dailyGoalMinutes) * 100, 100)}%`,
                     }}

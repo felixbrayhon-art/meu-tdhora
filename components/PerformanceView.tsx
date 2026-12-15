@@ -319,8 +319,8 @@ const PerformanceView: React.FC<PerformanceViewProps> = ({ attempts, folders, sm
 
                   {/* Custom Progress Bar */}
                   <div className="w-40 h-6 bg-[#f6e5e5] rounded-lg flex overflow-hidden relative group/bar">
-                    <div className="bg-[#a9c878] h-full transition-all duration-1000" style={{ width: `${item.accuracy}%` }} />
-                    <div className="bg-[#e98989] h-full transition-all duration-1000" style={{ width: `${100 - item.accuracy}%` }} />
+                    <div className="bg-[#a9c878] h-full transition-all duration-700" style={{ width: `${item.accuracy}%` }} />
+                    <div className="bg-[#e98989] h-full transition-all duration-700" style={{ width: `${100 - item.accuracy}%` }} />
                     {/* Floating Labels Effect */}
                     <div className="absolute inset-0 flex items-center justify-between px-2 text-xs font-bold pointer-events-none">
                       <span className={item.accuracy > 20 ? 'text-white' : 'text-transparent'}>{item.accuracy}%</span>

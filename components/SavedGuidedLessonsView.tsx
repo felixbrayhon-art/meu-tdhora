@@ -37,7 +37,7 @@ const SavedGuidedLessonsView: React.FC<SavedGuidedLessonsViewProps> = ({ onOpenL
   const filteredLessons = savedLessons.filter((l) => l.topic.toLowerCase().includes(searchTerm.toLowerCase()) || l.subject.toLowerCase().includes(searchTerm.toLowerCase())).sort((a, b) => b.savedAt - a.savedAt);
 
   return (
-    <div className="p-8 max-w-5xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-32">
+    <div className="p-8 max-w-5xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-300 pb-32">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
           <h2 className="text-4xl font-bold uppercase tracking-tighter text-[#473c33]">Aulas salvas</h2>

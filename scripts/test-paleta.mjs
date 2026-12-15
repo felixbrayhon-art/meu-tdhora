@@ -60,9 +60,35 @@ for (const [familia, onde] of semMapa) {
   );
 }
 
+// 4) nada de degradê numa superfície que o aluno lê em cima.
+//    A regra da casa é cor chapada: um degradê sobre um fundo quente embaralha
+//    a leitura de contraste (um elemento com gradiente tem background-color
+//    transparente, então nem dá para medir) e, em cima de texto, o mesmo tom
+//    passa e não passa dependendo do canto. Sobram só as peças que DESENHAM
+//    alguma coisa — a sombra que faz um objeto parecer 3D, a pauta do papel,
+//    o véu que escurece a borda de uma ilustração. Essas estão na lista
+//    abaixo, uma a uma, com o motivo. Acrescentar uma linha aqui é uma
+//    decisão; esquecer um degradê novo não é.
+const DEGRADE_PERMITIDO = new Map([
+  ['components/LoadingFish.tsx', 'véu que escurece o pé da ilustração do peixe'],
+  ['components/VadeMecumView.tsx', 'sombra da dobra entre as duas páginas do livro'],
+]);
+for (const arq of arquivos) {
+  const linhas = readFileSync(new URL(arq, raiz), 'utf8').split('\n');
+  linhas.forEach((linha, i) => {
+    if (!/\bbg-gradient-to-/.test(linha)) return;
+    if (DEGRADE_PERMITIDO.has(arq)) return;
+    erros.push(
+      `${arq}:${i + 1} usa bg-gradient-* numa superficie — a regra e cor chapada.` +
+      ` Se for desenho (sombra 3D, pauta de papel, veu), acrescente o arquivo em` +
+      ` DEGRADE_PERMITIDO aqui com o motivo.`,
+    );
+  });
+}
+
 if (erros.length) {
   console.error('\n✗ paleta:');
   erros.forEach((e) => console.error('   - ' + e));
   process.exit(1);
 }
-console.log('✓ paleta: escalas em sincronia, nomes presentes, nenhuma familia fria solta');
+console.log('✓ paleta: escalas em sincronia, nomes presentes, nenhuma familia fria solta, nenhum degrade novo');

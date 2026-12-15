@@ -56,6 +56,26 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
   };
 
   const pendingRevisions = smartRevisionItems.filter((i) => i.status === 'PENDING').length;
+
+  /* O Painel abria sem dizer onde o aluno tinha parado: ele via a mesma grade
+   * de ferramentas todo dia e precisava lembrar sozinho do que estava no meio.
+   * `attempts` e `folders` já chegavam aqui como props e não eram usados —
+   * agora viram uma linha só: o último caderno respondido, o placar daquela
+   * vez e há quanto tempo foi. Sem histórico, nada aparece (não inventamos um
+   * estado vazio para quem nunca começou). */
+  const ultimaParada = React.useMemo(() => {
+    const ultima = attempts.reduce<QuizAttempt | null>(
+      (maior, a) => (!maior || a.date > maior.date ? a : maior),
+      null,
+    );
+    if (!ultima) return null;
+    const pasta = folders.find((f) => f.id === ultima.folderId);
+    const caderno = pasta?.notebooks.find((n) => n.id === ultima.notebookId);
+    if (!caderno) return null;
+    const dias = Math.floor((Date.now() - ultima.date) / 86400000);
+    const quando = dias <= 0 ? 'hoje' : dias === 1 ? 'ontem' : `há ${dias} dias`;
+    return { caderno: caderno.name, pasta: pasta?.name ?? '', ultima, quando };
+  }, [attempts, folders]);
   const sectionIntro: Record<HubCategory, { eyebrow: string; title: string; description: string }> = {
     ESTUDO: { eyebrow: 'PAINEL DE ESTUDO', title: 'O que você quer estudar hoje?', description: 'Escolha uma ferramenta para começar do seu jeito.' },
     EDITAL: { eyebrow: stats.studyProfile === 'FACULDADE' ? 'GRADE CURRICULAR' : 'SEU EDITAL', title: 'Organize seus próximos passos', description: 'Acesse seu conteúdo e acompanhe o que já avançou.' },
@@ -100,6 +120,33 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
       <div id="hub-tabpanel" data-section={activeTab} role="tabpanel" aria-label={`Conteúdo: ${activeTab.toLowerCase()}`} tabIndex={0} className="hub-module-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 min-h-[400px] focus-visible:outline-none">
         {(activeTab === 'ESTUDO' || activeTab === 'EDITAL') && (
           <>
+            {ultimaParada && (
+              <div className="hub-retomar">
+                <button
+                  onClick={() => setView('TDH_QUESTOES')}
+                  className="flex w-full flex-col items-start gap-4 rounded-[32px] border border-[#e4d4bd] bg-[#fffdf2] p-6 text-left transition-transform hover:scale-[1.01] active:scale-95 sm:flex-row sm:items-center sm:justify-between dark:border-white/10 dark:bg-[#5c3428]"
+                >
+                  <div className="flex items-center gap-5">
+                    <span aria-hidden="true" className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#fec868] text-[#42251d]">
+                      <Bookmark className="h-7 w-7" />
+                    </span>
+                    <span className="block">
+                      <span className="block text-xs font-medium text-[#705a4d] dark:text-[#c9ad96]">Você parou aqui, {ultimaParada.quando}</span>
+                      <span className="mt-0.5 block font-logo text-xl leading-tight text-[#42251d] dark:text-[#f0e89f]">{ultimaParada.caderno}</span>
+                      <span className="mt-1 block text-sm font-medium text-[#705a4d] dark:text-[#c9ad96]">
+                        {ultimaParada.pasta ? `${ultimaParada.pasta} · ` : ''}
+                        {ultimaParada.ultima.score} de {ultimaParada.ultima.total} certas
+                      </span>
+                    </span>
+                  </div>
+                  <span className="inline-flex shrink-0 items-center gap-3 rounded-2xl bg-[#a83100] px-6 py-3 text-sm font-bold text-white">
+                    Retomar
+                    <ArrowRight className="h-5 w-5" />
+                  </span>
+                </button>
+              </div>
+            )}
+
             {pendingRevisions > 0 && (
               <div className="lg:col-span-3">
                 <button onClick={() => setView('SMART_REVISION')} className="w-full bg-[#ec9700] p-1 text-white rounded-[45px] group transition-all hover:scale-[1.01] active:scale-95 shadow-2xl relative overflow-hidden">
@@ -497,14 +544,10 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
           </>
         )}
 
-        {activeTab === 'REVISAO' && (
-          <div className="lg:col-span-3">
-</div>
-        )}
         {activeTab === 'MOTIVACAO' && <MotivationView />}
       </div>
 
-      <footer className="pt-12 mt-12 border-t border-gray-100 dark:border-white/[0.06] text-center animate-in fade-in duration-1000">
+      <footer className="pt-12 mt-12 border-t border-gray-100 dark:border-white/[0.06] text-center animate-in fade-in duration-700">
         <div className="max-w-2xl mx-auto space-y-4">
           <p className="text-gray-500 dark:text-[#a89680] font-medium text-sm leading-relaxed px-6">
             Olá, sou o <span className="text-[#473c33] dark:text-[#f4ebdd] font-bold ">Brayhon</span>. Criei este app para ser um espaço de estudo seguro para pessoas neurodivergentes. Também tenho <span className="text-[#fdad74] dark:text-[#d9772b] font-bold">TDAH</span> e sei que cada pessoa encontra o foco do seu jeito.

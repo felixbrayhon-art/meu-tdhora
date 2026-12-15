@@ -1641,7 +1641,7 @@ const App: React.FC = () => {
         {isMenuOpen && (
           <div className="fixed inset-0 z-[1100] lg:hidden" role="dialog" aria-modal="true" aria-label="Menu principal">
             <div className="absolute inset-0 bg-black/50" onClick={() => setIsMenuOpen(false)} aria-hidden="true" />
-            <div className="absolute left-0 top-0 h-full shadow-2xl animate-in slide-in-from-left duration-200">
+            <div className="absolute left-0 top-0 h-full shadow-2xl animate-in slide-in-from-left duration-150">
               <Sidebar {...sidebarProps} questionSession={false} drawer onClose={() => setIsMenuOpen(false)} />
             </div>
           </div>

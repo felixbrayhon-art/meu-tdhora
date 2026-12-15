@@ -377,7 +377,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 {/* Quick Review Card */}
-                <button onClick={() => startReview('all')} className="group relative overflow-hidden bg-gradient-to-br from-[#bf4f1b] to-[#d9772b] p-10 pb-14 rounded-[45px] text-left shadow-2xl transition-all hover:scale-[1.03] active:scale-95">
+                <button onClick={() => startReview('all')} className="group relative overflow-hidden bg-[#a83100] p-10 pb-14 rounded-[45px] text-left shadow-2xl transition-all hover:scale-[1.03] active:scale-95">
                   <div className="relative z-10">
                     <h3 className="font-logo text-3xl mb-2 uppercase tracking-wide leading-none text-[#fff6e8]">Revisão geral</h3>
                     <p className="text-[#fff6e8]/90 text-xs font-bold uppercase tracking-widest mb-10">Todos os cards pendentes</p>
@@ -390,7 +390,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                       </div>
                     </div>
                   </div>
-                  <div className="absolute -top-4 -right-4 p-8 opacity-20 transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-500">
+                  <div className="absolute -top-4 -right-4 p-8 opacity-20 transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">
                     <RotateCcw className="w-32 h-32" />
                   </div>
                   <div aria-hidden="true" className="card-strip absolute bottom-5 left-10 right-10 text-[#fff6e8]" />
@@ -506,7 +506,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
 
                 <div className="lg:col-span-2 space-y-8">
                   <button onClick={() => setShowAIModal(true)} className="w-full bg-black/5 dark:bg-white/5 border-2 border-dashed border-black/10 dark:border-white/10 p-12 rounded-[45px] hover:border-orange-300/50 hover:bg-orange-300/5 transition-all group flex flex-col items-center justify-center gap-6">
-                    <div className="w-20 h-20 bg-orange-300/10 text-orange-300 rounded-[32px] flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 transition-all duration-500">
+                    <div className="w-20 h-20 bg-orange-300/10 text-orange-300 rounded-[32px] flex items-center justify-center group-hover:scale-110 group-hover:rotate-12 transition-all duration-300">
                       <Brain className="w-10 h-10" />
                     </div>
                     <div className="text-center">
@@ -707,7 +707,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
                               ) : (
                                 <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-12 flex justify-center">
                                   <button onClick={() => setShowAnswer(true)} className="bg-white text-[#473c33] px-20 py-8 rounded-full font-bold text-sm uppercase tracking-[0.3em] shadow-3xl hover:scale-105 active:scale-95 transition-all flex items-center gap-4 group">
-                                    REVELAR <RotateCcw className="w-5 h-5 group-hover:rotate-180 transition-transform duration-500" />
+                                    REVELAR <RotateCcw className="w-5 h-5 group-hover:rotate-180 transition-transform duration-300" />
                                   </button>
                                 </motion.div>
                               )}
@@ -789,7 +789,7 @@ const FlashcardView: React.FC<FlashcardViewProps> = ({ flashcards, setFlashcards
             >
               {/* O acento era uma barra de 8px colada na lateral direita, atravessando
                   a curva do painel. Um fio no alto não briga com o raio. */}
-              <div className="h-[3px] w-full shrink-0 bg-gradient-to-r from-[#fecc73] via-[#f06d32] to-[#b1c77b]" />
+              <div className="h-[3px] w-full shrink-0 bg-[#f06d32]" />
 
               <div className="shrink-0 px-6 pb-4 pt-5 sm:px-8">
                 <div className="flex items-baseline justify-between gap-4">

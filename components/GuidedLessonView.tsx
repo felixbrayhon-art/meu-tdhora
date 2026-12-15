@@ -422,7 +422,7 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
   if (loading)
     return (
       <div className="absolute inset-0 z-[200] bg-[#473c33] p-3 sm:p-5 md:p-7 overflow-hidden">
-        <div className="relative h-full w-full max-w-6xl mx-auto overflow-hidden rounded-3xl border border-white/10 shadow-2xl flex flex-col items-center justify-center gap-6 animate-in fade-in duration-500">
+        <div className="relative h-full w-full max-w-6xl mx-auto overflow-hidden rounded-3xl border border-white/10 shadow-2xl flex flex-col items-center justify-center gap-6 animate-in fade-in duration-300">
           <BookLoader className="scale-[2.4] sm:scale-[3]" />
           <div className="text-center px-6 mt-4">
             <p className="text-white font-bold text-xl tracking-tight drop-shadow-md">Preparando aula sobre {activeTopic}...</p>

@@ -746,7 +746,7 @@ html.dark .glass-card {
 #avatar-selection-screen .profile-book-page-right {
     -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;
-    transition: transform 350ms ease-out;
+    transition: transform 300ms ease-out;
 }
 
 @media (min-width: 768px) {
@@ -785,8 +785,8 @@ html.dark .glass-card {
  * porque a camada de tema deste arquivo repinta classes por pedaço de nome.
  */
 :root {
-    --card-fundo-pergunta: linear-gradient(150deg, #fffdf8, #f6efe2);
-    --card-fundo-resposta: linear-gradient(150deg, #fffdf8, #f3ead9);
+    --card-fundo-pergunta: #fffdf8;
+    --card-fundo-resposta: #f6efe2;
     --card-texto: #473c33;
     --card-apoio: rgba(71, 60, 51, .55);
     --card-borda: rgba(71, 60, 51, .1);
@@ -799,8 +799,8 @@ html.dark .glass-card {
 }
 
 .dark {
-    --card-fundo-pergunta: linear-gradient(150deg, #3a3b32, #2b2c26);
-    --card-fundo-resposta: linear-gradient(150deg, #403d31, #2f2d25);
+    --card-fundo-pergunta: #33342c;
+    --card-fundo-resposta: #3e3a2e;
     --card-texto: #f2efd2;
     --card-apoio: rgba(242, 239, 210, .55);
     --card-borda: rgba(255, 255, 255, .12);
@@ -824,7 +824,7 @@ html.dark .glass-card {
     touch-action: manipulation;
     /* A altura muda ao virar a carta, quando os dois lados têm tamanhos bem
        diferentes. Sem transição isso é um pulo no meio do giro. */
-    transition: height .34s cubic-bezier(.22, .68, .15, 1);
+    transition: height 300ms cubic-bezier(.22, .68, .15, 1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -919,7 +919,7 @@ html.dark .glass-card {
     z-index: 0;
     inset: 0 0 auto 0;
     height: 3px;
-    background: linear-gradient(90deg, #fecc73, #f06d32 54%, #b1c77b);
+    background: #f06d32;
 }
 
 .flashcard-face__shine {
@@ -1049,7 +1049,7 @@ html.dark .glass-card {
     display: inline-block;
     opacity: 0;
     transform-origin: center 1em;
-    animation: splash-letter-in 620ms cubic-bezier(0.5, 0, 0.5, 1) var(--splash-delay) both;
+    animation: splash-letter-in 700ms cubic-bezier(0.5, 0, 0.5, 1) var(--splash-delay) both;
 }
 
 .splash-wordmark__letter--cream { color: #f1edd5; }
@@ -1071,7 +1071,7 @@ html.dark .glass-card {
 
 .splash-wordmark__letter:last-child {
     animation:
-        splash-letter-in 620ms cubic-bezier(0.5, 0, 0.5, 1) var(--splash-delay) both,
+        splash-letter-in 700ms cubic-bezier(0.5, 0, 0.5, 1) var(--splash-delay) both,
         splash-letter-bonk 5s cubic-bezier(0.5, 0, 0.5, 1) forwards;
 }
 
@@ -1132,7 +1132,7 @@ html.dark .glass-card {
     width: 100%;
     transform: scaleX(0);
     transform-origin: left center;
-    background: linear-gradient(90deg, #e96f34, #f5b821);
+    background: #e96f34;
     box-shadow: 0 0 18px rgba(245, 184, 33, 0.5);
     animation: splash-progress 5s linear forwards;
 }
@@ -1244,13 +1244,13 @@ html.dark .glass-card {
 .vade-page-turn-next {
     right: 0;
     transform-origin: left center;
-    animation: vade-page-turn-next 720ms cubic-bezier(0.22, 0.64, 0.34, 1) both;
+    animation: vade-page-turn-next 700ms cubic-bezier(0.22, 0.64, 0.34, 1) both;
 }
 
 .vade-page-turn-previous {
     left: 0;
     transform-origin: right center;
-    animation: vade-page-turn-previous 720ms cubic-bezier(0.22, 0.64, 0.34, 1) both;
+    animation: vade-page-turn-previous 700ms cubic-bezier(0.22, 0.64, 0.34, 1) both;
 }
 
 .vade-page-turn-face {
@@ -1480,7 +1480,7 @@ html.dark .curriculum-editor > div {
     transform-origin: left center;
     transform-style: preserve-3d;
     backface-visibility: hidden;
-    transition: transform 620ms cubic-bezier(.2,.6,.3,1), box-shadow 620ms cubic-bezier(.2,.6,.3,1);
+    transition: transform 700ms cubic-bezier(.2,.6,.3,1), box-shadow 700ms cubic-bezier(.2,.6,.3,1);
     will-change: transform;
 }
 .study-book__spine {
@@ -1539,7 +1539,7 @@ html.dark .curriculum-editor > div {
     perspective: 900px;
     transform: rotateZ(-4deg) rotateY(-9deg);
     transform-style: preserve-3d;
-    transition: transform 420ms cubic-bezier(.2,.6,.3,1);
+    transition: transform 300ms cubic-bezier(.2,.6,.3,1);
 }
 
 .flashcard-deck-3d__back,
@@ -1552,7 +1552,7 @@ html.dark .curriculum-editor > div {
     inset: 2px 7px 7px 1px;
     border: 1px solid rgba(66, 37, 29, .24);
     box-shadow: 0 8px 16px rgba(20, 15, 10, .18);
-    transition: transform 420ms cubic-bezier(.2,.6,.3,1);
+    transition: transform 300ms cubic-bezier(.2,.6,.3,1);
 }
 
 .flashcard-deck-3d__back--far {
@@ -1582,7 +1582,7 @@ html.dark .curriculum-editor > div {
     transform: translateZ(2px) rotateY(-5deg);
     transform-origin: left center;
     backface-visibility: hidden;
-    transition: transform 420ms cubic-bezier(.2,.6,.3,1), box-shadow 420ms ease;
+    transition: transform 300ms cubic-bezier(.2,.6,.3,1), box-shadow 300ms ease;
 }
 
 .flashcard-deck-3d__brand,
@@ -1675,7 +1675,7 @@ html.dark .curriculum-editor > div {
 }
 .notes-excalidraw-surface .Island.App-toolbar .ToolIcon__icon {
     border-radius: 10px;
-    transition: background-color .16s ease, color .16s ease, transform .16s ease;
+    transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 .notes-excalidraw-surface .Island.App-toolbar .ToolIcon__icon:hover {
     transform: translateY(-1px);
@@ -1891,16 +1891,33 @@ html:not(.dark) :is([class^="bg-[#473c33]"], [class*=" bg-[#473c33]"]) .text-\[\
 html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
 
 /* Hub card icon tiles: soft terracotta tile with the "tom sobre tom" icon shadow (see components/icons). */
+/* O rodapé ("Olá, sou o Brayhon") flutuava no meio da tela: a grade terminava
+ * em 437px de uma janela de 900, o rodapé vinha logo abaixo e sobrava um terço
+ * de nada embaixo dele — a nota do autor acabava na altura dos olhos, no lugar
+ * do conteúdo. Agora a coluna do Painel ocupa a altura que tem e o rodapé é
+ * empurrado para o fim dela. */
+main:has(> .hub-main-layout) {
+    display: flex;
+    flex-direction: column;
+}
+
 .hub-main-layout {
     container-name: hub-layout;
     container-type: inline-size;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+}
+
+.hub-main-layout > footer {
+    margin-top: auto;
 }
 
 .hub-module-grid > * {
     isolation: isolate;
     border-color: rgba(117, 96, 75, 0.16);
     box-shadow: 0 8px 20px rgba(62, 45, 28, 0.045);
-    transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    transition: transform 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
 }
 .hub-module-grid > *::before {
     content: "";
@@ -1913,7 +1930,7 @@ html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
     background: #e96f34;
     opacity: 0.72;
     pointer-events: none;
-    transition: width 180ms ease, opacity 180ms ease;
+    transition: width 150ms ease, opacity 150ms ease;
 }
 .hub-module-grid > *:hover {
     transform: translateY(-3px);
@@ -1931,7 +1948,7 @@ html:not(.dark) .section-strip { --strip-color: #7a8f5f; opacity: 0.8; }
 .hub-module-grid > * [class~="w-12"][class~="h-12"] {
     border: 1px solid rgba(233, 111, 52, 0.14);
     box-shadow: 0 5px 12px rgba(82, 52, 27, 0.08);
-    transition: transform 180ms ease, box-shadow 180ms ease;
+    transition: transform 150ms ease, box-shadow 150ms ease;
 }
 .hub-module-grid > *:hover [class~="w-12"][class~="h-12"] {
     transform: translateY(-2px);
@@ -2030,6 +2047,11 @@ html.dark :is(.hover\:shadow-md, .hover\:shadow-lg, .hover\:shadow-xl, .hover\:s
 .hub-module-grid > :is([class^="col-span"], [class*=" col-span"]),
 .hub-module-grid > .hub-section-label { grid-column: 1 / -1; }
 .hub-module-grid > div:only-child { grid-column: 1 / -1; }
+/* A faixa do "você parou aqui" atravessa a linha inteira: não é mais uma
+ * ferramenta na grade, é o estado de quem chegou. Precisa de uma regra própria
+ * porque `div:not(.hub-section-label)` acima tem a mesma especificidade da
+ * regra de col-span e vence por vir depois — por isso esta vem depois dela. */
+.hub-module-grid > div.hub-retomar { grid-column: 1 / -1; }
 .hub-module-grid > button:has(> [class~="w-12"][class~="h-12"]) > p { margin-bottom: 0; }
 @container hub-layout (min-width: 1240px) {
     .hub-module-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
@@ -2037,6 +2059,7 @@ html.dark :is(.hover\:shadow-md, .hover\:shadow-lg, .hover\:shadow-xl, .hover\:s
     .hub-module-grid > div:not(.hub-section-label) { grid-column: span 6; }
     .hub-module-grid > :is([class^="col-span"], [class*=" col-span"]),
     .hub-module-grid > .hub-section-label { grid-column: 1 / -1; }
+    .hub-module-grid > div.hub-retomar { grid-column: 1 / -1; }
 }
 @container hub-layout (max-width: 760px) {
     .hub-module-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2470,7 +2493,7 @@ html.dark :is([class^="bg-[#f4f7ec]"], [class*=" bg-[#f4f7ec]"]) { background-co
     font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase;
     background: var(--cs-mustard) !important; color: var(--cs-roast) !important;
     box-shadow: 0 4px 0 #a8792a;
-    transition: transform .15s, box-shadow .15s;
+    transition: transform 150ms, box-shadow 150ms;
 }
 #avatar-selection-screen .cs-cta:hover,
 #character-reveal-screen .cs-cta:hover { transform: translateY(-1px); box-shadow: 0 5px 0 #a8792a; }

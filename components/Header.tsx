@@ -32,14 +32,29 @@ const Header: React.FC<HeaderProps> = ({ stats, onLogoClick, isAIEnabled, isDark
         </button>
       </div>
 
+      {/* Eram três pílulas do mesmo tamanho, peso e laranja: DIAS, RITMO e o
+          estado da IA. Lado a lado com a marca, as quatro coisas disputavam o
+          cabeçalho e nenhuma vencia. Agora os números do aluno moram num grupo
+          só, em voz baixa — o número pesa, o rótulo não — e o estado da IA,
+          que é aviso de sistema e não conquista, virou um ponto com legenda. */}
       <div className="relative z-10 flex items-center gap-4">
-        <div className="hidden sm:flex items-center gap-1.5 bg-[#fff1e8] dark:bg-[#523126] text-[#a83100] dark:text-[#f0e89f] px-3 py-1.5 rounded-full font-bold text-xs uppercase tracking-tighter">DIAS estendidos: {stats.totalDaysStudied}</div>
-        <div className="hidden min-[440px]:flex items-center gap-1.5 bg-[#fff6e8] dark:bg-[#523126] text-[#a83100] dark:text-[#f0e89f] px-3 py-1.5 rounded-full font-bold text-xs uppercase tracking-tighter">RITMO: {stats.streak}</div>
-
-        <div className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full border ${isAIEnabled ? 'bg-[#f0e89f]/60 dark:bg-[#8c2c0b] border-[#a83100]/20 dark:border-[#fb4d00]/50' : 'bg-gray-100 dark:bg-white/5 border-gray-200 dark:border-white/10 opacity-50'}`}>
-          <div className={`w-1.5 h-1.5 rounded-full ${isAIEnabled ? 'bg-[#fb4d00] dark:bg-[#f0e89f] animate-pulse' : 'bg-gray-400'}`}></div>
-          <span className={`text-xs font-bold uppercase tracking-widest leading-none ${isAIEnabled ? 'text-[#a83100] dark:text-[#f0e89f]' : 'text-gray-400'}`}>IA: {isAIEnabled ? 'ATIVA' : 'DESATIVADA'}</span>
+        <div className="hidden min-[440px]:flex items-center gap-3 rounded-full bg-[#fff6e8] px-3 py-1.5 dark:bg-[#523126]">
+          <p className="flex items-baseline gap-1.5" title={`Dias estendidos: ${stats.totalDaysStudied}`}>
+            <span className="text-sm font-bold leading-none text-[#a83100] dark:text-[#f0e89f]">{stats.totalDaysStudied}</span>
+            <span className="text-xs font-medium leading-none text-[#705a4d] dark:text-[#c9ad96]">dias</span>
+          </p>
+          <span aria-hidden="true" className="h-3 w-px bg-[#e4d4bd] dark:bg-white/15" />
+          <p className="flex items-baseline gap-1.5" title={`Ritmo: ${stats.streak} dias seguidos`}>
+            <span className="text-sm font-bold leading-none text-[#a83100] dark:text-[#f0e89f]">{stats.streak}</span>
+            <span className="text-xs font-medium leading-none text-[#705a4d] dark:text-[#c9ad96]">seguidos</span>
+          </p>
         </div>
+
+        <p className="hidden md:flex items-center gap-1.5" title={isAIEnabled ? 'IA ativa' : 'IA desativada'}>
+          <span aria-hidden="true" className={`h-2 w-2 rounded-full ${isAIEnabled ? 'bg-[#fb4d00] dark:bg-[#f0e89f]' : 'bg-[#a89680]'}`} />
+          <span className="text-xs font-medium leading-none text-[#705a4d] dark:text-[#c9ad96]">IA</span>
+          <span className="sr-only">{isAIEnabled ? 'ativa' : 'desativada'}</span>
+        </p>
       </div>
     </header>
   );

@@ -545,7 +545,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
 
   if (showResult) {
     return (
-      <div className="fixed inset-0 z-[200] bg-[#473c33] flex flex-col items-center justify-center p-8 animate-in zoom-in-95 duration-500 overflow-y-auto">
+      <div className="fixed inset-0 z-[200] bg-[#473c33] flex flex-col items-center justify-center p-8 animate-in zoom-in-95 duration-300 overflow-y-auto">
         <div className="w-full max-w-xl text-center space-y-12">
           <div className="w-40 h-40 bg-[#fecc73]/10 border-4 border-[#fecc73]/20 rounded-full flex items-center justify-center mx-auto shadow-2xl relative">
             <div className="absolute inset-0 bg-[#fecc73]/10 rounded-full animate-ping opacity-20"></div>
@@ -707,7 +707,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
  `}</style>
             <div
               ref={questionTextRef}
-              className={`quiz-question-text font-bold leading-[1.6] tracking-tight markdown-body transition-all duration-500 p-5 sm:p-7 md:p-9 rounded-2xl relative z-10 ${questionScratched.includes(currentQ.id) ? `line-through opacity-40 border ${QP_RULE} ${QP_PAPER} ${QP_MUTED}` : questionHighlighted.includes(currentQ.id) ? `border border-l-[8px] border-l-[#d8a53a] bg-[#fff6e8] dark:bg-[#3a2f22] ${QP_RULE} ${QP_INK}` : `border ${QP_RULE} ${QP_PAPER} ${QP_INK}`}`}
+              className={`quiz-question-text font-bold leading-[1.6] tracking-tight markdown-body transition-all duration-300 p-5 sm:p-7 md:p-9 rounded-2xl relative z-10 ${questionScratched.includes(currentQ.id) ? `line-through opacity-40 border ${QP_RULE} ${QP_PAPER} ${QP_MUTED}` : questionHighlighted.includes(currentQ.id) ? `border border-l-[8px] border-l-[#d8a53a] bg-[#fff6e8] dark:bg-[#3a2f22] ${QP_RULE} ${QP_INK}` : `border ${QP_RULE} ${QP_PAPER} ${QP_INK}`}`}
               dangerouslySetInnerHTML={{
                 __html: DOMPurify.sanitize(currentQ.question),
               }}
@@ -903,7 +903,7 @@ const QuizPlayer: React.FC<QuizPlayerProps> = ({ folder, notebook, folders, onBa
               </div>
             </>
           ) : (
-            <div className="animate-in fade-in slide-in-from-bottom-5 duration-500">
+            <div className="animate-in fade-in slide-in-from-bottom-5 duration-300">
               <div className={`p-5 sm:p-6 rounded-3xl mb-5 border shadow-sm dark:shadow-none ${selectedAnswer === currentQ.correctAnswer ? 'bg-[#f1f6e8] dark:bg-[#34392c] border-[#abc270]/40 dark:border-[#82965b]' : 'bg-[#fff1ec] dark:bg-[#3d302a] border-[#df9278] dark:border-[#b96b50]'}`}>
                 <div className="flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-xl ${selectedAnswer === currentQ.correctAnswer ? 'bg-[#4c6324]' : 'bg-[#9a3b26]'}`}>{selectedAnswer === currentQ.correctAnswer ? '✓' : '✗'}</div>

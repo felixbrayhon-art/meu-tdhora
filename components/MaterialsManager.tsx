@@ -157,7 +157,7 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
 
       {isCreating && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-stone-900/40 backdrop-blur-sm animate-in fade-in duration-300">
-          <div className="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[45px] shadow-2xl p-7 sm:p-10 animate-in zoom-in-95 duration-500">
+          <div className="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[45px] shadow-2xl p-7 sm:p-10 animate-in zoom-in-95 duration-300">
             <div className="flex justify-between items-center mb-8">
               <h3 className="text-2xl font-bold tracking-tighter uppercase">{isCreating === 'FOLDER' ? (selectedFolderId ? 'CRIAR SUBPASTA' : 'CRIAR NOVA PASTA') : editingNotebookId ? 'EDITAR CADERNO' : 'CRIAR NOVO CADERNO'}</h3>
               <button onClick={() => { setIsCreating(null); setEditingNotebookId(null); }} className="text-gray-500 hover:text-gray-700" aria-label="Fechar" title="Fechar">
@@ -187,7 +187,7 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
 
       {/* MAIN CONTENT AREA */}
       {selectedNotebookId && selectedNotebook && selectedFolderId ? (
-        <div className="animate-in fade-in slide-in-from-bottom-6 duration-500">
+        <div className="animate-in fade-in slide-in-from-bottom-6 duration-300">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-8 space-y-6">
               <article className={`rounded-3xl p-5 sm:p-8 ${SHEET_PAPER}`}>

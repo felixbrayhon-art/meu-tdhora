@@ -86,7 +86,7 @@ const ProfileSelection: React.FC<ProfileSelectionProps> = ({ initialName, onNext
   return (
     <div
       id="profile-selection-screen"
-      className="fixed inset-0 z-[110] overflow-y-auto bg-[#f1e9d9] px-4 py-4 text-[#473c33] animate-in fade-in duration-500 dark:bg-[#211d18] dark:text-[#f2efd2] sm:px-6 sm:py-6"
+      className="fixed inset-0 z-[110] overflow-y-auto bg-[#f1e9d9] px-4 py-4 text-[#473c33] animate-in fade-in duration-300 dark:bg-[#211d18] dark:text-[#f2efd2] sm:px-6 sm:py-6"
     >
       <div className="pointer-events-none absolute inset-0 opacity-50 dark:opacity-25" aria-hidden="true" style={{ backgroundImage: 'radial-gradient(ellipse at 12% 12%, rgba(233,111,52,.12), transparent 32%), radial-gradient(ellipse at 90% 82%, rgba(254,200,104,.13), transparent 30%)' }} />
 
@@ -114,7 +114,7 @@ const ProfileSelection: React.FC<ProfileSelectionProps> = ({ initialName, onNext
             onPointerMove={handlePointerMove}
             onPointerLeave={() => setTilt({ x: 0, y: 0 })}
             style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}
-            className="relative w-full rounded-[32px] border-[7px] border-[#473c33] bg-[#473c34] p-1.5 shadow-[0_28px_65px_rgba(50,38,25,.24),0_7px_0_#ddceb0,0_13px_0_#f8f1e4] transition-transform duration-200 ease-out motion-reduce:transform-none motion-reduce:transition-none dark:border-[#514638] dark:bg-[#514638] dark:shadow-[0_28px_65px_rgba(0,0,0,.52),0_7px_0_#514638,0_13px_0_#292a23]"
+            className="relative w-full rounded-[32px] border-[7px] border-[#473c33] bg-[#473c34] p-1.5 shadow-[0_28px_65px_rgba(50,38,25,.24),0_7px_0_#ddceb0,0_13px_0_#f8f1e4] transition-transform duration-150 ease-out motion-reduce:transform-none motion-reduce:transition-none dark:border-[#514638] dark:bg-[#514638] dark:shadow-[0_28px_65px_rgba(0,0,0,.52),0_7px_0_#514638,0_13px_0_#292a23]"
           >
             <div className="relative grid overflow-hidden rounded-3xl border border-[#d9cdb8] bg-[#fffaf0] md:min-h-[620px] md:grid-cols-[.88fr_1.12fr] dark:border-[#655b48] dark:bg-[#292a23]">
               <aside className="profile-book-page-left relative flex min-h-[285px] flex-col justify-between overflow-hidden bg-[#f1e9d9] px-6 py-6 sm:min-h-[330px] sm:px-9 sm:py-8 md:min-h-[620px] md:px-10 md:py-9 dark:bg-[#34342b] md:shadow-[inset_-18px_0_20px_-14px_rgba(71,60,51,.24)] md:dark:shadow-[inset_-18px_0_20px_-14px_rgba(0,0,0,.5)]">
@@ -198,7 +198,7 @@ const ProfileSelection: React.FC<ProfileSelectionProps> = ({ initialName, onNext
       </div>
 
       {pendingProfile && (
-        <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#211d18]/65 p-4 backdrop-blur-sm animate-in fade-in duration-200">
+        <div className="absolute inset-0 z-40 flex items-center justify-center bg-[#211d18]/65 p-4 backdrop-blur-sm animate-in fade-in duration-150">
           <section
             role="dialog"
             aria-modal="true"
