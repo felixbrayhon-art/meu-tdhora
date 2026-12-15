@@ -156,11 +156,11 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
 
     return (
       <article key={article.numero} className="vade-book-page relative flex flex-col overflow-clip bg-[#fffaf0] px-6 py-7 text-[#473c33] sm:px-9 sm:py-9 md:px-10 dark:bg-[#292a23] dark:text-[#eee9d0]">
-        <div className="mb-7 flex items-center justify-between gap-4 border-b border-[#d8c7a9]/70 pb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#9c8666] dark:border-[#4a493d] dark:text-[#b5ad8c]">
+        <div className="mb-7 flex items-center justify-between gap-4 border-b border-[#d8c7a9]/70 pb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#9c8666] dark:border-[#4a493d] dark:text-[#b5ad8c]">
           <span className="truncate">{currentLaw.shortName}</span>
           <span className="shrink-0">{pageNumber}</span>
         </div>
-        {context && <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-[#bb5c2b] dark:text-[#f28a4c]">{context}</p>}
+        {context && <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-[#bb5c2b] dark:text-[#f28a4c]">{context}</p>}
         <h3 className="mb-5 font-serif text-2xl font-bold leading-tight sm:text-3xl">Art. {article.numero}</h3>
         <div className="vade-book-page-content min-h-0 flex-1 overflow-y-auto pr-2 font-serif leading-[1.75]" style={{ fontSize: `${bookTextSizes[bookTextSizeIndex]}px` }}>
           <div className="space-y-4">
@@ -222,9 +222,9 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
                   {catalogResults.map((lei) => (
                     <li key={lei.id}>
                       <button type="button" onClick={() => { cancelPageTurn(); setCatalogLaw(lei); setCatalogOpen(false); }} className="w-full rounded-xl border border-gray-100 px-4 py-3 text-left transition hover:border-[#fed6ba] hover:bg-[#fff7f0] dark:border-white/[0.08] dark:hover:border-[#e96f34]/50 dark:hover:bg-white/5">
-                        <p className="flex flex-wrap items-center gap-2 font-black text-gray-900 dark:text-[#f4ebdd]">
+                        <p className="flex flex-wrap items-center gap-2 font-bold text-gray-900 dark:text-[#f4ebdd]">
                           {tituloLei(lei)}
-                          {lei.versao === 'compilada' && <span className="rounded-full bg-[#e7efdc] px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-[#3d5a1f] dark:bg-[#34392c] dark:text-[#b9d08a]">texto atualizado</span>}
+                          {lei.versao === 'compilada' && <span className="rounded-full bg-[#e7efdc] px-2 py-0.5 text-xs font-bold uppercase tracking-wide text-[#3d5a1f] dark:bg-[#34392c] dark:text-[#b9d08a]">texto atualizado</span>}
                         </p>
                         {lei.ementa && <p className="mt-0.5 line-clamp-2 text-sm text-gray-500 dark:text-[#c2baa0]">{lei.ementa}</p>}
                       </button>
@@ -241,7 +241,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
             {catalogLaw.versao === 'compilada'
               ? 'Texto compilado: já traz as alterações feitas depois da publicação.'
               : 'Texto original da publicação. A lei pode ter sido alterada depois; confira a versão atualizada na fonte oficial antes de estudar ou citar.'}{' '}
-            <a href={fonteLei(catalogLaw)} target="_blank" rel="noreferrer" className="font-black underline underline-offset-2">Ver na fonte oficial</a>
+            <a href={fonteLei(catalogLaw)} target="_blank" rel="noreferrer" className="font-bold underline underline-offset-2">Ver na fonte oficial</a>
           </div>
         )}
 
@@ -252,7 +252,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
 
         <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[#eadfce] bg-white p-3 dark:border-[#454438] dark:bg-[#292a23]">
           <div>
-            <p className="px-2 text-xs font-black uppercase tracking-[0.16em] text-[#8e8170] dark:text-[#c2baa0]">Formato de leitura</p>
+            <p className="px-2 text-xs font-bold uppercase tracking-[0.16em] text-[#8e8170] dark:text-[#c2baa0]">Formato de leitura</p>
             <p className="px-2 pt-1 text-sm text-[#9b9183] dark:text-[#aaa58e]">A escolha fica salva neste dispositivo.</p>
           </div>
           <div className="flex rounded-xl bg-[#f6f1e8] p-1 dark:bg-[#20211c]" role="group" aria-label="Formato de leitura do Vade Mecum">
@@ -296,8 +296,8 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
                     </button>
                   </div>
                 </div>
-                <div className="overflow-clip rounded-[24px] border-[9px] border-[#473c33] bg-[#f4ead8] p-1 shadow-[0_18px_40px_rgba(71,60,51,.18)] dark:shadow-none dark:border-[#171812] dark:bg-[#25261f] sm:rounded-[30px] sm:border-[12px]">
-                  <div className="vade-book-spread relative grid overflow-clip rounded-[15px] border border-[#ddcfb9] md:grid-cols-2 dark:border-[#414136]">
+                <div className="overflow-clip rounded-3xl border-[9px] border-[#473c33] bg-[#f4ead8] p-1 shadow-[0_18px_40px_rgba(71,60,51,.18)] dark:shadow-none dark:border-[#171812] dark:bg-[#25261f] sm:rounded-[32px] sm:border-[12px]">
+                  <div className="vade-book-spread relative grid overflow-clip rounded-2xl border border-[#ddcfb9] md:grid-cols-2 dark:border-[#414136]">
                     <div className="pointer-events-none absolute inset-y-0 left-1/2 z-10 hidden w-5 -translate-x-1/2 bg-gradient-to-r from-[#4f4438]/15 via-[#fffaf0]/45 to-[#4f4438]/15 md:block dark:from-black/25 dark:via-[#292a23]/50 dark:to-black/25" />
                     {renderBookPage(pageTurn === 'previous' ? previousSpread[0] : currentSpread[0], pageTurn === 'previous' ? (spreadIndex - 1) * 2 + 1 : spreadIndex * 2 + 1)}
                     {renderBookPage(pageTurn === 'next' ? nextSpread[1] : currentSpread[1], pageTurn === 'next' ? (spreadIndex + 1) * 2 + 2 : spreadIndex * 2 + 2)}
@@ -329,18 +329,18 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
 
                 if (isOpen) {
                   return (
-                    <div key={article.numero} className="bg-[#473c33] rounded-[40px] md:rounded-[60px] p-8 md:p-16 border border-white/10 relative overflow-hidden backdrop-blur-2xl shadow-2xl">
+                    <div key={article.numero} className="bg-[#473c33] rounded-[45px] md:rounded-[45px] p-8 md:p-16 border border-white/10 relative overflow-hidden backdrop-blur-2xl shadow-2xl">
                       <div className="absolute top-0 left-0 w-3 h-full bg-[#fdad74] opacity-60"></div>
                       <button onClick={() => setOpenArticle(null)} className="absolute top-8 right-8 text-white/40 hover:text-white transition-colors">
                         <ChevronDown className="w-7 h-7 rotate-180" />
                       </button>
                       <div className="flex items-center gap-6 mb-10">
-                        <div className="w-16 h-16 bg-[#fdad74] text-white rounded-[25px] flex items-center justify-center shadow-lg shadow-[#ac4800]/40 flex-shrink-0">
+                        <div className="w-16 h-16 bg-[#fdad74] text-white rounded-3xl flex items-center justify-center shadow-lg shadow-[#ac4800]/40 flex-shrink-0">
                           <Scale className="w-8 h-8" />
                         </div>
                         <div className="min-w-0">
-                          {context && <h4 className="text-[#fdad74] font-black uppercase text-[11px] tracking-[0.3em] mb-2 truncate">{context}</h4>}
-                          <h3 className="text-4xl md:text-5xl font-black tracking-tighter uppercase text-white leading-none">Art. {article.numero}</h3>
+                          {context && <h4 className="text-[#fdad74] font-bold uppercase text-xs tracking-[0.3em] mb-2 truncate">{context}</h4>}
+                          <h3 className="text-4xl md:text-5xl font-bold tracking-tighter uppercase text-white leading-none">Art. {article.numero}</h3>
                         </div>
                       </div>
 
@@ -356,7 +356,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
                 return (
                   <button key={article.numero} onClick={() => setOpenArticle(article.numero)} className="w-full bg-white rounded-2xl border-2 border-gray-100 flex items-center justify-between gap-4 p-5 text-left hover:shadow-lg hover:border-[#fed6ba] transition-all dark:bg-[#292a23] dark:border-white/[0.08] dark:hover:border-[#e96f34]/50">
                     <div className="min-w-0">
-                      <p className="font-black text-gray-900 dark:text-[#f4ebdd]">Art. {article.numero}</p>
+                      <p className="font-bold text-gray-900 dark:text-[#f4ebdd]">Art. {article.numero}</p>
                       {context && <p className="text-xs text-gray-400 font-bold uppercase tracking-wide truncate dark:text-[#aaa58e]">{context}</p>}
                     </div>
                     <ChevronDown className="w-5 h-5 text-gray-400 dark:text-creme-apagado flex-shrink-0" />

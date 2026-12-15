@@ -48,12 +48,12 @@ const TimerView: React.FC<TimerViewProps> = ({ isActive, setIsActive, seconds, s
           </svg>
           VOLTAR
         </button>
-        <div className={`px-4 py-2 rounded-full font-black text-[11px] tracking-widest uppercase ${isEmergency ? 'bg-[#fff1e8] text-[#fda769]' : 'bg-[#fff6e8] text-[#fec868]'}`}>{label}</div>
+        <div className={`px-4 py-2 rounded-full font-bold text-xs tracking-widest uppercase ${isEmergency ? 'bg-[#fff1e8] text-[#fda769]' : 'bg-[#fff6e8] text-[#fec868]'}`}>{label}</div>
       </div>
 
-      <div className="bg-white rounded-[60px] w-full max-w-2xl p-16 flex flex-col items-center border border-gray-100 shadow-2xl relative">
+      <div className="bg-white rounded-[45px] w-full max-w-2xl p-16 flex flex-col items-center border border-gray-100 shadow-2xl relative">
         {!isActive && !isEditing && (
-          <button onClick={() => setIsEditing(true)} className="absolute top-8 right-12 flex items-center gap-2 text-[11px] font-black text-gray-300 hover:text-[#fecc73] uppercase tracking-widest transition-colors">
+          <button onClick={() => setIsEditing(true)} className="absolute top-8 right-12 flex items-center gap-2 text-xs font-bold text-gray-300 hover:text-[#fecc73] uppercase tracking-widest transition-colors">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
             </svg>
@@ -65,13 +65,13 @@ const TimerView: React.FC<TimerViewProps> = ({ isActive, setIsActive, seconds, s
           {isEditing ? (
             <div className="flex flex-col items-center">
               <div className="flex items-center gap-4">
-                <input autoFocus type="number" value={tempMinutes} onChange={(e) => { setTempMinutes(e.target.value); setEditError(''); }} onBlur={() => { if (tempMinutes.trim() !== '' && !editError) handleEditConfirm(); }} onKeyDown={(e) => { if (e.key === 'Enter') handleEditConfirm(); if (e.key === 'Escape') { setEditError(''); setIsEditing(false); } }} aria-invalid={!!editError} aria-label="Duração em minutos" min={1} max={180} className="text-[100px] md:text-[140px] font-black text-center bg-gray-50 rounded-[40px] w-48 md:w-80 outline-none border-4 border-[#ffe6b9] tabular-nums" />
-                <span className="text-2xl font-black text-gray-300">MIN</span>
+                <input autoFocus type="number" value={tempMinutes} onChange={(e) => { setTempMinutes(e.target.value); setEditError(''); }} onBlur={() => { if (tempMinutes.trim() !== '' && !editError) handleEditConfirm(); }} onKeyDown={(e) => { if (e.key === 'Enter') handleEditConfirm(); if (e.key === 'Escape') { setEditError(''); setIsEditing(false); } }} aria-invalid={!!editError} aria-label="Duração em minutos" min={1} max={180} className="text-[100px] md:text-[140px] font-bold text-center bg-gray-50 rounded-[45px] w-48 md:w-80 outline-none border-4 border-[#ffe6b9] tabular-nums" />
+                <span className="text-2xl font-bold text-gray-300">MIN</span>
               </div>
-              {editError ? <p role="alert" className="mt-4 text-xs font-bold text-red-600">{editError}</p> : <p className="mt-4 text-[11px] font-black text-[#fecc73] uppercase tracking-widest">ENTER PARA CONFIRMAR (1 a 180 min)</p>}
+              {editError ? <p role="alert" className="mt-4 text-xs font-bold text-red-600">{editError}</p> : <p className="mt-4 text-sm font-medium text-[#fecc73] leading-relaxed">ENTER PARA CONFIRMAR (1 a 180 min)</p>}
             </div>
           ) : (
-            <button type="button" disabled={isActive} aria-label={`Editar duração do timer: ${formatTime(seconds)}`} className={`text-[110px] md:text-[150px] font-black leading-none tracking-tighter tabular-nums transition-all disabled:cursor-default ${!isActive ? 'cursor-pointer hover:scale-105 hover:text-[#fecc73] focus-visible:outline-4 focus-visible:outline-[#fecc73]' : ''}`} onClick={() => setIsEditing(true)}>
+            <button type="button" disabled={isActive} aria-label={`Editar duração do timer: ${formatTime(seconds)}`} className={`text-[110px] md:text-[150px] font-bold leading-none tracking-tighter tabular-nums transition-all disabled:cursor-default ${!isActive ? 'cursor-pointer hover:scale-105 hover:text-[#fecc73] focus-visible:outline-4 focus-visible:outline-[#fecc73]' : ''}`} onClick={() => setIsEditing(true)}>
               {formatTime(seconds)}
             </button>
           )}
@@ -83,7 +83,7 @@ const TimerView: React.FC<TimerViewProps> = ({ isActive, setIsActive, seconds, s
               if (!isEditing) setIsActive(!isActive);
             }}
             aria-label={isActive ? 'Pausar cronômetro' : 'Iniciar cronômetro'}
-            className={`w-28 h-28 rounded-[40px] text-white flex items-center justify-center shadow-2xl transition-all hover:scale-105 active:scale-95 ${isEditing ? 'bg-gray-200 cursor-not-allowed' : themeColor}`}
+            className={`w-28 h-28 rounded-[45px] text-white flex items-center justify-center shadow-2xl transition-all hover:scale-105 active:scale-95 ${isEditing ? 'bg-gray-200 cursor-not-allowed' : themeColor}`}
           >
             {isActive ? (
               <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
@@ -101,7 +101,7 @@ const TimerView: React.FC<TimerViewProps> = ({ isActive, setIsActive, seconds, s
               setIsActive(false);
               setSeconds(isEmergency ? 300 : 1500);
             }}
-            className="w-20 h-20 rounded-[35px] bg-gray-50 text-gray-300 flex items-center justify-center transition-all hover:bg-gray-100 hover:text-red-400"
+            className="w-20 h-20 rounded-[32px] bg-gray-50 text-gray-300 flex items-center justify-center transition-all hover:bg-gray-100 hover:text-red-400"
             title="Resetar"
           >
             <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">

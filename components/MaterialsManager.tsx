@@ -115,20 +115,20 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
           <div className="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar max-w-full md:max-w-2xl">
             {breadcrumbs.map((crumb, idx) => (
               <React.Fragment key={crumb.id || 'root'}>
-                {idx > 0 && <span className="text-gray-300 font-bold text-[11px]">/</span>}
+                {idx > 0 && <span className="text-gray-300 font-bold text-xs">/</span>}
                 <button
                   onClick={() => {
                     setSelectedFolderId(crumb.id);
                     setSelectedNotebookId(null);
                   }}
-                  className={`text-[11px] font-black uppercase tracking-widest whitespace-nowrap transition-colors ${idx === breadcrumbs.length - 1 ? 'text-[#fecc73]' : 'text-gray-400 hover:text-gray-600'}`}
+                  className={`text-xs font-bold uppercase tracking-widest whitespace-nowrap transition-colors ${idx === breadcrumbs.length - 1 ? 'text-[#fecc73]' : 'text-gray-400 hover:text-gray-600'}`}
                 >
                   {crumb.name}
                 </button>
               </React.Fragment>
             ))}
           </div>
-          <h2 className="text-3xl font-black tracking-tighter uppercase leading-none">
+          <h2 className="text-3xl font-bold tracking-tighter uppercase leading-none">
             {selectedNotebookId ? 'CADERNO DE' : strategicMode ? 'MATERIAIS' : 'MEUS'} <span className={strategicMode && !selectedNotebookId ? 'text-[#ac6e00]' : 'text-[#fecc73]'}>{selectedNotebookId ? 'QUESTÕES' : strategicMode ? 'ESTRATÉGICOS' : 'MATERIAIS'}</span>
           </h2>
         </div>
@@ -136,14 +136,14 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
         <div className="flex items-center gap-3 w-full md:w-auto">
           {!selectedNotebookId && (
             <>
-              <button onClick={() => { setNewName(''); setEditingNotebookId(null); setNewFolderColor(FOLDER_COLORS[0].value); setIsCreating('FOLDER'); }} className="bg-[#fff6e8] hover:bg-[#fff0d5] text-[#fec868] px-6 py-3 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-2 shadow-sm">
+              <button onClick={() => { setNewName(''); setEditingNotebookId(null); setNewFolderColor(FOLDER_COLORS[0].value); setIsCreating('FOLDER'); }} className="bg-[#fff6e8] hover:bg-[#fff0d5] text-[#fec868] px-6 py-3 rounded-2xl text-xs font-bold uppercase tracking-widest transition-all flex items-center gap-2 shadow-sm">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M12 4v16m8-8H4" />
                 </svg>
                 {selectedFolderId ? 'Subpasta' : 'Pasta'}
               </button>
               {selectedFolderId && (
-                <button onClick={() => { setNewName(''); setEditingNotebookId(null); setNewFolderColor(FOLDER_COLORS[0].value); setIsCreating('NOTEBOOK'); }} className="bg-[#fff1e8] hover:bg-[#fee6d5] text-[#fda769] px-6 py-3 rounded-2xl text-[11px] font-black uppercase tracking-widest transition-all flex items-center gap-2 shadow-sm">
+                <button onClick={() => { setNewName(''); setEditingNotebookId(null); setNewFolderColor(FOLDER_COLORS[0].value); setIsCreating('NOTEBOOK'); }} className="bg-[#fff1e8] hover:bg-[#fee6d5] text-[#fda769] px-6 py-3 rounded-2xl text-xs font-bold uppercase tracking-widest transition-all flex items-center gap-2 shadow-sm">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M12 4v16m8-8H4" />
                   </svg>
@@ -157,9 +157,9 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
 
       {isCreating && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-6 bg-stone-900/40 backdrop-blur-sm animate-in fade-in duration-300">
-          <div className="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[40px] shadow-2xl p-7 sm:p-10 animate-in zoom-in-95 duration-500">
+          <div className="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto rounded-[45px] shadow-2xl p-7 sm:p-10 animate-in zoom-in-95 duration-500">
             <div className="flex justify-between items-center mb-8">
-              <h3 className="text-2xl font-black tracking-tighter uppercase">{isCreating === 'FOLDER' ? (selectedFolderId ? 'CRIAR SUBPASTA' : 'CRIAR NOVA PASTA') : editingNotebookId ? 'EDITAR CADERNO' : 'CRIAR NOVO CADERNO'}</h3>
+              <h3 className="text-2xl font-bold tracking-tighter uppercase">{isCreating === 'FOLDER' ? (selectedFolderId ? 'CRIAR SUBPASTA' : 'CRIAR NOVA PASTA') : editingNotebookId ? 'EDITAR CADERNO' : 'CRIAR NOVO CADERNO'}</h3>
               <button onClick={() => { setIsCreating(null); setEditingNotebookId(null); }} className="text-gray-500 hover:text-gray-700" aria-label="Fechar" title="Fechar">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -174,10 +174,10 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
             </div>
             <CustomColorField label={isCreating === 'FOLDER' ? 'Cor da pasta' : 'Cor da capa'} color={newFolderColor} onChange={setNewFolderColor} />
             <div className="flex gap-4">
-              <button onClick={() => { setIsCreating(null); setEditingNotebookId(null); }} className="flex-1 py-4 text-gray-400 font-black text-xs uppercase tracking-widest hover:text-gray-600">
+              <button onClick={() => { setIsCreating(null); setEditingNotebookId(null); }} className="flex-1 py-4 text-gray-400 font-bold text-xs uppercase tracking-widest hover:text-gray-600">
                 CANCELAR
               </button>
-              <button onClick={handleCreate} disabled={!newName.trim()} className="flex-1 bg-[#fecc73] text-white py-4 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30 disabled:opacity-30 transition-all">
+              <button onClick={handleCreate} disabled={!newName.trim()} className="flex-1 bg-[#fecc73] text-white py-4 rounded-2xl font-bold text-xs uppercase tracking-widest shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30 disabled:opacity-30 transition-all">
                 {editingNotebookId ? 'SALVAR ALTERAÇÕES' : 'CRIAR AGORA'}
               </button>
             </div>
@@ -190,13 +190,13 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
         <div className="animate-in fade-in slide-in-from-bottom-6 duration-500">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             <div className="lg:col-span-8 space-y-6">
-              <article className={`rounded-[28px] p-5 sm:p-8 ${SHEET_PAPER}`}>
+              <article className={`rounded-3xl p-5 sm:p-8 ${SHEET_PAPER}`}>
                 <div className="flex flex-wrap items-end justify-between gap-3 mb-4">
                   <div className="min-w-0">
                     <p className="font-logo text-xs uppercase tracking-[0.2em] text-[#e96f34] mb-1">Caderno salvo</p>
                     <h3 className={`font-logo text-2xl sm:text-3xl uppercase leading-tight break-words ${SHEET_INK}`}>{selectedNotebook.name}</h3>
                   </div>
-                  <span className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-black uppercase tracking-wide ${SHEET_RULE} ${SHEET_CARD} ${SHEET_MUTED}`}>{selectedNotebook.questions.length} questões</span>
+                  <span className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold uppercase tracking-wide ${SHEET_RULE} ${SHEET_CARD} ${SHEET_MUTED}`}>{selectedNotebook.questions.length} questões</span>
                 </div>
                 <div
                   aria-hidden="true"
@@ -210,11 +210,11 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                     <ol className="divide-y divide-[#efe6d6] dark:divide-white/10">
                       {selectedNotebook.questions.map((question, index) => (
                         <li key={question.id || index} className="flex items-start gap-3 px-4 py-4 sm:px-5">
-                          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#fff0e5] text-sm font-black text-[#e96f34] dark:bg-[#35362e]">{index + 1}</span>
+                          <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#fff0e5] text-sm font-bold text-[#e96f34] dark:bg-[#35362e]">{index + 1}</span>
                           <div className="min-w-0 flex-1">
                             <div className={`text-sm sm:text-base leading-relaxed line-clamp-3 ${SHEET_INK}`} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(question.question) }} />
                             <p className={`mt-2 text-xs leading-relaxed ${SHEET_MUTED}`}>
-                              <b className="font-black uppercase tracking-wide">{question.options.filter((option) => option.trim()).length || question.options.length} alternativas</b>
+                              <b className="font-bold uppercase tracking-wide">{question.options.filter((option) => option.trim()).length || question.options.length} alternativas</b>
                               {question.topic && <><span className="mx-1.5 text-[#e96f34]">|</span>{question.topic}</>}
                             </p>
                           </div>
@@ -231,7 +231,7 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                 <div className="hidden" aria-hidden="true">
                 {selectedNotebook.summary ? (
                   <div className="space-y-6">
-                    <div className="flex items-center gap-2 text-[#fec868] font-black uppercase text-[11px] tracking-widest">
+                    <div className="flex items-center gap-2 text-[#fec868] font-bold uppercase text-xs tracking-widest">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1.01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2-2z" />
                       </svg>
@@ -240,7 +240,7 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                     <p className="text-lg leading-relaxed text-gray-700 dark:text-creme-fraco font-medium whitespace-pre-wrap">{selectedNotebook.summary}</p>
                   </div>
                 ) : (
-                  <div className="py-12 text-center bg-gray-50 rounded-[35px] border border-dashed border-gray-200">
+                  <div className="py-12 text-center bg-gray-50 rounded-[32px] border border-dashed border-gray-200">
                     <p className="text-gray-400 dark:text-creme-apagado font-bold ">Este caderno não possui um resumo salvo.</p>
                   </div>
                 )}
@@ -253,16 +253,16 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                 <div className="rounded-t-2xl bg-[#e96f34] px-4 py-2 text-center font-logo text-lg tracking-wide text-white">Praticar agora</div>
                 <dl className="divide-y divide-[#efe6d6] dark:divide-white/10">
                   <div className="flex items-center justify-between gap-4 px-4 py-3">
-                    <dt className="text-xs font-black uppercase tracking-wide text-[#e96f34]">Questões</dt>
+                    <dt className="text-xs font-bold uppercase tracking-wide text-[#e96f34]">Questões</dt>
                     <dd className={`font-logo text-lg ${SHEET_INK}`}>{selectedNotebook.questions.length}</dd>
                   </div>
                   <div className="flex items-center justify-between gap-4 px-4 py-3">
-                    <dt className="text-xs font-black uppercase tracking-wide text-[#e96f34]">Pasta</dt>
+                    <dt className="text-xs font-bold uppercase tracking-wide text-[#e96f34]">Pasta</dt>
                     <dd className={`min-w-0 truncate text-right text-sm font-bold ${SHEET_INK}`}>{selectedFolder?.name}</dd>
                   </div>
                 </dl>
                 <div className="p-4">
-                  <button onClick={() => onPlayQuiz(selectedFolderId, selectedNotebookId)} disabled={selectedNotebook.questions.length === 0} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#a8431a] px-5 text-sm font-black uppercase tracking-wide text-white transition-transform enabled:hover:scale-[1.02] enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
+                  <button onClick={() => onPlayQuiz(selectedFolderId, selectedNotebookId)} disabled={selectedNotebook.questions.length === 0} className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-full bg-[#a8431a] px-5 text-sm font-bold uppercase tracking-wide text-white transition-transform enabled:hover:scale-[1.02] enabled:active:scale-95 disabled:cursor-not-allowed disabled:opacity-40">
                     Iniciar treino
                     <svg aria-hidden="true" className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -330,10 +330,10 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                         </button>
                       </form>
                     ) : (
-                      <p className={`truncate text-sm font-black ${SHEET_INK}`} title={folder.name}>{folder.name}</p>
+                      <p className={`truncate text-sm font-bold ${SHEET_INK}`} title={folder.name}>{folder.name}</p>
                     )}
 
-                    <p className={`text-[11px] font-bold ${SHEET_MUTED}`}>
+                    <p className={`text-xs font-bold ${SHEET_MUTED}`}>
                       {folder.notebooks.length === 0
                         ? 'Vazia — comece um caderno'
                         : `${folder.notebooks.length} ${folder.notebooks.length === 1 ? 'caderno' : 'cadernos'} · ${totalQuestionsInFolder} ${totalQuestionsInFolder === 1 ? 'questão' : 'questões'}`}
@@ -414,13 +414,13 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
                       onClick={() => { setLastOpenedNotebookId(notebook.id); setSelectedNotebookId(notebook.id); }}
                       className="flex-1 px-4 pb-2 pt-3 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34]"
                     >
-                      <p className={`truncate text-sm font-black ${SHEET_INK}`} title={notebook.name}>{notebook.name || 'Sem título'}</p>
-                      <p className={`mt-1 text-[11px] font-bold ${SHEET_MUTED}`}>
+                      <p className={`truncate text-sm font-bold ${SHEET_INK}`} title={notebook.name}>{notebook.name || 'Sem título'}</p>
+                      <p className={`mt-1 text-xs font-bold ${SHEET_MUTED}`}>
                         {notebook.questions.length} {notebook.questions.length === 1 ? 'questão' : 'questões'}
                       </p>
                       {/* O aproveitamento só aparece quando existe: um "0%" num caderno
                           nunca respondido desanima sem motivo nenhum. */}
-                      <p className={`mt-2 text-[11px] font-bold ${
+                      <p className={`mt-2 text-xs font-bold ${
                         aproveitamento === null ? 'text-[#a79c8e] dark:text-[#8a8372]'
                           : aproveitamento >= 70 ? 'text-[#446b4e] dark:text-[#8fc49f]'
                           : aproveitamento >= 50 ? 'text-[#8f5614] dark:text-[#e8b36a]'
@@ -471,14 +471,14 @@ const MaterialsManager: React.FC<MaterialsManagerProps> = ({ folders, attempts, 
           )}
 
           {currentFolders.length === 0 && (!selectedFolder || selectedFolder.notebooks.length === 0) && (
-            <div className="py-32 text-center border-4 border-dashed border-gray-100 rounded-[50px] bg-gray-50/30">
+            <div className="py-32 text-center border-4 border-dashed border-gray-100 rounded-[45px] bg-gray-50/30">
               <div className="w-20 h-20 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
                 <svg className="w-10 h-10 text-gray-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
                 </svg>
               </div>
               <p className="text-gray-400 dark:text-creme-apagado font-bold text-xl tracking-tight ">Nenhum conteúdo encontrado aqui.</p>
-              <p className="text-gray-400 dark:text-creme-apagado text-xs mt-2 uppercase tracking-widest font-black">Use os botões acima para começar!</p>
+              <p className="text-gray-400 dark:text-creme-apagado text-sm mt-2 font-medium leading-relaxed">Use os botões acima para começar!</p>
             </div>
           )}
         </div>

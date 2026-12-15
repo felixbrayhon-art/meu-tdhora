@@ -29,12 +29,12 @@ const ConsensoBadge: React.FC<{ consenso?: ConsensoFontes; className?: string }>
   const divergencia = consenso.divergencias > 0 ? ` · ${consenso.divergencias} ponto${consenso.divergencias === 1 ? '' : 's'} com divergência` : '';
   return (
     <div
-      className={`${className} inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1.5 text-[11px] font-bold leading-tight ${box}`}
+      className={`${className} inline-flex max-w-full items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold leading-tight ${box}`}
       role="note"
       title="Mede o quanto fontes independentes concordam sobre o tema. Concordância não é prova: o texto oficial da lei prevalece."
     >
       <Icon className="h-3.5 w-3.5 shrink-0" />
-      <span className="font-black uppercase tracking-wide">{label}</span>
+      <span className="font-bold uppercase tracking-wide">{label}</span>
       <span className="font-medium opacity-90">{fontes} · {Math.round(consenso.confianca * 100)}%{divergencia}</span>
     </div>
   );

@@ -48,7 +48,7 @@ export const RichTextEditor = ({ content, onChange, fontSize = 18 }: RichTextEdi
   }
 
   return (
-    <div className="border border-slate-100 rounded-[30px] p-6 bg-slate-50/50 shadow-inner relative h-full flex flex-col">
+    <div className="border border-slate-100 rounded-[32px] p-6 bg-slate-50/50 shadow-inner relative h-full flex flex-col">
       <div className="flex flex-wrap gap-2 mb-6 border-b border-slate-100 pb-6 items-center shrink-0">
         <div className="flex gap-1 bg-white border border-slate-200 p-1 rounded-2xl shadow-sm">
           <button type="button" onClick={() => editor.chain().focus().toggleBold().run()} className={`p-2.5 rounded-xl transition-all ${editor.isActive('bold') ? 'bg-[#fec868] text-white shadow-md' : 'text-slate-400 dark:text-creme-apagado hover:text-[#fec868] hover:bg-slate-50'}`}>
@@ -67,11 +67,11 @@ export const RichTextEditor = ({ content, onChange, fontSize = 18 }: RichTextEdi
         <div className="relative">
           <button type="button" onClick={() => setShowColorMenu(showColorMenu === 'text' ? null : 'text')} className={`flex items-center gap-2 p-2.5 rounded-xl transition-all border ${showColorMenu === 'text' ? 'bg-[#fff6e8] border-[#ffe6b9] text-[#fec868] shadow-sm' : 'bg-white border-slate-200 text-slate-400 dark:text-creme-apagado hover:text-[#fec868] hover:border-[#ffe6b9]'}`}>
             <Palette className="w-4 h-4" />
-            <span className="text-[11px] font-black uppercase tracking-widest hidden sm:inline">Cor</span>
+            <span className="text-xs font-bold uppercase tracking-widest hidden sm:inline">Cor</span>
           </button>
 
           {showColorMenu === 'text' && (
-            <div className="absolute top-full left-0 mt-3 p-3 bg-white border border-slate-200 rounded-[24px] shadow-2xl z-[50] flex gap-2 animate-in fade-in zoom-in-95 duration-200">
+            <div className="absolute top-full left-0 mt-3 p-3 bg-white border border-slate-200 rounded-3xl shadow-2xl z-[50] flex gap-2 animate-in fade-in zoom-in-95 duration-200">
               {TEXT_COLORS.map((c) => (
                 <button
                   key={c.color}
@@ -103,11 +103,11 @@ export const RichTextEditor = ({ content, onChange, fontSize = 18 }: RichTextEdi
         <div className="relative">
           <button type="button" onClick={() => setShowColorMenu(showColorMenu === 'highlight' ? null : 'highlight')} className={`flex items-center gap-2 p-2.5 rounded-xl transition-all border ${showColorMenu === 'highlight' ? 'bg-[#fff6e8] border-[#ffe6b9] text-[#fec868] shadow-sm' : 'bg-white border-slate-200 text-slate-400 dark:text-creme-apagado hover:text-[#fec868] hover:border-[#ffe6b9]'}`}>
             <Highlighter className="w-4 h-4" />
-            <span className="text-[11px] font-black uppercase tracking-widest hidden sm:inline">Realce</span>
+            <span className="text-xs font-bold uppercase tracking-widest hidden sm:inline">Realce</span>
           </button>
 
           {showColorMenu === 'highlight' && (
-            <div className="absolute top-full left-0 mt-3 p-3 bg-white border border-slate-200 rounded-[24px] shadow-2xl z-[50] flex gap-2 animate-in fade-in zoom-in-95 duration-200">
+            <div className="absolute top-full left-0 mt-3 p-3 bg-white border border-slate-200 rounded-3xl shadow-2xl z-[50] flex gap-2 animate-in fade-in zoom-in-95 duration-200">
               {HIGHLIGHT_COLORS.map((c) => (
                 <button
                   key={c.color}
@@ -127,7 +127,7 @@ export const RichTextEditor = ({ content, onChange, fontSize = 18 }: RichTextEdi
                   editor.chain().focus().unsetHighlight().run();
                   setShowColorMenu(null);
                 }}
-                className="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center hover:scale-110 transition-transform font-black text-[11px] text-slate-400 dark:text-creme-apagado"
+                className="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 flex items-center justify-center hover:scale-110 transition-transform font-bold text-xs text-slate-400 dark:text-creme-apagado"
                 title="Clear Highlight"
               >
                 OFF

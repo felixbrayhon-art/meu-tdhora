@@ -31,25 +31,25 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
           </svg>
           VOLTAR
         </button>
-        <h2 className="text-3xl font-black tracking-tighter">CARDUME SOCIAL</h2>
+        <h2 className="text-3xl font-bold tracking-tighter">CARDUME SOCIAL</h2>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Feed de Atividades */}
         <div className="lg:col-span-8 space-y-6">
           {/* Postagem Manual */}
-          <div className="bg-white rounded-[40px] p-8 border border-gray-100 shadow-xl mb-10 relative overflow-hidden group">
+          <div className="bg-white rounded-[45px] p-8 border border-gray-100 shadow-xl mb-10 relative overflow-hidden group">
             <div className="absolute top-0 left-0 w-2 h-full bg-[#fed386]"></div>
-            <h3 className="text-xs font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4">O que você está estudando agora?</h3>
+            <h3 className="text-sm font-medium text-gray-400 dark:text-creme-apagado mb-4 leading-relaxed">O que você está estudando agora?</h3>
             <textarea value={statusText} onChange={(e) => setStatusText(e.target.value)} placeholder="Ex.: Revisei furto e roubo hoje." className="w-full bg-gray-50 rounded-2xl p-4 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-[#fed386] transition-all resize-none h-24" />
             <div className="flex justify-end mt-4">
-              <button onClick={handlePost} disabled={!statusText.trim()} className="min-h-[44px] bg-[#fed386] text-white px-8 py-3 rounded-xl font-black text-xs shadow-lg shadow-[#fff0d5]/60 dark:shadow-black/30 hover:scale-105 active:scale-95 transition-all disabled:opacity-30 disabled:grayscale">
+              <button onClick={handlePost} disabled={!statusText.trim()} className="min-h-[44px] bg-[#fed386] text-white px-8 py-3 rounded-xl font-bold text-xs shadow-lg shadow-[#fff0d5]/60 dark:shadow-black/30 hover:scale-105 active:scale-95 transition-all disabled:opacity-30 disabled:grayscale">
                 COMPARTILHAR
               </button>
             </div>
           </div>
 
-          <div className="bg-[#fff6e8] text-[#ec9700] p-6 rounded-[35px] border border-[#fff0d5] flex items-center justify-between mb-8">
+          <div className="bg-[#fff6e8] text-[#ec9700] p-6 rounded-[32px] border border-[#fff0d5] flex items-center justify-between mb-8">
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -61,7 +61,7 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
           </div>
 
           {localActivities.map((act) => (
-            <div key={act.id} className="bg-white rounded-[40px] p-8 border border-gray-100 shadow-sm transition-all hover:shadow-md group animate-in slide-in-from-top-4">
+            <div key={act.id} className="bg-white rounded-[45px] p-8 border border-gray-100 shadow-sm transition-all hover:shadow-md group animate-in slide-in-from-top-4">
               <div className="flex items-start gap-4">
                 <div className="w-14 h-14 rounded-2xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: act.avatarColor }}>
                   <FishLogo iconOnly primaryColor="white" className="scale-75" />
@@ -69,8 +69,8 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                 <div className="flex-1">
                   <div className="flex justify-between items-start">
                     <div>
-                      <h4 className="font-black text-gray-800 dark:text-creme uppercase text-sm tracking-tight">{act.userName}</h4>
-                      <p className="text-[11px] text-gray-400 dark:text-creme-apagado font-bold uppercase tracking-widest">
+                      <h4 className="font-bold text-gray-800 dark:text-creme uppercase text-sm tracking-tight">{act.userName}</h4>
+                      <p className="text-xs text-gray-400 dark:text-creme-apagado font-bold uppercase tracking-widest">
                         {new Date(act.timestamp).toLocaleTimeString([], {
                           hour: '2-digit',
                           minute: '2-digit',
@@ -78,11 +78,11 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                         • {act.type === 'STATUS' ? 'ATUALIZAÇÃO' : 'ESTUDO'}
                       </p>
                     </div>
-                    <span className={`px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest ${act.type === 'EMERGENCY' ? 'bg-[#fff1e8] text-[#fda769]' : act.type === 'STATUS' ? 'bg-[#fff6e8] text-[#fec868]' : 'bg-[#fff6e8] text-[#fec868]'}`}>{act.type}</span>
+                    <span className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest ${act.type === 'EMERGENCY' ? 'bg-[#fff1e8] text-[#fda769]' : act.type === 'STATUS' ? 'bg-[#fff6e8] text-[#fec868]' : 'bg-[#fff6e8] text-[#fec868]'}`}>{act.type}</span>
                   </div>
 
                   <div className="mt-6 mb-8">
-                    <h3 className="text-2xl font-black text-gray-800 dark:text-creme leading-none mb-2">{act.subject}</h3>
+                    <h3 className="text-2xl font-bold text-gray-800 dark:text-creme leading-none mb-2">{act.subject}</h3>
                     {act.duration > 0 && (
                       <div className="flex items-center gap-2">
                         <span className="text-sm font-bold text-gray-500 dark:text-creme-apagado">{act.duration} minutos de foco ininterrupto</span>
@@ -95,7 +95,7 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                       <svg className={`w-5 h-5 transition-transform active:scale-150 ${act.bubbles > 0 ? 'text-[#fecc73] fill-[#fecc73]' : 'text-gray-300'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 21a9.003 9.003 0 008.34-12.66A9.003 9.003 0 0012 3a9.003 9.003 0 00-8.34 5.34A9.003 9.003 0 0012 21z" />
                       </svg>
-                      <span className={`text-xs font-black ${act.bubbles > 0 ? 'text-[#fec868]' : 'text-gray-400 dark:text-creme-apagado'}`}>{act.bubbles === 0 ? 'SOLTAR BOLHAS' : `${act.bubbles} BOLHAS`}</span>
+                      <span className={`text-xs font-bold ${act.bubbles > 0 ? 'text-[#fec868]' : 'text-gray-400 dark:text-creme-apagado'}`}>{act.bubbles === 0 ? 'SOLTAR BOLHAS' : `${act.bubbles} BOLHAS`}</span>
                     </button>
                     <button className="flex items-center gap-2 bg-gray-50 px-6 py-3 rounded-2xl text-gray-300">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -118,7 +118,7 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
               </svg>
             </div>
 
-            <h3 className="text-xl font-black uppercase tracking-tighter mb-8 relative z-10">REI DO LAGO (Semana)</h3>
+            <h3 className="text-xl font-bold uppercase tracking-tighter mb-8 relative z-10">REI DO LAGO (Semana)</h3>
 
             <div className="space-y-6 relative z-10">
               {[
@@ -127,22 +127,22 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                 { name: 'Tubarão do Estudo', xp: 2800, color: '#3B82F6' },
               ].map((user, idx) => (
                 <div key={idx} className="flex items-center gap-4">
-                  <span className="text-2xl font-black text-[#fed386] w-6">{idx + 1}</span>
+                  <span className="text-2xl font-bold text-[#fed386] w-6">{idx + 1}</span>
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center" style={{ backgroundColor: user.color }}>
                     <FishLogo iconOnly primaryColor="white" className="scale-50" />
                   </div>
                   <div className="flex-1">
-                    <p className="text-xs font-black uppercase tracking-tight">{user.name}</p>
+                    <p className="text-xs font-bold uppercase tracking-tight">{user.name}</p>
                     <div className="w-full bg-white/10 h-1 rounded-full mt-1">
                       <div className="bg-[#fed386] h-full" style={{ width: `${(user.xp / 5000) * 100}%` }}></div>
                     </div>
                   </div>
-                  <span className="text-[11px] font-bold text-gray-400 dark:text-creme-apagado">{user.xp} XP</span>
+                  <span className="text-xs font-bold text-gray-400 dark:text-creme-apagado">{user.xp} XP</span>
                 </div>
               ))}
             </div>
 
-            <button className="w-full mt-12 bg-white/10 hover:bg-white/20 py-4 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] transition-all">VER RANKING COMPLETO</button>
+            <button className="w-full mt-12 bg-white/10 hover:bg-white/20 py-4 rounded-2xl text-xs font-bold uppercase tracking-[0.2em] transition-all">VER RANKING COMPLETO</button>
           </div>
         </div>
       </div>

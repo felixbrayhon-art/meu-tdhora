@@ -71,7 +71,7 @@ const CartaoRevisao: React.FC<{
     <button
       onClick={onStart}
       aria-label={`Revisar ${item.topic}, de ${item.subjectName}. ${selo.texto}, marcada para ${diaEMes(item.scheduledDate)}.`}
-      className={`group bg-white dark:bg-[#2d2e27] p-6 rounded-[28px] border shadow-sm hover:shadow-xl transition-all text-left relative overflow-hidden ${
+      className={`group bg-white dark:bg-[#2d2e27] p-6 rounded-3xl border shadow-sm hover:shadow-xl transition-all text-left relative overflow-hidden ${
         estado === 'atrasada'
           ? 'border-[#b3261e]/35 hover:border-[#b3261e]/60'
           : estado === 'futura'
@@ -80,7 +80,7 @@ const CartaoRevisao: React.FC<{
       }`}
     >
       <div className="flex justify-between items-start mb-4 gap-3">
-        <span className={`text-xs font-black px-3 py-1 rounded-full uppercase tracking-wide ${selo.classe}`}>{selo.texto}</span>
+        <span className={`text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide ${selo.classe}`}>{selo.texto}</span>
         <div
           className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-colors ${
             estado === 'atrasada'
@@ -93,7 +93,7 @@ const CartaoRevisao: React.FC<{
       </div>
       <h4 className="font-logo text-lg text-[#473c33] dark:text-[#f2efd2] mb-1 leading-tight group-hover:translate-x-1 transition-transform">{item.topic}</h4>
       <p className="text-xs font-bold text-[#725442] dark:text-[#c8c5a9] uppercase tracking-widest">{item.subjectName}</p>
-      <p className="mt-3 text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado">
+      <p className="mt-3 text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado">
         Marcada para {diaEMes(item.scheduledDate)} · intervalo de {porDia(Math.max(1, item.intervalLevel))}
       </p>
 
@@ -273,7 +273,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
     if (recoveryPlan) {
       return (
         <div className="max-w-4xl mx-auto py-10 px-6">
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#473c33] rounded-[40px] p-10 text-white shadow-2xl relative overflow-hidden">
+          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-[#473c33] rounded-[45px] p-10 text-white shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 p-8 opacity-10">
               <svg className="w-32 h-32 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
@@ -281,23 +281,23 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
             </div>
 
             <div className="relative z-10">
-              <span className="bg-red-500 text-white text-[11px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest mb-6 inline-block ">Dificuldade Identificada pela IA</span>
+              <span className="bg-red-500 text-white text-xs font-bold px-4 py-1.5 rounded-full uppercase tracking-widest mb-6 inline-block ">Dificuldade Identificada pela IA</span>
               <h1 className="font-logo text-4xl mb-2 uppercase leading-none">{activeVault?.topic}</h1>
               <p className="text-gray-400 dark:text-creme-apagado text-lg mb-10 font-medium tracking-tight">O sistema analisou seus erros e detectou um padrão.</p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <div className="space-y-6">
-                  <div className="bg-white/5 border border-white/10 p-8 rounded-[35px]">
-                    <h3 className="text-red-400 font-bold uppercase text-[11px] tracking-widest mb-4">Diagnóstico de Falha</h3>
+                  <div className="bg-white/5 border border-white/10 p-8 rounded-[32px]">
+                    <h3 className="text-red-400 font-bold uppercase text-xs tracking-widest mb-4">Diagnóstico de Falha</h3>
                     <p className="text-xl font-medium leading-relaxed ">"{recoveryPlan.diagnosis}"</p>
                   </div>
 
-                  <div className="bg-[#fecc73]/10 border border-[#fecc73]/20 p-8 rounded-[35px]">
-                    <h3 className="text-[#fed386] font-bold uppercase text-[11px] tracking-widest mb-4">Plano de Recuperação</h3>
+                  <div className="bg-[#fecc73]/10 border border-[#fecc73]/20 p-8 rounded-[32px]">
+                    <h3 className="text-[#fed386] font-bold uppercase text-xs tracking-widest mb-4">Plano de Recuperação</h3>
                     <ul className="space-y-3">
                       {recoveryPlan.recoverySteps.map((step: string, i: number) => (
                         <li key={i} className="flex gap-3 text-sm font-medium text-[#fff0d5]">
-                          <span className="text-[#fecc73] font-black">{i + 1}.</span>
+                          <span className="text-[#fecc73] font-bold">{i + 1}.</span>
                           {step}
                         </li>
                       ))}
@@ -306,16 +306,16 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
                 </div>
 
                 <div className="space-y-6">
-                  <div className="bg-[#1E293B] p-8 rounded-[35px] border border-white/5">
-                    <h3 className="text-[#fed386] font-bold uppercase text-[11px] tracking-widest mb-6">Programação de Contragolpe</h3>
+                  <div className="bg-[#1E293B] p-8 rounded-[32px] border border-white/5">
+                    <h3 className="text-[#fed386] font-bold uppercase text-xs tracking-widest mb-6">Programação de Contragolpe</h3>
                     <div className="space-y-4">
                       <div className="p-4 bg-white/5 rounded-2xl flex items-center justify-between">
                         <span className="text-xs font-bold">Questões de Recuperação</span>
-                        <span className="bg-[#fed386] text-[#473c33] text-[11px] font-black px-2 py-1 rounded-md">{recoveryPlan.recoveryQuestions.length}</span>
+                        <span className="bg-[#fed386] text-[#473c33] text-xs font-bold px-2 py-1 rounded-lg">{recoveryPlan.recoveryQuestions.length}</span>
                       </div>
                       <div className="p-4 bg-white/5 rounded-2xl flex items-center justify-between">
                         <span className="text-xs font-bold">Flashcards de Resgate</span>
-                        <span className="bg-[#fed386] text-white text-[11px] font-black px-2 py-1 rounded-md">{recoveryPlan.recoveryFlashcards.length}</span>
+                        <span className="bg-[#fed386] text-white text-xs font-bold px-2 py-1 rounded-lg">{recoveryPlan.recoveryFlashcards.length}</span>
                       </div>
                     </div>
                   </div>
@@ -330,7 +330,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
                         setShowResult(false);
                         setRecoveryPlan(null);
                       }}
-                      className="w-full bg-red-500 text-white py-6 rounded-2xl font-black hover:bg-red-600 transition-all flex items-center justify-center gap-3 active:scale-95 shadow-xl shadow-red-500/20"
+                      className="w-full bg-red-500 text-white py-6 rounded-2xl font-bold hover:bg-red-600 transition-all flex items-center justify-center gap-3 active:scale-95 shadow-xl shadow-red-500/20"
                     >
                       INICIAR SESSÃO DE RESGATE
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -358,31 +358,31 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
     if (explanation) {
       return (
         <div className="max-w-4xl mx-auto py-10 px-6">
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-[#473c33] rounded-[40px] p-10 text-white shadow-2xl relative overflow-hidden">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="bg-[#473c33] rounded-[45px] p-10 text-white shadow-2xl relative overflow-hidden">
             <div className="absolute top-0 right-0 p-8 opacity-10">
               <svg className="w-32 h-32" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
 
-            <h2 className="text-[#fed386] font-black uppercase text-xs tracking-[0.3em] mb-4 ">ASSUNTO TRAVADO - NOVA ABORDAGEM</h2>
+            <h2 className="text-[#fed386] font-bold uppercase text-xs tracking-[0.3em] mb-4 ">ASSUNTO TRAVADO - NOVA ABORDAGEM</h2>
             <h1 className="font-logo text-4xl mb-8 leading-none uppercase">{activeVault?.topic}</h1>
 
             <div className="space-y-8 relative z-10">
               <div className="bg-white/5 border border-white/10 p-8 rounded-3xl">
-                <h3 className="text-[#fed386] font-bold uppercase text-[11px] tracking-widest mb-4">A Analogia Definitiva</h3>
+                <h3 className="text-[#fed386] font-bold uppercase text-xs tracking-widest mb-4">A Analogia Definitiva</h3>
                 <p className="text-xl font-medium leading-relaxed ">"{explanation.analogy}"</p>
               </div>
 
               <div className="max-w-none">
-                <h3 className="text-purple-400 font-bold uppercase text-[11px] tracking-widest mb-6 border-b border-white/10 pb-2">Explicação de Impacto</h3>
+                <h3 className="text-purple-400 font-bold uppercase text-xs tracking-widest mb-6 border-b border-white/10 pb-2">Explicação de Impacto</h3>
                 <MarkdownContent content={explanation.newExplanation} isDark />
               </div>
 
               <div className="bg-red-500/10 border border-red-500/20 p-6 rounded-3xl flex gap-4">
                 <div className="text-red-500 text-2xl">⚠️</div>
                 <div>
-                  <h3 className="text-red-400 font-bold uppercase text-[11px] tracking-widest mb-1">O Ponto de Confusão</h3>
+                  <h3 className="text-red-400 font-bold uppercase text-xs tracking-widest mb-1">O Ponto de Confusão</h3>
                   <p className="text-red-100 font-medium">{explanation.commonMistake}</p>
                 </div>
               </div>
@@ -393,7 +393,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
                 setExplanation(null);
                 startVaultResolution(activeVault!);
               }}
-              className="w-full bg-white text-[#473c33] py-6 rounded-2xl font-black mt-12 hover:bg-[#fed386] transition-all active:scale-95 shadow-xl shadow-[#fed386]/5 dark:shadow-black/30"
+              className="w-full bg-white text-[#473c33] py-6 rounded-2xl font-bold mt-12 hover:bg-[#fed386] transition-all active:scale-95 shadow-xl shadow-[#fed386]/5 dark:shadow-black/30"
             >
               ENTENDI! AGORA QUERO TESTAR
             </button>
@@ -410,11 +410,11 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
             {isSuccess ? '🔥' : '❄️'}
           </motion.div>
 
-          <h2 className="text-4xl font-black mb-4 tracking-tighter">{isSuccess ? 'REVISÃO CONCLUÍDA!' : 'QUASE LÁ! TENTE DE NOVO'}</h2>
+          <h2 className="text-4xl font-bold mb-4 tracking-tighter">{isSuccess ? 'REVISÃO CONCLUÍDA!' : 'QUASE LÁ! TENTE DE NOVO'}</h2>
 
           <p className="text-gray-500 dark:text-creme-apagado text-lg max-w-md mb-12 font-medium">{isSuccess ? 'Você acertou todas as questões desta revisão.' : 'Você precisa acertar todas as questões para concluir esta revisão. O assunto voltará ao início do ciclo.'}</p>
 
-          <button onClick={activeItem ? finishValidation : finishVault} className={`px-12 py-6 rounded-3xl font-black text-xl transition-all active:scale-95 shadow-2xl ${isSuccess ? 'bg-[#473c33] text-white hover:bg-[#473c33]' : 'bg-gray-200 text-gray-500 dark:text-creme-apagado hover:bg-gray-300'}`}>
+          <button onClick={activeItem ? finishValidation : finishVault} className={`px-12 py-6 rounded-3xl font-bold text-xl transition-all active:scale-95 shadow-2xl ${isSuccess ? 'bg-[#473c33] text-white hover:bg-[#473c33]' : 'bg-gray-200 text-gray-500 dark:text-creme-apagado hover:bg-gray-300'}`}>
             {isSuccess ? 'CONTINUAR' : 'TENTAR NOVAMENTE'}
           </button>
         </div>
@@ -437,7 +437,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
               setActiveVault(null);
               setQuestions([]);
             }}
-            className="px-8 py-4 bg-[#473c33] text-white rounded-2xl font-black uppercase text-xs tracking-widest"
+            className="px-8 py-4 bg-[#473c33] text-white rounded-2xl font-bold uppercase text-xs tracking-widest"
           >
             Voltar
           </button>
@@ -449,39 +449,39 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
       <div className="max-w-3xl mx-auto py-12 px-6">
         <div className="flex justify-between items-center mb-10">
           <div className="flex items-center gap-3">
-            <span className="bg-[#fec868] text-white text-[11px] font-black px-3 py-1 rounded-full uppercase ">Método: Revisão por Questões</span>
-            <h4 className="font-black text-gray-400 dark:text-creme-apagado uppercase text-xs tracking-widest">{activeItem?.topic || activeVault?.topic}</h4>
+            <span className="bg-[#fec868] text-white text-xs font-bold px-3 py-1 rounded-full uppercase ">Método: Revisão por Questões</span>
+            <h4 className="font-bold text-gray-400 dark:text-creme-apagado uppercase text-xs tracking-widest">{activeItem?.topic || activeVault?.topic}</h4>
           </div>
-          <div className="text-gray-300 font-black ">
+          <div className="text-gray-300 font-bold ">
             {currentQIdx + 1}/{questions.length}
           </div>
         </div>
 
-        <motion.div key={currentQIdx} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="bg-white rounded-[40px] p-10 md:p-14 shadow-2xl border border-gray-50 space-y-8">
-          <h2 className="text-2xl font-black text-[#473c33] leading-tight">{currentQ.question}</h2>
+        <motion.div key={currentQIdx} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="bg-white rounded-[45px] p-10 md:p-14 shadow-2xl border border-gray-50 space-y-8">
+          <h2 className="text-2xl font-bold text-[#473c33] leading-tight">{currentQ.question}</h2>
 
           <div className="grid grid-cols-1 gap-4">
             {currentQ.options.map((opt: string, idx: number) => {
               const isCorrect = idx === currentQ.correctAnswer;
               const isSelected = idx === selectedAnswer;
 
-              let btnClass = 'w-full text-left p-6 rounded-[25px] border-2 border-gray-50 bg-gray-50/30 font-bold text-lg transition-all text-gray-700 dark:text-creme-fraco hover:bg-white hover:border-[#fecc73] hover:shadow-xl hover:shadow-[#fecc73]/5 dark:hover:shadow-black/30';
+              let btnClass = 'w-full text-left p-6 rounded-3xl border-2 border-gray-50 bg-gray-50/30 font-bold text-lg transition-all text-gray-700 dark:text-creme-fraco hover:bg-white hover:border-[#fecc73] hover:shadow-xl hover:shadow-[#fecc73]/5 dark:hover:shadow-black/30';
 
               if (hasAnswered) {
                 if (isCorrect) {
-                  btnClass = 'w-full text-left p-6 rounded-[25px] border-2 border-[#b1c77b] bg-[#f4f7ec]/60 font-bold text-lg text-[#596b2a] shadow-md flex items-center justify-between';
+                  btnClass = 'w-full text-left p-6 rounded-3xl border-2 border-[#b1c77b] bg-[#f4f7ec]/60 font-bold text-lg text-[#596b2a] shadow-md flex items-center justify-between';
                 } else if (isSelected) {
-                  btnClass = 'w-full text-left p-6 rounded-[25px] border-2 border-red-500 bg-red-50/60 font-bold text-lg text-red-900 shadow-md flex items-center justify-between';
+                  btnClass = 'w-full text-left p-6 rounded-3xl border-2 border-red-500 bg-red-50/60 font-bold text-lg text-red-900 shadow-md flex items-center justify-between';
                 } else {
-                  btnClass = 'w-full text-left p-6 rounded-[25px] border-2 border-gray-100 bg-gray-50/10 font-bold text-lg text-gray-300 opacity-45 cursor-not-allowed flex items-center justify-between';
+                  btnClass = 'w-full text-left p-6 rounded-3xl border-2 border-gray-100 bg-gray-50/10 font-bold text-lg text-gray-300 opacity-45 cursor-not-allowed flex items-center justify-between';
                 }
               }
 
               return (
                 <button key={idx} disabled={hasAnswered} onClick={() => handleSelectOption(idx)} className={btnClass}>
                   <span className="flex-1">{opt}</span>
-                  {hasAnswered && isCorrect && <span className="text-[#abc270] font-black text-xl ml-3">✓</span>}
-                  {hasAnswered && isSelected && !isCorrect && <span className="text-red-600 font-black text-xl ml-3">✗</span>}
+                  {hasAnswered && isCorrect && <span className="text-[#abc270] font-bold text-xl ml-3">✓</span>}
+                  {hasAnswered && isSelected && !isCorrect && <span className="text-red-600 font-bold text-xl ml-3">✗</span>}
                 </button>
               );
             })}
@@ -490,21 +490,21 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
           <AnimatePresence>
             {hasAnswered && (
               <motion.div initial={{ opacity: 0, y: 15 }} animate={{ opacity: 1, y: 0 }} className="space-y-6 pt-6 border-t border-gray-100">
-                <div className={`p-6 rounded-[30px] border ${isAnswerCorrect ? 'bg-[#f4f7ec]/40 border-[#e9efda] text-[#596b2a]' : 'bg-red-50/40 border-red-100 text-red-900'}`}>
-                  <h4 className="font-black text-sm uppercase tracking-wider mb-2 flex items-center gap-2">{isAnswerCorrect ? '🎉 Resposta Correta!' : '💡 Resposta Incorreta! Faz Parte do Aprendizado.'}</h4>
-                  <div className="text-sm font-semibold text-gray-600 dark:text-creme-fraco leading-relaxed max-w-none">
+                <div className={`p-6 rounded-[32px] border ${isAnswerCorrect ? 'bg-[#f4f7ec]/40 border-[#e9efda] text-[#596b2a]' : 'bg-red-50/40 border-red-100 text-red-900'}`}>
+                  <h4 className="font-bold text-sm uppercase tracking-wider mb-2 flex items-center gap-2">{isAnswerCorrect ? '🎉 Resposta Correta!' : '💡 Resposta Incorreta! Faz Parte do Aprendizado.'}</h4>
+                  <div className="text-sm font-bold text-gray-600 dark:text-creme-fraco leading-relaxed max-w-none">
                     <MarkdownContent content={currentQ.explanation} />
                   </div>
                 </div>
 
                 {currentQ.memoryHint && (
-                  <div className="bg-[#fff1e8]/60 border border-[#fee6d5] p-6 rounded-[30px] text-[#733000]">
-                    <h5 className="font-black text-xs uppercase tracking-wider mb-2 flex items-center gap-2 text-[#ff832a]">⚡ Dica para lembrar:</h5>
+                  <div className="bg-[#fff1e8]/60 border border-[#fee6d5] p-6 rounded-[32px] text-[#733000]">
+                    <h5 className="font-bold text-xs uppercase tracking-wider mb-2 flex items-center gap-2 text-[#ff832a]">⚡ Dica para lembrar:</h5>
                     <p className="text-xs font-bold leading-relaxed">{currentQ.memoryHint}</p>
                   </div>
                 )}
 
-                <button onClick={handleNextQuestion} className="w-full bg-[#473c33] hover:bg-[#473c33] text-white py-5 rounded-[22px] font-black text-xs uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.01] active:scale-95 text-center flex items-center justify-center gap-2">
+                <button onClick={handleNextQuestion} className="w-full bg-[#473c33] hover:bg-[#473c33] text-white py-5 rounded-3xl font-bold text-xs uppercase tracking-wider shadow-lg transition-transform hover:scale-[1.01] active:scale-95 text-center flex items-center justify-center gap-2">
                   {currentQIdx < questions.length - 1 ? 'Próxima Questão →' : 'Ver Resultado →'}
                 </button>
               </motion.div>
@@ -527,7 +527,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
 
   return (
     <div className="max-w-6xl mx-auto py-12 px-6 pb-32">
-      <button onClick={onBack} className="min-h-[44px] mb-6 text-[#725442] dark:text-[#c8c5a9] font-black uppercase text-xs tracking-widest flex items-center gap-2 hover:text-[#473c33] dark:hover:text-[#f2efd2] transition-colors">
+      <button onClick={onBack} className="min-h-[44px] mb-6 text-[#725442] dark:text-[#c8c5a9] font-bold uppercase text-xs tracking-widest flex items-center gap-2 hover:text-[#473c33] dark:hover:text-[#f2efd2] transition-colors">
         <ChevronLeft className="w-4 h-4" />
         VOLTAR AO HUB
       </button>
@@ -539,7 +539,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
           <header className="flex flex-col gap-6">
             <div className="flex items-start gap-4">
               <div
-                className="mt-1 flex h-14 w-14 shrink-0 items-center justify-center rounded-[18px] bg-[#e96f34]/15 text-[#e96f34]"
+                className="mt-1 flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#e96f34]/15 text-[#e96f34]"
                 style={{ ['--icon-shadow' as string]: '#7d3a1b' }}
               >
                 <CalendarCheck className="h-7 w-7" />
@@ -548,7 +548,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
                 <h1 className="font-logo text-3xl sm:text-4xl uppercase leading-none tracking-wide text-[#473c33] dark:text-[#f2efd2]">
                   Revisão <span className="text-[#e96f34] dark:text-[#f08a52]">espaçada</span>
                 </h1>
-                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#e96f34]/15 px-3 py-1 text-xs font-black uppercase tracking-widest text-[#a83100] dark:text-[#f08a52]">
+                <p className="mt-3 inline-flex items-center gap-2 rounded-full bg-[#e96f34]/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-[#a83100] dark:text-[#f08a52]">
                   Intervalo calculado pela sua nota
                 </p>
                 <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-[#725442] dark:text-[#c8c5a9]">
@@ -557,14 +557,14 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
               </div>
             </div>
 
-            <div role="tablist" aria-label="Visão da revisão" className="flex w-full gap-1 rounded-[22px] border border-[#e8dcc8] bg-[#f4ebdd] p-1.5 dark:border-white/10 dark:bg-[#2d2e27] sm:w-fit">
+            <div role="tablist" aria-label="Visão da revisão" className="flex w-full gap-1 rounded-3xl border border-[#e8dcc8] bg-[#f4ebdd] p-1.5 dark:border-white/10 dark:bg-[#2d2e27] sm:w-fit">
               {([['LIST', 'Lista'], ['DOMINIO', 'Domínio'], ['CALENDAR', 'Calendário'], ['STRATEGY', 'Estratégia']] as const).map(([key, label]) => (
                 <button
                   key={key}
                   role="tab"
                   aria-selected={activeSubTab === key}
                   onClick={() => setActiveSubTab(key)}
-                  className={`min-h-[44px] flex-1 rounded-[18px] px-5 text-xs font-black uppercase tracking-widest transition-all sm:flex-none ${activeSubTab === key ? 'bg-[#bf4f1b] text-white shadow-sm' : 'text-[#725442] hover:bg-black/5 dark:text-[#c8c5a9] dark:hover:bg-white/5'}`}
+                  className={`min-h-[44px] flex-1 rounded-2xl px-5 text-xs font-bold uppercase tracking-widest transition-all sm:flex-none ${activeSubTab === key ? 'bg-[#bf4f1b] text-white shadow-sm' : 'text-[#725442] hover:bg-black/5 dark:text-[#c8c5a9] dark:hover:bg-white/5'}`}
                 >
                   {label}
                 </button>
@@ -577,7 +577,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
               <motion.section key="dominio" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-6">
                 <div>
                   <h3 className="font-logo text-xl uppercase tracking-wide text-[#473c33] dark:text-[#f2efd2]">O quanto você domina</h3>
-                  <p className="mt-1 text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado">
+                  <p className="mt-1 text-sm font-medium text-gray-400 dark:text-creme-apagado leading-relaxed">
                     Nota de 0 a 100 por matéria · sai do seu desempenho e cai sozinha sem revisão
                   </p>
                 </div>
@@ -594,8 +594,8 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
               <motion.section key="list" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="space-y-6">
                 <h3 className="font-logo text-xl uppercase tracking-wide text-[#473c33] dark:text-[#f2efd2] flex flex-wrap items-center gap-3">
                   Para revisar agora
-                  <span className="rounded-full bg-[#e96f34] px-3 py-1 text-xs font-black tabular-nums text-white">{paraAgora.length}</span>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado normal-case">
+                  <span className="rounded-full bg-[#e96f34] px-3 py-1 text-xs font-bold tabular-nums text-white">{paraAgora.length}</span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado normal-case">
                     hoje é {diaEMes(hoje)}
                     {atrasadas.length > 0 ? ` · ${atrasadas.length} atrasada${atrasadas.length > 1 ? 's' : ''}` : ''}
                   </span>
@@ -603,7 +603,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
 
                 {paraAgora.length === 0 ? (
                   <div className="rounded-[32px] border-2 border-dashed border-[#d9ccb4] bg-[#fdfbf7] p-12 text-center dark:border-white/15 dark:bg-white/[0.03]">
-                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-[18px] bg-[#e96f34]/15 text-[#e96f34]" style={{ ['--icon-shadow' as string]: '#7d3a1b' }}>
+                    <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#e96f34]/15 text-[#e96f34]" style={{ ['--icon-shadow' as string]: '#7d3a1b' }}>
                       <CalendarCheck className="h-7 w-7" />
                     </div>
                     <p className="font-logo text-lg uppercase tracking-wide text-[#473c33] dark:text-[#f2efd2]">Tudo em dia</p>
@@ -625,8 +625,8 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
                   <div className="space-y-4 pt-2">
                     <h4 className="font-logo text-base uppercase tracking-wide text-[#473c33] dark:text-[#f2efd2] flex flex-wrap items-center gap-3">
                       Próximas
-                      <span className="rounded-full bg-[#e8dcc8] px-3 py-1 text-xs font-black tabular-nums text-[#725442] dark:bg-white/10 dark:text-[#c8c5a9]">{futuras.length}</span>
-                      <span className="text-[11px] font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado">
+                      <span className="rounded-full bg-[#e8dcc8] px-3 py-1 text-xs font-bold tabular-nums text-[#725442] dark:bg-white/10 dark:text-[#c8c5a9]">{futuras.length}</span>
+                      <span className="text-sm font-medium text-gray-400 dark:text-creme-apagado leading-relaxed">
                         já agendadas · pode adiantar, mas não precisa
                       </span>
                     </h4>
@@ -639,9 +639,9 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
                 )}
               </motion.section>
             ) : activeSubTab === 'CALENDAR' ? (
-              <motion.section key="calendar" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="bg-white rounded-[40px] p-8 md:p-10 border border-gray-100 shadow-sm">
+              <motion.section key="calendar" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} className="bg-white rounded-[45px] p-8 md:p-10 border border-gray-100 shadow-sm">
                 <div className="flex justify-between items-center mb-10">
-                  <h3 className="text-2xl font-black uppercase tracking-tighter">
+                  <h3 className="text-2xl font-bold uppercase tracking-tighter">
                     {viewDate.toLocaleString('pt-BR', {
                       month: 'long',
                       year: 'numeric',
@@ -663,7 +663,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
 
                 <div className="grid grid-cols-7 gap-2 mb-4">
                   {['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((d, i) => (
-                    <div key={i} className="text-center text-[11px] font-black text-gray-300 uppercase tracking-[0.2em] py-2">
+                    <div key={i} className="text-center text-xs font-bold text-gray-300 uppercase tracking-[0.2em] py-2">
                       {d}
                     </div>
                   ))}
@@ -674,20 +674,20 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
                     <div key={i} className={`min-h-[90px] rounded-2xl border p-2 transition-all flex flex-col ${!d ? 'bg-gray-50/20 border-transparent' : 'bg-white border-gray-100 hover:border-[#ffe6b9]'}`}>
                       {d && (
                         <>
-                          <span className={`text-[11px] font-black mb-1 ${d.dateStr === hoje ? 'text-[#fec868]' : 'text-gray-300'}`}>{d.day}</span>
+                          <span className={`text-xs font-bold mb-1 ${d.dateStr === hoje ? 'text-[#fec868]' : 'text-gray-300'}`}>{d.day}</span>
                           <div className="space-y-1 overflow-y-auto max-h-[50px] scrollbar-hide">
                             {d.atrasadas?.map((it) => (
-                              <div key={`atrasada-${it.id}`} className="text-[11px] font-black bg-[#b3261e] text-white p-1 rounded-md px-1.5 truncate leading-none uppercase border-l-2 border-[#ffb4ab]" title={`ATRASADA (era ${diaEMes(it.scheduledDate)}): ${it.topic}`}>
+                              <div key={`atrasada-${it.id}`} className="text-xs font-bold bg-[#b3261e] text-white p-1 rounded-lg px-1.5 truncate leading-none uppercase border-l-2 border-[#ffb4ab]" title={`ATRASADA (era ${diaEMes(it.scheduledDate)}): ${it.topic}`}>
                                 ⚠ {it.topic}
                               </div>
                             ))}
                             {d.items.map((it) => (
-                              <div key={it.id} className="text-[11px] font-black bg-[#473c33] text-white p-1 rounded-md px-1.5 truncate leading-none uppercase border-l-2 border-[#fecc73]" title={`REVISÃO: ${it.topic}`}>
+                              <div key={it.id} className="text-xs font-bold bg-[#473c33] text-white p-1 rounded-lg px-1.5 truncate leading-none uppercase border-l-2 border-[#fecc73]" title={`REVISÃO: ${it.topic}`}>
                                 {it.topic}
                               </div>
                             ))}
                             {d.plannedSessions?.map((ps: any, pidx: number) => (
-                              <div key={pidx} className="text-[11px] font-black bg-[#fff6e8] text-[#fec868] p-1 rounded-md px-1.5 truncate leading-none uppercase border-l-2 border-[#fec868]" title={`ESTUDO: ${ps.subjectName}`}>
+                              <div key={pidx} className="text-xs font-bold bg-[#fff6e8] text-[#fec868] p-1 rounded-lg px-1.5 truncate leading-none uppercase border-l-2 border-[#fec868]" title={`ESTUDO: ${ps.subjectName}`}>
                                 {ps.subjectName} ({ps.minutes}m)
                               </div>
                             ))}
@@ -709,7 +709,7 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
         <div className="lg:col-span-4 space-y-8">
           <div className="rounded-[32px] border border-[#a94432]/25 bg-[#fbeee9] p-8 dark:border-[#a94432]/40 dark:bg-[#2d2e27]">
             <div className="flex items-center gap-3 mb-5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[14px] bg-[#a94432]/15 text-[#a94432] dark:text-[#e58a76]" style={{ ['--icon-shadow' as string]: 'rgba(125,58,27,0.45)' }}>
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#a94432]/15 text-[#a94432] dark:text-[#e58a76]" style={{ ['--icon-shadow' as string]: 'rgba(125,58,27,0.45)' }}>
                 <AlertTriangle className="w-6 h-6" />
               </div>
               <h3 className="font-logo text-xl uppercase tracking-wide text-[#a94432] dark:text-[#e58a76]">Cofre de erros</h3>
@@ -719,13 +719,13 @@ const SmartRevisionView: React.FC<SmartRevisionViewProps> = ({ items, hoje: hoje
 
             <div className="space-y-3">
               {vaultPending.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-[#a94432]/30 py-6 text-center text-xs font-black uppercase tracking-widest text-[#a94432] dark:text-[#e58a76]">Cofre vazio. Foco total!</p>
+                <p className="rounded-2xl border border-dashed border-[#a94432]/30 py-6 text-center text-xs font-bold uppercase tracking-widest text-[#a94432] dark:text-[#e58a76]">Cofre vazio. Foco total!</p>
               ) : (
                 vaultPending.map((v) => (
                   <button key={v.id} onClick={() => startVaultResolution(v)} className={`w-full min-h-[44px] text-left p-5 rounded-3xl border transition-all flex justify-between items-center ${v.isStuck ? 'bg-[#473c33] border-transparent text-white' : 'bg-white dark:bg-[#34352d] border-[#a94432]/20 text-[#473c33] dark:text-[#f2efd2] hover:border-[#a94432]/50'}`}>
                     <div>
                       <h5 className="font-bold text-sm leading-tight">{v.topic}</h5>
-                      <p className={`text-xs font-black uppercase tracking-widest ${v.isStuck ? 'text-[#fed386]' : 'text-[#a94432] dark:text-[#e58a76]'}`}>{v.isStuck ? '🎯 TRAVADO - VER EXPLICAÇÃO' : `${v.errorCount} FALHAS`}</p>
+                      <p className={`text-xs font-bold uppercase tracking-widest ${v.isStuck ? 'text-[#fed386]' : 'text-[#a94432] dark:text-[#e58a76]'}`}>{v.isStuck ? '🎯 TRAVADO - VER EXPLICAÇÃO' : `${v.errorCount} FALHAS`}</p>
                     </div>
                     <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${v.isStuck ? 'bg-[#fed386] text-[#473c33]' : 'bg-[#a94432]/12 text-[#a94432] dark:text-[#e58a76]'}`}>
                       <ArrowRight className="w-4 h-4" />

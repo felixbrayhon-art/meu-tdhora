@@ -2227,7 +2227,7 @@ const VoxelAvatar: React.FC<VoxelAvatarProps> = ({ characterId, altura = 132, po
         [0, 1, 2].map((i) => (
           <span
             key={i}
-            className="pointer-events-none absolute select-none font-black lowercase text-[#e96f34]"
+            className="pointer-events-none absolute select-none font-bold lowercase text-[#e96f34]"
             style={{
               left: `${13 + i * 6}%`,
               top: `${56 - i * 6}%`,

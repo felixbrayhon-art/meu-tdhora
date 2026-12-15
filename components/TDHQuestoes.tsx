@@ -72,18 +72,18 @@ const Passo: React.FC<{ numero: string; titulo: string; apoio: string; htmlFor?:
     >
       <div className="flex items-center gap-3">
         <span
-          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-[11px] font-black"
+          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold"
           style={{ backgroundColor: 'var(--passo-numero-fundo)', color: 'var(--passo-numero-cor)' }}
         >
           {numero}
         </span>
         <div className="min-w-0">
           {htmlFor ? (
-            <label htmlFor={htmlFor} className="block text-sm font-black" style={tituloEstilo}>{titulo}</label>
+            <label htmlFor={htmlFor} className="block text-sm font-bold" style={tituloEstilo}>{titulo}</label>
           ) : (
-            <h2 className="text-sm font-black" style={tituloEstilo}>{titulo}</h2>
+            <h2 className="text-sm font-bold" style={tituloEstilo}>{titulo}</h2>
           )}
-          <p className="text-[11px] font-medium" style={{ color: 'var(--passo-apoio)' }}>{apoio}</p>
+          <p className="text-xs font-medium" style={{ color: 'var(--passo-apoio)' }}>{apoio}</p>
         </div>
       </div>
       {children}
@@ -98,7 +98,7 @@ const Campo: React.FC<{ rotulo: string; valor?: React.ReactNode; children: React
     style={{ backgroundColor: 'var(--campo-fundo)', borderColor: 'var(--campo-borda)' }}
   >
     <div className="mb-2 flex items-center justify-between gap-3">
-      <span className="text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--passo-apoio)' }}>{rotulo}</span>
+      <span className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--passo-apoio)' }}>{rotulo}</span>
       {valor}
     </div>
     {children}
@@ -637,7 +637,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
       if (type === 'strike') {
         span.className = 'line-through decoration-red-500/30 decoration-2 text-slate-400 dark:text-creme-apagado opacity-80';
       } else {
-        span.className = 'bg-[#ffe6b9]/60 rounded-sm px-0.5 text-slate-900 dark:text-creme border-b border-[#fedda1]';
+        span.className = 'bg-[#ffe6b9]/60 rounded-lg px-0.5 text-slate-900 dark:text-creme border-b border-[#fedda1]';
       }
 
       try {
@@ -755,14 +755,14 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
   if (loading) {
     return (
       <div className="relative min-h-[calc(100dvh-12rem)] rounded-[32px] bg-[#473c33] flex flex-col items-center justify-center p-6">
-        <div className="bg-white rounded-[50px] p-12 md:p-20 shadow-2xl flex flex-col items-center max-w-xl w-full">
+        <div className="bg-white rounded-[45px] p-12 md:p-20 shadow-2xl flex flex-col items-center max-w-xl w-full">
           <LoadingFish message={batchStatus ? `Analisando parte ${batchStatus.current} de ${batchStatus.total}...` : 'Montando seu simulado...'} submessage={batchStatus ? 'Estamos analisando o texto em etapas para incluir todas as questões.' : `Preparando questões para ${studyProfile === 'CONCURSO' ? 'concursos' : studyProfile === 'FACULDADE' ? 'a faculdade' : 'o ENEM e vestibulares'}.`} />
 
           {batchStatus && (
             <div className="mt-8 w-full">
               <div className="flex justify-between mb-2">
-                <span className="text-[#473c33] font-black text-[11px] tracking-widest uppercase">Análise de Conteúdo</span>
-                <span className="text-[#473c33] font-black text-[11px]">{Math.round((batchStatus.current / batchStatus.total) * 100)}%</span>
+                <span className="text-[#473c33] font-bold text-xs tracking-widest uppercase">Análise de Conteúdo</span>
+                <span className="text-[#473c33] font-bold text-xs">{Math.round((batchStatus.current / batchStatus.total) * 100)}%</span>
               </div>
               <div className="w-full h-1 bg-gray-100 rounded-full overflow-hidden">
                 <div
@@ -772,7 +772,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                   }}
                 ></div>
               </div>
-              <p className="mt-6 text-center text-gray-400 dark:text-creme-apagado font-bold text-[11px] uppercase tracking-[0.2em] leading-relaxed max-w-xs mx-auto">
+              <p className="mt-6 text-center text-gray-400 dark:text-creme-apagado font-bold text-xs uppercase tracking-[0.2em] leading-relaxed max-w-xs mx-auto">
                 Estamos processando em lotes de segurança.
                 <br />
                 Isso evita erros de memória da IA e garante a extração de 100% das perguntas coladas.
@@ -791,7 +791,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
       <div className={`w-full ${wideBoard ? 'max-w-none' : 'max-w-6xl'} mx-auto ${wideBoard ? 'px-1 sm:px-2' : 'px-4 sm:px-6'} py-4 sm:py-6 animate-in fade-in slide-in-from-bottom-6 duration-700`}>
         {!questions.length ? (
           <div className="py-2">
-            <button onClick={onBack} className="min-h-[44px] mb-4 text-gray-500 dark:text-creme-apagado font-black uppercase text-[11px] tracking-[0.25em] flex items-center gap-2 hover:text-[#473c33] transition-all group">
+            <button onClick={onBack} className="min-h-[44px] mb-4 text-gray-500 dark:text-creme-apagado font-bold uppercase text-xs tracking-[0.25em] flex items-center gap-2 hover:text-[#473c33] transition-all group">
               <ChevronLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
               VOLTAR
             </button>
@@ -833,7 +833,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                           { mode: 'ENEM', label: 'ENEM', Icon: BookOpen },
                           { mode: 'CONCURSO', label: 'Concurso', Icon: ClipboardList },
                         ] as const).map(({ mode, label, Icon }) => (
-                          <button key={mode} type="button" aria-pressed={inputMode === mode} onClick={() => setInputMode(mode)} className={`min-h-[68px] rounded-xl border px-3 py-2.5 flex flex-col items-center justify-center gap-1.5 font-black text-[11px] uppercase tracking-wider transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] ${inputMode === mode ? 'border-[#fec868] bg-[#fec868] text-white shadow-sm' : 'border-slate-200 bg-white text-slate-500 hover:border-[#fec868]/60 hover:text-slate-700 dark:border-white/10 dark:bg-[#35362e] dark:text-[#c8c5a9] dark:hover:text-[#f2efd2]'}`}>
+                          <button key={mode} type="button" aria-pressed={inputMode === mode} onClick={() => setInputMode(mode)} className={`min-h-[68px] rounded-xl border px-3 py-2.5 flex flex-col items-center justify-center gap-1.5 font-bold text-xs uppercase tracking-wider transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] ${inputMode === mode ? 'border-[#fec868] bg-[#fec868] text-white shadow-sm' : 'border-slate-200 bg-white text-slate-500 hover:border-[#fec868]/60 hover:text-slate-700 dark:border-white/10 dark:bg-[#35362e] dark:text-[#c8c5a9] dark:hover:text-[#f2efd2]'}`}>
                             <Icon className="h-4 w-4" />
                             {label}
                           </button>
@@ -853,7 +853,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                       {strategicMode && editalConfig?.isActive ? (
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <div className="space-y-3 text-left">
-                            <label className="text-[11px] font-black text-gray-500 dark:text-creme-apagado uppercase tracking-widest ml-4">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Matéria do Edital'}</label>
+                            <label className="text-xs font-bold text-gray-500 dark:text-creme-apagado uppercase tracking-widest ml-4">{studyProfile === 'FACULDADE' ? 'Disciplina da Grade' : 'Matéria do Edital'}</label>
                             <select
                               value={selectedSubject}
                               onChange={(e) => {
@@ -873,7 +873,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                             </select>
                           </div>
                           <div className="space-y-3 text-left">
-                            <label className="text-[11px] font-black text-gray-500 dark:text-creme-apagado uppercase tracking-widest ml-4">Assunto Específico</label>
+                            <label className="text-xs font-bold text-gray-500 dark:text-creme-apagado uppercase tracking-widest ml-4">Assunto Específico</label>
                             <select value={selectedTopic} onChange={(e) => setSelectedTopic(e.target.value)} disabled={!selectedSubject} className="w-full bg-slate-50 border-2 border-slate-100 rounded-2xl px-5 py-4 text-base focus:outline-none focus:border-[#fdad74] transition-all font-bold appearance-none cursor-pointer disabled:opacity-20 text-slate-700 dark:text-creme-fraco">
                               <option value="" className="bg-[#473c33]">
                                 Selecionar Assunto...
@@ -896,13 +896,13 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                             value={banca}
                             onChange={(e) => setBanca(e.target.value)}
                             placeholder="Ex: FCC, FGV, CESPE..."
-                            className="w-full border-none bg-transparent text-lg font-black outline-none"
+                            className="w-full border-none bg-transparent text-lg font-bold outline-none"
                             style={{ color: 'var(--passo-titulo)' }}
                           />
                         </Campo>
                         <Campo
                           rotulo="Qtd. de questões"
-                          valor={<span className="text-xl font-black tabular-nums" style={{ color: 'var(--passo-numero-cor)' }}>{numQuestions}</span>}
+                          valor={<span className="text-xl font-bold tabular-nums" style={{ color: 'var(--passo-numero-cor)' }}>{numQuestions}</span>}
                         >
                           <input type="range" min="1" max="50" value={numQuestions} onChange={(e) => setNumQuestions(Number(e.target.value))} className="mt-3 h-1.5 w-full cursor-pointer rounded-full accent-[#fec868]" style={{ backgroundColor: 'var(--passo-borda)' }} />
                         </Campo>
@@ -916,10 +916,10 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                           className="min-h-[78px] w-full resize-none rounded-xl border p-3 text-sm font-medium outline-none transition-all focus:border-[#fec868]"
                           style={{ backgroundColor: 'var(--passo-fundo)', borderColor: 'var(--campo-borda)', color: 'var(--passo-titulo)' }}
                         />
-                        <p className="mt-2 text-[11px] font-bold" style={{ color: 'var(--passo-apoio)' }}>Quanto mais curto o comando, mais rápido a IA responde.</p>
+                        <p className="mt-2 text-xs font-bold" style={{ color: 'var(--passo-apoio)' }}>Quanto mais curto o comando, mais rápido a IA responde.</p>
                       </Campo>
 
-                      <button onClick={() => handleGenerate()} className="w-full bg-[#fec868] text-white py-5 rounded-2xl font-black text-base hover:bg-[#ffb22a] transition-all shadow-xl shadow-[#fec868]/10 dark:shadow-black/30 flex items-center justify-center gap-3 active:scale-95 group mt-3">
+                      <button onClick={() => handleGenerate()} className="w-full bg-[#fec868] text-white py-5 rounded-2xl font-bold text-base hover:bg-[#ffb22a] transition-all shadow-xl shadow-[#fec868]/10 dark:shadow-black/30 flex items-center justify-center gap-3 active:scale-95 group mt-3">
                         CONFIGURAR SIMULADO
                         <ChevronRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
                       </button>
@@ -932,18 +932,18 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                         <span>A IA vai ler as questões, identificar a resposta certa (se não tiver gabarito) e criar a explicação detalhada para você!</span>
                       </div>
                       <div className="space-y-3">
-                        <label className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Cole as questões aqui</label>
-                        <textarea value={pastedText} onChange={(e) => setPastedText(e.target.value)} placeholder="Cole aqui o texto de uma prova, pdf ou site contendo as questões e alternativas..." className="w-full bg-slate-50 border-2 border-slate-100 rounded-[30px] p-8 text-lg focus:outline-none focus:border-[#fec868] transition-all font-medium text-slate-700 dark:text-creme-fraco placeholder:text-slate-300 min-h-[300px] resize-y shadow-inner" />
+                        <label className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Cole as questões aqui</label>
+                        <textarea value={pastedText} onChange={(e) => setPastedText(e.target.value)} placeholder="Cole aqui o texto de uma prova, pdf ou site contendo as questões e alternativas..." className="w-full bg-slate-50 border-2 border-slate-100 rounded-[32px] p-8 text-lg focus:outline-none focus:border-[#fec868] transition-all font-medium text-slate-700 dark:text-creme-fraco placeholder:text-slate-300 min-h-[300px] resize-y shadow-inner" />
                       </div>
 
                       <div className="space-y-3 animate-in fade-in slide-in-from-top-4 duration-500">
                         <div className="flex items-center justify-between px-4">
-                          <label className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest leading-none">Gabarito (Opcional)</label>
+                          <label className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest leading-none">Gabarito (Opcional)</label>
                         </div>
-                        <textarea value={pastedGabarito} onChange={(e) => setPastedGabarito(e.target.value)} placeholder="Ex: 1-A, 2-C, 3-E... ou cole o gabarito oficial completo aqui." className="w-full bg-slate-50 border-2 border-slate-100 rounded-[30px] p-8 text-lg focus:outline-none focus:border-[#fec868] transition-all font-medium text-slate-700 dark:text-creme-fraco placeholder:text-slate-300 min-h-[150px] resize-y shadow-inner" />
+                        <textarea value={pastedGabarito} onChange={(e) => setPastedGabarito(e.target.value)} placeholder="Ex: 1-A, 2-C, 3-E... ou cole o gabarito oficial completo aqui." className="w-full bg-slate-50 border-2 border-slate-100 rounded-[32px] p-8 text-lg focus:outline-none focus:border-[#fec868] transition-all font-medium text-slate-700 dark:text-creme-fraco placeholder:text-slate-300 min-h-[150px] resize-y shadow-inner" />
                       </div>
 
-                      <button onClick={() => handleParsePasted()} disabled={!pastedText.trim()} className="w-full bg-[#fec868] text-white py-8 rounded-[40px] font-black text-xl hover:bg-[#ffb22a] transition-all shadow-xl shadow-[#fec868]/10 dark:shadow-black/30 flex items-center justify-center gap-4 active:scale-95 group mt-8 disabled:opacity-20 disabled:cursor-not-allowed">
+                      <button onClick={() => handleParsePasted()} disabled={!pastedText.trim()} className="w-full bg-[#fec868] text-white py-8 rounded-[45px] font-bold text-xl hover:bg-[#ffb22a] transition-all shadow-xl shadow-[#fec868]/10 dark:shadow-black/30 flex items-center justify-center gap-4 active:scale-95 group mt-8 disabled:opacity-20 disabled:cursor-not-allowed">
                         PROCESSAR QUESTÕES
                         <ChevronRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
                       </button>
@@ -963,7 +963,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                         <>
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             <div className="space-y-3 text-left">
-                              <label className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Ano da Prova</label>
+                              <label className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Ano da Prova</label>
                               <select
                                 value={enemYear ?? ''}
                                 onChange={(e) => {
@@ -982,7 +982,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                               </select>
                             </div>
                             <div className="space-y-3 text-left">
-                              <label className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Matéria</label>
+                              <label className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Matéria</label>
                               <select value={enemDiscipline} onChange={(e) => setEnemDiscipline(e.target.value)} className="w-full bg-slate-50 border-2 border-slate-100 rounded-3xl px-6 py-5 text-lg focus:outline-none focus:border-[#fec868] transition-all font-bold appearance-none cursor-pointer text-slate-700 dark:text-creme-fraco">
                                 {enemExams
                                   .find((ex) => ex.year === enemYear)
@@ -995,15 +995,15 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                             </div>
                           </div>
 
-                          <div className="bg-slate-50 p-8 rounded-[35px] text-left border border-slate-100">
+                          <div className="bg-slate-50 p-8 rounded-[32px] text-left border border-slate-100">
                             <div className="flex justify-between items-center mb-6">
-                              <label className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest ">Qtd. Questões</label>
-                              <span className="text-[#fec868] font-black text-2xl tabular-nums">{enemCount}</span>
+                              <label className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest ">Qtd. Questões</label>
+                              <span className="text-[#fec868] font-bold text-2xl tabular-nums">{enemCount}</span>
                             </div>
                             <input type="range" min="1" max="40" value={enemCount} onChange={(e) => setEnemCount(Number(e.target.value))} className="w-full h-1.5 bg-slate-200 rounded-full accent-[#fec868] cursor-pointer" />
                           </div>
 
-                          <button onClick={handleFetchEnem} disabled={!enemYear || !enemDiscipline} className="w-full bg-[#fec868] text-white py-8 rounded-[40px] font-black text-xl hover:bg-[#ffb22a] transition-all shadow-xl shadow-[#fec868]/10 dark:shadow-black/30 flex items-center justify-center gap-4 active:scale-95 group mt-8 disabled:opacity-20 disabled:cursor-not-allowed">
+                          <button onClick={handleFetchEnem} disabled={!enemYear || !enemDiscipline} className="w-full bg-[#fec868] text-white py-8 rounded-[45px] font-bold text-xl hover:bg-[#ffb22a] transition-all shadow-xl shadow-[#fec868]/10 dark:shadow-black/30 flex items-center justify-center gap-4 active:scale-95 group mt-8 disabled:opacity-20 disabled:cursor-not-allowed">
                             BUSCAR QUESTÕES DO ENEM
                             <ChevronRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
                           </button>
@@ -1022,10 +1022,10 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                   ) : (
                     <div className="space-y-12 text-left relative z-20 animate-in fade-in slide-in-from-bottom-4">
                       <div className="flex bg-slate-100 p-1 rounded-2xl w-fit mb-4 border border-slate-200 shadow-inner">
-                        <button onClick={() => setManualInputType('FULL')} className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${manualInputType === 'FULL' ? 'bg-white text-[#fec868] shadow-sm border border-slate-200' : 'text-slate-400 hover:text-slate-600'}`}>
+                        <button onClick={() => setManualInputType('FULL')} className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all ${manualInputType === 'FULL' ? 'bg-white text-[#fec868] shadow-sm border border-slate-200' : 'text-slate-400 hover:text-slate-600'}`}>
                           Completo
                         </button>
-                        <button onClick={() => setManualInputType('QUICK')} className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${manualInputType === 'QUICK' ? 'bg-white text-[#fec868] shadow-sm border border-slate-200' : 'text-slate-400 hover:text-slate-600'}`}>
+                        <button onClick={() => setManualInputType('QUICK')} className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all ${manualInputType === 'QUICK' ? 'bg-white text-[#fec868] shadow-sm border border-slate-200' : 'text-slate-400 hover:text-slate-600'}`}>
                           Modo Rápido
                         </button>
                       </div>
@@ -1033,7 +1033,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                       <div className="space-y-16">
                         {manualQuestionsList.map((mq, qIdx) => (
                           <div key={mq.id} className="bg-white p-8 md:p-12 rounded-[45px] border border-slate-100 shadow-sm relative group animate-in zoom-in-95 duration-300">
-                            <div className="absolute -top-4 -left-4 w-12 h-12 bg-[#fec868] text-white rounded-2xl flex items-center justify-center font-black shadow-lg z-10">{qIdx + 1}</div>
+                            <div className="absolute -top-4 -left-4 w-12 h-12 bg-[#fec868] text-white rounded-2xl flex items-center justify-center font-bold shadow-lg z-10">{qIdx + 1}</div>
 
                             {manualQuestionsList.length > 1 && (
                               <button onClick={() => setManualQuestionsList((prev) => prev.filter((_, i) => i !== qIdx))} className="absolute top-8 right-8 p-3 text-slate-300 hover:text-red-500 hover:bg-red-50 rounded-2xl transition-all">
@@ -1043,20 +1043,20 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
 
                             <div className="space-y-8">
                               <div className="space-y-3">
-                                <label className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">{manualInputType === 'QUICK' ? 'Pergunta + Alternativas (Tudo aqui)' : 'Enunciado da Questão'}</label>
-                                <div className="bg-slate-50 rounded-[30px] border-2 border-slate-100 focus-within:border-[#fec868] transition-all overflow-hidden shadow-inner">
+                                <label className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">{manualInputType === 'QUICK' ? 'Pergunta + Alternativas (Tudo aqui)' : 'Enunciado da Questão'}</label>
+                                <div className="bg-slate-50 rounded-[32px] border-2 border-slate-100 focus-within:border-[#fec868] transition-all overflow-hidden shadow-inner">
                                   <RichTextEditor content={mq.question} onChange={(html) => updateManualQuestion(qIdx, 'question', html)} />
                                 </div>
                               </div>
 
                               <div className="space-y-3">
-                                <label className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Gabarito</label>
+                                <label className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Gabarito</label>
                                 {manualInputType === 'QUICK' ? (
-                                  <div className="flex gap-4 items-center bg-slate-50 p-6 rounded-[30px] border border-slate-100 justify-between shadow-inner">
-                                    <span className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest">Qual a letra correta?</span>
+                                  <div className="flex gap-4 items-center bg-slate-50 p-6 rounded-[32px] border border-slate-100 justify-between shadow-inner">
+                                    <span className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest">Qual a letra correta?</span>
                                     <div className="flex gap-3">
                                       {[0, 1, 2, 3, 4].map((idx) => (
-                                        <button key={idx} onClick={() => updateManualQuestion(qIdx, 'correctAnswer', idx)} className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center font-black transition-all active:scale-90 ${mq.correctAnswer === idx ? 'bg-[#fec868] border-[#fec868] text-white shadow-lg' : 'border-slate-200 text-slate-300 hover:border-slate-300 shadow-sm bg-white'}`}>
+                                        <button key={idx} onClick={() => updateManualQuestion(qIdx, 'correctAnswer', idx)} className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center font-bold transition-all active:scale-90 ${mq.correctAnswer === idx ? 'bg-[#fec868] border-[#fec868] text-white shadow-lg' : 'border-slate-200 text-slate-300 hover:border-slate-300 shadow-sm bg-white'}`}>
                                           {String.fromCharCode(65 + idx)}
                                         </button>
                                       ))}
@@ -1066,7 +1066,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                                   <div className="space-y-3">
                                     {mq.options.map((opt, i) => (
                                       <div key={i} className="flex gap-4 items-center group/opt">
-                                        <div onClick={() => updateManualQuestion(qIdx, 'correctAnswer', i)} className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center font-black transition-all cursor-pointer select-none ${mq.correctAnswer === i ? 'bg-[#abc270] border-[#abc270] text-white shadow-md' : 'bg-slate-50 border-slate-100 text-slate-300 group-hover/opt:border-slate-200'}`}>
+                                        <div onClick={() => updateManualQuestion(qIdx, 'correctAnswer', i)} className={`w-10 h-10 rounded-xl border-2 flex items-center justify-center font-bold transition-all cursor-pointer select-none ${mq.correctAnswer === i ? 'bg-[#abc270] border-[#abc270] text-white shadow-md' : 'bg-slate-50 border-slate-100 text-slate-300 group-hover/opt:border-slate-200'}`}>
                                           {String.fromCharCode(65 + i)}
                                         </div>
                                         <input
@@ -1086,8 +1086,8 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                               </div>
 
                               <div className="space-y-3">
-                                <label className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Explicação / Resolução (Opcional)</label>
-                                <div className="bg-slate-50 rounded-[30px] border-2 border-slate-100 focus-within:border-[#fec868] transition-all overflow-hidden shadow-inner">
+                                <label className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest ml-4">Explicação / Resolução (Opcional)</label>
+                                <div className="bg-slate-50 rounded-[32px] border-2 border-slate-100 focus-within:border-[#fec868] transition-all overflow-hidden shadow-inner">
                                   <RichTextEditor content={mq.explanation} onChange={(html) => updateManualQuestion(qIdx, 'explanation', html)} />
                                 </div>
                               </div>
@@ -1096,14 +1096,14 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                         ))}
                       </div>
 
-                      <div className="flex flex-col md:flex-row gap-6 pt-10 sticky bottom-0 bg-[#f8fafc]/90 backdrop-blur-md p-6 border-t border-slate-100 rounded-t-[40px] z-30">
-                        <button onClick={addManualQuestion} className="flex-1 bg-white border-2 border-[#fec868]/15 text-[#fec868] py-6 rounded-[30px] font-black uppercase tracking-widest text-xs hover:bg-[#fec868]/10 active:scale-95 transition-all shadow-xl shadow-[#fec868]/5 dark:shadow-black/30 flex items-center justify-center gap-3">
+                      <div className="flex flex-col md:flex-row gap-6 pt-10 sticky bottom-0 bg-[#f8fafc]/90 backdrop-blur-md p-6 border-t border-slate-100 rounded-t-[45px] z-30">
+                        <button onClick={addManualQuestion} className="flex-1 bg-white border-2 border-[#fec868]/15 text-[#fec868] py-6 rounded-[32px] font-bold uppercase tracking-widest text-xs hover:bg-[#fec868]/10 active:scale-95 transition-all shadow-xl shadow-[#fec868]/5 dark:shadow-black/30 flex items-center justify-center gap-3">
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M12 4v16m8-8H4" />
                           </svg>
                           ADICIONAR NOVA CAIXA
                         </button>
-                        <button onClick={startManualSimulado} className="flex-[2] bg-[#473c33] text-white py-6 rounded-[30px] font-black uppercase tracking-widest text-xs shadow-2xl active:scale-95 transition-all flex items-center justify-center gap-3">
+                        <button onClick={startManualSimulado} className="flex-[2] bg-[#473c33] text-white py-6 rounded-[32px] font-bold uppercase tracking-widest text-xs shadow-2xl active:scale-95 transition-all flex items-center justify-center gap-3">
                           INICIAR SIMULADO ({manualQuestionsList.filter((q) => q.question.trim().length > 0).length} PRONTAS)
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 7l5 5m0 0l-5 5m5-5H6" />
@@ -1118,7 +1118,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
           </div>
         ) : onQuestionsReady ? (
           <div className="relative min-h-[calc(100dvh-12rem)] rounded-[32px] bg-[#473c33] flex flex-col items-center justify-center p-6">
-            <div className="bg-white rounded-[50px] p-12 md:p-20 shadow-2xl flex flex-col items-center max-w-xl w-full">
+            <div className="bg-white rounded-[45px] p-12 md:p-20 shadow-2xl flex flex-col items-center max-w-xl w-full">
               <LoadingFish message="Questões filtradas!" submessage="Escolha em qual caderno salvar para abrir em Meus Materiais." />
             </div>
           </div>
@@ -1140,9 +1140,9 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="w-2 h-2 rounded-full bg-[#fec868] animate-pulse"></span>
-                    <h4 className="font-black text-sm tracking-widest uppercase text-slate-800 dark:text-creme truncate" title={topic}>{topic}</h4>
+                    <h4 className="font-bold text-sm tracking-widest uppercase text-slate-800 dark:text-creme truncate" title={topic}>{topic}</h4>
                   </div>
-                  <p className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-[0.2em]">
+                  <p className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-[0.2em]">
                     Questão {currentIdx + 1} de {questions.length} • EM ANDAMENTO
                   </p>
                 </div>
@@ -1165,7 +1165,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                     setShowSaveModal(true);
                   }}
                   disabled={saved}
-                  className={`px-8 py-3.5 rounded-2xl font-black text-[11px] uppercase tracking-[0.2em] flex items-center gap-3 transition-all active:scale-90 shadow-sm ${saved ? 'bg-[#abc270] text-white' : 'bg-slate-50 text-slate-400 dark:text-creme-apagado hover:text-[#fec868] border border-slate-100'}`}
+                  className={`px-8 py-3.5 rounded-2xl font-bold text-xs uppercase tracking-[0.2em] flex items-center gap-3 transition-all active:scale-90 shadow-sm ${saved ? 'bg-[#abc270] text-white' : 'bg-slate-50 text-slate-400 dark:text-creme-apagado hover:text-[#fec868] border border-slate-100'}`}
                 >
                   {saved ? 'CONSOLIDADO!' : 'SALVAR CADERNO'}
                   {!saved && <Save className="w-4 h-4" />}
@@ -1173,21 +1173,21 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
               </div>
             </div>
 
-            <div className="bg-white dark:bg-[#272019] rounded-[40px] p-8 md:p-16 shadow-sm dark:shadow-none border border-slate-200/60 dark:border-white/[0.06] relative overflow-hidden transition-all hover:shadow-md dark:hover:shadow-none">
+            <div className="bg-white dark:bg-[#272019] rounded-[45px] p-8 md:p-16 shadow-sm dark:shadow-none border border-slate-200/60 dark:border-white/[0.06] relative overflow-hidden transition-all hover:shadow-md dark:hover:shadow-none">
               <div className="mb-10 text-center md:text-left">
                 <div className="flex flex-wrap gap-4 items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
-                    <span className="text-[11px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full" style={{ background: 'rgba(253,167,105,0.2)', color: '#b0632a' }}>
+                    <span className="text-xs font-bold uppercase tracking-widest px-3 py-1.5 rounded-full" style={{ background: 'rgba(253,167,105,0.2)', color: '#b0632a' }}>
                       {currentQ.topic || topic}
                     </span>
-                    <span className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-[0.3em]">
+                    <span className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-[0.3em]">
                       Questão {currentIdx + 1}/{questions.length}
                     </span>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="flex bg-slate-50 p-1 rounded-xl border border-slate-100 shadow-inner mr-2 items-center">
                       <div className="flex items-center gap-2 px-3 border-r border-slate-200 mr-2">
-                        <span className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-tighter">Texto</span>
+                        <span className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-tighter">Texto</span>
                         <input type="range" min="0.8" max="2.5" step="0.1" value={localFontSize} onChange={(e) => setLocalFontSize(parseFloat(e.target.value))} className="w-16 accent-[#fec868] h-1" title="Aumentar/Diminuir letra da questão" />
                       </div>
                       <button onClick={() => copyQuestionToClipboard(questions[currentIdx])} className={`p-2 rounded-lg transition-all active:scale-90 mr-1 ${copiedId === questions[currentIdx].id ? 'bg-[#abc270] text-white shadow-lg' : 'text-slate-300 hover:text-[#fec868]'}`} title="Copiar questão inteira">
@@ -1224,7 +1224,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
  `}</style>
                 <div
                   ref={questionTextRef}
-                  className={`font-semibold leading-[1.6] tracking-tight markdown-body transition-all duration-500 question-container ${questionScratched.includes(currentIdx) ? 'text-slate-300 line-through grayscale blur-[0.5px] opacity-40 ' : questionHighlighted.includes(currentIdx) ? 'text-slate-800 bg-[#fff0d5]/50 p-6 rounded-2xl border-l-[6px] border-l-yellow-400' : 'text-slate-700'}`}
+                  className={`font-bold leading-[1.6] tracking-tight markdown-body transition-all duration-500 question-container ${questionScratched.includes(currentIdx) ? 'text-slate-300 line-through grayscale blur-[0.5px] opacity-40 ' : questionHighlighted.includes(currentIdx) ? 'text-slate-800 bg-[#fff0d5]/50 p-6 rounded-2xl border-l-[6px] border-l-yellow-400' : 'text-slate-700'}`}
                   dangerouslySetInnerHTML={{
                     __html: DOMPurify.sanitize(currentQ.question),
                   }}
@@ -1280,7 +1280,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                             handleAnswerSelection(idx);
                           }
                         }}
-                        className={`${isQuickMode ? 'w-14 h-14 rounded-2xl flex items-center justify-center' : 'w-full text-left p-6 rounded-[25px] flex items-center gap-6'} font-bold transition-all duration-300 select-none cursor-pointer group active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] ${cardClass} relative overflow-hidden`}
+                        className={`${isQuickMode ? 'w-14 h-14 rounded-2xl flex items-center justify-center' : 'w-full text-left p-6 rounded-3xl flex items-center gap-6'} font-bold transition-all duration-300 select-none cursor-pointer group active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] ${cardClass} relative overflow-hidden`}
                         role="button"
                         aria-label={`Alternativa ${String.fromCharCode(65 + idx)}: ${opt}`}
                         aria-pressed={isSelected}
@@ -1288,10 +1288,10 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                         tabIndex={isSubmitted ? -1 : 0}
                       >
                         <div className={`flex items-center flex-1 ${isQuickMode ? 'justify-center' : 'gap-6'}`}>
-                          <span className={`${isQuickMode ? 'w-10 h-10 rounded-xl' : 'w-12 h-12 rounded-full'} border flex items-center justify-center text-[12px] font-black flex-shrink-0 transition-all ${circleClass}`}>{String.fromCharCode(65 + idx)}</span>
+                          <span className={`${isQuickMode ? 'w-10 h-10 rounded-xl' : 'w-12 h-12 rounded-full'} border flex items-center justify-center text-xs font-bold flex-shrink-0 transition-all ${circleClass}`}>{String.fromCharCode(65 + idx)}</span>
                           {!isQuickMode && <span className={`text-[16px] leading-snug transition-colors flex-1 ${textClass}`}>{opt}</span>}
-                          {isSubmitted && !isQuickMode && isCorrect && <span className="text-[11px] font-black uppercase tracking-widest flex-shrink-0 text-[#596b2a] dark:text-[#c4d99a]">Gabarito</span>}
-                          {isSubmitted && !isQuickMode && isFinalSelected && !isCorrect && <span className="text-[11px] font-black uppercase tracking-widest flex-shrink-0 text-[#984b39] dark:text-[#f1a58b]">Sua resposta</span>}
+                          {isSubmitted && !isQuickMode && isCorrect && <span className="text-xs font-bold uppercase tracking-widest flex-shrink-0 text-[#596b2a] dark:text-[#c4d99a]">Gabarito</span>}
+                          {isSubmitted && !isQuickMode && isFinalSelected && !isCorrect && <span className="text-xs font-bold uppercase tracking-widest flex-shrink-0 text-[#984b39] dark:text-[#f1a58b]">Sua resposta</span>}
                         </div>
 
                         {!isSubmitted && !isQuickMode && <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all ${isSelected ? 'border-[#fec868] dark:border-[#d9772b] bg-[#fec868] dark:bg-[#d9772b]' : 'border-slate-200 dark:border-white/[0.15]'}`}>{isSelected && <div className="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></div>}</div>}
@@ -1305,17 +1305,17 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
 
               {!isSubmitted ? (
                 <div>
-                  <button onClick={handleSubmitAnswer} disabled={tempSelectedOpt === null} className="w-full bg-[#473c33] dark:bg-[#d9772b] hover:bg-[#5a4b3f] dark:hover:bg-[#c96a25] disabled:bg-slate-100 dark:disabled:bg-white/5 disabled:text-slate-300 dark:disabled:text-[#7d6f5c] disabled:cursor-not-allowed text-white font-black px-10 py-6 rounded-[35px] uppercase text-lg tracking-wider transition-all active:scale-95 shadow-xl dark:shadow-none">
+                  <button onClick={handleSubmitAnswer} disabled={tempSelectedOpt === null} className="w-full bg-[#473c33] dark:bg-[#d9772b] hover:bg-[#5a4b3f] dark:hover:bg-[#c96a25] disabled:bg-slate-100 dark:disabled:bg-white/5 disabled:text-slate-300 dark:disabled:text-[#7d6f5c] disabled:cursor-not-allowed text-white font-bold px-10 py-6 rounded-[32px] uppercase text-lg tracking-wider transition-all active:scale-95 shadow-xl dark:shadow-none">
                     CONFERIR RESPOSTA
                   </button>
                 </div>
               ) : (
                 <div className="animate-in fade-in slide-in-from-bottom-5 duration-500">
-                  <div className={`p-8 rounded-[40px] mb-10 border ${selectedOpt === currentQ.correctAnswer ? 'bg-[#f1f6e8] dark:bg-[#34392c] border-[#abc270]/40 dark:border-[#82965b] shadow-sm dark:shadow-none' : 'bg-[#fff1ec] dark:bg-[#3d302a] border-[#df9278] dark:border-[#b96b50] shadow-sm dark:shadow-none'}`}>
+                  <div className={`p-8 rounded-[45px] mb-10 border ${selectedOpt === currentQ.correctAnswer ? 'bg-[#f1f6e8] dark:bg-[#34392c] border-[#abc270]/40 dark:border-[#82965b] shadow-sm dark:shadow-none' : 'bg-[#fff1ec] dark:bg-[#3d302a] border-[#df9278] dark:border-[#b96b50] shadow-sm dark:shadow-none'}`}>
                     <div className="flex items-center gap-6">
-                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white font-black text-xl shadow-lg dark:shadow-none ${selectedOpt === currentQ.correctAnswer ? 'bg-[#82995a]' : 'bg-[#c96f53]'}`}>{selectedOpt === currentQ.correctAnswer ? '✓' : '✗'}</div>
+                      <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-lg dark:shadow-none ${selectedOpt === currentQ.correctAnswer ? 'bg-[#82995a]' : 'bg-[#c96f53]'}`}>{selectedOpt === currentQ.correctAnswer ? '✓' : '✗'}</div>
                       <div>
-                        <p className={`text-[11px] font-black uppercase tracking-[0.3em] mb-1 ${selectedOpt === currentQ.correctAnswer ? 'text-[#596b2a] dark:text-[#c4d99a]' : 'text-[#984b39] dark:text-[#f1a58b]'}`}>{selectedOpt === currentQ.correctAnswer ? 'RESPOSTA CORRETA' : 'RESPOSTA INCORRETA'}</p>
+                        <p className={`text-xs font-bold uppercase tracking-[0.3em] mb-1 ${selectedOpt === currentQ.correctAnswer ? 'text-[#596b2a] dark:text-[#c4d99a]' : 'text-[#984b39] dark:text-[#f1a58b]'}`}>{selectedOpt === currentQ.correctAnswer ? 'RESPOSTA CORRETA' : 'RESPOSTA INCORRETA'}</p>
                         <p className={`text-[17px] font-bold ${selectedOpt === currentQ.correctAnswer ? 'text-[#46523a] dark:text-[#f2efd2]' : 'text-[#713a2e] dark:text-[#f1c5b4]'}`}>
                           Gabarito: <span className={selectedOpt === currentQ.correctAnswer ? 'text-[#596b2a] dark:text-[#d9e9b2]' : 'text-[#984b39] dark:text-[#f1a58b]'}>{String.fromCharCode(65 + currentQ.correctAnswer)}</span>
                         </p>
@@ -1323,24 +1323,24 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                     </div>
                   </div>
 
-                  <div className="bg-[#fec868]/10 dark:bg-[#fdfbf7] rounded-[40px] p-8 md:p-12 border-2 border-[#473c33]/10 dark:border-transparent shadow-inner dark:shadow-[0_-12px_40px_rgba(0,0,0,0.35)] leading-relaxed mb-10">
+                  <div className="bg-[#fec868]/10 dark:bg-[#fdfbf7] rounded-[45px] p-8 md:p-12 border-2 border-[#473c33]/10 dark:border-transparent shadow-inner dark:shadow-[0_-12px_40px_rgba(0,0,0,0.35)] leading-relaxed mb-10">
                     {showNoteSection && (
-                      <div ref={noteSectionRef} className="bg-white border border-slate-100 p-6 md:p-8 rounded-[35px] mb-8 relative shadow-sm group hover:shadow-md transition-all">
+                      <div ref={noteSectionRef} className="bg-white border border-slate-100 p-6 md:p-8 rounded-[32px] mb-8 relative shadow-sm group hover:shadow-md transition-all">
                         <div className="flex items-center justify-between mb-6">
                           <div className="flex items-center gap-3">
                             <div className="w-10 h-10 bg-[#fec868]/10 text-[#fec868] rounded-xl flex items-center justify-center shadow-sm">
                               <FileText className="w-5 h-5" />
                             </div>
                             <div>
-                              <h4 className="text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest leading-none mb-1">SUA NOTA ESTRATÉGICA</h4>
-                              <p className="text-[11px] font-bold text-[#fec868]/60 uppercase tracking-tight">Refine seu conhecimento aqui</p>
+                              <h4 className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest leading-none mb-1">SUA NOTA ESTRATÉGICA</h4>
+                              <p className="text-xs font-bold text-[#fec868]/60 uppercase tracking-tight">Refine seu conhecimento aqui</p>
                             </div>
                           </div>
                           <div className="flex items-center gap-3">
-                            <span className="text-[11px] font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest">Tamanho</span>
+                            <span className="text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest">Tamanho</span>
                             <input type="range" min="0.5" max="6" step="0.1" value={noteFontSize} onChange={(e) => setNoteFontSize(parseFloat(e.target.value))} className="w-24 accent-[#fec868]" />
                           </div>
-                          <button onClick={() => setIsNoteExpanded(true)} className="flex items-center gap-2 px-4 py-2 bg-[#fec868]/10 text-[#fec868] rounded-xl text-[11px] font-black uppercase tracking-widest hover:bg-[#fec868] hover:text-white transition-all active:scale-95 shadow-sm">
+                          <button onClick={() => setIsNoteExpanded(true)} className="flex items-center gap-2 px-4 py-2 bg-[#fec868]/10 text-[#fec868] rounded-xl text-xs font-bold uppercase tracking-widest hover:bg-[#fec868] hover:text-white transition-all active:scale-95 shadow-sm">
                             <Maximize2 className="w-3.5 h-3.5" />
                             ABRIR EDITOR
                           </button>
@@ -1388,20 +1388,20 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                       </div>
                     )}
 
-                    <div className="flex items-center gap-3 mb-6 font-black text-[#fec868]">
+                    <div className="flex items-center gap-3 mb-6 font-bold text-[#fec868]">
                       <span className="w-8 h-8 bg-[#fec868]/10 rounded-lg flex items-center justify-center text-sm shadow-sm">A</span>
-                      <h4 className="text-[11px] uppercase tracking-widest">EXPLICAÇÃO DA RESPOSTA</h4>
+                      <h4 className="text-xs uppercase tracking-widest">EXPLICAÇÃO DA RESPOSTA</h4>
                     </div>
 
                     {onTriggerGuidedLesson && (
-                      <button onClick={() => onTriggerGuidedLesson(selectedSubject || 'Geral', currentQ.topic || topic)} className="w-full mb-8 bg-[#fec868] text-[#42251d] dark:text-[#f4ebdd] p-6 rounded-[30px] flex items-center justify-between group transition-all hover:scale-[1.01] hover:shadow-xl shadow-[#fec868]/20 dark:shadow-black/30 active:scale-95">
+                      <button onClick={() => onTriggerGuidedLesson(selectedSubject || 'Geral', currentQ.topic || topic)} className="w-full mb-8 bg-[#fec868] text-[#42251d] dark:text-[#f4ebdd] p-6 rounded-[32px] flex items-center justify-between group transition-all hover:scale-[1.01] hover:shadow-xl shadow-[#fec868]/20 dark:shadow-black/30 active:scale-95">
                         <div className="flex items-center gap-4 text-left">
                           <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform">
                             <BookOpen className="w-6 h-6" />
                           </div>
                           <div>
-                            <p className="text-[11px] font-black uppercase tracking-widest opacity-70">Sentiu dificuldade?</p>
-                            <h4 className="font-black text-sm uppercase ">ACIONAR AULA GUIADA SOBRE ESSE ASSUNTO</h4>
+                            <p className="text-xs font-bold uppercase tracking-widest opacity-70">Sentiu dificuldade?</p>
+                            <h4 className="font-medium text-sm leading-relaxed">ACIONAR AULA GUIADA SOBRE ESSE ASSUNTO</h4>
                           </div>
                         </div>
                         <ChevronRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
@@ -1426,14 +1426,14 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                             }[currentSize as 'sm' | 'md' | 'lg' | 'full'] || 'max-w-md';
 
                           return (
-                            <div key={i} className={`relative group rounded-[35px] overflow-hidden border-2 border-slate-100 shadow-sm transition-all hover:shadow-xl hover:border-[#fec868]/25 mx-auto ${sizeClasses}`}>
+                            <div key={i} className={`relative group rounded-[32px] overflow-hidden border-2 border-slate-100 shadow-sm transition-all hover:shadow-xl hover:border-[#fec868]/25 mx-auto ${sizeClasses}`}>
                               <img src={img} alt={`Complemento Visual ${i}`} className="w-full h-auto object-contain bg-white min-h-[100px]" />
 
                               {/* Overlay de Ações */}
                               <div className="absolute inset-x-0 bottom-0 bg-[#473c33]/60 backdrop-blur-sm p-4 translate-y-full group-hover:translate-y-0 transition-all flex items-center justify-between">
                                 <div className="flex gap-2">
                                   {['sm', 'md', 'lg', 'full'].map((s) => (
-                                    <button key={s} onClick={() => handleUpdateImageSize(i, s)} className={`px-3 py-1.5 rounded-lg text-[11px] font-black uppercase transition-all ${currentSize === s ? 'bg-[#fec868] text-white shadow-lg' : 'bg-white/10 text-white/60 hover:bg-white/20'}`}>
+                                    <button key={s} onClick={() => handleUpdateImageSize(i, s)} className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase transition-all ${currentSize === s ? 'bg-[#fec868] text-white shadow-lg' : 'bg-white/10 text-white/60 hover:bg-white/20'}`}>
                                       {s}
                                     </button>
                                   ))}
@@ -1451,22 +1451,22 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                     {/* Botão de Adição de Mídia */}
                     {showImageArea && (
                       <div className="mt-10 flex flex-col md:flex-row items-center justify-center gap-6">
-                        <label className="flex items-center gap-3 px-10 py-5 bg-white border-2 border-dashed border-[#fec868]/15 hover:border-[#fec868]/35 text-[#fec868]/70 hover:text-[#fec868] rounded-[30px] cursor-pointer transition-all active:scale-95 shadow-sm group">
+                        <label className="flex items-center gap-3 px-10 py-5 bg-white border-2 border-dashed border-[#fec868]/15 hover:border-[#fec868]/35 text-[#fec868]/70 hover:text-[#fec868] rounded-[32px] cursor-pointer transition-all active:scale-95 shadow-sm group">
                           <ImageIcon className="w-6 h-6 group-hover:scale-110 transition-transform" />
-                          <span className="text-[11px] font-black uppercase tracking-[0.2em]">ANEXAR COMPLEMENTO VISUAL</span>
+                          <span className="text-xs font-bold uppercase tracking-[0.2em]">ANEXAR COMPLEMENTO VISUAL</span>
                           <input ref={imageInputRef} type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
                         </label>
-                        <button onClick={handleSaveSingleQuestion} className="flex items-center gap-3 px-10 py-5 bg-[#fec868] text-white rounded-[30px] transition-all active:scale-95 shadow-xl shadow-[#fec868]/20 dark:shadow-black/30 hover:bg-[#ffb22a] group">
+                        <button onClick={handleSaveSingleQuestion} className="flex items-center gap-3 px-10 py-5 bg-[#fec868] text-white rounded-[32px] transition-all active:scale-95 shadow-xl shadow-[#fec868]/20 dark:shadow-black/30 hover:bg-[#ffb22a] group">
                           <Save className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                          <span className="text-[11px] font-black uppercase tracking-[0.2em]">SALVAR ESTA QUESTÃO</span>
+                          <span className="text-xs font-bold uppercase tracking-[0.2em]">SALVAR ESTA QUESTÃO</span>
                         </button>
                       </div>
                     )}
-                    {(showImageArea || (currentQ.explanationImages && currentQ.explanationImages.length > 0)) && <p className="text-[11px] font-bold text-slate-300 uppercase tracking-widest text-center mt-4">Aumente sua retenção com imagens, mapas mentais ou prints.</p>}
+                    {(showImageArea || (currentQ.explanationImages && currentQ.explanationImages.length > 0)) && <p className="text-sm font-medium text-slate-300 text-center mt-4 leading-relaxed">Aumente sua retenção com imagens, mapas mentais ou prints.</p>}
 
                     {currentQ.memoryHint && (
                       <div className="bg-[#fec868] p-10 rounded-[45px] border border-[#fec868]/10 shadow-2xl dark:shadow-none relative overflow-hidden mt-12">
-                        <p className="text-[11px] font-black text-white uppercase tracking-[0.3em] mb-6 flex items-center gap-4">
+                        <p className="text-xs font-bold text-white uppercase tracking-[0.3em] mb-6 flex items-center gap-4">
                           <span className="text-2xl animate-bounce">⚡</span> DICA DE MEMÓRIA
                         </p>
                         <MarkdownContent content={currentQ.memoryHint} isDark fontSizeMultiplier={fontSizeMultiplier} />
@@ -1475,7 +1475,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                   </div>
 
                   <div className="flex items-center justify-between mb-10">
-                    <button onClick={() => setIsSubmitted(false)} className="text-slate-400 dark:text-creme-apagado hover:text-[#fec868] font-black text-[11px] uppercase tracking-widest transition-all flex items-center gap-2 active:scale-95">
+                    <button onClick={() => setIsSubmitted(false)} className="text-slate-400 dark:text-creme-apagado hover:text-[#fec868] font-bold text-xs uppercase tracking-widest transition-all flex items-center gap-2 active:scale-95">
                       <ChevronLeft className="w-4 h-4" /> REVISAR RESPOSTA
                     </button>
                   </div>
@@ -1513,7 +1513,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
       {questions.length > 0 && (
         <div className="fixed bottom-0 left-0 right-0 p-6 bg-white/80 backdrop-blur-md border-t border-slate-100 z-[210] shadow-2xl">
           <div className="max-w-3xl mx-auto space-y-3">
-            <div className="flex justify-between items-center text-[11px] font-black text-slate-400 dark:text-creme-apagado uppercase tracking-widest leading-none">
+            <div className="flex justify-between items-center text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest leading-none">
               <span>PROGRESSO ATUAL</span>
               <span className="text-[#fec868]">{Math.round(((currentIdx + 1) / questions.length) * 100)}%</span>
             </div>
@@ -1537,8 +1537,8 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                 <FileText className="w-6 h-6" />
               </div>
               <div>
-                <h2 className="text-2xl font-black text-white tracking-tight uppercase ">MODO EDIÇÃO</h2>
-                <p className="text-white/40 text-[11px] font-black tracking-[0.3em] uppercase">Refine sua anotação estratégica</p>
+                <h2 className="text-2xl font-bold text-white tracking-tight uppercase ">MODO EDIÇÃO</h2>
+                <p className="text-white/40 text-xs font-bold tracking-[0.3em] uppercase">Refine sua anotação estratégica</p>
               </div>
             </div>
             <button
@@ -1552,7 +1552,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
             </button>
           </div>
 
-          <div className="flex-1 max-w-5xl mx-auto w-full bg-white rounded-[40px] p-8 md:p-12 shadow-2xl overflow-hidden">
+          <div className="flex-1 max-w-5xl mx-auto w-full bg-white rounded-[45px] p-8 md:p-12 shadow-2xl overflow-hidden">
             <RichTextEditor content={userCommentaryInput} onChange={setUserCommentaryInput} fontSize={22 * fontSizeMultiplier * noteFontSize} />
           </div>
 
@@ -1562,7 +1562,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
                 handleSaveUserCommentary();
                 setIsNoteExpanded(false);
               }}
-              className="px-12 py-5 bg-[#fec868] text-white font-black uppercase text-[11px] tracking-widest rounded-full hover:bg-[#ffb22a] transition-all shadow-2xl active:scale-95"
+              className="px-12 py-5 bg-[#fec868] text-white font-bold uppercase text-xs tracking-widest rounded-full hover:bg-[#ffb22a] transition-all shadow-2xl active:scale-95"
             >
               CONCLUIR E SALVAR
             </button>
@@ -1586,11 +1586,11 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
       {showSaveModal && confirmDiscard && (
         <div className="fixed inset-0 z-[310] flex items-center justify-center p-6 bg-black/60" role="alertdialog" aria-modal="true" aria-label="Descartar questões geradas?">
           <div className="w-full max-w-sm rounded-[32px] bg-white p-8 text-center shadow-2xl dark:bg-[#473c33]">
-            <h4 className="text-lg font-black uppercase tracking-tight text-[#473c33] dark:text-white">Descartar as questões?</h4>
+            <h4 className="text-lg font-bold uppercase tracking-tight text-[#473c33] dark:text-white">Descartar as questões?</h4>
             <p className="mt-3 text-sm font-medium text-[#6b5a4c] dark:text-[#e4d4bd]">As questões geradas ainda não foram salvas. Se descartar, será preciso gerar de novo.</p>
             <div className="mt-6 grid grid-cols-2 gap-3">
-              <button onClick={() => setConfirmDiscard(false)} className="min-h-[44px] rounded-full bg-orange-300 px-4 text-[11px] font-black uppercase tracking-widest text-[#2b1810]">Voltar e salvar</button>
-              <button onClick={() => { setConfirmDiscard(false); setShowSaveModal(false); setQuestions([]); }} className="min-h-[44px] rounded-full border border-[#473c33]/30 px-4 text-[11px] font-black uppercase tracking-widest text-[#473c33] dark:border-white/30 dark:text-white">Descartar</button>
+              <button onClick={() => setConfirmDiscard(false)} className="min-h-[44px] rounded-full bg-orange-300 px-4 text-xs font-bold uppercase tracking-widest text-[#2b1810]">Voltar e salvar</button>
+              <button onClick={() => { setConfirmDiscard(false); setShowSaveModal(false); setQuestions([]); }} className="min-h-[44px] rounded-full border border-[#473c33]/30 px-4 text-xs font-bold uppercase tracking-widest text-[#473c33] dark:border-white/30 dark:text-white">Descartar</button>
             </div>
           </div>
         </div>
@@ -1617,7 +1617,7 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
               title="Alternar Nota Estratégica"
             >
               <MessageSquarePlus className="w-6 h-6" />
-              <div className="absolute right-full mr-4 px-3 py-1.5 bg-[#473c33] text-white text-[11px] font-black uppercase tracking-widest rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-all whitespace-nowrap">{showNoteSection ? 'Ocultar Nota' : 'Nota Estratégica'}</div>
+              <div className="absolute right-full mr-4 px-3 py-1.5 bg-[#473c33] text-white text-xs font-bold uppercase tracking-widest rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-all whitespace-nowrap">{showNoteSection ? 'Ocultar Nota' : 'Nota Estratégica'}</div>
             </button>
             <button
               onClick={() => {
@@ -1635,12 +1635,12 @@ const TDHQuestoes: React.FC<TDHQuestoesProps> = ({ onBack, onSaveToNotebook, fol
               title="Alternar Anexo de Imagem"
             >
               <ImageIcon className="w-6 h-6" />
-              <div className="absolute right-full mr-4 px-3 py-1.5 bg-[#473c33] text-white text-[11px] font-black uppercase tracking-widest rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-all whitespace-nowrap">{showImageArea ? 'Ocultar Imagem' : 'Anexar Imagem'}</div>
+              <div className="absolute right-full mr-4 px-3 py-1.5 bg-[#473c33] text-white text-xs font-bold uppercase tracking-widest rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-all whitespace-nowrap">{showImageArea ? 'Ocultar Imagem' : 'Anexar Imagem'}</div>
             </button>
             {onTriggerGuidedLesson && (
               <button onClick={() => onTriggerGuidedLesson(selectedSubject || 'Geral', currentQ.topic || topic)} className="w-14 h-14 bg-[#fec868] text-[#42251d] dark:text-[#f4ebdd] rounded-full flex items-center justify-center shadow-xl hover:scale-110 active:scale-90 transition-all group relative border border-white/20" title="Aula Guiada sobre este assunto">
                 <BookOpen className="w-6 h-6" />
-                <div className="absolute right-full mr-4 px-3 py-1.5 bg-[#ac6e00] text-white text-[11px] font-black uppercase tracking-widest rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-all whitespace-nowrap">Aula Guiada</div>
+                <div className="absolute right-full mr-4 px-3 py-1.5 bg-[#ac6e00] text-white text-xs font-bold uppercase tracking-widest rounded-lg opacity-0 group-hover:opacity-100 pointer-events-none transition-all whitespace-nowrap">Aula Guiada</div>
               </button>
             )}
             <div className="w-full h-px bg-slate-100 my-1"></div>

@@ -140,7 +140,7 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
           visivel ? '' : 'pointer-events-none opacity-0'
         }`}
       >
-        <span className="text-base font-black leading-none">{sentido < 0 ? '‹' : '›'}</span>
+        <span className="text-base font-bold leading-none">{sentido < 0 ? '‹' : '›'}</span>
       </button>
     </div>
   );
@@ -190,7 +190,7 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
               <Icone className="h-4 w-4 shrink-0" aria-hidden="true" />
               {label}
               {pendentes > 0 && (
-                <span className="ml-0.5 rounded-full bg-[#c93533] px-1.5 py-0.5 text-[11px] font-black leading-none text-white">
+                <span className="ml-0.5 rounded-full bg-[#c93533] px-1.5 py-0.5 text-xs font-bold leading-none text-white">
                   {pendentes > 99 ? '99+' : pendentes}
                   <span className="sr-only"> pendentes</span>
                 </span>
@@ -227,7 +227,7 @@ const ToolTabs: React.FC<ToolTabsProps> = ({ currentView, setView, hubCategory, 
                     type="button"
                     aria-current={escolhido ? 'page' : undefined}
                     onClick={() => { if (o.categoria) setHubCategory(o.categoria); setView(o.view); }}
-                    className={`min-h-[32px] whitespace-nowrap rounded-lg px-3 text-[11px] font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] ${escolhido ? 'shadow-sm' : ''}`}
+                    className={`min-h-[32px] whitespace-nowrap rounded-lg px-3 text-xs font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] ${escolhido ? 'shadow-sm' : ''}`}
                     style={{
                       backgroundColor: escolhido ? 'var(--opcoes-ativo)' : 'transparent',
                       color: escolhido ? 'var(--opcoes-texto)' : 'var(--opcoes-apagado)',

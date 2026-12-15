@@ -1652,7 +1652,7 @@ const App: React.FC = () => {
           {cloudSyncError && (
             <div className="shrink-0 z-[200] bg-red-500 text-white text-xs font-bold px-4 py-2 flex items-center justify-between gap-3">
               <span>⚠️ {cloudSyncError}</span>
-              <button onClick={() => setCloudSyncError(null)} className="shrink-0 opacity-80 hover:opacity-100 font-black px-2" title="Dispensar aviso">
+              <button onClick={() => setCloudSyncError(null)} className="shrink-0 opacity-80 hover:opacity-100 font-bold px-2" title="Dispensar aviso">
                 ✕
               </button>
             </div>
@@ -1682,12 +1682,12 @@ const App: React.FC = () => {
             <main className="max-w-[1760px] min-h-full mx-auto px-4 lg:px-8 pt-8 relative" style={{ paddingBottom: !isQuestionSession && !isFocusLesson ? 'calc(7rem + env(safe-area-inset-bottom, 0px))' : '2rem' }}>
               {showRevisionNotice && (
                 <aside role="status" className="mb-5 flex flex-col gap-3 rounded-2xl border border-[#e5d7bd] bg-[#fff8ec] px-4 py-3 text-[#473c33] shadow-sm sm:flex-row sm:items-center sm:justify-between dark:border-[#65533d] dark:bg-[#2b241b] dark:text-[#f4ebdd]">
-                  <p className="text-sm font-semibold">
-                    <span className="font-black">{pendingRevisionCount} {pendingRevisionCount === 1 ? 'revisão pendente' : 'revisões pendentes'}.</span>{' '}
+                  <p className="text-sm font-bold">
+                    <span className="font-bold">{pendingRevisionCount} {pendingRevisionCount === 1 ? 'revisão pendente' : 'revisões pendentes'}.</span>{' '}
                     Você pode revisar agora ou continuar estudando.
                   </p>
                   <div className="flex shrink-0 items-center gap-2">
-                    <button onClick={() => setCurrentView('SMART_REVISION')} className="rounded-xl bg-[#e96f34] px-4 py-2 text-xs font-black text-white transition hover:bg-[#d8612b]">
+                    <button onClick={() => setCurrentView('SMART_REVISION')} className="rounded-xl bg-[#e96f34] px-4 py-2 text-xs font-bold text-white transition hover:bg-[#d8612b]">
                       Abrir revisão
                     </button>
                     <button onClick={() => setIsRevisionNoticeDismissed(true)} aria-label="Dispensar aviso de revisão" className="rounded-xl px-3 py-2 text-xs font-bold text-[#725442] hover:bg-black/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] dark:text-[#d8c8b2] dark:hover:bg-white/10">

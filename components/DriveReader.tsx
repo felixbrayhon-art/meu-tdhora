@@ -1000,16 +1000,16 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
 
         <div className="flex flex-col text-right">
           <div className="flex items-center gap-2 justify-end">
-            <span className="bg-[#e9efda] text-[#98b847] px-3 py-1 rounded-full text-[11px] font-black uppercase tracking-widest border border-[#dae4bf]">{selectedFile ? `Modo Leitura: ${selectedFile.source === 'local' ? 'Local' : 'Firebase Cloud'}` : 'Navegação Coletiva'}</span>
+            <span className="bg-[#e9efda] text-[#98b847] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-widest border border-[#dae4bf]">{selectedFile ? `Modo Leitura: ${selectedFile.source === 'local' ? 'Local' : 'Firebase Cloud'}` : 'Navegação Coletiva'}</span>
           </div>
-          <h2 className="text-xl md:text-2xl font-black tracking-tighter uppercase mt-1">
+          <h2 className="text-xl md:text-2xl font-bold tracking-tighter uppercase mt-1">
             BIBLIOTECA <span className="text-[#fecc73]">de foco</span>
           </h2>
         </div>
       </div>
 
       {/* Main Section */}
-      <div className="flex-1 flex flex-col min-h-0 bg-white rounded-[28px] shadow-xl border border-gray-100 overflow-hidden relative">
+      <div className="flex-1 flex flex-col min-h-0 bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden relative">
         {!selectedFile ? (
           /* EXPLORER DISPLAY (Unified with tabs for Locals and Google Drive) */
           <div className="flex-1 flex flex-col p-4 md:p-6 min-h-0 select-none">
@@ -1017,16 +1017,16 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
             <div className="flex flex-col sm:flex-row gap-3 justify-between items-stretch sm:items-center mb-4 pb-4 border-b border-gray-100 shrink-0">
               <div>
                 <div className="flex bg-gray-100 p-1 rounded-2xl w-fit gap-1 mb-1">
-                  <button onClick={() => setExplorerTab('LOCAL')} className={`px-3 py-1.5 text-[11px] font-black uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 ${explorerTab === 'LOCAL' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-700'}`}>
+                  <button onClick={() => setExplorerTab('LOCAL')} className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 ${explorerTab === 'LOCAL' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-700'}`}>
                     <Laptop className="w-4 h-4" />
                     Biblioteca Local ({localFiles.length})
                   </button>
-                  <button onClick={() => setExplorerTab('FIREBASE')} className={`px-3 py-1.5 text-[11px] font-black uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 ${explorerTab === 'FIREBASE' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-700'}`}>
+                  <button onClick={() => setExplorerTab('FIREBASE')} className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider rounded-xl transition-all flex items-center gap-1.5 ${explorerTab === 'FIREBASE' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-700'}`}>
                     <Database className="w-4 h-4" />
                     Biblioteca Firebase ({firebaseFiles.length})
                   </button>
                 </div>
-                <p className="text-gray-400 dark:text-creme-apagado font-bold text-[11px] uppercase tracking-widest">{explorerTab === 'LOCAL' ? 'Arraste e solte seus PDFs locais. Ficam salvos de forma segura no seu próprio navegador.' : 'Sincronize ou suba livros codificados em Base64 no Firebase Realtime Database.'}</p>
+                <p className="text-gray-400 dark:text-creme-apagado font-medium text-sm leading-relaxed">{explorerTab === 'LOCAL' ? 'Arraste e solte seus PDFs locais. Ficam salvos de forma segura no seu próprio navegador.' : 'Sincronize ou suba livros codificados em Base64 no Firebase Realtime Database.'}</p>
               </div>
 
               {/* Filtering */}
@@ -1053,68 +1053,68 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
               <div className="flex-1 flex flex-col md:flex-row gap-8 min-h-0">
                 {/* PDF Uploader Section */}
                 <div className="w-full md:w-80 flex flex-col shrink-0">
-                  <span className="text-gray-400 dark:text-creme-apagado text-[11px] font-black uppercase tracking-widest mb-3 block">ADICIONAR NOVO PDF</span>
+                  <span className="text-gray-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-widest mb-3 block">ADICIONAR NOVO PDF</span>
 
-                  <div onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop} onClick={() => fileInputRef.current?.click()} className={`flex-1 min-h-[140px] border-2 border-dashed rounded-[24px] p-4 text-center flex flex-col items-center justify-center cursor-pointer transition-all hover:scale-[1.01] ${isDragging ? 'border-[#fecc73] bg-[#fff6e8]/40' : 'border-gray-200 bg-gray-50/50 hover:bg-gray-50 hover:border-[#fedda1]'}`}>
+                  <div onDragOver={handleDragOver} onDragLeave={handleDragLeave} onDrop={handleDrop} onClick={() => fileInputRef.current?.click()} className={`flex-1 min-h-[140px] border-2 border-dashed rounded-3xl p-4 text-center flex flex-col items-center justify-center cursor-pointer transition-all hover:scale-[1.01] ${isDragging ? 'border-[#fecc73] bg-[#fff6e8]/40' : 'border-gray-200 bg-gray-50/50 hover:bg-gray-50 hover:border-[#fedda1]'}`}>
                     <input type="file" ref={fileInputRef} onChange={handleFileSelect} accept=".pdf,application/pdf" className="hidden" />
 
                     {loading ? (
                       <div className="flex flex-col items-center gap-2">
                         <Loader2 className="w-10 h-10 animate-spin text-[#fecc73]" />
-                        <span className="text-xs font-extrabold text-[#fec868] uppercase tracking-wider animate-pulse">Armazenando na Biblioteca...</span>
+                        <span className="text-xs font-bold text-[#fec868] uppercase tracking-wider animate-pulse">Armazenando na Biblioteca...</span>
                       </div>
                     ) : (
                       <>
                         <div className="w-12 h-12 bg-[#fff6e8] text-[#fecc73] rounded-2xl flex items-center justify-center mb-3 shadow-inner">
                           <Upload className="w-6 h-6 stroke-[2]" />
                         </div>
-                        <h4 className="font-extrabold text-xs text-gray-700 dark:text-creme-fraco uppercase tracking-tight mb-1">Solte o PDF aqui</h4>
-                        <p className="text-gray-400 dark:text-creme-apagado text-[11px] font-bold leading-normal max-w-[150px]">ou clique para selecionar do seu dispositivo</p>
+                        <h4 className="font-bold text-xs text-gray-700 dark:text-creme-fraco uppercase tracking-tight mb-1">Solte o PDF aqui</h4>
+                        <p className="text-gray-400 dark:text-creme-apagado text-xs font-bold leading-normal max-w-[150px]">ou clique para selecionar do seu dispositivo</p>
                       </>
                     )}
                   </div>
 
                   <div className="mt-3 bg-[#fff6e8]/40 border border-[#fff6e8] rounded-2xl p-3 flex gap-2">
                     <Database className="w-4 h-4 text-[#fecc73] shrink-0 mt-0.5" />
-                    <p className="text-[11px] text-gray-500 dark:text-creme-apagado font-bold leading-relaxed">
-                      Sua biblioteca é armazenada no banco local (<span className="text-[#fec868] font-extrabold">IndexedDB</span>) do seu navegador. Zero custos de plano de internet e total privacidade acadêmica!
+                    <p className="text-xs text-gray-500 dark:text-creme-apagado font-bold leading-relaxed">
+                      Sua biblioteca é armazenada no banco local (<span className="text-[#fec868] font-bold">IndexedDB</span>) do seu navegador. Zero custos de plano de internet e total privacidade acadêmica!
                     </p>
                   </div>
                 </div>
 
                 {/* Local PDFs Grid */}
                 <div className="flex-1 flex flex-col min-h-0">
-                  <span className="text-gray-400 dark:text-creme-apagado text-[11px] font-black uppercase tracking-widest mb-3 block">LIVROS E EDITAIS SALVOS ({filteredFiles.length})</span>
+                  <span className="text-gray-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-widest mb-3 block">LIVROS E EDITAIS SALVOS ({filteredFiles.length})</span>
 
                   {filteredFiles.length === 0 ? (
-                    <div className="flex-1 border border-dashed border-gray-100 rounded-[35px] flex flex-col items-center justify-center text-center p-8">
+                    <div className="flex-1 border border-dashed border-gray-100 rounded-[32px] flex flex-col items-center justify-center text-center p-8">
                       <BookOpen className="w-10 h-10 text-gray-300 mb-3" />
                       <p className="text-gray-400 dark:text-creme-apagado text-xs font-bold">Nenhum livro PDF salvo.</p>
-                      <p className="text-gray-400 dark:text-creme-apagado text-[11px] font-bold uppercase tracking-widest mt-1">Solte um arquivo ao lado para carregar sua primeira apostila!</p>
+                      <p className="text-gray-400 dark:text-creme-apagado text-sm font-medium mt-1 leading-relaxed">Solte um arquivo ao lado para carregar sua primeira apostila!</p>
                     </div>
                   ) : (
                     <div className="flex-1 overflow-y-auto pr-2 max-h-[350px] md:max-h-none grid grid-cols-1 sm:grid-cols-2 gap-4">
                       {filteredFiles.map((file) => (
-                        <div key={file.id} onClick={() => handleSelectFileEntry(file)} className="bg-white border border-gray-100 hover:border-[#ffe6b9] rounded-[25px] p-5 shadow-inner/5 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
+                        <div key={file.id} onClick={() => handleSelectFileEntry(file)} className="bg-white border border-gray-100 hover:border-[#ffe6b9] rounded-3xl p-5 shadow-inner/5 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
                           <div className="flex items-start gap-4 mb-3">
                             <div className="w-10 h-10 bg-red-50 text-red-500 rounded-xl flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform shrink-0">
                               <FileIcon className="w-5 h-5 stroke-[2]" />
                             </div>
                             <div className="flex-1 min-w-0">
-                              <h4 className="font-extrabold text-xs text-gray-800 dark:text-creme line-clamp-2 leading-tight uppercase group-hover:text-[#fec868] transition-colors">{file.name}</h4>
-                              <span className="text-[11px] font-extrabold text-gray-400 dark:text-creme-apagado block mt-1">{formatSize(file.size)}</span>
+                              <h4 className="font-bold text-xs text-gray-800 dark:text-creme line-clamp-2 leading-tight uppercase group-hover:text-[#fec868] transition-colors">{file.name}</h4>
+                              <span className="text-xs font-bold text-gray-400 dark:text-creme-apagado block mt-1">{formatSize(file.size)}</span>
                             </div>
                           </div>
 
                           <div className="flex justify-between items-center pt-3 border-t border-gray-50 mt-auto">
-                            <span className="text-[11px] bg-gray-100 px-2 py-0.5 rounded text-gray-500 dark:text-creme-apagado uppercase font-black tracking-wider">LOCAL ACC</span>
+                            <span className="text-xs bg-gray-100 px-2 py-0.5 rounded text-gray-500 dark:text-creme-apagado uppercase font-bold tracking-wider">LOCAL ACC</span>
 
                             <div className="flex gap-2">
                               <button onClick={(e) => handleDeleteLocalFile(file.id, e)} className="text-gray-300 hover:text-red-500 p-1.5 rounded-lg hover:bg-red-50 transition-colors" title="Deletar este livro">
                                 <Trash2 className="w-4 h-4" />
                               </button>
 
-                              <span className="bg-[#fff6e8] group-hover:bg-[#fecc73] text-[#fec868] group-hover:text-white px-3.5 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all inline-flex items-center gap-1">
+                              <span className="bg-[#fff6e8] group-hover:bg-[#fecc73] text-[#fec868] group-hover:text-white px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all inline-flex items-center gap-1">
                                 Abrir
                                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                               </span>
@@ -1131,36 +1131,36 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
             {/* Tab Firebase Database Body */}
             {explorerTab === 'FIREBASE' && (
               <div className="flex-1 flex flex-col min-h-0 bg-white">
-                <div className="bg-[#fff6e8]/50 p-6 rounded-[25px] border border-[#fff6e8] mb-6">
-                  <h4 className="text-xs font-black uppercase text-[#ac6e00] mb-2 flex items-center gap-1.5">
+                <div className="bg-[#fff6e8]/50 p-6 rounded-3xl border border-[#fff6e8] mb-6">
+                  <h4 className="text-xs font-bold uppercase text-[#ac6e00] mb-2 flex items-center gap-1.5">
                     <Database className="w-4 h-4 text-[#fec868]" />
                     Sincronizador Firebase Realtime Database
                   </h4>
-                  <p className="text-[11px] text-gray-500 dark:text-creme-apagado font-bold mb-4">
+                  <p className="text-xs text-gray-500 dark:text-creme-apagado font-bold mb-4">
                     Conectado ao link: <code className="bg-gray-100 px-1 py-0.5 rounded text-gray-800 dark:text-creme break-all select-all">https://gen-lang-client-0709783251-default-rtdb.firebaseio.com/</code>
                   </p>
 
                   <div className="flex flex-col sm:flex-row gap-2 items-end mb-4">
                     <div className="flex-1">
-                      <label className="block text-[11px] font-black uppercase tracking-widest text-slate-400 dark:text-creme-apagado mb-1">Caminho do Banco (ex: pdfs, livros, /)</label>
+                      <label className="block text-sm font-medium text-slate-400 dark:text-creme-apagado mb-1 leading-relaxed">Caminho do Banco (ex: pdfs, livros, /)</label>
                       <input type="text" value={firebasePathInput} onChange={(e) => setFirebasePathInput(e.target.value)} placeholder="pdfs" className="w-full bg-white border border-gray-200 px-3 py-2.5 text-xs font-bold rounded-xl focus:outline-none focus:border-[#fecc73]" />
                     </div>
 
-                    <button onClick={fetchFirebaseFiles} disabled={firebaseSyncLoading} className="bg-[#fec868] hover:bg-[#ffb22a] disabled:bg-gray-300 text-white font-black text-[11px] uppercase tracking-wider px-5 py-3 rounded-xl flex items-center gap-1.5 transition-all text-center h-10">
+                    <button onClick={fetchFirebaseFiles} disabled={firebaseSyncLoading} className="bg-[#fec868] hover:bg-[#ffb22a] disabled:bg-gray-300 text-white font-bold text-xs uppercase tracking-wider px-5 py-3 rounded-xl flex items-center gap-1.5 transition-all text-center h-10">
                       {firebaseSyncLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Database className="w-3.5 h-3.5" />}
                       Puxar do Firebase
                     </button>
                   </div>
 
-                  {firebaseStatusMsg && <p className="text-[11px] bg-white px-3 py-2 rounded-lg border border-gray-100 font-extrabold text-[#fec868]">{firebaseStatusMsg}</p>}
+                  {firebaseStatusMsg && <p className="text-xs bg-white px-3 py-2 rounded-lg border border-gray-100 font-bold text-[#fec868]">{firebaseStatusMsg}</p>}
                 </div>
 
                 <div className="flex-1 flex flex-col min-h-0">
                   <div className="flex justify-between items-center mb-3">
-                    <span className="text-slate-400 dark:text-creme-apagado text-[11px] font-black uppercase tracking-widest">LIVROS NO FIREBASE ({filteredFiles.length})</span>
+                    <span className="text-slate-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-widest">LIVROS NO FIREBASE ({filteredFiles.length})</span>
 
                     {filteredFiles.length === 0 && !firebaseSyncLoading && (
-                      <button onClick={handleInitializeSampleFirebase} className="text-[#fecc73] hover:text-[#ffb22a] text-[11px] font-black uppercase tracking-widest flex items-center gap-1 bg-[#fff6e8] px-2.5 py-1.5 rounded-xl transition-all" title="Escreve livros de amostra diretamente no seu banco para teste instantâneo!">
+                      <button onClick={handleInitializeSampleFirebase} className="text-[#fecc73] hover:text-[#ffb22a] text-sm font-medium flex items-center gap-1 bg-[#fff6e8] px-2.5 py-1.5 rounded-xl transition-all leading-relaxed" title="Escreve livros de amostra diretamente no seu banco para teste instantâneo!">
                         Sem Dados? Inicializar com Livros USP/TDAH
                       </button>
                     )}
@@ -1169,44 +1169,44 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                   {firebaseSyncLoading ? (
                     <div className="flex flex-col items-center justify-center p-12 my-auto">
                       <Loader2 className="w-8 h-8 animate-spin text-[#fecc73] mb-3" />
-                      <span className="text-[11px] font-black uppercase text-gray-400 dark:text-creme-apagado">Varrendo banco de dados Firebase...</span>
+                      <span className="text-sm font-medium text-gray-400 dark:text-creme-apagado leading-relaxed">Varrendo banco de dados Firebase...</span>
                     </div>
                   ) : filteredFiles.length === 0 ? (
-                    <div className="flex-1 border border-dashed border-gray-100 rounded-[35px] flex flex-col items-center justify-center text-center p-8">
+                    <div className="flex-1 border border-dashed border-gray-100 rounded-[32px] flex flex-col items-center justify-center text-center p-8">
                       <BookOpen className="w-8 h-8 text-gray-300 mb-3" />
                       <p className="text-gray-400 dark:text-creme-apagado text-xs font-bold mb-1">Nenhum livro PDF encontrado em "{firebasePathInput}".</p>
-                      <p className="text-[11px] text-gray-400 dark:text-creme-apagado max-w-sm mb-4">Caso seu banco de dados esteja vazio, use o botão acima para inicializar com dados de teste ou publique um livro na seção abaixo!</p>
+                      <p className="text-xs text-gray-400 dark:text-creme-apagado max-w-sm mb-4">Caso seu banco de dados esteja vazio, use o botão acima para inicializar com dados de teste ou publique um livro na seção abaixo!</p>
                     </div>
                   ) : (
                     <div className="flex-1 overflow-y-auto pr-2 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 pb-6">
                       {filteredFiles.map((file) => {
                         const isLoadedLocal = localFiles.some((lf) => lf.name === file.name);
                         return (
-                          <div key={file.id} onClick={() => handleSelectFileEntry(file)} className="bg-white border border-gray-100 hover:border-[#ffe6b9] rounded-[25px] p-5 shadow-inner/5 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
+                          <div key={file.id} onClick={() => handleSelectFileEntry(file)} className="bg-white border border-gray-100 hover:border-[#ffe6b9] rounded-3xl p-5 shadow-inner/5 hover:shadow-md transition-all flex flex-col justify-between cursor-pointer group">
                             <div className="flex items-start gap-4 mb-3">
                               <div className="w-10 h-10 bg-red-50 text-red-500 rounded-xl flex items-center justify-center shadow-inner group-hover:scale-105 transition-transform shrink-0">
                                 <FileIcon className="w-5 h-5 stroke-[2]" />
                               </div>
                               <div className="flex-1 min-w-0">
-                                <h4 className="font-extrabold text-xs text-gray-800 dark:text-creme line-clamp-2 leading-tight uppercase group-hover:text-[#fec868] transition-colors">{file.name}</h4>
-                                <span className="text-[11px] font-extrabold text-gray-400 dark:text-creme-apagado block mt-1">{file.firebaseUrl?.startsWith('data:') ? 'Base64 Byte Container' : formatSize(file.size)}</span>
+                                <h4 className="font-bold text-xs text-gray-800 dark:text-creme line-clamp-2 leading-tight uppercase group-hover:text-[#fec868] transition-colors">{file.name}</h4>
+                                <span className="text-xs font-bold text-gray-400 dark:text-creme-apagado block mt-1">{file.firebaseUrl?.startsWith('data:') ? 'Base64 Byte Container' : formatSize(file.size)}</span>
                               </div>
                             </div>
 
                             <div className="flex justify-between items-center pt-3 border-t border-gray-50 mt-auto gap-2">
                               {isLoadedLocal ? (
-                                <span className="text-[11px] font-black uppercase text-[#abc270] bg-[#f4f7ec] px-2.5 py-1.5 rounded-lg flex items-center gap-1">
+                                <span className="text-xs font-bold uppercase text-[#abc270] bg-[#f4f7ec] px-2.5 py-1.5 rounded-lg flex items-center gap-1">
                                   <Check className="w-3.5 h-3.5" />
                                   Salvo Local
                                 </span>
                               ) : (
-                                <button onClick={(e) => handleSaveFirebaseToLocal(file, e)} className="text-[11px] font-black uppercase text-[#fec868] bg-[#fff6e8] hover:bg-[#fec868] hover:text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer transition-colors" title="Baixar e guardar localmente no navegador para usar 100% offline">
+                                <button onClick={(e) => handleSaveFirebaseToLocal(file, e)} className="text-xs font-bold uppercase text-[#fec868] bg-[#fff6e8] hover:bg-[#fec868] hover:text-white px-2.5 py-1.5 rounded-lg flex items-center gap-1 cursor-pointer transition-colors" title="Baixar e guardar localmente no navegador para usar 100% offline">
                                   <Download className="w-3.5 h-3.5" />
                                   Sinc Offline
                                 </button>
                               )}
 
-                              <span className="bg-[#fff6e8] group-hover:bg-[#fecc73] text-[#fec868] group-hover:text-white px-3.5 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-widest transition-all inline-flex items-center gap-1">
+                              <span className="bg-[#fff6e8] group-hover:bg-[#fecc73] text-[#fec868] group-hover:text-white px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-widest transition-all inline-flex items-center gap-1">
                                 Ler Online
                                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                               </span>
@@ -1218,20 +1218,20 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                   )}
 
                   {/* Push Local to Firebase Realtime Database Option */}
-                  <div className="mt-6 pt-6 border-t border-gray-100 bg-gray-50/50 p-6 rounded-[30px] my-6">
-                    <h5 className="text-xs font-black uppercase text-slate-700 dark:text-creme-fraco mb-2 flex items-center gap-1.5">
+                  <div className="mt-6 pt-6 border-t border-gray-100 bg-gray-50/50 p-6 rounded-[32px] my-6">
+                    <h5 className="text-xs font-bold uppercase text-slate-700 dark:text-creme-fraco mb-2 flex items-center gap-1.5">
                       <Upload className="w-4 h-4 text-purple-600" />
                       Publicar livro na Biblioteca Firebase
                     </h5>
-                    <p className="text-[11px] text-gray-400 dark:text-creme-apagado font-bold mb-4">Você pode compartilhar seus materiais com outros aparelhos! Selecione um PDF de sua biblioteca local para subir como Base64 ou publique um link da internet.</p>
+                    <p className="text-xs text-gray-400 dark:text-creme-apagado font-bold mb-4">Você pode compartilhar seus materiais com outros aparelhos! Selecione um PDF de sua biblioteca local para subir como Base64 ou publique um link da internet.</p>
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       {/* Pushing existing local file */}
                       <div className="bg-white p-4 rounded-2xl border border-gray-100 flex flex-col justify-between">
                         <div>
-                          <span className="text-[11px] font-black uppercase tracking-widest text-slate-400 dark:text-creme-apagado block mb-1">A) Enviar de sua Biblioteca Local</span>
+                          <span className="text-sm font-medium text-slate-400 dark:text-creme-apagado block mb-1 leading-relaxed">A) Enviar de sua Biblioteca Local</span>
                           {localFiles.length === 0 ? (
-                            <p className="text-[11px] text-gray-400 dark:text-creme-apagado ">Adicione livros na aba "Biblioteca Local" primeiro.</p>
+                            <p className="text-xs text-gray-400 dark:text-creme-apagado ">Adicione livros na aba "Biblioteca Local" primeiro.</p>
                           ) : (
                             <select id="local-file-select-to-push" onChange={(e) => setFirebaseTargetFileId(e.target.value)} value={firebaseTargetFileId || ''} className="w-full bg-slate-50 border border-gray-200 text-xs font-bold p-2.5 rounded-xl text-gray-700 dark:text-creme-fraco outline-none">
                               <option value="">-- Escolha um livro local --</option>
@@ -1243,7 +1243,7 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                             </select>
                           )}
                         </div>
-                        <button disabled={!firebaseTargetFileId || firebaseSyncLoading} onClick={handlePublishLocalFileToFirebase} className="mt-4 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-200 text-white font-black text-[11px] uppercase tracking-widest py-2.5 rounded-xl h-10 transition-colors">
+                        <button disabled={!firebaseTargetFileId || firebaseSyncLoading} onClick={handlePublishLocalFileToFirebase} className="mt-4 bg-purple-600 hover:bg-purple-700 disabled:bg-gray-200 text-white font-bold text-xs uppercase tracking-widest py-2.5 rounded-xl h-10 transition-colors">
                           {firebaseSyncLoading ? 'Subindo...' : 'Upload Bytes (Base64)'}
                         </button>
                       </div>
@@ -1251,11 +1251,11 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                       {/* Publishing custom direct PDF link */}
                       <div className="bg-white p-4 rounded-2xl border border-gray-100 flex flex-col justify-between">
                         <div>
-                          <span className="text-[11px] font-black uppercase tracking-widest text-slate-400 dark:text-creme-apagado block mb-1">B) Publicar por Link direto da PDF</span>
+                          <span className="text-sm font-medium text-slate-400 dark:text-creme-apagado block mb-1 leading-relaxed">B) Publicar por Link direto da PDF</span>
                           <input type="text" placeholder="Nome do livro (ex: Fisiologia de Guyton)" id="custom-pdf-name-input" className="w-full bg-slate-50 border border-gray-200 text-xs font-bold p-2 rounded-xl mb-2 focus:outline-none" />
                           <input type="text" placeholder="Endereço URL (http://.../livro.pdf)" id="custom-pdf-url-input" className="w-full bg-slate-50 border border-gray-200 text-xs font-bold p-2 rounded-xl focus:outline-none" />
                         </div>
-                        <button onClick={handlePublishLinkToFirebase} className="mt-4 bg-[#fec868] hover:bg-[#ffb22a] text-white font-black text-[11px] uppercase tracking-widest py-2.5 rounded-xl h-10 transition-colors">
+                        <button onClick={handlePublishLinkToFirebase} className="mt-4 bg-[#fec868] hover:bg-[#ffb22a] text-white font-bold text-xs uppercase tracking-widest py-2.5 rounded-xl h-10 transition-colors">
                           Publicar Link (.pdf)
                         </button>
                       </div>
@@ -1277,17 +1277,17 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                     <FileIcon className="w-4 h-4" />
                   </div>
                   <div className="min-w-0">
-                    <h4 className="font-extrabold text-xs max-w-xs sm:max-w-md md:max-w-xl truncate uppercase tracking-tight">{selectedFile.name}</h4>
-                    <span className="text-[11px] text-gray-400 dark:text-creme-apagado font-bold block">{bookPagesList.length} página(s) segura(s) carregada(s)</span>
+                    <h4 className="font-bold text-xs max-w-xs sm:max-w-md md:max-w-xl truncate uppercase tracking-tight">{selectedFile.name}</h4>
+                    <span className="text-xs text-gray-400 dark:text-creme-apagado font-bold block">{bookPagesList.length} página(s) segura(s) carregada(s)</span>
                   </div>
                 </div>
 
                 {/* Mode Selector Tabs inside the viewer */}
                 <div className="flex bg-gray-950/80 p-1 rounded-xl border border-white/5 self-start sm:self-auto shrink-0">
-                  <button onClick={() => setViewerMode('IMAGE_PAGES')} className={`px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all flex items-center gap-1 ${viewerMode === 'IMAGE_PAGES' ? 'bg-[#fec868] text-white' : 'text-gray-400 dark:text-creme-apagado hover:text-white'}`}>
+                  <button onClick={() => setViewerMode('IMAGE_PAGES')} className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1 ${viewerMode === 'IMAGE_PAGES' ? 'bg-[#fec868] text-white' : 'text-gray-400 dark:text-creme-apagado hover:text-white'}`}>
                     Leitor Seguro (Páginas/Prints 📸)
                   </button>
-                  <button onClick={() => setViewerMode('IFRAME_PDF')} className={`px-3 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider transition-all flex items-center gap-1 ${viewerMode === 'IFRAME_PDF' ? 'bg-[#fec868] text-white' : 'text-gray-400 dark:text-creme-apagado hover:text-white'}`}>
+                  <button onClick={() => setViewerMode('IFRAME_PDF')} className={`px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1 ${viewerMode === 'IFRAME_PDF' ? 'bg-[#fec868] text-white' : 'text-gray-400 dark:text-creme-apagado hover:text-white'}`}>
                     <FileIcon className="w-3 h-3" />
                     Ver PDF Inteiro
                   </button>
@@ -1302,11 +1302,11 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                     {/* Upload bar */}
                     <div className="bg-[#27201b] p-4 border-b border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 shrink-0">
                       <div className="text-center sm:text-left">
-                        <h5 className="text-[11px] font-black uppercase tracking-wider text-[#fed386]">📸 Enviar Páginas do Livro (Sem Bloqueios)</h5>
-                        <p className="text-[11px] text-gray-400 dark:text-creme-apagado font-bold">Envie fotos ou capturas de tela das páginas de estudo. Salvas off-line com total segurança!</p>
+                        <h5 className="text-sm font-medium text-[#fed386] leading-relaxed">📸 Enviar Páginas do Livro (Sem Bloqueios)</h5>
+                        <p className="text-xs text-gray-400 dark:text-creme-apagado font-bold">Envie fotos ou capturas de tela das páginas de estudo. Salvas off-line com total segurança!</p>
                       </div>
 
-                      <label className="bg-[#fec868] hover:bg-[#fecc73] text-white font-black text-[11px] uppercase tracking-wider px-4 py-2.5 rounded-xl cursor-pointer transition-colors flex items-center gap-1.5 shrink-0">
+                      <label className="bg-[#fec868] hover:bg-[#fecc73] text-white font-bold text-xs uppercase tracking-wider px-4 py-2.5 rounded-xl cursor-pointer transition-colors flex items-center gap-1.5 shrink-0">
                         <Plus className="w-3.5 h-3.5" />
                         Escolher Imagens/Prints
                         <input type="file" multiple accept="image/*" onChange={handleUploadBookPage} className="hidden" />
@@ -1316,7 +1316,7 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                     {/* Dynamic thumbnails flow */}
                     {bookPagesList.length > 0 && (
                       <div className="bg-[#27201b]/50 p-3 border-b border-slate-800 flex items-center gap-3 overflow-x-auto shrink-0 min-h-[90px]">
-                        <span className="text-[11px] font-black uppercase tracking-widest text-gray-500 dark:text-creme-apagado shrink-0 select-none mr-1">Relação:</span>
+                        <span className="text-xs font-bold uppercase tracking-widest text-gray-500 dark:text-creme-apagado shrink-0 select-none mr-1">Relação:</span>
                         {bookPagesList.map((p, idx) => (
                           <div key={p.id} onClick={() => setActivePageIdx(idx)} className={`group relative w-16 h-16 rounded-lg border-2 overflow-hidden shrink-0 cursor-pointer transition-all ${activePageIdx === idx ? 'border-[#fecc73] scale-105 shadow-md shadow-[#fecc73]/20 dark:shadow-black/30' : 'border-slate-800 hover:border-slate-600'}`}>
                             <img src={p.url} alt={p.name} className="w-full h-full object-cover" referrerPolicy="no-referrer" />
@@ -1328,13 +1328,13 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                                 e.stopPropagation();
                                 handleDeleteBookPage(idx);
                               }}
-                              className="absolute top-1 right-1 bg-red-600/90 hover:bg-red-700 text-white p-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity z-20"
+                              className="absolute top-1 right-1 bg-red-600/90 hover:bg-red-700 text-white p-1 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity z-20"
                               title="Excluir página"
                             >
                               <Trash2 className="w-3 h-3" />
                             </button>
 
-                            <div className="absolute bottom-0 inset-x-0 bg-[#473c33]/75 text-center text-[11px] py-0.5 font-black truncate text-white uppercase px-1 leading-tight z-10">Pág {idx + 1}</div>
+                            <div className="absolute bottom-0 inset-x-0 bg-[#473c33]/75 text-center text-xs py-0.5 font-bold truncate text-white uppercase px-1 leading-tight z-10">Pág {idx + 1}</div>
                           </div>
                         ))}
                       </div>
@@ -1347,11 +1347,11 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                           <div className="w-16 h-16 bg-[#fecc73]/10 text-[#fed386] rounded-3xl flex items-center justify-center mx-auto mb-4 border border-[#fecc73]/25">
                             <Plus className="w-8 h-8" />
                           </div>
-                          <h4 className="text-xs font-black uppercase tracking-wider text-slate-300">Nenhuma página enviada</h4>
-                          <p className="text-[11px] text-gray-400 dark:text-creme-apagado font-bold leading-relaxed mt-2">Se o navegador bloqueou o PDF completo por restrições do Chrome, tire print das páginas de estudo e faça o upload aqui! Elas carregam instantaneamente no app.</p>
+                          <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">Nenhuma página enviada</h4>
+                          <p className="text-xs text-gray-400 dark:text-creme-apagado font-bold leading-relaxed mt-2">Se o navegador bloqueou o PDF completo por restrições do Chrome, tire print das páginas de estudo e faça o upload aqui! Elas carregam instantaneamente no app.</p>
                           <div className="mt-5 inline-block bg-[#27201b] p-3 rounded-2xl border border-slate-800 text-left">
-                            <span className="text-[11px] font-black uppercase text-[#fed386] tracking-widest block mb-1">Passo a passo:</span>
-                            <p className="text-[11px] text-slate-450 dark:text-creme-apagado leading-normal font-bold">
+                            <span className="text-xs font-bold uppercase text-[#fed386] tracking-widest block mb-1">Passo a passo:</span>
+                            <p className="text-xs text-slate-450 dark:text-creme-apagado leading-normal font-bold">
                               1. Abra o PDF em seu smartphone ou na guia cheia.
                               <br />
                               2. Faça captura de tela da página ou tire foto com a câmera.
@@ -1364,15 +1364,15 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                         <div className="w-full flex-1 flex flex-col items-center justify-between min-h-0 bg-[#473c33]/40 rounded-2xl border border-slate-800/80 p-4 max-w-4xl mx-auto">
                           {/* Page header controls */}
                           <div className="w-full flex justify-between items-center bg-[#27201b]/80 px-4 py-2 rounded-xl mb-4 border border-slate-800 shrink-0 select-none">
-                            <span className="text-[11px] font-black uppercase tracking-wider text-[#fed386]">
+                            <span className="text-xs font-bold uppercase tracking-wider text-[#fed386]">
                               Visualizando página {activePageIdx + 1} de {bookPagesList.length}
                             </span>
 
                             <div className="flex items-center gap-2">
-                              <button disabled={activePageIdx <= 0} onClick={() => setActivePageIdx((prev) => prev - 1)} className="bg-[#473c33] hover:bg-slate-700 disabled:bg-[#473c33] disabled:text-slate-600 dark:text-creme-fraco px-3 py-1 rounded-lg text-[11px] font-black uppercase transition-colors">
+                              <button disabled={activePageIdx <= 0} onClick={() => setActivePageIdx((prev) => prev - 1)} className="bg-[#473c33] hover:bg-slate-700 disabled:bg-[#473c33] disabled:text-slate-600 dark:text-creme-fraco px-3 py-1 rounded-lg text-xs font-bold uppercase transition-colors">
                                 Anterior
                               </button>
-                              <button disabled={activePageIdx >= bookPagesList.length - 1} onClick={() => setActivePageIdx((prev) => prev + 1)} className="bg-[#473c33] hover:bg-slate-700 disabled:bg-[#473c33] disabled:text-slate-600 dark:text-creme-fraco px-3 py-1 rounded-lg text-[11px] font-black uppercase transition-colors">
+                              <button disabled={activePageIdx >= bookPagesList.length - 1} onClick={() => setActivePageIdx((prev) => prev + 1)} className="bg-[#473c33] hover:bg-slate-700 disabled:bg-[#473c33] disabled:text-slate-600 dark:text-creme-fraco px-3 py-1 rounded-lg text-xs font-bold uppercase transition-colors">
                                 Próxima
                               </button>
                             </div>
@@ -1384,7 +1384,7 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                           </div>
 
                           {/* Tips footer */}
-                          <p className="text-[11px] text-gray-500 dark:text-creme-apagado font-extrabold text-center uppercase tracking-wider mt-4">💡 Use a aba do lado direito para escrever suas notas e ativar o temporizador de foco!</p>
+                          <p className="text-sm text-gray-500 dark:text-creme-apagado font-medium text-center mt-4 leading-relaxed">💡 Use a aba do lado direito para escrever suas notas e ativar o temporizador de foco!</p>
                         </div>
                       ) : null}
                     </div>
@@ -1395,12 +1395,12 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                 {viewerMode === 'IFRAME_PDF' && (
                   <div className="flex-1 flex flex-col min-h-0 relative">
                     {/* Informative Help Bar if standard nested iframe blocks on Chrome */}
-                    <div className="bg-[#733000]/40 border-b border-[#fdad74]/10 px-4 py-2.5 flex flex-col md:flex-row items-center justify-between gap-2.5 text-[#fec8a2] text-[11px] font-bold z-10 shrink-0">
+                    <div className="bg-[#733000]/40 border-b border-[#fdad74]/10 px-4 py-2.5 flex flex-col md:flex-row items-center justify-between gap-2.5 text-[#fec8a2] text-xs font-bold z-10 shrink-0">
                       <span className="flex items-center gap-1.5 leading-tight text-center md:text-left">
                         <HelpCircle className="w-3.5 h-3.5 text-[#fdb887] shrink-0" />
                         <span>Se faltar compatibilidade com iframe no Chrome Sandbox, mude para o "Leitor Seguro 📸" acima!</span>
                       </span>
-                      <a href={selectedFile.source === 'google' ? `https://drive.google.com/file/d/${selectedFile.id}/view` : selectedFile.localUrl} target="_blank" rel="noopener noreferrer" className="bg-[#fda769] hover:bg-[#fdad74] text-slate-950 dark:text-creme px-3.5 py-1.5 rounded-lg text-[11px] font-black uppercase tracking-wider flex items-center gap-1 transition-all shrink-0 hover:scale-[1.02]">
+                      <a href={selectedFile.source === 'google' ? `https://drive.google.com/file/d/${selectedFile.id}/view` : selectedFile.localUrl} target="_blank" rel="noopener noreferrer" className="bg-[#fda769] hover:bg-[#fdad74] text-slate-950 dark:text-creme px-3.5 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-1 transition-all shrink-0 hover:scale-[1.02]">
                         Abrir PDF externo ↗
                       </a>
                     </div>
@@ -1413,7 +1413,7 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                         ) : (
                           <div className="flex flex-col items-center justify-center h-full text-center text-gray-400 dark:text-creme-apagado p-8">
                             <p className="font-bold mb-2">LocalUrl expirada para esta sessão.</p>
-                            <button onClick={() => handleSelectFileEntry(selectedFile)} className="bg-[#fec868] text-white px-4 py-2 rounded-xl text-xs uppercase font-black tracking-wider">
+                            <button onClick={() => handleSelectFileEntry(selectedFile)} className="bg-[#fec868] text-white px-4 py-2 rounded-xl text-xs uppercase font-bold tracking-wider">
                               Recarregar PDF Local
                             </button>
                           </div>
@@ -1431,15 +1431,15 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
             <div className="w-full lg:w-[420px] border-t lg:border-t-0 lg:border-l border-gray-100 flex flex-col h-[550px] lg:h-auto bg-white min-h-0">
               {/* Sideroad Navigation Heads */}
               <div className="flex border-b border-gray-100 bg-gray-50/50 p-2 gap-1 shrink-0">
-                <button onClick={() => setSidebarTab('NOTES')} className={`flex-1 py-3 px-1 rounded-2xl text-[11px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${sidebarTab === 'NOTES' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>
+                <button onClick={() => setSidebarTab('NOTES')} className={`flex-1 py-3 px-1 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${sidebarTab === 'NOTES' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>
                   <FileText className="w-3.5 h-3.5" />
                   Notas
                 </button>
-                <button onClick={() => setSidebarTab('FOCUS')} className={`flex-1 py-3 px-1 rounded-2xl text-[11px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${sidebarTab === 'FOCUS' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>
+                <button onClick={() => setSidebarTab('FOCUS')} className={`flex-1 py-3 px-1 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${sidebarTab === 'FOCUS' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>
                   <Clock className="w-3.5 h-3.5" />
                   Foco / Ambient
                 </button>
-                <button onClick={() => setSidebarTab('AI')} className={`flex-1 py-3 px-1 rounded-2xl text-[11px] font-black uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${sidebarTab === 'AI' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>
+                <button onClick={() => setSidebarTab('AI')} className={`flex-1 py-3 px-1 rounded-2xl text-xs font-bold uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 ${sidebarTab === 'AI' ? 'bg-white text-[#fec868] shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}>
                   Bizu IA
                 </button>
               </div>
@@ -1450,13 +1450,13 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                 {sidebarTab === 'NOTES' && (
                   <div className="flex-1 flex flex-col min-h-0">
                     <div className="flex justify-between items-center mb-4 cursor-default">
-                      <span className="text-gray-400 dark:text-creme-apagado text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
+                      <span className="text-gray-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-widest flex items-center gap-1.5">
                         <span className={`w-2 h-2 rounded-full ${isNotesSaved ? 'bg-[#b1c77b]' : 'bg-[#fdad74] animate-pulse'}`}></span>
                         {isNotesSaved ? 'Salvo Automaticamente' : 'Escrevendo...'}
                       </span>
 
                       {notes.trim() && (
-                        <button onClick={handleExportNotes} className="text-[#fecc73] hover:text-[#ffb22a] text-[11px] font-black uppercase tracking-widest flex items-center gap-1 bg-[#fff6e8] px-2 py-1 rounded-lg">
+                        <button onClick={handleExportNotes} className="text-[#fecc73] hover:text-[#ffb22a] text-xs font-bold uppercase tracking-widest flex items-center gap-1 bg-[#fff6e8] px-2 py-1 rounded-lg">
                           <Download className="w-3 h-3" />
                           Baixar Notas (.txt)
                         </button>
@@ -1468,12 +1468,12 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
                       onChange={(e) => setNotes(e.target.value)}
                       placeholder="DIGITE SEUS RESUMOS E RECORDAÇÕES AQUI...
 Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias e insights gerados durante a leitura ativa!"
-                      className="flex-1 w-full bg-slate-50 border-2 border-transparent focus:border-[#fed386] p-5 rounded-[25px] font-mono text-xs leading-relaxed focus:outline-none resize-none transition-all placeholder:text-gray-400 dark:text-creme-apagado shadow-inner min-h-[220px]"
+                      className="flex-1 w-full bg-slate-50 border-2 border-transparent focus:border-[#fed386] p-5 rounded-3xl font-mono text-xs leading-relaxed focus:outline-none resize-none transition-all placeholder:text-gray-400 dark:text-creme-apagado shadow-inner min-h-[220px]"
                     />
 
                     <div className="mt-4 bg-[#f4f7ec]/50 rounded-2xl p-4 border border-[#f4f7ec]">
-                      <p className="text-[#98b847] font-extrabold text-[11px] uppercase tracking-widest mb-1">RECORDATIVO TDAH:</p>
-                      <p className="text-[11px] text-gray-500 dark:text-creme-apagado leading-normal font-bold">Ao terminar um capítulo importante, registre aqui 3 tópicos essenciais baseados unicamente em sua memória. Esse treino de recall ativo melhora drásticamente a fixação para o seu exame!</p>
+                      <p className="text-[#98b847] font-bold text-xs uppercase tracking-widest mb-1">RECORDATIVO TDAH:</p>
+                      <p className="text-xs text-gray-500 dark:text-creme-apagado leading-normal font-bold">Ao terminar um capítulo importante, registre aqui 3 tópicos essenciais baseados unicamente em sua memória. Esse treino de recall ativo melhora drásticamente a fixação para o seu exame!</p>
                     </div>
                   </div>
                 )}
@@ -1482,14 +1482,14 @@ Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias 
                 {sidebarTab === 'FOCUS' && (
                   <div className="space-y-8 select-none">
                     {/* Interval shield clock */}
-                    <div className="bg-slate-50 rounded-[35px] p-6 border border-slate-100/50 text-center relative overflow-hidden">
-                      <span className="text-[#fdad74] font-black text-[11px] uppercase tracking-widest block mb-1">TEMPORIZADOR FOCUS</span>
+                    <div className="bg-slate-50 rounded-[32px] p-6 border border-slate-100/50 text-center relative overflow-hidden">
+                      <span className="text-[#fdad74] font-bold text-xs uppercase tracking-widest block mb-1">TEMPORIZADOR FOCUS</span>
                       <h5 className="text-xs font-bold text-gray-500 dark:text-creme-apagado mb-4">Sprints produtivas de 10 ou 25 minutos</h5>
 
-                      <div className="text-5xl font-black font-mono tracking-tight text-slate-800 dark:text-creme mb-6 flex justify-center items-center gap-1">{formatTime(timerSeconds)}</div>
+                      <div className="text-5xl font-bold font-mono tracking-tight text-slate-800 dark:text-creme mb-6 flex justify-center items-center gap-1">{formatTime(timerSeconds)}</div>
 
                       <div className="flex gap-3 justify-center">
-                        <button onClick={() => setTimerActive(!timerActive)} className={`px-5 py-3 rounded-xl font-bold text-[11px] uppercase tracking-widest flex items-center gap-1.5 transition-all text-white ${timerActive ? 'bg-red-500 shadow-md shadow-red-100' : 'bg-[#fdad74] shadow-lg shadow-[#fee6d5]/60 dark:shadow-black/30'}`}>
+                        <button onClick={() => setTimerActive(!timerActive)} className={`px-5 py-3 rounded-xl font-bold text-xs uppercase tracking-widest flex items-center gap-1.5 transition-all text-white ${timerActive ? 'bg-red-500 shadow-md shadow-red-100' : 'bg-[#fdad74] shadow-lg shadow-[#fee6d5]/60 dark:shadow-black/30'}`}>
                           {timerActive ? <Pause className="w-4 h-4 fill-white" /> : <Play className="w-4 h-4 fill-white" />}
                           {timerActive ? 'Pausar' : 'Iniciar'}
                         </button>
@@ -1498,7 +1498,7 @@ Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias 
                             setTimerActive(false);
                             setTimerSeconds(1500);
                           }}
-                          className="bg-white hover:bg-gray-100 text-gray-500 dark:text-creme-apagado border border-gray-100 px-4 py-3 rounded-xl font-bold text-[11px] uppercase tracking-widest transition-all"
+                          className="bg-white hover:bg-gray-100 text-gray-500 dark:text-creme-apagado border border-gray-100 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-widest transition-all"
                         >
                           <RotateCcw className="w-4 h-4" />
                         </button>
@@ -1509,7 +1509,7 @@ Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias 
                             setTimerActive(false);
                             setTimerSeconds(10 * 60);
                           }}
-                          className="bg-white hover:bg-gray-100 text-[#473c33] border border-gray-100 px-3 py-2 rounded-xl text-[11px] font-black"
+                          className="bg-white hover:bg-gray-100 text-[#473c33] border border-gray-100 px-3 py-2 rounded-xl text-xs font-bold"
                         >
                           10m
                         </button>
@@ -1520,7 +1520,7 @@ Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias 
                             setTimerActive(false);
                             setTimerSeconds(25 * 60);
                           }}
-                          className="bg-white hover:bg-gray-100 text-[#473c33] border border-gray-100 px-3 py-2 rounded-xl text-[11px] font-black"
+                          className="bg-white hover:bg-gray-100 text-[#473c33] border border-gray-100 px-3 py-2 rounded-xl text-xs font-bold"
                         >
                           25m
                         </button>
@@ -1528,27 +1528,27 @@ Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias 
                     </div>
 
                     {/* Integrated background noise player */}
-                    <div className="bg-slate-50/50 rounded-[35px] p-6 border border-slate-100">
-                      <span className="text-[#fecc73] font-black text-[11px] uppercase tracking-widest block mb-4">MÚSICA E BLOQUEADORES DE RUÍDO</span>
+                    <div className="bg-slate-50/50 rounded-[32px] p-6 border border-slate-100">
+                      <span className="text-[#fecc73] font-bold text-xs uppercase tracking-widest block mb-4">MÚSICA E BLOQUEADORES DE RUÍDO</span>
 
                       <div className="space-y-4">
                         <div className="flex justify-between items-center bg-white p-3.5 rounded-2xl border border-gray-100">
-                          <span className="text-xs font-extrabold text-gray-700 dark:text-creme-fraco">Canal MPB Lofi</span>
-                          <button onClick={() => setActiveChannel(activeChannel === 'MPB' ? null : 'MPB')} className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${activeChannel === 'MPB' ? 'bg-[#fec868] text-white shadow-sm' : 'bg-gray-100 text-gray-500 dark:text-creme-apagado hover:bg-gray-200'}`}>
+                          <span className="text-xs font-bold text-gray-700 dark:text-creme-fraco">Canal MPB Lofi</span>
+                          <button onClick={() => setActiveChannel(activeChannel === 'MPB' ? null : 'MPB')} className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all ${activeChannel === 'MPB' ? 'bg-[#fec868] text-white shadow-sm' : 'bg-gray-100 text-gray-500 dark:text-creme-apagado hover:bg-gray-200'}`}>
                             {activeChannel === 'MPB' ? 'TOCANDO' : 'TOCAR'}
                           </button>
                         </div>
 
                         <div className="flex justify-between items-center bg-white p-3.5 rounded-2xl border border-gray-100">
-                          <span className="text-xs font-extrabold text-gray-700 dark:text-creme-fraco">Canal Relax Lofi</span>
-                          <button onClick={() => setActiveChannel(activeChannel === 'RELAX' ? null : 'RELAX')} className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${activeChannel === 'RELAX' ? 'bg-[#fec868] text-white shadow-sm' : 'bg-gray-100 text-gray-500 dark:text-creme-apagado hover:bg-gray-200'}`}>
+                          <span className="text-xs font-bold text-gray-700 dark:text-creme-fraco">Canal Relax Lofi</span>
+                          <button onClick={() => setActiveChannel(activeChannel === 'RELAX' ? null : 'RELAX')} className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all ${activeChannel === 'RELAX' ? 'bg-[#fec868] text-white shadow-sm' : 'bg-gray-100 text-gray-500 dark:text-creme-apagado hover:bg-gray-200'}`}>
                             {activeChannel === 'RELAX' ? 'TOCANDO' : 'TOCAR'}
                           </button>
                         </div>
 
                         <div className="flex justify-between items-center bg-white p-3.5 rounded-2xl border border-gray-100">
-                          <span className="text-xs font-extrabold text-gray-700 dark:text-creme-fraco">Sons de Chuva</span>
-                          <button onClick={() => setIsPlayingRain(!isPlayingRain)} className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${isPlayingRain ? 'bg-[#fec868] text-white' : 'bg-gray-100 text-gray-500 dark:text-creme-apagado hover:bg-gray-200'}`}>
+                          <span className="text-xs font-bold text-gray-700 dark:text-creme-fraco">Sons de Chuva</span>
+                          <button onClick={() => setIsPlayingRain(!isPlayingRain)} className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all ${isPlayingRain ? 'bg-[#fec868] text-white' : 'bg-gray-100 text-gray-500 dark:text-creme-apagado hover:bg-gray-200'}`}>
                             {isPlayingRain ? 'MUTAR' : 'CHOVER'}
                           </button>
                         </div>
@@ -1569,16 +1569,16 @@ Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias 
                   <div className="flex-1 flex flex-col min-h-0 space-y-4">
                     <div className="bg-gradient-to-br from-[#fff6e8] to-[#fff6e8]/50 rounded-2xl p-4 border border-[#fff0d5]/50 flex gap-3">
                       <div>
-                        <h6 className="font-extrabold text-[#ac6e00] text-[11px] uppercase tracking-widest">RASCUNHO RÁPIDO DO BIZU</h6>
-                        <p className="text-[11px] text-gray-500 dark:text-creme-apagado leading-relaxed font-semibold mt-1">Cole parágrafos complexos do PDF abaixo para o Bizu traduzir instantaneamente com analogias para mentes com TDAH.</p>
+                        <h6 className="font-bold text-[#ac6e00] text-xs uppercase tracking-widest">RASCUNHO RÁPIDO DO BIZU</h6>
+                        <p className="text-xs text-gray-500 dark:text-creme-apagado leading-relaxed font-bold mt-1">Cole parágrafos complexos do PDF abaixo para o Bizu traduzir instantaneamente com analogias para mentes com TDAH.</p>
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <textarea value={aiInput} onChange={(e) => setAiInput(e.target.value)} placeholder="Ex: Copie e cole um conceito confuso para entender em 3 palavras..." className="w-full bg-slate-50 border border-gray-100 focus:border-[#fedda1] rounded-2xl p-4 text-[11px] font-bold focus:outline-none resize-none transition-all placeholder:text-gray-400 dark:text-creme-apagado h-24 shadow-inner" />
+                      <textarea value={aiInput} onChange={(e) => setAiInput(e.target.value)} placeholder="Ex: Copie e cole um conceito confuso para entender em 3 palavras..." className="w-full bg-slate-50 border border-gray-100 focus:border-[#fedda1] rounded-2xl p-4 text-xs font-bold focus:outline-none resize-none transition-all placeholder:text-gray-400 dark:text-creme-apagado h-24 shadow-inner" />
 
                       <div className="flex justify-end">
-                        <button disabled={aiLoading} onClick={() => handleAskAI()} className="bg-[#fec868] hover:bg-[#ffb22a] text-white px-5 py-2 rounded-xl font-black text-[11px] uppercase tracking-widest shadow-lg shadow-[#fff0d5]/60 dark:shadow-black/30 disabled:opacity-50 flex items-center gap-1 text-center">
+                        <button disabled={aiLoading} onClick={() => handleAskAI()} className="bg-[#fec868] hover:bg-[#ffb22a] text-white px-5 py-2 rounded-xl font-bold text-xs uppercase tracking-widest shadow-lg shadow-[#fff0d5]/60 dark:shadow-black/30 disabled:opacity-50 flex items-center gap-1 text-center">
                           {aiLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                           Explicar Conceito
                         </button>
@@ -1587,29 +1587,29 @@ Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias 
 
                     {/* Quick shortcuts */}
                     <div className="flex flex-wrap gap-1.5 py-1">
-                      <span className="text-gray-400 dark:text-creme-apagado text-[11px] font-black uppercase tracking-widest block w-full">PRESSET DIAGNÓSTICOS:</span>
-                      <button onClick={() => handleAskAI('Gere um resumo em 3 bullet-points super didáticos do assunto das minhas anotações.')} className="bg-gray-100 hover:bg-gray-200 text-gray-600 dark:text-creme-fraco px-2.5 py-1.5 rounded-lg text-[11px] font-bold">
+                      <span className="text-gray-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-widest block w-full">PRESSET DIAGNÓSTICOS:</span>
+                      <button onClick={() => handleAskAI('Gere um resumo em 3 bullet-points super didáticos do assunto das minhas anotações.')} className="bg-gray-100 hover:bg-gray-200 text-gray-600 dark:text-creme-fraco px-2.5 py-1.5 rounded-lg text-xs font-bold">
                         Resumir Notas
                       </button>
-                      <button onClick={() => handleAskAI('Crie uma analogia absurda e divertida da biologia ou informática para esclarecer o assunto atual')} className="bg-gray-100 hover:bg-gray-200 text-gray-600 dark:text-creme-fraco px-2.5 py-1.5 rounded-lg text-[11px] font-bold">
+                      <button onClick={() => handleAskAI('Crie uma analogia absurda e divertida da biologia ou informática para esclarecer o assunto atual')} className="bg-gray-100 hover:bg-gray-200 text-gray-600 dark:text-creme-fraco px-2.5 py-1.5 rounded-lg text-xs font-bold">
                         Analogia Maluca
                       </button>
-                      <button onClick={() => handleAskAI('Me faça 3 perguntas rápidas do tipo certo-ou-errado para testar minha atenção neste exato assunto')} className="bg-gray-100 hover:bg-gray-200 text-gray-600 dark:text-creme-fraco px-2.5 py-1.5 rounded-lg text-[11px] font-bold">
+                      <button onClick={() => handleAskAI('Me faça 3 perguntas rápidas do tipo certo-ou-errado para testar minha atenção neste exato assunto')} className="bg-gray-100 hover:bg-gray-200 text-gray-600 dark:text-creme-fraco px-2.5 py-1.5 rounded-lg text-xs font-bold">
                         Game de Atenção
                       </button>
                     </div>
 
                     {/* Chat result */}
-                    <div className="flex-1 min-h-[150px] bg-slate-50 rounded-[25px] p-5 border border-slate-100 overflow-y-auto max-h-[220px] scrollbar-thin">
+                    <div className="flex-1 min-h-[150px] bg-slate-50 rounded-3xl p-5 border border-slate-100 overflow-y-auto max-h-[220px] scrollbar-thin">
                       {aiLoading ? (
                         <div className="flex flex-col items-center justify-center py-10 my-auto">
                           <Loader2 className="w-7 h-7 animate-spin text-[#fecc73] mb-2" />
-                          <p className="text-[11px] uppercase font-black tracking-wider text-gray-400 dark:text-creme-apagado">O Bizu está digerindo...</p>
+                          <p className="text-xs uppercase font-bold tracking-wider text-gray-400 dark:text-creme-apagado">O Bizu está digerindo...</p>
                         </div>
                       ) : aiResponse ? (
                         <div className="text-xs text-gray-700 dark:text-creme-fraco leading-relaxed whitespace-pre-wrap font-medium markdown-body">{aiResponse}</div>
                       ) : (
-                        <p className="text-gray-400 dark:text-creme-apagado text-[11px] text-center font-bold py-10 my-auto">Digite uma pergunta para o Bizu decifrar o assunto.</p>
+                        <p className="text-gray-400 dark:text-creme-apagado text-xs text-center font-bold py-10 my-auto">Digite uma pergunta para o Bizu decifrar o assunto.</p>
                       )}
                     </div>
                   </div>
@@ -1618,12 +1618,12 @@ Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias 
 
               {/* Footer navigation */}
               <div className="bg-slate-50/50 p-4 border-t border-gray-100 shrink-0 text-center flex justify-between items-center select-none">
-                <button onClick={() => setSelectedFile(null)} className="text-gray-400 hover:text-gray-600 text-[11px] font-black uppercase tracking-widest flex items-center gap-1.5">
+                <button onClick={() => setSelectedFile(null)} className="text-gray-400 hover:text-gray-600 text-xs font-bold uppercase tracking-widest flex items-center gap-1.5">
                   <ArrowLeft className="w-4 h-4" />
                   Mudar de Livro
                 </button>
 
-                <span className="text-[11px] font-black uppercase tracking-widest text-slate-400 dark:text-creme-apagado">Estudos TDAH v1.1</span>
+                <span className="text-xs font-bold uppercase tracking-widest text-slate-400 dark:text-creme-apagado">Estudos TDAH v1.1</span>
               </div>
             </div>
           </div>

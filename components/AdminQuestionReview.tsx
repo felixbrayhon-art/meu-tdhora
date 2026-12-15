@@ -96,7 +96,7 @@ const DraftEditor: React.FC<{
 
   return (
     <div className="fixed inset-0 z-[1200] bg-[#473c33]/40 flex items-end sm:items-center justify-center p-0 sm:p-6">
-      <div className="bg-white w-full sm:max-w-2xl sm:rounded-[28px] max-h-[92vh] flex flex-col overflow-hidden">
+      <div className="bg-white w-full sm:max-w-2xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden">
         <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between flex-shrink-0">
           <div>
             <h3 className="font-logo text-xl text-gray-900 dark:text-creme">Questão {draft.number}</h3>
@@ -126,28 +126,28 @@ const DraftEditor: React.FC<{
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[11px] font-black uppercase tracking-wide text-gray-400 dark:text-creme-apagado">Matéria</label>
+              <label className="text-xs font-bold uppercase tracking-wide text-gray-400 dark:text-creme-apagado">Matéria</label>
               <input value={subjectRaw} onChange={e => setSubjectRaw(e.target.value)} className="w-full mt-1 bg-gray-50 rounded-xl px-3 py-2 text-sm font-bold text-gray-800 dark:text-creme focus:outline-none focus:ring-2 focus:ring-[#fec8a2]" />
             </div>
             <div>
-              <label className="text-[11px] font-black uppercase tracking-wide text-gray-400 dark:text-creme-apagado">Assunto</label>
+              <label className="text-xs font-bold uppercase tracking-wide text-gray-400 dark:text-creme-apagado">Assunto</label>
               <input value={topicRaw} onChange={e => setTopicRaw(e.target.value)} className="w-full mt-1 bg-gray-50 rounded-xl px-3 py-2 text-sm font-bold text-gray-800 dark:text-creme focus:outline-none focus:ring-2 focus:ring-[#fec8a2]" />
             </div>
           </div>
 
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wide text-gray-400 dark:text-creme-apagado">Enunciado</label>
+            <label className="text-xs font-bold uppercase tracking-wide text-gray-400 dark:text-creme-apagado">Enunciado</label>
             <textarea value={statement} onChange={e => setStatement(e.target.value)} rows={5} className="w-full mt-1 bg-gray-50 rounded-2xl px-4 py-3 text-sm text-gray-800 dark:text-creme leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#fec8a2]" />
           </div>
 
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wide text-gray-400 dark:text-creme-apagado mb-1 block">Alternativas — marque a correta</label>
+            <label className="text-xs font-bold uppercase tracking-wide text-gray-400 dark:text-creme-apagado mb-1 block">Alternativas — marque a correta</label>
             <div className="space-y-2">
               {alternatives.map((alt, idx) => (
                 <div key={alt.letter} className={`flex items-start gap-3 rounded-2xl border px-3 py-2.5 ${correctLetter === alt.letter ? 'border-[#fec8a2] bg-[#fff1e8]' : 'border-gray-100'}`}>
                   <button
                     onClick={() => setCorrectLetter(alt.letter)}
-                    className={`mt-0.5 w-7 h-7 rounded-lg flex-shrink-0 flex items-center justify-center font-black text-xs ${correctLetter === alt.letter ? 'bg-[#fdad74] text-white' : 'bg-gray-100 text-gray-500 dark:text-creme-apagado'}`}
+                    className={`mt-0.5 w-7 h-7 rounded-lg flex-shrink-0 flex items-center justify-center font-bold text-xs ${correctLetter === alt.letter ? 'bg-[#fdad74] text-white' : 'bg-gray-100 text-gray-500 dark:text-creme-apagado'}`}
                   >
                     {alt.letter}
                   </button>
@@ -167,19 +167,19 @@ const DraftEditor: React.FC<{
           </div>
 
           <div>
-            <label className="text-[11px] font-black uppercase tracking-wide text-gray-400 dark:text-creme-apagado">Explicação</label>
+            <label className="text-xs font-bold uppercase tracking-wide text-gray-400 dark:text-creme-apagado">Explicação</label>
             <textarea value={explanation} onChange={e => setExplanation(e.target.value)} rows={6} className="w-full mt-1 bg-gray-50 rounded-2xl px-4 py-3 text-sm text-gray-700 dark:text-creme-fraco leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#fec8a2]" />
           </div>
         </div>
 
         <div className="px-6 py-4 border-t border-gray-100 flex items-center gap-2 flex-shrink-0">
-          <button disabled={busy} onClick={handleReject} className="px-4 py-3 rounded-xl bg-red-50 text-red-600 font-black text-xs uppercase tracking-wide hover:bg-red-100 transition-colors disabled:opacity-50">
+          <button disabled={busy} onClick={handleReject} className="px-4 py-3 rounded-xl bg-red-50 text-red-600 font-bold text-xs uppercase tracking-wide hover:bg-red-100 transition-colors disabled:opacity-50">
             Rejeitar
           </button>
-          <button disabled={busy} onClick={handleSave} className="flex-1 px-4 py-3 rounded-xl bg-gray-100 text-gray-700 dark:text-creme-fraco font-black text-xs uppercase tracking-wide hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+          <button disabled={busy} onClick={handleSave} className="flex-1 px-4 py-3 rounded-xl bg-gray-100 text-gray-700 dark:text-creme-fraco font-bold text-xs uppercase tracking-wide hover:bg-gray-200 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
             <Save className="w-4 h-4" /> Salvar alteração
           </button>
-          <button disabled={busy || !correctLetter} onClick={handleApprove} className="flex-1 px-4 py-3 rounded-xl bg-[#fdad74] text-white font-black text-xs uppercase tracking-wide hover:bg-[#fda769] transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+          <button disabled={busy || !correctLetter} onClick={handleApprove} className="flex-1 px-4 py-3 rounded-xl bg-[#fdad74] text-white font-bold text-xs uppercase tracking-wide hover:bg-[#fda769] transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
             <Check className="w-4 h-4" /> Aprovar
           </button>
         </div>
@@ -231,7 +231,7 @@ const PackagePublisher: React.FC<{ uid: string }> = ({ uid }) => {
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 px-5 py-4 mb-4 space-y-3">
-      <p className="font-black text-gray-900 dark:text-creme">Publicar pacote de questões (JSON)</p>
+      <p className="font-bold text-gray-900 dark:text-creme">Publicar pacote de questões (JSON)</p>
       <p className="text-xs text-gray-500 dark:text-creme-apagado">Envia direto ao banco de reais, sem a revisão de rascunhos. Questões que já existem (mesmo id ou mesmo enunciado) são puladas.</p>
       <input type="file" accept="application/json,.json" disabled={busy} onChange={e => onFile(e.target.files?.[0])} className="text-sm" />
       {progress && <p className="text-sm font-bold text-gray-500 dark:text-creme-apagado">{progress}</p>}
@@ -241,7 +241,7 @@ const PackagePublisher: React.FC<{ uid: string }> = ({ uid }) => {
           {[...groups.entries()].sort((a, b) => b[1] - a[1]).slice(0, 12).map(([k, n]) => <p key={k} className="text-xs text-gray-500 dark:text-creme-apagado">{n} · {k}</p>)}
           {groups.size > 12 && <p className="text-xs text-gray-400 dark:text-creme-apagado">… e mais {groups.size - 12} grupos</p>}
           {problems.slice(0, 3).map(p => <p key={p} className="text-xs text-amber-600">{p}</p>)}
-          <button onClick={publish} disabled={busy || !fresh.length} className="mt-2 px-4 py-2 rounded-xl bg-[#fdad74] text-white font-black text-sm disabled:opacity-40">Publicar {fresh.length} questões</button>
+          <button onClick={publish} disabled={busy || !fresh.length} className="mt-2 px-4 py-2 rounded-xl bg-[#fdad74] text-white font-bold text-sm disabled:opacity-40">Publicar {fresh.length} questões</button>
         </div>
       )}
       {result && <p className="text-sm font-bold text-gray-700 dark:text-creme-fraco">{result}</p>}
@@ -322,7 +322,7 @@ const AdminQuestionReview: React.FC<AdminQuestionReviewProps> = ({ uid, onBack }
             {imports.map(batch => (
               <button key={batch.id} onClick={() => openImport(batch)} className="w-full flex items-center justify-between gap-3 bg-white rounded-2xl border border-gray-100 px-5 py-4 hover:shadow-md hover:border-[#fed6ba] transition-all text-left">
                 <div className="min-w-0">
-                  <p className="font-black text-gray-900 dark:text-creme truncate">{batch.title ?? batch.source}</p>
+                  <p className="font-bold text-gray-900 dark:text-creme truncate">{batch.title ?? batch.source}</p>
                   <p className="text-xs text-gray-400 dark:text-creme-apagado font-bold uppercase tracking-wide mt-0.5">{batch.source} · {batch.totalQuestions} questões</p>
                 </div>
                 <p className="text-xs text-gray-400 dark:text-creme-apagado flex-shrink-0">{new Date(batch.importedAt).toLocaleDateString('pt-BR')}</p>
@@ -335,9 +335,9 @@ const AdminQuestionReview: React.FC<AdminQuestionReviewProps> = ({ uid, onBack }
           <div className="space-y-2">
             {drafts.map(d => (
               <button key={d.id} onClick={() => setEditingDraft(d)} className="w-full flex items-center gap-3 bg-white rounded-2xl border border-gray-100 px-5 py-3.5 hover:shadow-md hover:border-[#fed6ba] transition-all text-left">
-                <span className="w-9 h-9 rounded-xl bg-gray-50 flex items-center justify-center font-black text-xs text-gray-500 dark:text-creme-apagado flex-shrink-0">{d.number}</span>
+                <span className="w-9 h-9 rounded-xl bg-gray-50 flex items-center justify-center font-bold text-xs text-gray-500 dark:text-creme-apagado flex-shrink-0">{d.number}</span>
                 <p className="flex-1 min-w-0 text-sm text-gray-700 dark:text-creme-fraco truncate">{d.statement}</p>
-                <span className={`text-[11px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full flex-shrink-0 flex items-center gap-1 ${STATUS_COLOR[d.status] ?? 'bg-gray-100 text-gray-600 dark:text-creme-fraco'}`}>
+                <span className={`text-xs font-bold uppercase tracking-wide px-2.5 py-1 rounded-full flex-shrink-0 flex items-center gap-1 ${STATUS_COLOR[d.status] ?? 'bg-gray-100 text-gray-600 dark:text-creme-fraco'}`}>
                   {d.status === 'approved' && <CheckCircle2 className="w-3 h-3" />}
                   {d.status === 'needs_attention' && <AlertTriangle className="w-3 h-3" />}
                   {d.status === 'rejected' && <Trash2 className="w-3 h-3" />}

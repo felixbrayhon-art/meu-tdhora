@@ -18,7 +18,7 @@ const data = [
 const ForgettingCurve: React.FC = () => {
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
-      <div className="bg-white rounded-[40px] p-8 md:p-12 shadow-2xl border border-gray-100 relative overflow-hidden">
+      <div className="bg-white rounded-[45px] p-8 md:p-12 shadow-2xl border border-gray-100 relative overflow-hidden">
         <div className="absolute top-0 right-0 p-8 opacity-5">
           <Brain size={120} />
         </div>
@@ -28,11 +28,11 @@ const ForgettingCurve: React.FC = () => {
             <div className="bg-[#fec868] p-2 rounded-xl text-white">
               <Zap size={20} />
             </div>
-            <h3 className="text-xl font-black tracking-tighter uppercase">Curva de Ebbinghaus</h3>
+            <h3 className="text-xl font-bold tracking-tighter uppercase">Curva de Ebbinghaus</h3>
           </div>
 
           <p className="text-gray-500 dark:text-creme-apagado font-medium max-w-2xl mb-12 leading-relaxed">
-            Sem revisões estratégicas, seu cérebro descarta até <span className="text-red-500 font-black">70%</span> do que você aprendeu em apenas 24 horas. Nossa IA combate essa curva aplicando revisões exatamente nos pontos de queda.
+            Sem revisões estratégicas, seu cérebro descarta até <span className="text-red-500 font-bold">70%</span> do que você aprendeu em apenas 24 horas. Nossa IA combate essa curva aplicando revisões exatamente nos pontos de queda.
           </p>
 
           <div className="h-[400px] w-full">
@@ -65,7 +65,7 @@ const ForgettingCurve: React.FC = () => {
             <div className="bg-red-50 p-6 rounded-3xl border border-red-100">
               <div className="flex items-center gap-2 mb-3 text-red-600">
                 <ShieldAlert size={18} />
-                <span className="text-[11px] font-black uppercase tracking-widest">O Perigo</span>
+                <span className="text-xs font-bold uppercase tracking-widest">O Perigo</span>
               </div>
               <p className="text-sm font-bold text-red-900/60 leading-relaxed">A queda inicial é a mais drástica. Se não revisar em 24h, você terá que re-estudar quase tudo do zero.</p>
             </div>
@@ -73,7 +73,7 @@ const ForgettingCurve: React.FC = () => {
             <div className="bg-[#fff6e8] p-6 rounded-3xl border border-[#fff0d5]">
               <div className="flex items-center gap-2 mb-3 text-[#fec868]">
                 <Zap size={18} />
-                <span className="text-[11px] font-black uppercase tracking-widest">A Defesa</span>
+                <span className="text-xs font-bold uppercase tracking-widest">A Defesa</span>
               </div>
               <p className="text-sm font-bold text-[#ac6e00]/60 leading-relaxed">Cada "pico" de revisão reconecta os neurônios, tornando a curva de esquecimento cada vez mais suave.</p>
             </div>
@@ -81,7 +81,7 @@ const ForgettingCurve: React.FC = () => {
             <div className="bg-gray-50 p-6 rounded-3xl border border-gray-100">
               <div className="flex items-center gap-2 mb-3 text-gray-600 dark:text-creme-fraco">
                 <Info size={18} />
-                <span className="text-[11px] font-black uppercase tracking-widest">A Meta</span>
+                <span className="text-xs font-bold uppercase tracking-widest">A Meta</span>
               </div>
               <p className="text-sm font-bold text-gray-900 dark:text-creme/60 leading-relaxed">O objetivo da nossa Regra de Revisão Espaçada 24/7/30 é mover as informações de aula e provas para a sua Memória de Longo Prazo de forma sólida.</p>
             </div>

@@ -56,7 +56,7 @@ const VRMethodView: React.FC<VRMethodViewProps> = ({ uid, onBack }) => {
             <Search className="w-6 h-6 text-[#fecc73]" />
             Método <span className="text-[#fecc73]">VR</span>
           </h2>
-          <p className="text-gray-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-wide mt-0.5">
+          <p className="text-gray-400 dark:text-creme-apagado text-sm font-medium mt-0.5 leading-relaxed">
             Aprenda desmontando cada questão e descobrindo como a banca cobra
           </p>
         </div>
@@ -71,7 +71,7 @@ const VRMethodView: React.FC<VRMethodViewProps> = ({ uid, onBack }) => {
 
         {uid && !selectedSubject && (
           <>
-            <h3 className="font-black text-gray-900 dark:text-creme mb-1">Escolha a matéria</h3>
+            <h3 className="font-bold text-gray-900 dark:text-creme mb-1">Escolha a matéria</h3>
             <p className="text-sm text-gray-400 dark:text-creme-apagado mb-6">Vamos aplicar a engenharia reversa nas questões dessa matéria.</p>
 
             {loadingSubjects && <LoadingFish />}
@@ -94,7 +94,7 @@ const VRMethodView: React.FC<VRMethodViewProps> = ({ uid, onBack }) => {
                     onClick={() => setSelectedSubject(s.value)}
                     className="w-full flex items-center justify-between gap-3 bg-white rounded-2xl border border-gray-100 px-5 py-4 hover:shadow-md hover:border-[#ffe6b9] transition-all text-left"
                   >
-                    <p className="font-black text-gray-900 dark:text-creme truncate">{s.value}</p>
+                    <p className="font-bold text-gray-900 dark:text-creme truncate">{s.value}</p>
                     <span className="text-xs text-gray-400 dark:text-creme-apagado font-bold uppercase tracking-wide flex-shrink-0">
                       {s.count} questões
                     </span>
@@ -110,7 +110,7 @@ const VRMethodView: React.FC<VRMethodViewProps> = ({ uid, onBack }) => {
             <div className="w-14 h-14 mx-auto mb-4 rounded-2xl bg-[#fff6e8] text-[#fec868] flex items-center justify-center">
               <Search className="w-7 h-7" />
             </div>
-            <h3 className="font-black text-gray-900 dark:text-creme mb-1">{selectedSubject}</h3>
+            <h3 className="font-bold text-gray-900 dark:text-creme mb-1">{selectedSubject}</h3>
             <p className="text-sm text-gray-400 dark:text-creme-apagado max-w-sm mx-auto">
               O fluxo completo do Método VR ainda está em desenvolvimento para esta matéria.
             </p>

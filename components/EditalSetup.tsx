@@ -237,29 +237,29 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
   return (
     <div className="mx-auto max-w-5xl px-4 py-5 sm:py-7">
       <div className="mb-5 flex items-center justify-between gap-4 sm:mb-6">
-        <button onClick={onBack} className="min-h-[44px] text-gray-400 dark:text-creme-apagado font-bold uppercase text-[11px] tracking-widest flex items-center gap-2 hover:text-[#473c33] transition-colors">
+        <button onClick={onBack} className="min-h-[44px] text-gray-400 dark:text-creme-apagado font-bold uppercase text-xs tracking-widest flex items-center gap-2 hover:text-[#473c33] transition-colors">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M15 19l-7-7 7-7" />
           </svg>
           Voltar
         </button>
         <div className="flex flex-col items-end text-right">
-          <h1 className="text-2xl font-black uppercase tracking-tighter leading-none">
+          <h1 className="text-2xl font-bold uppercase tracking-tighter leading-none">
             Configuração de <span className="text-[#fecc73]">{studyProfile === 'FACULDADE' ? 'Grade Curricular' : 'Edital'}</span>
           </h1>
-          <p className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mt-1 ">Conexão total estratégica</p>
+          <p className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mt-1 ">Conexão total estratégica</p>
         </div>
       </div>
 
       <CharacterTip id="edital-setup" message={studyProfile === 'FACULDADE' ? 'Vamos montar sua grade curricular! Liste as matérias de cada período (ou use um currículo pronto, se tiver), me diga a data da prova e quantas horas por dia você consegue estudar. No final eu monto um cronograma completo pra você.' : 'Vamos montar seu edital! Liste as matérias que vão cair na prova, a data do exame e quantas horas por dia você consegue estudar. No final eu transformo tudo isso num cronograma estratégico, sem você precisar organizar nada na mão.'} />
 
       {hasRestoredDraft && (
-        <p role="status" className="mb-4 rounded-xl border border-[#d9e5c5] bg-[#f4f8ed] px-4 py-3 text-sm font-semibold text-[#52643d]">
+        <p role="status" className="mb-4 rounded-xl border border-[#d9e5c5] bg-[#f4f8ed] px-4 py-3 text-sm font-bold text-[#52643d]">
           Rascunho recuperado. Você pode continuar de onde parou; suas alterações são salvas neste dispositivo.
         </p>
       )}
 
-      <div className="relative min-h-[500px] overflow-hidden rounded-[28px] border border-gray-100 bg-white p-5 shadow-xl sm:rounded-[36px] sm:p-8">
+      <div className="relative min-h-[500px] overflow-hidden rounded-3xl border border-gray-100 bg-white p-5 shadow-xl sm:rounded-[32px] sm:p-8">
         {/* Progress Bar */}
         <div className="absolute top-0 left-0 w-full h-2 bg-gray-50">
           <motion.div className="h-full bg-[#fecc73]" initial={{ width: '0%' }} animate={{ width: `${(step / 3) * 100}%` }} />
@@ -271,15 +271,15 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
               <motion.div key="medicinaSelector" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                 <div className="flex flex-col md:flex-row justify-between md:items-center gap-4 border-b border-gray-100 pb-6">
                   <div>
-                    <span className="bg-purple-100 text-purple-700 px-4 py-1.5 rounded-full font-black text-[11px] tracking-widest uppercase">Medicina Multivix São Mateus</span>
-                    <h2 className="text-3xl font-black uppercase tracking-tighter mt-2 text-purple-950 animate-in slide-in-from-left duration-300">Selecione o seu Período</h2>
+                    <span className="bg-purple-100 text-purple-700 px-4 py-1.5 rounded-full font-bold text-xs tracking-widest uppercase">Medicina Multivix São Mateus</span>
+                    <h2 className="text-3xl font-bold uppercase tracking-tighter mt-2 text-purple-950 animate-in slide-in-from-left duration-300">Selecione o seu Período</h2>
                     <p className="text-gray-400 dark:text-creme-apagado font-medium text-xs mt-1">Você pode carregar um período singular ou a grade completa do curso modelo.</p>
                   </div>
                   <div className="flex gap-3">
-                    <button onClick={handleLoadAllMedicina} type="button" className="bg-purple-600 hover:bg-purple-700 text-white select-none px-4 py-2.5 rounded-xl font-black text-[11px] uppercase tracking-wider transition-all">
+                    <button onClick={handleLoadAllMedicina} type="button" className="bg-purple-600 hover:bg-purple-700 text-white select-none px-4 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider transition-all">
                       ⚡ Carregar 12 Períodos Integrados
                     </button>
-                    <button onClick={() => setShowMedicinaSelector(false)} type="button" className="flex items-center gap-2 text-xs font-black uppercase text-gray-500 dark:text-creme-apagado hover:text-[#473c33] tracking-widest">
+                    <button onClick={() => setShowMedicinaSelector(false)} type="button" className="flex items-center gap-2 text-xs font-bold uppercase text-gray-500 dark:text-creme-apagado hover:text-[#473c33] tracking-widest">
                       Digitar Manual
                     </button>
                   </div>
@@ -290,17 +290,17 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                     const num = Number(numStr);
                     const per = perItem as MedicinaPeriod;
                     return (
-                      <button type="button" key={num} onClick={() => handleLoadMedicinaPeriod(num)} className="group bg-white rounded-[24px] p-5 border border-purple-100 hover:border-purple-400 hover:shadow-xl hover:shadow-purple-50/50 transition-all text-left flex flex-col justify-between min-h-[140px] relative overflow-hidden">
+                      <button type="button" key={num} onClick={() => handleLoadMedicinaPeriod(num)} className="group bg-white rounded-3xl p-5 border border-purple-100 hover:border-purple-400 hover:shadow-xl hover:shadow-purple-50/50 transition-all text-left flex flex-col justify-between min-h-[140px] relative overflow-hidden">
                         <div className="absolute -right-4 -bottom-4 w-16 h-16 bg-purple-50 rounded-full scale-0 group-hover:scale-100 transition-transform duration-500 opacity-30" />
 
                         <div className="space-y-1">
-                          <span className="bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider">{num}º Período</span>
-                          <h4 className="font-black uppercase tracking-tight text-gray-800 dark:text-creme group-hover:text-purple-900 transition-colors text-sm line-clamp-1 mt-1">{per.nome}</h4>
+                          <span className="bg-purple-50 text-purple-600 px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider">{num}º Período</span>
+                          <h4 className="font-bold uppercase tracking-tight text-gray-800 dark:text-creme group-hover:text-purple-900 transition-colors text-sm line-clamp-1 mt-1">{per.nome}</h4>
                         </div>
 
                         <div className="space-y-2 mt-2">
-                          <p className="text-[11px] font-bold text-gray-400 dark:text-creme-apagado leading-tight line-clamp-2">{per.materias.map((m) => m.nome).join(', ')}</p>
-                          <div className="flex items-center justify-between text-[11px] font-black text-purple-600 uppercase tracking-widest pt-2 border-t border-purple-50/50">
+                          <p className="text-xs font-bold text-gray-400 dark:text-creme-apagado leading-tight line-clamp-2">{per.materias.map((m) => m.nome).join(', ')}</p>
+                          <div className="flex items-center justify-between text-xs font-bold text-purple-600 uppercase tracking-widest pt-2 border-t border-purple-50/50">
                             <span>{per.materias.length} matérias</span>
                             <span className="group-hover:translate-x-1 transition-transform">Carregar →</span>
                           </div>
@@ -313,8 +313,8 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
             ) : studyProfile === 'FACULDADE' ? (
               <motion.div key="step1-faculdade" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-5 animate-in fade-in duration-300 sm:space-y-6">
                 <div className="space-y-2">
-                  <span className="curriculum-step-badge inline-flex rounded-full bg-[#fff6e8] px-3 py-1 font-black text-[11px] uppercase tracking-[0.18em] text-[#a85c28]">Passo 1 de 3 · Grade curricular</span>
-                  <h2 className="text-2xl font-black uppercase tracking-tight sm:text-3xl">Organize suas disciplinas</h2>
+                  <span className="curriculum-step-badge inline-flex rounded-full bg-[#fff6e8] px-3 py-1 font-medium text-sm text-[#a85c28] leading-relaxed">Passo 1 de 3 · Grade curricular</span>
+                  <h2 className="text-2xl font-bold uppercase tracking-tight sm:text-3xl">Organize suas disciplinas</h2>
                   <p className="max-w-3xl text-sm font-medium leading-relaxed text-gray-500 dark:text-creme-apagado">Escolha quantos períodos tem o curso e preencha as disciplinas de cada um.</p>
                 </div>
 
@@ -325,8 +325,8 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                       <div className="flex items-center gap-2">
                         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#fff0d5] text-[#b65f2e]"><Calendar className="h-4 w-4" /></span>
                         <div>
-                          <h3 id="period-count-heading" className="font-extrabold text-[#473c33] uppercase text-xs tracking-wider">1. Quantos períodos tem seu curso?</h3>
-                          <p className="mt-0.5 text-[11px] font-medium text-gray-500 dark:text-creme-apagado">Você pode alterar essa quantidade depois.</p>
+                          <h3 id="period-count-heading" className="font-medium text-[#473c33] text-sm leading-relaxed">1. Quantos períodos tem seu curso?</h3>
+                          <p className="mt-0.5 text-xs font-medium text-gray-500 dark:text-creme-apagado">Você pode alterar essa quantidade depois.</p>
                         </div>
                       </div>
                     </div>
@@ -343,11 +343,11 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                         }}
                         aria-label="Diminuir quantidade de períodos"
                         disabled={numPeriods <= 1}
-                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-50 font-black text-slate-800 dark:text-creme transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-50 font-bold text-slate-800 dark:text-creme transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         -
                       </button>
-                      <span className="min-w-[118px] px-2 text-center text-sm font-black tabular-nums text-[#473c33] sm:text-base">
+                      <span className="min-w-[118px] px-2 text-center text-sm font-bold tabular-nums text-[#473c33] sm:text-base">
                         {numPeriods} período{numPeriods > 1 ? 's' : ''}
                       </span>
                       <button
@@ -358,7 +358,7 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                         }}
                         aria-label="Aumentar quantidade de períodos"
                         disabled={numPeriods >= 20}
-                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-50 font-black text-slate-800 dark:text-creme transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
+                        className="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-50 font-bold text-slate-800 dark:text-creme transition-colors hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
                       >
                         +
                       </button>
@@ -378,9 +378,9 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                           }
                         }}
                         aria-pressed={numPeriods === pVal}
-                        className={`rounded-xl border px-3 py-2 text-[11px] font-black uppercase tracking-wide transition-all ${numPeriods === pVal ? 'border-[#e96f34] bg-[#e96f34] text-white shadow-sm' : 'border-gray-200 bg-white text-gray-600 dark:text-creme-fraco hover:border-[#e96f34]/50 hover:bg-[#fffaf4]'}`}
+                        className={`rounded-xl border px-3 py-2 text-xs font-bold uppercase tracking-wide transition-all ${numPeriods === pVal ? 'border-[#e96f34] bg-[#e96f34] text-white shadow-sm' : 'border-gray-200 bg-white text-gray-600 dark:text-creme-fraco hover:border-[#e96f34]/50 hover:bg-[#fffaf4]'}`}
                       >
-                        {pVal} períodos <span className="font-semibold opacity-75">· {pVal / 2} anos</span>
+                        {pVal} períodos <span className="font-bold opacity-75">· {pVal / 2} anos</span>
                       </button>
                     ))}
                   </div>
@@ -391,11 +391,11 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                   <div className="flex min-w-0 items-start gap-3">
                     <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#fff0d5] text-[#b65f2e]"><BookOpen className="h-4 w-4" /></span>
                     <div className="space-y-0.5">
-                      <h3 className="text-xs font-black uppercase tracking-wide text-[#473c33]">Matriz pronta · Medicina Multivix</h3>
+                      <h3 className="text-xs font-bold uppercase tracking-wide text-[#473c33]">Matriz pronta · Medicina Multivix</h3>
                       <p className="text-xs leading-relaxed text-gray-500 dark:text-creme-apagado">Preencha a grade modelo automaticamente ou continue digitando sua própria grade.</p>
                     </div>
                   </div>
-                  <button type="button" onClick={() => setShowMedicinaSelector(true)} className="shrink-0 rounded-xl bg-[#e96f34] px-4 py-2.5 text-[11px] font-black uppercase tracking-wider text-white transition-colors hover:bg-[#d8612b]">
+                  <button type="button" onClick={() => setShowMedicinaSelector(true)} className="shrink-0 rounded-xl bg-[#e96f34] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:bg-[#d8612b]">
                     Usar matriz pronta
                   </button>
                 </div>
@@ -404,13 +404,13 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                 <section className="space-y-3" aria-labelledby="period-subjects-heading">
                   <div className="flex flex-wrap items-end justify-between gap-2">
                     <div>
-                      <h3 id="period-subjects-heading" className="flex items-center gap-2 font-extrabold text-[#473c33] uppercase text-xs tracking-wider">
+                      <h3 id="period-subjects-heading" className="flex items-center gap-2 font-bold text-[#473c33] uppercase text-xs tracking-wider">
                         <BookOpen className="h-4 w-4 text-[#e96f34]" />
                         2. Disciplinas por período
                       </h3>
-                      <p className="mt-1 text-[11px] font-medium text-gray-500 dark:text-creme-apagado">Selecione um período e digite uma disciplina por linha.</p>
+                      <p className="mt-1 text-xs font-medium text-gray-500 dark:text-creme-apagado">Selecione um período e digite uma disciplina por linha.</p>
                     </div>
-                    <span className="curriculum-total-count rounded-full bg-[#f4f0e8] px-3 py-1 text-[11px] font-black text-[#6e6255]">{totalActivePeriodSubjects} disciplina{totalActivePeriodSubjects === 1 ? '' : 's'}</span>
+                    <span className="curriculum-total-count rounded-full bg-[#f4f0e8] px-3 py-1 text-xs font-bold text-[#6e6255]">{totalActivePeriodSubjects} disciplina{totalActivePeriodSubjects === 1 ? '' : 's'}</span>
                   </div>
 
                   {/* Compact grid keeps every period visible without a clipped horizontal tab row. */}
@@ -420,8 +420,8 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                       const subjectCount = getPeriodSubjectCount(pNum);
                       return (
                         <button type="button" role="tab" aria-selected={activePeriodTab === pNum} key={pNum} onClick={() => setActivePeriodTab(pNum)} className={`curriculum-period-tab flex min-h-12 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition-colors ${activePeriodTab === pNum ? 'border-[#e96f34] bg-[#fff6ed] text-[#8a421f] shadow-sm' : 'border-gray-200 bg-white text-gray-600 dark:text-creme-fraco hover:border-[#e96f34]/50 hover:bg-[#fffaf4]'}`}>
-                          <span className="text-[11px] font-black uppercase tracking-wide">{pNum}º período</span>
-                          <span className={`curriculum-subject-count shrink-0 rounded-md px-1.5 py-0.5 text-[11px] font-bold ${subjectCount ? 'bg-[#e9efda] text-[#526b32]' : 'bg-gray-100 text-gray-400 dark:text-creme-apagado'}`}>{subjectCount}</span>
+                          <span className="text-xs font-bold uppercase tracking-wide">{pNum}º período</span>
+                          <span className={`curriculum-subject-count shrink-0 rounded-lg px-1.5 py-0.5 text-xs font-bold ${subjectCount ? 'bg-[#e9efda] text-[#526b32]' : 'bg-gray-100 text-gray-400 dark:text-creme-apagado'}`}>{subjectCount}</span>
                         </button>
                       );
                     })}
@@ -431,10 +431,10 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                   <div className="curriculum-editor overflow-hidden rounded-2xl border border-gray-200 bg-white">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 bg-gray-50/70 px-4 py-3">
                       <div>
-                        <p className="text-[11px] font-black uppercase tracking-[0.16em] text-[#b65f2e]">Editando período {activePeriodTab}</p>
-                        <p className="mt-0.5 text-xs font-semibold text-gray-600 dark:text-creme-fraco">Uma disciplina por linha</p>
+                        <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#b65f2e]">Editando período {activePeriodTab}</p>
+                        <p className="mt-0.5 text-xs font-bold text-gray-600 dark:text-creme-fraco">Uma disciplina por linha</p>
                       </div>
-                      <span className="curriculum-editor-count rounded-lg bg-[#f4f0e8] px-2.5 py-1 text-[11px] font-extrabold text-[#6e6255]">{getPeriodSubjectCount(activePeriodTab)} disciplina{getPeriodSubjectCount(activePeriodTab) === 1 ? '' : 's'} cadastrada{getPeriodSubjectCount(activePeriodTab) === 1 ? '' : 's'}</span>
+                      <span className="curriculum-editor-count rounded-lg bg-[#f4f0e8] px-2.5 py-1 text-xs font-bold text-[#6e6255]">{getPeriodSubjectCount(activePeriodTab)} disciplina{getPeriodSubjectCount(activePeriodTab) === 1 ? '' : 's'} cadastrada{getPeriodSubjectCount(activePeriodTab) === 1 ? '' : 's'}</span>
                     </div>
                     <textarea
                       value={periodSubjectsText[activePeriodTab] || ''}
@@ -455,13 +455,13 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                 {/* Final status / Next Step Actions */}
                 <div className="flex flex-col gap-3 border-t border-gray-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="text-center sm:text-left">
-                    <span className="text-[11px] font-black uppercase tracking-[0.14em] text-gray-400 dark:text-creme-apagado">Resumo desta grade</span>
+                    <span className="text-xs font-bold uppercase tracking-[0.14em] text-gray-400 dark:text-creme-apagado">Resumo desta grade</span>
                     <p className="mt-0.5 text-xs font-bold text-gray-700 dark:text-creme-fraco">
                       {totalActivePeriodSubjects} disciplina{totalActivePeriodSubjects === 1 ? '' : 's'} em {numPeriods} período{numPeriods === 1 ? '' : 's'}
                     </p>
                   </div>
 
-                  <button onClick={handleStep1} disabled={totalActivePeriodSubjects === 0} className="rounded-2xl bg-[#e96f34] px-6 py-3.5 text-[11px] font-black uppercase tracking-wider text-white shadow-md transition hover:bg-[#d8612b] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 dark:text-creme-apagado disabled:shadow-none sm:min-w-60">
+                  <button onClick={handleStep1} disabled={totalActivePeriodSubjects === 0} className="rounded-2xl bg-[#e96f34] px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-white shadow-md transition hover:bg-[#d8612b] disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400 dark:text-creme-apagado disabled:shadow-none sm:min-w-60">
                     Continuar com esta grade
                   </button>
                 </div>
@@ -469,8 +469,8 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
             ) : (
               <motion.div key="step1-normal" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
                 <div className="space-y-2">
-                  <span className="bg-[#fff6e8] text-[#fec868] px-4 py-1.5 rounded-full font-black text-[11px] tracking-widest uppercase">Passo 1: Matérias de Estudo</span>
-                  <h2 className="text-4xl font-black uppercase tracking-tighter">Liste as Matérias</h2>
+                  <span className="bg-[#fff6e8] text-[#fec868] px-4 py-1.5 rounded-full font-bold text-xs tracking-widest uppercase">Passo 1: Matérias de Estudo</span>
+                  <h2 className="text-4xl font-bold uppercase tracking-tighter">Liste as Matérias</h2>
                   <p className="text-gray-400 dark:text-creme-apagado font-medium">Cole aqui o nome das matérias principais do seu edital, uma por linha.</p>
                 </div>
 
@@ -478,11 +478,11 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                   value={subjectsText}
                   onChange={(e) => setSubjectsText(e.target.value)}
                   placeholder="Ex: Português&#10;Matemática&#10;Direito Administrativo..."
-                  className="w-full h-64 bg-gray-50 border-2 border-transparent rounded-[35px] p-8 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco"
+                  className="w-full h-64 bg-gray-50 border-2 border-transparent rounded-[32px] p-8 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco"
                 />
 
                 <div className="flex justify-end">
-                  <button onClick={handleStep1} disabled={!subjectsText.trim()} className={`px-12 py-5 rounded-[25px] font-black uppercase tracking-widest shadow-xl transition-all ${subjectsText.trim() ? 'bg-[#fec868] text-white hover:scale-105 active:scale-95' : 'bg-gray-100 text-gray-300'}`}>
+                  <button onClick={handleStep1} disabled={!subjectsText.trim()} className={`px-12 py-5 rounded-3xl font-bold uppercase tracking-widest shadow-xl transition-all ${subjectsText.trim() ? 'bg-[#fec868] text-white hover:scale-105 active:scale-95' : 'bg-gray-100 text-gray-300'}`}>
                     Confirmar Matérias
                   </button>
                 </div>
@@ -494,17 +494,17 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
               <div className="space-y-2">
                 <div className="flex justify-between items-end">
                   <div className="space-y-2">
-                    <span className="bg-[#fff6e8] text-[#fec868] px-4 py-1.5 rounded-full font-black text-[11px] tracking-widest uppercase">Passo 2: Conteúdo Programático</span>
-                    <h2 className="text-3xl font-black uppercase tracking-tighter text-[#734a00] truncate max-w-lg">{subjects[currentSubjectIndex].name}</h2>
+                    <span className="bg-[#fff6e8] text-[#fec868] px-4 py-1.5 rounded-full font-bold text-xs tracking-widest uppercase">Passo 2: Conteúdo Programático</span>
+                    <h2 className="text-3xl font-bold uppercase tracking-tighter text-[#734a00] truncate max-w-lg">{subjects[currentSubjectIndex].name}</h2>
                     <p className="text-gray-400 dark:text-creme-apagado font-medium text-xs">{studyProfile === 'FACULDADE' ? 'Cole a ementa ou tópicos de aula desta matéria (Opcional - Pode clicar em Pular).' : 'Cole o conteúdo programático listado no edital para esta disciplina.'}</p>
                   </div>
-                  <div className="text-sm font-black text-gray-400 dark:text-creme-apagado shrink-0">
+                  <div className="text-sm font-bold text-gray-400 dark:text-creme-apagado shrink-0">
                     {currentSubjectIndex + 1} / {subjects.length}
                   </div>
                 </div>
               </div>
 
-              <textarea value={subjects[currentSubjectIndex].content} onChange={(e) => updateSubjectContent(e.target.value)} placeholder={studyProfile === 'FACULDADE' ? `Ementa programática ou assuntos da disciplina ${subjects[currentSubjectIndex].name} (Opcional)...` : `Assuntos cobrados em ${subjects[currentSubjectIndex].name}...`} className="w-full h-80 bg-gray-50 border-2 border-transparent rounded-[35px] p-8 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco" />
+              <textarea value={subjects[currentSubjectIndex].content} onChange={(e) => updateSubjectContent(e.target.value)} placeholder={studyProfile === 'FACULDADE' ? `Ementa programática ou assuntos da disciplina ${subjects[currentSubjectIndex].name} (Opcional)...` : `Assuntos cobrados em ${subjects[currentSubjectIndex].name}...`} className="w-full h-80 bg-gray-50 border-2 border-transparent rounded-[32px] p-8 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco" />
 
               <div className="flex flex-col sm:flex-row justify-between items-stretch sm:items-center gap-4">
                 {/* Advanced Quick Skip Actions to bypass clicking through large list */}
@@ -519,16 +519,16 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                     );
                     setStep(3);
                   }}
-                  className="px-6 py-4 border border-[#fed6ba]/60 bg-[#fff1e8]/50 hover:bg-[#fff1e8] text-[#ff832a] rounded-2xl font-black text-[11px] uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+                  className="px-6 py-4 border border-[#fed6ba]/60 bg-[#fff1e8]/50 hover:bg-[#fff1e8] text-[#ff832a] rounded-2xl font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2"
                 >
                   <SkipForward className="w-3.5 h-3.5" />⚡ Pular Todas Ementas/Conteúdos
                 </button>
 
                 <div className="flex justify-end gap-3 shrink-0">
-                  <button type="button" onClick={() => currentSubjectIndex > 0 && setCurrentSubjectIndex(currentSubjectIndex - 1)} disabled={currentSubjectIndex === 0} className={`px-8 py-5 rounded-[22px] font-black uppercase text-[11px] tracking-widest transition-all ${currentSubjectIndex > 0 ? 'bg-gray-100 text-gray-600 dark:text-creme-fraco hover:bg-gray-200' : 'bg-gray-50 text-gray-300'}`}>
+                  <button type="button" onClick={() => currentSubjectIndex > 0 && setCurrentSubjectIndex(currentSubjectIndex - 1)} disabled={currentSubjectIndex === 0} className={`px-8 py-5 rounded-3xl font-bold uppercase text-xs tracking-widest transition-all ${currentSubjectIndex > 0 ? 'bg-gray-100 text-gray-600 dark:text-creme-fraco hover:bg-gray-200' : 'bg-gray-50 text-gray-300'}`}>
                     Anterior
                   </button>
-                  <button type="button" onClick={handleStep2Next} className="px-10 py-5 rounded-[22px] font-black uppercase text-[11px] tracking-widest bg-[#fec868] hover:bg-[#fecc73] text-white shadow-xl hover:scale-105 active:scale-95 transition-all">
+                  <button type="button" onClick={handleStep2Next} className="px-10 py-5 rounded-3xl font-bold uppercase text-xs tracking-widest bg-[#fec868] hover:bg-[#fecc73] text-white shadow-xl hover:scale-105 active:scale-95 transition-all">
                     {currentSubjectIndex < subjects.length - 1 ? (studyProfile === 'FACULDADE' ? 'Próxima Disciplina' : 'Próxima Matéria') : 'Definir Parâmetros'}
                   </button>
                 </div>
@@ -539,16 +539,16 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
           {step === 3 && (
             <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-12">
               <div className="space-y-2">
-                <span className="bg-[#fff6e8] text-[#fec868] px-4 py-1.5 rounded-full font-black text-[11px] tracking-widest uppercase">{studyProfile === 'FACULDADE' ? 'Passo 3: período acadêmico' : 'Passo 3: Parâmetros'}</span>
-                <h2 className="text-4xl font-black uppercase tracking-tighter">{studyProfile === 'FACULDADE' ? 'Período, Provas & Horários' : 'Data & Intensidade'}</h2>
+                <span className="bg-[#fff6e8] text-[#fec868] px-4 py-1.5 rounded-full font-bold text-xs tracking-widest uppercase">{studyProfile === 'FACULDADE' ? 'Passo 3: período acadêmico' : 'Passo 3: Parâmetros'}</span>
+                <h2 className="text-4xl font-bold uppercase tracking-tighter">{studyProfile === 'FACULDADE' ? 'Período, Provas & Horários' : 'Data & Intensidade'}</h2>
                 <p className="text-gray-400 dark:text-creme-apagado font-medium font-bold text-xs">{studyProfile === 'FACULDADE' ? 'Selecione seu período para organizar as disciplinas da grade.' : 'Configure sua rotina para definir o ritmo das revisões.'}</p>
               </div>
 
               {studyProfile === 'FACULDADE' ? (
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                   <div className="space-y-4">
-                    <label className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-creme-apagado ml-4">Seu Período Atual</label>
-                    <select value={period} onChange={(e) => setPeriod(e.target.value)} className="w-full bg-gray-50 border-2 border-transparent rounded-[25px] p-6 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco appearance-none cursor-pointer">
+                    <label className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado ml-4">Seu Período Atual</label>
+                    <select value={period} onChange={(e) => setPeriod(e.target.value)} className="w-full bg-gray-50 border-2 border-transparent rounded-3xl p-6 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco appearance-none cursor-pointer">
                       <option value="">Selecione...</option>
                       {Array.from({ length: numPeriods }).map((_, i) => {
                         const pVal = i + 1;
@@ -563,17 +563,17 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
                     </select>
                   </div>
                   <div className="space-y-4">
-                    <label className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-creme-apagado ml-4">Data das Provas Finais (Fim do Período)</label>
-                    <input type="date" value={examDate} onChange={(e) => setExamDate(e.target.value)} className="w-full bg-gray-50 border-2 border-transparent rounded-[25px] p-6 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco" />
+                    <label className="text-sm font-medium text-gray-400 dark:text-creme-apagado ml-4 leading-relaxed">Data das Provas Finais (Fim do Período)</label>
+                    <input type="date" value={examDate} onChange={(e) => setExamDate(e.target.value)} className="w-full bg-gray-50 border-2 border-transparent rounded-3xl p-6 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco" />
                   </div>
                   <div className="space-y-4">
-                    <label className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-creme-apagado ml-4">Carga Horária de Estudo Diário</label>
-                    <div className="flex items-center gap-4 bg-gray-50 rounded-[25px] p-4">
-                      <button type="button" onClick={() => setDailyHours(Math.max(1, dailyHours - 1))} className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-[#fecc73] shadow-sm font-black text-xl hover:bg-gray-100">
+                    <label className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado ml-4">Carga Horária de Estudo Diário</label>
+                    <div className="flex items-center gap-4 bg-gray-50 rounded-3xl p-4">
+                      <button type="button" onClick={() => setDailyHours(Math.max(1, dailyHours - 1))} className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-[#fecc73] shadow-sm font-bold text-xl hover:bg-gray-100">
                         -
                       </button>
-                      <span className="flex-1 text-center font-black text-2xl tabular-nums">{dailyHours}h</span>
-                      <button type="button" onClick={() => setDailyHours(Math.min(16, dailyHours + 1))} className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-[#fecc73] shadow-sm font-black text-xl hover:bg-gray-100">
+                      <span className="flex-1 text-center font-bold text-2xl tabular-nums">{dailyHours}h</span>
+                      <button type="button" onClick={() => setDailyHours(Math.min(16, dailyHours + 1))} className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-[#fecc73] shadow-sm font-bold text-xl hover:bg-gray-100">
                         +
                       </button>
                     </div>
@@ -582,17 +582,17 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                   <div className="space-y-4">
-                    <label className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-creme-apagado ml-4">Data da Prova</label>
-                    <input type="date" value={examDate} onChange={(e) => setExamDate(e.target.value)} className="w-full bg-gray-50 border-2 border-transparent rounded-[25px] p-6 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco" />
+                    <label className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado ml-4">Data da Prova</label>
+                    <input type="date" value={examDate} onChange={(e) => setExamDate(e.target.value)} className="w-full bg-gray-50 border-2 border-transparent rounded-3xl p-6 focus:outline-none focus:border-[#fecc73] font-bold transition-all text-gray-700 dark:text-creme-fraco" />
                   </div>
                   <div className="space-y-4">
-                    <label className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-creme-apagado ml-4">Carga Horária Diária (Horas)</label>
-                    <div className="flex items-center gap-6 bg-gray-50 rounded-[25px] p-4">
-                      <button type="button" onClick={() => setDailyHours(Math.max(1, dailyHours - 1))} className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-[#fecc73] shadow-sm font-black text-xl hover:bg-gray-100">
+                    <label className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado ml-4">Carga Horária Diária (Horas)</label>
+                    <div className="flex items-center gap-6 bg-gray-50 rounded-3xl p-4">
+                      <button type="button" onClick={() => setDailyHours(Math.max(1, dailyHours - 1))} className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-[#fecc73] shadow-sm font-bold text-xl hover:bg-gray-100">
                         -
                       </button>
-                      <span className="flex-1 text-center font-black text-3xl tabular-nums">{dailyHours}h</span>
-                      <button type="button" onClick={() => setDailyHours(Math.min(16, dailyHours + 1))} className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-[#fecc73] shadow-sm font-black text-xl hover:bg-gray-100">
+                      <span className="flex-1 text-center font-bold text-3xl tabular-nums">{dailyHours}h</span>
+                      <button type="button" onClick={() => setDailyHours(Math.min(16, dailyHours + 1))} className="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-[#fecc73] shadow-sm font-bold text-xl hover:bg-gray-100">
                         +
                       </button>
                     </div>
@@ -601,7 +601,7 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
               )}
 
               <div className="flex justify-center pt-8">
-                <button type="button" onClick={handleFinish} disabled={!examDate || (studyProfile === 'FACULDADE' && !period.trim())} className={`px-20 py-6 rounded-[30px] font-black uppercase tracking-widest shadow-2xl transition-all ${examDate && (studyProfile !== 'FACULDADE' || period.trim()) ? 'bg-[#fec868] text-white hover:scale-105 active:scale-95 shadow-[#ffe6b9]/60 dark:shadow-black/30 shadow-lg' : 'bg-gray-100 text-gray-300'}`}>
+                <button type="button" onClick={handleFinish} disabled={!examDate || (studyProfile === 'FACULDADE' && !period.trim())} className={`px-20 py-6 rounded-[32px] font-bold uppercase tracking-widest shadow-2xl transition-all ${examDate && (studyProfile !== 'FACULDADE' || period.trim()) ? 'bg-[#fec868] text-white hover:scale-105 active:scale-95 shadow-[#ffe6b9]/60 dark:shadow-black/30 shadow-lg' : 'bg-gray-100 text-gray-300'}`}>
                   {studyProfile === 'FACULDADE' ? 'Ativar Grade Curricular' : 'Ativar Modo Edital'}
                 </button>
               </div>
@@ -611,7 +611,7 @@ const EditalSetup: React.FC<EditalSetupProps> = ({ studyProfile = 'VESTIBULAR', 
       </div>
 
       <div className="mt-12 text-center">
-        <p className="text-gray-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-[0.2em] ">"O segredo da aprovação é a organização impiedosa"</p>
+        <p className="text-gray-400 dark:text-creme-apagado text-sm font-medium leading-relaxed">"O segredo da aprovação é a organização impiedosa"</p>
       </div>
     </div>
   );

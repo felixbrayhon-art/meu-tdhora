@@ -39,7 +39,7 @@ const VerificationBadge: React.FC<{ verification?: QuestionVerification }> = ({ 
     <div className={`mb-4 flex items-start gap-3 rounded-2xl border px-4 py-3 text-xs font-bold leading-relaxed ${box}`} role="note">
       <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${verification.status === 'checking' ? 'animate-spin' : ''}`} />
       <div>
-        <p className="font-black uppercase tracking-wide">{label}</p>
+        <p className="font-bold uppercase tracking-wide">{label}</p>
         {detail && <p className="mt-0.5 font-medium opacity-90">{detail}</p>}
       </div>
     </div>

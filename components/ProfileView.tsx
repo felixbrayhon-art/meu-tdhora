@@ -88,7 +88,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({ stats, onUpdate, onBack, onOp
           VOLTAR AO HUB
         </button>
 
-        <div className="bg-white rounded-[50px] shadow-2xl border border-gray-100 overflow-hidden">
+        <div className="bg-white rounded-[45px] shadow-2xl border border-gray-100 overflow-hidden">
           {/* Cabeçalho unificado: retrato, identidade e estatísticas reais */}
           <div className="bg-gradient-to-br from-[#473c33] to-[#141b30] dark:from-[#35362e] dark:to-[#24251f] text-white p-8 md:p-12 relative overflow-hidden">
             <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#fed386]/10 blur-3xl" />
@@ -104,36 +104,36 @@ const ProfileView: React.FC<ProfileViewProps> = ({ stats, onUpdate, onBack, onOp
                   </div>
                 )}
                 <div className="absolute inset-0 flex items-center justify-center bg-[#473c33]/0 opacity-0 transition-colors group-hover:bg-[#473c33]/40 group-hover:opacity-100">
-                  <span className="text-[11px] font-black uppercase tracking-widest text-white">Editar</span>
+                  <span className="text-xs font-bold uppercase tracking-widest text-white">Editar</span>
                 </div>
               </button>
 
               <div className="flex-1 text-center md:text-left">
                 <h2 className="font-logo text-3xl uppercase">{name || 'Estudante'}</h2>
                 <div className="mt-1 flex flex-wrap items-center justify-center gap-2 md:justify-start">
-                  <span className="text-xs font-black uppercase text-[#fedda1]">{currentRank.label}</span>
-                  {myId && <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] font-black uppercase tracking-widest text-gray-300">ID: {myId}</span>}
+                  <span className="text-xs font-bold uppercase text-[#fedda1]">{currentRank.label}</span>
+                  {myId && <span className="rounded-full bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-gray-300">ID: {myId}</span>}
                 </div>
 
                 <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-creme-apagado">Nível</p>
-                    <p className="text-xl font-black text-[#fed386]">{stats.level}</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado">Nível</p>
+                    <p className="text-xl font-bold text-[#fed386]">{stats.level}</p>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-creme-apagado">Moedas</p>
-                    <p className="text-xl font-black text-white">{stats.coins}</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado">Moedas</p>
+                    <p className="text-xl font-bold text-white">{stats.coins}</p>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-creme-apagado">Sequência</p>
-                    <p className="text-xl font-black text-[#fdb887]">
+                    <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado">Sequência</p>
+                    <p className="text-xl font-bold text-[#fdb887]">
                       {stats.streak}
                       <span className="text-xs">d</span>
                     </p>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-3">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-gray-400 dark:text-creme-apagado">Dias</p>
-                    <p className="text-xl font-black text-[#fed386]">{stats.totalDaysStudied}</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-gray-400 dark:text-creme-apagado">Dias</p>
+                    <p className="text-xl font-bold text-[#fed386]">{stats.totalDaysStudied}</p>
                   </div>
                 </div>
               </div>
@@ -143,27 +143,27 @@ const ProfileView: React.FC<ProfileViewProps> = ({ stats, onUpdate, onBack, onOp
           {/* Formulário de edição */}
           <div className="space-y-10 p-8 md:p-12">
             <div>
-              <label className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-3 block">Seu nome</label>
+              <label className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-3 block">Seu nome</label>
               <input value={name} onChange={(e) => setName(e.target.value)} className="w-full bg-gray-50 border-2 border-transparent rounded-3xl px-6 py-4 text-xl font-bold focus:outline-none focus:border-[#fed386] transition-all shadow-sm" placeholder="Digite seu apelido..." />
             </div>
 
             <div>
-              <label className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block">Objetivo de Estudo</label>
+              <label className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block">Objetivo de Estudo</label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <button onClick={() => setProfile('VESTIBULAR')} className={`p-5 rounded-[22px] border-2 font-black text-[11px] uppercase tracking-widest transition-all ${profile === 'VESTIBULAR' ? 'bg-[#fecc73] border-[#fecc73] text-white shadow-lg' : 'bg-gray-50 border-transparent text-gray-400 dark:text-creme-apagado'}`}>
+                <button onClick={() => setProfile('VESTIBULAR')} className={`p-5 rounded-3xl border-2 font-bold text-xs uppercase tracking-widest transition-all ${profile === 'VESTIBULAR' ? 'bg-[#fecc73] border-[#fecc73] text-white shadow-lg' : 'bg-gray-50 border-transparent text-gray-400 dark:text-creme-apagado'}`}>
                   VESTIBULAR / ENEM
                 </button>
-                <button onClick={() => setProfile('FACULDADE')} className={`p-5 rounded-[22px] border-2 font-black text-[11px] uppercase tracking-widest transition-all ${profile === 'FACULDADE' ? 'bg-[#fec868] border-[#fec868] text-white shadow-lg' : 'bg-gray-50 border-transparent text-gray-400 dark:text-creme-apagado'}`}>
+                <button onClick={() => setProfile('FACULDADE')} className={`p-5 rounded-3xl border-2 font-bold text-xs uppercase tracking-widest transition-all ${profile === 'FACULDADE' ? 'bg-[#fec868] border-[#fec868] text-white shadow-lg' : 'bg-gray-50 border-transparent text-gray-400 dark:text-creme-apagado'}`}>
                   FACULDADE / SUPERIOR
                 </button>
-                <button onClick={() => setProfile('CONCURSO')} className={`p-5 rounded-[22px] border-2 font-black text-[11px] uppercase tracking-widest transition-all ${profile === 'CONCURSO' ? 'bg-[#473c33] border-[#473c33] text-white shadow-lg' : 'bg-gray-50 border-transparent text-gray-400 dark:text-creme-apagado'}`}>
+                <button onClick={() => setProfile('CONCURSO')} className={`p-5 rounded-3xl border-2 font-bold text-xs uppercase tracking-widest transition-all ${profile === 'CONCURSO' ? 'bg-[#473c33] border-[#473c33] text-white shadow-lg' : 'bg-gray-50 border-transparent text-gray-400 dark:text-creme-apagado'}`}>
                   CONCURSOS PÚBLICOS
                 </button>
               </div>
             </div>
 
             <div>
-              <label className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block">Cor do personagem</label>
+              <label className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block">Cor do personagem</label>
               <div className="grid grid-cols-5 gap-4">
                 {AVATAR_OPTIONS.map((opt) => (
                   <button key={opt.color} onClick={() => setSelectedColor(opt.color)} aria-label={`Cor do avatar ${opt.color}`} aria-pressed={selectedColor === opt.color} className={`aspect-square rounded-2xl flex items-center justify-center transition-all ${selectedColor === opt.color ? 'ring-4 ring-[#fed386] ring-offset-4 scale-110' : 'opacity-60 grayscale hover:opacity-100 hover:grayscale-0'}`} style={{ backgroundColor: opt.color }}>
@@ -174,30 +174,30 @@ const ProfileView: React.FC<ProfileViewProps> = ({ stats, onUpdate, onBack, onOp
             </div>
 
             <div className="group">
-              <label className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block group-hover:text-[#fecc73] transition-colors">ESTILO DO mapeamento da lógica (PROMPT)</label>
+              <label className="text-sm font-medium text-gray-400 dark:text-creme-apagado mb-4 block group-hover:text-[#fecc73] transition-colors leading-relaxed">ESTILO DO mapeamento da lógica (PROMPT)</label>
               <div className="relative">
-                <textarea value={explanationStyle} onChange={(e) => setExplanationStyle(e.target.value)} placeholder="Ex: Explique como se eu fosse uma criança, use muitas analogias com esportes e termine com um bizu curto." className="w-full bg-gray-50 border-2 border-transparent focus:border-[#fecc73] focus:bg-white rounded-[30px] p-6 text-sm font-medium text-gray-600 dark:text-creme-fraco outline-none transition-all min-h-[120px] resize-none shadow-inner" />
+                <textarea value={explanationStyle} onChange={(e) => setExplanationStyle(e.target.value)} placeholder="Ex: Explique como se eu fosse uma criança, use muitas analogias com esportes e termine com um bizu curto." className="w-full bg-gray-50 border-2 border-transparent focus:border-[#fecc73] focus:bg-white rounded-[32px] p-6 text-sm font-medium text-gray-600 dark:text-creme-fraco outline-none transition-all min-h-[120px] resize-none shadow-inner" />
                 <div className="absolute top-4 right-6 text-xl opacity-20 group-hover:opacity-100 transition-opacity">✨</div>
               </div>
-              <p className="text-[11px] font-bold text-gray-300 mt-3 px-2 ">
+              <p className="text-xs font-bold text-gray-300 mt-3 px-2 ">
                 A IA usará este comando para construir todas as explicações das questões. <span className="text-[#fed386]">Dica: prompts mais diretos resultam em gerações mais rápidas.</span>
               </p>
             </div>
 
             <div className="group">
-              <label className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block group-hover:text-[#fecc73] transition-colors">PERFIL DAS QUESTÕES (PROMPT)</label>
+              <label className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block group-hover:text-[#fecc73] transition-colors">PERFIL DAS QUESTÕES (PROMPT)</label>
               <div className="relative">
-                <textarea value={questionProfileStyle} onChange={(e) => setQuestionProfileStyle(e.target.value)} placeholder="Ex: Quero questões focadas em casos práticos, com alternativas longas e difíceis." className="w-full bg-gray-50 border-2 border-transparent focus:border-[#fecc73] focus:bg-white rounded-[30px] p-6 text-sm font-medium text-gray-600 dark:text-creme-fraco outline-none transition-all min-h-[120px] resize-none shadow-inner" />
+                <textarea value={questionProfileStyle} onChange={(e) => setQuestionProfileStyle(e.target.value)} placeholder="Ex: Quero questões focadas em casos práticos, com alternativas longas e difíceis." className="w-full bg-gray-50 border-2 border-transparent focus:border-[#fecc73] focus:bg-white rounded-[32px] p-6 text-sm font-medium text-gray-600 dark:text-creme-fraco outline-none transition-all min-h-[120px] resize-none shadow-inner" />
                 <div className="absolute top-4 right-6 text-xl opacity-20 group-hover:opacity-100 transition-opacity">❓</div>
               </div>
-              <p className="text-[11px] font-bold text-gray-300 mt-3 px-2 ">A IA usará este comando para definir o perfil das questões geradas.</p>
+              <p className="text-xs font-bold text-gray-300 mt-3 px-2 ">A IA usará este comando para definir o perfil das questões geradas.</p>
             </div>
 
             <div>
-              <label className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block">Tamanho da Fonte (Acessibilidade)</label>
+              <label className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block">Tamanho da Fonte (Acessibilidade)</label>
               <div className="flex flex-wrap gap-3">
                 {[1, 1.25, 1.5].map((size) => (
-                  <button key={size} onClick={() => setFontSizeMultiplier(size)} aria-pressed={fontSizeMultiplier === size} className={`flex-1 min-w-[6.5rem] px-3 py-4 rounded-[20px] border-2 font-black text-xs uppercase transition-all ${fontSizeMultiplier === size ? 'bg-[#fecc73] border-[#fecc73] text-white shadow-lg' : 'bg-gray-50 border-transparent text-gray-400 dark:text-creme-apagado'}`}>
+                  <button key={size} onClick={() => setFontSizeMultiplier(size)} aria-pressed={fontSizeMultiplier === size} className={`flex-1 min-w-[6.5rem] px-3 py-4 rounded-2xl border-2 font-bold text-xs uppercase transition-all ${fontSizeMultiplier === size ? 'bg-[#fecc73] border-[#fecc73] text-white shadow-lg' : 'bg-gray-50 border-transparent text-gray-400 dark:text-creme-apagado'}`}>
                     {size === 1 ? 'Normal' : size === 1.25 ? 'Grande' : 'Gigante'}
                   </button>
                 ))}
@@ -205,44 +205,44 @@ const ProfileView: React.FC<ProfileViewProps> = ({ stats, onUpdate, onBack, onOp
             </div>
 
             <details className="group/ia rounded-3xl border border-gray-200 p-4">
-              <summary className="cursor-pointer text-xs font-black uppercase tracking-widest text-gray-600 dark:text-creme-fraco">Avançado: qual serviço de IA usar (opcional)</summary>
+              <summary className="cursor-pointer text-sm font-medium text-gray-600 dark:text-creme-fraco leading-relaxed">Avançado: qual serviço de IA usar (opcional)</summary>
               <p className="mt-3 text-xs font-medium text-gray-600 dark:text-creme-fraco">Se você não sabe o que escolher, deixe em Automático: o app usa o serviço que estiver funcionando.</p>
-              <label className="text-[11px] font-black text-gray-600 dark:text-creme-fraco uppercase tracking-widest mt-4 mb-4 block">Serviço de IA</label>
+              <label className="text-xs font-bold text-gray-600 dark:text-creme-fraco uppercase tracking-widest mt-4 mb-4 block">Serviço de IA</label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <button type="button" aria-pressed={aiProvider === 'auto'} onClick={() => setAiProvider('auto')} className={`rounded-2xl border-2 p-4 text-left transition-all ${aiProvider === 'auto' ? 'border-[#e96f34] bg-[#fff6e8] shadow-md' : 'border-gray-100 bg-gray-50 hover:border-[#fed386]'}`}>
-                  <span className="block text-xs font-black uppercase tracking-wide text-[#473c33]">Automático</span>
-                  <span className="mt-1 block text-[11px] font-medium text-gray-500 dark:text-creme-apagado">Escolhe sozinho o serviço que estiver funcionando</span>
+                  <span className="block text-xs font-bold uppercase tracking-wide text-[#473c33]">Automático</span>
+                  <span className="mt-1 block text-xs font-medium text-gray-500 dark:text-creme-apagado">Escolhe sozinho o serviço que estiver funcionando</span>
                 </button>
                 <button type="button" aria-pressed={aiProvider === 'groq'} onClick={() => setAiProvider('groq')} className={`rounded-2xl border-2 p-4 text-left transition-all ${aiProvider === 'groq' ? 'border-[#e96f34] bg-[#fff6e8] shadow-md' : 'border-gray-100 bg-gray-50 hover:border-[#fed386]'}`}>
-                  <span className="block text-xs font-black uppercase tracking-wide text-[#473c33]">Groq</span>
-                  <span className="mt-1 block text-[11px] font-medium text-gray-500 dark:text-creme-apagado">Hardware próprio, respostas rápidas</span>
+                  <span className="block text-xs font-bold uppercase tracking-wide text-[#473c33]">Groq</span>
+                  <span className="mt-1 block text-xs font-medium text-gray-500 dark:text-creme-apagado">Hardware próprio, respostas rápidas</span>
                 </button>
                 <button type="button" aria-pressed={aiProvider === 'openrouter'} onClick={() => setAiProvider('openrouter')} className={`rounded-2xl border-2 p-4 text-left transition-all ${aiProvider === 'openrouter' ? 'border-[#e96f34] bg-[#fff6e8] shadow-md' : 'border-gray-100 bg-gray-50 hover:border-[#fed386]'}`}>
-                  <span className="block text-xs font-black uppercase tracking-wide text-[#473c33]">OpenRouter</span>
-                  <span className="mt-1 block text-[11px] font-medium text-gray-500 dark:text-creme-apagado">Pool de modelos gratuitos</span>
+                  <span className="block text-xs font-bold uppercase tracking-wide text-[#473c33]">OpenRouter</span>
+                  <span className="mt-1 block text-xs font-medium text-gray-500 dark:text-creme-apagado">Pool de modelos gratuitos</span>
                 </button>
                 <button type="button" aria-pressed={aiProvider === 'gemini'} onClick={() => setAiProvider('gemini')} className={`rounded-2xl border-2 p-4 text-left transition-all ${aiProvider === 'gemini' ? 'border-[#e96f34] bg-[#fff6e8] shadow-md' : 'border-gray-100 bg-gray-50 hover:border-[#fed386]'}`}>
-                  <span className="block text-xs font-black uppercase tracking-wide text-[#473c33]">Google Gemini</span>
-                  <span className="mt-1 block text-[11px] font-medium text-gray-500 dark:text-creme-apagado">Google, usado por último no modo automático</span>
+                  <span className="block text-xs font-bold uppercase tracking-wide text-[#473c33]">Google Gemini</span>
+                  <span className="mt-1 block text-xs font-medium text-gray-500 dark:text-creme-apagado">Google, usado por último no modo automático</span>
                 </button>
                 <button type="button" aria-pressed={aiProvider === 'freellmapi'} disabled={!freeLLMAPIAvailable || (!isLoggedIn && !localFreeLLMPreview)} onClick={() => setAiProvider('freellmapi')} className={`rounded-2xl border-2 p-4 text-left transition-all disabled:cursor-not-allowed disabled:opacity-50 ${aiProvider === 'freellmapi' ? 'border-[#e96f34] bg-[#fff6e8] shadow-md' : 'border-gray-100 bg-gray-50 hover:border-[#fed386]'}`}>
-                  <span className="block text-xs font-black uppercase tracking-wide text-[#473c33]">FreeLLMAPI</span>
-                  <span className="mt-1 block text-[11px] font-medium text-gray-500 dark:text-creme-apagado">{!freeLLMAPIAvailable ? 'Aguardando configuração no servidor' : !isLoggedIn && localFreeLLMPreview ? 'Disponível nesta prévia local' : !isLoggedIn ? 'Entre com Google para usar' : 'Roteamento multi provedores'}</span>
+                  <span className="block text-xs font-bold uppercase tracking-wide text-[#473c33]">FreeLLMAPI</span>
+                  <span className="mt-1 block text-xs font-medium text-gray-500 dark:text-creme-apagado">{!freeLLMAPIAvailable ? 'Aguardando configuração no servidor' : !isLoggedIn && localFreeLLMPreview ? 'Disponível nesta prévia local' : !isLoggedIn ? 'Entre com Google para usar' : 'Roteamento multi provedores'}</span>
                 </button>
               </div>
-              <p className="mt-3 text-[11px] font-medium text-gray-600 dark:text-creme-fraco">O serviço escolhido é tentado primeiro. Se estiver indisponível, o app tenta os outros na ordem Groq → FreeLLMAPI → OpenRouter → Gemini.</p>
+              <p className="mt-3 text-xs font-medium text-gray-600 dark:text-creme-fraco">O serviço escolhido é tentado primeiro. Se estiver indisponível, o app tenta os outros na ordem Groq → FreeLLMAPI → OpenRouter → Gemini.</p>
             </details>
 
             <div>
-              <label className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block">Mentoria por IA</label>
-              <div className="bg-[#fff6e8]/50 p-6 rounded-[30px] border border-[#fff0d5] flex items-center justify-between group hover:bg-[#fff6e8] transition-all">
+              <label className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block">Mentoria por IA</label>
+              <div className="bg-[#fff6e8]/50 p-6 rounded-[32px] border border-[#fff0d5] flex items-center justify-between group hover:bg-[#fff6e8] transition-all">
                 <div className="flex items-center gap-4">
                   <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all ${isAIEnabled ? 'bg-[#fecc73] text-white shadow-lg' : 'bg-gray-200 text-gray-400 dark:text-creme-apagado'}`}>
                     <Zap className="w-6 h-6" />
                   </div>
                   <div className="text-left">
-                    <h4 className="font-black text-sm uppercase tracking-tight">Cérebro Artificial</h4>
-                    <p className="text-[11px] font-bold text-gray-400 dark:text-creme-apagado leading-none">Insights dinâmicos e geração de conteúdo</p>
+                    <h4 className="font-bold text-sm uppercase tracking-tight">Cérebro Artificial</h4>
+                    <p className="text-xs font-bold text-gray-400 dark:text-creme-apagado leading-none">Insights dinâmicos e geração de conteúdo</p>
                   </div>
                 </div>
                 <button type="button" role="switch" aria-checked={isAIEnabled} aria-label="Mentoria por IA" onClick={() => setIsAIEnabled(!isAIEnabled)} className={`w-14 h-8 rounded-full relative transition-all duration-300 before:absolute before:-inset-y-2 before:inset-x-0 before:content-[''] ${isAIEnabled ? 'bg-[#fecc73]' : 'bg-gray-300'}`}>
@@ -254,19 +254,19 @@ const ProfileView: React.FC<ProfileViewProps> = ({ stats, onUpdate, onBack, onOp
             <BackupSection />
 
             <div className="pt-6">
-              <button onClick={handleSave} className="w-full bg-[#e96f34] hover:bg-[#f07b40] text-white py-6 rounded-[30px] font-black text-xl shadow-xl shadow-[#e96f34]/30 hover:scale-[1.02] transition-all active:scale-95">
+              <button onClick={handleSave} className="w-full bg-[#e96f34] hover:bg-[#f07b40] text-white py-6 rounded-[32px] font-bold text-xl shadow-xl shadow-[#e96f34]/30 hover:scale-[1.02] transition-all active:scale-95">
                 SALVAR ALTERAÇÕES
               </button>
               {justSaved && (
                 <p role="status" className="mt-4 rounded-2xl bg-green-50 px-4 py-3 text-center text-sm font-bold text-green-800">Alterações salvas. Você continua no seu Perfil.</p>
               )}
               {!isLoggedIn && onLogin && (
-                <button onClick={onLogin} className="w-full mt-4 bg-white border-2 border-[#fed386] text-[#473c33] py-4 rounded-[25px] font-black text-[11px] uppercase tracking-widest hover:bg-[#fff6e8] transition-all">
+                <button onClick={onLogin} className="w-full mt-4 bg-white border-2 border-[#fed386] text-[#473c33] py-4 rounded-3xl font-medium text-sm hover:bg-[#fff6e8] transition-all leading-relaxed">
                   ENTRAR COM O GOOGLE (SALVAR NA NUVEM)
                 </button>
               )}
               {isLoggedIn && onLogout && (
-                <button onClick={onLogout} className="w-full mt-4 border border-[#e8b8a8] bg-[#fff1ec] py-4 rounded-[25px] font-black text-[11px] uppercase tracking-widest text-[#a64b32] transition-all hover:border-[#df9278] hover:bg-[#ffe5db] dark:border-[#75463c] dark:bg-[#3d302a] dark:text-[#f1c5b4] dark:hover:bg-[#50372f]">
+                <button onClick={onLogout} className="w-full mt-4 border border-[#e8b8a8] bg-[#fff1ec] py-4 rounded-3xl font-bold text-xs uppercase tracking-widest text-[#a64b32] transition-all hover:border-[#df9278] hover:bg-[#ffe5db] dark:border-[#75463c] dark:bg-[#3d302a] dark:text-[#f1c5b4] dark:hover:bg-[#50372f]">
                   SAIR DESSA CONTA
                 </button>
               )}

@@ -33,7 +33,7 @@ const CharacterTip: React.FC<CharacterTipProps> = ({ id, message }) => {
   };
 
   return (
-    <div className="relative bg-[#fff6e8] border border-[#fff0d5] rounded-[30px] pt-5 pr-10 pb-5 pl-4 mb-6 flex items-end gap-3 animate-in fade-in slide-in-from-top-4 duration-500">
+    <div className="relative bg-[#fff6e8] border border-[#fff0d5] rounded-[32px] pt-5 pr-10 pb-5 pl-4 mb-6 flex items-end gap-3 animate-in fade-in slide-in-from-top-4 duration-500">
       {characterId && <VoxelAvatar characterId={characterId} mascote={mascote} altura={96} pose="tchau" className="shrink-0 -mb-5" />}
       <div className="flex-1 bg-white rounded-2xl rounded-bl-none p-4 shadow-sm text-sm text-gray-700 dark:text-creme-fraco font-medium leading-relaxed">
         {message}

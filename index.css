@@ -114,6 +114,12 @@
           à mão; mexa nas âncoras e rode de novo.
        =================================================================== */
 
+    /* As outras três escalas do app não moram aqui, mas valem junto com esta,
+       e cada uma tem o seu teste:
+         tamanho e peso   scripts/test-tipografia.mjs
+         raio de canto    scripts/test-raios.mjs
+         a própria paleta scripts/test-paleta.mjs  (gerada por gerar-paleta.mjs) */
+
     /* --- nomes (espelham os --palette-* / --dark-* mais abaixo) --- */
     --color-papel: #fbf8e6;          /* --palette-paper       fundo claro */
     --color-superficie: #fffdf2;     /* --palette-surface     cartão claro */

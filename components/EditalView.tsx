@@ -149,12 +149,12 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                 MODO <span className="text-[#fec868]">EDITAL</span>
               </h1>
             )}
-            <span className="bg-[#fec868] text-white px-3 py-1 rounded-lg text-[11px] font-black uppercase tracking-widest animate-pulse">Ativo</span>
+            <span className="bg-[#fec868] text-white px-3 py-1 rounded-lg text-xs font-bold uppercase tracking-widest animate-pulse">Ativo</span>
           </div>
         </div>
 
         <div className="flex gap-4">
-          <button onClick={onSmartRevision} className="group relative flex items-center gap-3 bg-[#473c33] text-white px-8 py-4 rounded-[30px] font-black text-xs uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl">
+          <button onClick={onSmartRevision} className="group relative flex items-center gap-3 bg-[#473c33] text-white px-8 py-4 rounded-[32px] font-bold text-xs uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl">
             <div className="w-8 h-8 bg-[#fec868] rounded-xl flex items-center justify-center group-hover:bg-[#fed386] group-hover:text-[#473c33] transition-all">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -164,13 +164,13 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
             <div className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 rounded-full border-2 border-white animate-bounce"></div>
           </button>
           <div className="bg-white p-4 rounded-3xl border border-gray-100 shadow-sm flex items-center gap-4">
-            <div className="w-12 h-12 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center font-black text-xl tabular-nums">{daysLeft}</div>
+            <div className="w-12 h-12 bg-red-50 text-red-500 rounded-2xl flex items-center justify-center font-bold text-xl tabular-nums">{daysLeft}</div>
             <div>
-              <p className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest leading-none">Dias para</p>
-              <p className="text-xs font-black uppercase leading-none mt-1">{studyProfile === 'FACULDADE' ? 'Finais / Fim' : 'A Prova'}</p>
+              <p className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest leading-none">Dias para</p>
+              <p className="text-xs font-bold uppercase leading-none mt-1">{studyProfile === 'FACULDADE' ? 'Finais / Fim' : 'A Prova'}</p>
             </div>
           </div>
-          <button onClick={() => setConfirmDisable(true)} className="bg-gray-100 text-gray-400 dark:text-creme-apagado px-6 py-4 rounded-3xl font-black text-xs uppercase tracking-widest hover:bg-red-50 hover:text-red-500 transition-all">
+          <button onClick={() => setConfirmDisable(true)} className="bg-gray-100 text-gray-400 dark:text-creme-apagado px-6 py-4 rounded-3xl font-bold text-xs uppercase tracking-widest hover:bg-red-50 hover:text-red-500 transition-all">
             Desativar
           </button>
         </div>
@@ -179,9 +179,9 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
       <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
         {/* Sidebar Subject List */}
         <div className="lg:col-span-1 space-y-3">
-          <p className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest ml-4 mb-4 text-left">Navegação</p>
+          <p className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest ml-4 mb-4 text-left">Navegação</p>
 
-          <button onClick={() => setActiveSubjectId(null)} className={`w-full text-left p-5 rounded-[25px] font-black uppercase transition-all border-2 ${activeSubjectId === null ? 'bg-[#fec868] border-[#fec868] text-white shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30' : 'bg-white border-transparent text-gray-400 dark:text-creme-apagado hover:bg-gray-50'}`}>
+          <button onClick={() => setActiveSubjectId(null)} className={`w-full text-left p-5 rounded-3xl font-bold uppercase transition-all border-2 ${activeSubjectId === null ? 'bg-[#fec868] border-[#fec868] text-white shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30' : 'bg-white border-transparent text-gray-400 dark:text-creme-apagado hover:bg-gray-50'}`}>
             <div className="flex items-center gap-3">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
@@ -191,20 +191,20 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
           </button>
 
           <div className="pt-4 border-t border-gray-100 mt-4">
-            <p className="text-[11px] font-black text-gray-400 dark:text-creme-apagado uppercase tracking-widest ml-4 mb-4 text-left">Disciplinas</p>
+            <p className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest ml-4 mb-4 text-left">Disciplinas</p>
             {config.subjects.map((subject) => {
               const completedCount = subject.completedTopics?.length || 0;
               const totalCount = subject.topics.length;
               const progressPercentage = totalCount > 0 ? (completedCount / totalCount) * 100 : 0;
               return (
-                <button key={subject.id} onClick={() => setActiveSubjectId(subject.id)} className={`w-full text-left p-5 rounded-[25px] font-black uppercase transition-all border-2 mb-2 ${activeSubjectId === subject.id ? 'bg-[#fec868] border-[#fec868] text-white shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30' : 'bg-white border-transparent text-gray-400 dark:text-creme-apagado hover:bg-gray-50'}`}>
+                <button key={subject.id} onClick={() => setActiveSubjectId(subject.id)} className={`w-full text-left p-5 rounded-3xl font-bold uppercase transition-all border-2 mb-2 ${activeSubjectId === subject.id ? 'bg-[#fec868] border-[#fec868] text-white shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30' : 'bg-white border-transparent text-gray-400 dark:text-creme-apagado hover:bg-gray-50'}`}>
                   <div className="flex justify-between items-center mb-3">
                     <div className="flex items-center gap-2 truncate">
                       <span className="text-sm truncate">{subject.name}</span>
                       {extractingSubjectIds.includes(subject.id) && <div className="w-2 h-2 bg-[#fed386] rounded-full animate-pulse shadow-sm shadow-[#fed386]/60 dark:shadow-black/30"></div>}
                       {failedSubjectIds.includes(subject.id) && <div title="Falha ao mapear tópicos" className="w-2 h-2 bg-red-500 rounded-full shadow-sm shadow-red-500"></div>}
                     </div>
-                    <span className={`text-[11px] tracking-widest shrink-0 ${activeSubjectId === subject.id ? 'text-[#ffe6b9]' : 'text-gray-300'}`}>
+                    <span className={`text-xs tracking-widest shrink-0 ${activeSubjectId === subject.id ? 'text-[#ffe6b9]' : 'text-gray-300'}`}>
                       {completedCount}/{totalCount}
                     </span>
                   </div>
@@ -219,9 +219,9 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
 
         {/* Content Area */}
         <div className="lg:col-span-3">
-          <div className="bg-white rounded-[50px] p-10 shadow-xl border border-gray-100 min-h-[600px] relative">
+          <div className="bg-white rounded-[45px] p-10 shadow-xl border border-gray-100 min-h-[600px] relative">
             {extractingSubjectIds.includes(activeSubjectId || '') && (
-              <div className="absolute inset-0 bg-white/80 backdrop-blur-sm flex items-center justify-center z-10 rounded-[50px]">
+              <div className="absolute inset-0 bg-white/80 backdrop-blur-sm flex items-center justify-center z-10 rounded-[45px]">
                 <LoadingFish message="O Peixe está mapeando esta matéria..." submessage="Transformando texto bruto em tópicos estratégicos" />
               </div>
             )}
@@ -230,29 +230,29 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
               <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <div className="flex justify-between items-start border-b border-gray-100 pb-8 text-left">
                   <div className="flex-1">
-                    <h2 className="text-3xl font-black uppercase tracking-tighter text-[#fec868]">{activeSubject.name}</h2>
-                    <p className="text-gray-400 dark:text-creme-apagado font-bold text-xs mt-2 uppercase tracking-widest">Selecione um tópico para estudar ou gerencie sua lista</p>
+                    <h2 className="text-3xl font-bold uppercase tracking-tighter text-[#fec868]">{activeSubject.name}</h2>
+                    <p className="text-gray-400 dark:text-creme-apagado font-medium text-sm mt-2 leading-relaxed">Selecione um tópico para estudar ou gerencie sua lista</p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button onClick={() => setIsEditing(!isEditing)} className={`px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${isEditing ? 'bg-[#fdad74] text-white' : 'bg-gray-100 text-gray-400 dark:text-creme-apagado hover:bg-gray-200 hover:text-[#473c33]'}`}>
+                    <button onClick={() => setIsEditing(!isEditing)} className={`px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest transition-all ${isEditing ? 'bg-[#fdad74] text-white' : 'bg-gray-100 text-gray-400 dark:text-creme-apagado hover:bg-gray-200 hover:text-[#473c33]'}`}>
                       {isEditing ? 'Finalizar Edição' : 'Editar Lista'}
                     </button>
-                    <button onClick={() => setShowAddTopic({ subjectId: activeSubject.id })} className="bg-[#fec868] text-white px-4 py-2 rounded-xl text-[11px] font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-lg shadow-[#ffe6b9]/60 dark:shadow-black/30">
+                    <button onClick={() => setShowAddTopic({ subjectId: activeSubject.id })} className="bg-[#fec868] text-white px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-lg shadow-[#ffe6b9]/60 dark:shadow-black/30">
                       + Novo Tópico
                     </button>
                   </div>
                 </div>
 
                 {showAddTopic && (
-                  <div className="bg-[#fff6e8]/50 p-6 rounded-[30px] border-2 border-[#fff0d5] animate-in fade-in slide-in-from-top-4 duration-300">
-                    <h4 className="text-[11px] font-black text-[#fec868] uppercase tracking-widest mb-4 text-left">Novo Tópico em {activeSubject.name}</h4>
+                  <div className="bg-[#fff6e8]/50 p-6 rounded-[32px] border-2 border-[#fff0d5] animate-in fade-in slide-in-from-top-4 duration-300">
+                    <h4 className="text-xs font-bold text-[#fec868] uppercase tracking-widest mb-4 text-left">Novo Tópico em {activeSubject.name}</h4>
                     <div className="flex gap-4">
                       <input autoFocus value={newTopicName} onChange={(e) => setNewTopicName(e.target.value)} placeholder="Ex: Teoria da Relatividade Geral" className="flex-1 bg-white border border-[#ffe6b9] rounded-2xl px-6 py-4 font-bold focus:outline-none focus:ring-2 focus:ring-[#fecc73]" />
                       <div className="flex gap-2">
-                        <button onClick={() => setShowAddTopic(null)} className="px-6 py-4 bg-white text-gray-400 dark:text-creme-apagado font-black rounded-2xl uppercase text-[11px] tracking-widest hover:bg-gray-100 transition-all">
+                        <button onClick={() => setShowAddTopic(null)} className="px-6 py-4 bg-white text-gray-400 dark:text-creme-apagado font-bold rounded-2xl uppercase text-xs tracking-widest hover:bg-gray-100 transition-all">
                           Cancelar
                         </button>
-                        <button onClick={() => addManualTopic(activeSubject.id)} className="px-8 py-4 bg-[#fec868] text-white font-black rounded-2xl uppercase text-[11px] tracking-widest hover:scale-105 active:scale-95 transition-all">
+                        <button onClick={() => addManualTopic(activeSubject.id)} className="px-8 py-4 bg-[#fec868] text-white font-bold rounded-2xl uppercase text-xs tracking-widest hover:scale-105 active:scale-95 transition-all">
                           Adicionar
                         </button>
                       </div>
@@ -264,14 +264,14 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                   {activeSubject.topics.map((topic, i) => {
                     const isCompleted = activeSubject.completedTopics?.includes(topic);
                     return (
-                      <div key={i} className={`group p-6 rounded-[30px] border-2 text-left transition-all relative ${isCompleted ? 'border-[#e9efda] bg-[#f4f7ec]/30 hover:border-[#dae4bf]' : 'border-gray-50 bg-gray-50/30 hover:border-[#ffe6b9] hover:bg-white hover:shadow-lg'}`}>
+                      <div key={i} className={`group p-6 rounded-[32px] border-2 text-left transition-all relative ${isCompleted ? 'border-[#e9efda] bg-[#f4f7ec]/30 hover:border-[#dae4bf]' : 'border-gray-50 bg-gray-50/30 hover:border-[#ffe6b9] hover:bg-white hover:shadow-lg'}`}>
                         <div className="flex items-start gap-4">
                           <button
                             onClick={(e) => {
                               e.stopPropagation();
                               toggleTopicCompletion(activeSubject.id, topic);
                             }}
-                            className={`w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs shrink-0 transition-all ${isCompleted ? 'bg-[#b1c77b] text-white border-transparent' : 'bg-white border-2 border-[#fff0d5] text-[#fec868] hover:bg-[#fff6e8]'}`}
+                            className={`w-8 h-8 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 transition-all ${isCompleted ? 'bg-[#b1c77b] text-white border-transparent' : 'bg-white border-2 border-[#fff0d5] text-[#fec868] hover:bg-[#fff6e8]'}`}
                           >
                             {isCompleted ? (
                               <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
@@ -356,7 +356,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                   <div className="flex flex-col items-center justify-center h-96 text-center space-y-4">
                     <div className="text-5xl opacity-40">⚠️</div>
                     <p className="text-red-400 font-bold max-w-xs">Não foi possível mapear os tópicos deste conteúdo automaticamente.</p>
-                    <button onClick={() => handleRetryExtraction(activeSubject)} className="bg-red-500 text-white px-6 py-3 rounded-2xl text-[11px] font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-lg shadow-red-200">
+                    <button onClick={() => handleRetryExtraction(activeSubject)} className="bg-red-500 text-white px-6 py-3 rounded-2xl text-xs font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-lg shadow-red-200">
                       Tentar Novamente
                     </button>
                   </div>
@@ -368,7 +368,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                     {activeSubject.content.trim() ? (
                       <>
                         <p className="text-gray-400 dark:text-creme-apagado font-bold max-w-xs">Esta matéria ainda não tem tópicos. Você pode mapeá-los com IA a partir do conteúdo informado.</p>
-                        <button onClick={() => handleRetryExtraction(activeSubject)} className="bg-[#fec868] text-white px-6 py-3 rounded-2xl text-[11px] font-black uppercase tracking-widest hover:scale-105 active:scale-95 transition-all">
+                        <button onClick={() => handleRetryExtraction(activeSubject)} className="bg-[#fec868] text-white px-6 py-3 rounded-2xl text-xs font-bold uppercase tracking-widest hover:scale-105 active:scale-95 transition-all">
                           Mapear tópicos com IA
                         </button>
                       </>
@@ -381,8 +381,8 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
             ) : (
               <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
                 <div className="border-b border-gray-100 pb-8 text-left">
-                  <h2 className="text-3xl font-black uppercase tracking-tighter text-[#fec868]">{studyProfile === 'FACULDADE' ? 'Visão Geral da Grade' : 'Visão Geral do Edital'}</h2>
-                  <p className="text-gray-400 dark:text-creme-apagado font-bold text-xs mt-2 uppercase tracking-widest">{studyProfile === 'FACULDADE' ? 'Acompanhe seu progresso em todas as disciplinas do período' : 'Acompanhe seu progresso em todas as disciplinas'}</p>
+                  <h2 className="text-3xl font-bold uppercase tracking-tighter text-[#fec868]">{studyProfile === 'FACULDADE' ? 'Visão Geral da Grade' : 'Visão Geral do Edital'}</h2>
+                  <p className="text-gray-400 dark:text-creme-apagado font-medium text-sm mt-2 leading-relaxed">{studyProfile === 'FACULDADE' ? 'Acompanhe seu progresso em todas as disciplinas do período' : 'Acompanhe seu progresso em todas as disciplinas'}</p>
                 </div>
 
                 <div className="space-y-12">
@@ -394,12 +394,12 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                     return (
                       <div key={subject.id} className="space-y-6">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                          <h3 className="text-xl font-black uppercase tracking-tighter text-gray-800 dark:text-creme">{subject.name}</h3>
+                          <h3 className="text-xl font-bold uppercase tracking-tighter text-gray-800 dark:text-creme">{subject.name}</h3>
                           <div className="flex items-center gap-4 flex-1 max-w-md">
                             <div className="flex-1 h-3 bg-gray-100 rounded-full overflow-hidden border border-gray-50">
                               <div className="h-full bg-[#fecc73] transition-all duration-1000" style={{ width: `${progressPercentage}%` }} />
                             </div>
-                            <span className="text-xs font-black tabular-nums text-gray-400 dark:text-creme-apagado min-w-[50px]">{Math.round(progressPercentage)}%</span>
+                            <span className="text-xs font-bold tabular-nums text-gray-400 dark:text-creme-apagado min-w-[50px]">{Math.round(progressPercentage)}%</span>
                           </div>
                         </div>
 
@@ -408,7 +408,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                             const isCompleted = subject.completedTopics?.includes(topic);
                             return (
                               <div key={i} className={`flex items-center gap-3 p-4 rounded-2xl border transition-all ${isCompleted ? 'border-[#e9efda] bg-[#f4f7ec]/20' : 'border-gray-50 bg-gray-50/20'}`}>
-                                <button onClick={() => toggleTopicCompletion(subject.id, topic)} className={`w-6 h-6 rounded-lg flex items-center justify-center font-black text-[11px] shrink-0 transition-all ${isCompleted ? 'bg-[#b1c77b] text-white' : 'bg-white border-2 border-gray-100 text-gray-300 hover:border-[#ffe6b9]'}`}>
+                                <button onClick={() => toggleTopicCompletion(subject.id, topic)} className={`w-6 h-6 rounded-lg flex items-center justify-center font-bold text-xs shrink-0 transition-all ${isCompleted ? 'bg-[#b1c77b] text-white' : 'bg-white border-2 border-gray-100 text-gray-300 hover:border-[#ffe6b9]'}`}>
                                   {isCompleted ? (
                                     <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 24 24">
                                       <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
@@ -445,7 +445,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
         {selectedTopic && (
           <>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setSelectedTopic(null)} className="fixed inset-0 bg-[#473c33]/60 backdrop-blur-md z-[100]" />
-            <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', damping: 25, stiffness: 200 }} className="fixed bottom-0 left-0 right-0 bg-white rounded-t-[60px] p-8 md:p-12 z-[101] shadow-[0_-20px_60px_rgba(0,0,0,0.15)] border-t border-gray-100">
+            <motion.div initial={{ y: '100%' }} animate={{ y: 0 }} exit={{ y: '100%' }} transition={{ type: 'spring', damping: 25, stiffness: 200 }} className="fixed bottom-0 left-0 right-0 bg-white rounded-t-[45px] p-8 md:p-12 z-[101] shadow-[0_-20px_60px_rgba(0,0,0,0.15)] border-t border-gray-100">
               <div className="max-w-4xl mx-auto">
                 <div className="w-12 h-1.5 bg-gray-200 rounded-full mx-auto mb-8"></div>
 
@@ -453,9 +453,9 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                   <div className="text-left">
                     <div className="flex items-center gap-2 mb-1">
                       <span className="w-2 h-2 rounded-full bg-[#fecc73] animate-pulse"></span>
-                      <p className="text-[11px] font-black text-[#fecc73] uppercase tracking-widest leading-none">{selectedTopic.subject}</p>
+                      <p className="text-xs font-bold text-[#fecc73] uppercase tracking-widest leading-none">{selectedTopic.subject}</p>
                     </div>
-                    <h3 className="text-3xl font-black uppercase leading-none tracking-tighter">{selectedTopic.topic}</h3>
+                    <h3 className="text-3xl font-bold uppercase leading-none tracking-tighter">{selectedTopic.topic}</h3>
                   </div>
 
                   <button onClick={() => setSelectedTopic(null)} className="p-4 bg-gray-50 text-gray-400 dark:text-creme-apagado rounded-2xl hover:bg-gray-100 hover:text-[#473c33] transition-all">
@@ -471,7 +471,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                       onSelectTopic(selectedTopic.subject, selectedTopic.topic, 'GUIDED_LESSON');
                       setSelectedTopic(null);
                     }}
-                    className="group flex flex-col items-center gap-4 p-6 rounded-[30px] bg-[#fec868] text-white font-black uppercase tracking-tighter hover:scale-105 transition-all shadow-xl shadow-[#ffe6b9]/60 dark:shadow-black/30"
+                    className="group flex flex-col items-center gap-4 p-6 rounded-[32px] bg-[#fec868] text-white font-bold uppercase tracking-tighter hover:scale-105 transition-all shadow-xl shadow-[#ffe6b9]/60 dark:shadow-black/30"
                   >
                     <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center group-hover:bg-white group-hover:text-[#fec868] transition-all font-sans">
                       <BookOpen className="w-5 h-5" />
@@ -483,7 +483,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                       onSelectTopic(selectedTopic.subject, selectedTopic.topic, 'LESSON');
                       setSelectedTopic(null);
                     }}
-                    className="group flex flex-col items-center gap-4 p-6 rounded-[30px] bg-[#fec868] text-white font-black uppercase tracking-tighter hover:scale-105 transition-all shadow-xl shadow-[#ffe6b9]/60 dark:shadow-black/30"
+                    className="group flex flex-col items-center gap-4 p-6 rounded-[32px] bg-[#fec868] text-white font-bold uppercase tracking-tighter hover:scale-105 transition-all shadow-xl shadow-[#ffe6b9]/60 dark:shadow-black/30"
                   >
                     <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center group-hover:bg-white group-hover:text-[#fec868] transition-all font-sans">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -497,7 +497,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                       onSelectTopic(selectedTopic.subject, selectedTopic.topic, 'QUIZ');
                       setSelectedTopic(null);
                     }}
-                    className="group flex flex-col items-center gap-4 p-6 rounded-[30px] bg-[#473c33] text-white font-black uppercase tracking-tighter hover:scale-105 transition-all shadow-xl shadow-gray-200 dark:shadow-black/30"
+                    className="group flex flex-col items-center gap-4 p-6 rounded-[32px] bg-[#473c33] text-white font-bold uppercase tracking-tighter hover:scale-105 transition-all shadow-xl shadow-gray-200 dark:shadow-black/30"
                   >
                     <div className="w-12 h-12 bg-white/10 rounded-2xl flex items-center justify-center group-hover:bg-[#fdad74] transition-all font-sans">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -511,7 +511,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                       onSelectTopic(selectedTopic.subject, selectedTopic.topic, 'FLASHCARDS');
                       setSelectedTopic(null);
                     }}
-                    className="group flex flex-col items-center gap-4 p-6 rounded-[30px] bg-[#fed386] text-white font-black uppercase tracking-tighter hover:scale-105 transition-all shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30"
+                    className="group flex flex-col items-center gap-4 p-6 rounded-[32px] bg-[#fed386] text-white font-bold uppercase tracking-tighter hover:scale-105 transition-all shadow-xl shadow-[#fff0d5]/60 dark:shadow-black/30"
                   >
                     <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center group-hover:bg-white group-hover:text-[#fec868] transition-all font-sans">
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -530,12 +530,12 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
       {(pendingDelete || confirmDisable) && (
         <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#473c33]/60 p-4" role="dialog" aria-modal="true" onKeyDown={(e) => { if (e.key === 'Escape') { setPendingDelete(null); setConfirmDisable(false); } }}>
           <div className="w-full max-w-sm rounded-3xl bg-white p-6 text-left shadow-2xl">
-            <h3 className="text-lg font-black text-[#473c33]">{pendingDelete ? 'Excluir tópico?' : studyProfile === 'FACULDADE' ? 'Desativar a grade?' : 'Desativar o edital?'}</h3>
+            <h3 className="text-lg font-bold text-[#473c33]">{pendingDelete ? 'Excluir tópico?' : studyProfile === 'FACULDADE' ? 'Desativar a grade?' : 'Desativar o edital?'}</h3>
             <p className="mt-2 text-sm font-medium text-gray-600 dark:text-creme-fraco">
               {pendingDelete ? `"${pendingDelete.topic}" será removido da lista e do seu progresso.` : 'Seus dados são mantidos. Você pode reativar depois na aba inicial, pelo botão "Reativar".'}
             </p>
             <div className="mt-5 flex justify-end gap-2">
-              <button autoFocus onClick={() => { setPendingDelete(null); setConfirmDisable(false); }} className="rounded-xl bg-gray-100 px-4 py-2 text-xs font-black uppercase tracking-widest text-gray-600 dark:text-creme-fraco">Cancelar</button>
+              <button autoFocus onClick={() => { setPendingDelete(null); setConfirmDisable(false); }} className="rounded-xl bg-gray-100 px-4 py-2 text-xs font-bold uppercase tracking-widest text-gray-600 dark:text-creme-fraco">Cancelar</button>
               <button
                 onClick={() => {
                   if (pendingDelete) removeTopic(pendingDelete.subjectId, pendingDelete.topic);
@@ -543,7 +543,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                   setPendingDelete(null);
                   setConfirmDisable(false);
                 }}
-                className="rounded-xl bg-red-500 px-4 py-2 text-xs font-black uppercase tracking-widest text-white"
+                className="rounded-xl bg-red-500 px-4 py-2 text-xs font-bold uppercase tracking-widest text-white"
               >
                 {pendingDelete ? 'Excluir' : 'Desativar'}
               </button>

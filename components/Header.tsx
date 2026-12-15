@@ -38,7 +38,7 @@ const Header: React.FC<HeaderProps> = ({ stats, onLogoClick, isAIEnabled, isDark
 
         <div className={`hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full border ${isAIEnabled ? 'bg-[#f0e89f]/60 dark:bg-[#8c2c0b] border-[#a83100]/20 dark:border-[#fb4d00]/50' : 'bg-gray-100 dark:bg-white/5 border-gray-200 dark:border-white/10 opacity-50'}`}>
           <div className={`w-1.5 h-1.5 rounded-full ${isAIEnabled ? 'bg-[#fb4d00] dark:bg-[#f0e89f] animate-pulse' : 'bg-gray-400'}`}></div>
-          <span className={`text-[11px] font-black uppercase tracking-widest leading-none ${isAIEnabled ? 'text-[#a83100] dark:text-[#f0e89f]' : 'text-gray-400'}`}>IA: {isAIEnabled ? 'ATIVA' : 'DESATIVADA'}</span>
+          <span className={`text-xs font-bold uppercase tracking-widest leading-none ${isAIEnabled ? 'text-[#a83100] dark:text-[#f0e89f]' : 'text-gray-400'}`}>IA: {isAIEnabled ? 'ATIVA' : 'DESATIVADA'}</span>
         </div>
       </div>
     </header>

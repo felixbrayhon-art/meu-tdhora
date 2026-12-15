@@ -76,7 +76,7 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete, pronto }) => {
           </div>
         </div>
 
-        <p className="splash-screen__tagline mt-8 text-[11px] font-extrabold uppercase tracking-[0.3em] sm:text-xs">
+        <p className="splash-screen__tagline mt-8 text-xs font-bold uppercase tracking-[0.3em] sm:text-xs">
           Seu foco, no seu ritmo
         </p>
 
