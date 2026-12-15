@@ -18,7 +18,7 @@ const LoadingFish: React.FC<LoadingFishProps> = ({ message = 'Ajustando o foco..
 
   if (sceneSrc) {
     return (
-      <div className={`relative overflow-hidden flex flex-col items-end justify-end animate-in fade-in duration-500 bg-[#faf3e3] ${fullScreen ? 'w-full h-full' : 'min-h-[55vh] rounded-[45px]'}`}>
+      <div className={`relative overflow-hidden flex flex-col items-end justify-end animate-in fade-in duration-300 bg-[#faf3e3] ${fullScreen ? 'w-full h-full' : 'min-h-[55vh] rounded-[45px]'}`}>
         <img src={sceneSrc} alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#473c33]/80 via-[#473c33]/10 to-transparent"></div>
         <div className="absolute inset-x-0 top-0 z-30 h-1.5 bg-white/20" role="progressbar" aria-label="Preparando conteúdo" aria-valuetext="Preparando conteúdo">
@@ -50,7 +50,7 @@ const LoadingFish: React.FC<LoadingFishProps> = ({ message = 'Ajustando o foco..
   }
 
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-[40vh] space-y-8 animate-in fade-in duration-500 bg-[#faf3e3] rounded-[45px] p-8">
+    <div className="relative flex flex-col items-center justify-center min-h-[40vh] space-y-8 animate-in fade-in duration-300 bg-[#faf3e3] rounded-[45px] p-8">
       <div className="absolute inset-x-0 top-0 h-1.5 rounded-t-[45px] bg-[#fff0d5]" role="progressbar" aria-label="Preparando conteúdo" aria-valuetext="Preparando conteúdo">
         <div className="loading-progress h-full w-1/3 rounded-full bg-[#fecc73] shadow-[0_0_16px_rgba(254,204,115,0.7)]" />
       </div>

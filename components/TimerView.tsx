@@ -40,7 +40,7 @@ const TimerView: React.FC<TimerViewProps> = ({ isActive, setIsActive, seconds, s
   const label = isEmergency ? 'MODO QUEBRA-INÉRCIA' : 'MODO FOCO PROFUNDO';
 
   return (
-    <div className="animate-in fade-in zoom-in-95 duration-500 flex flex-col items-center py-10">
+    <div className="animate-in fade-in zoom-in-95 duration-300 flex flex-col items-center py-10">
       <div className="w-full flex justify-between items-center mb-8">
         <button onClick={onBack} className="min-h-[44px] text-gray-400 font-bold uppercase text-xs tracking-widest flex items-center gap-2 hover:text-gray-600 transition-colors">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -144,7 +144,7 @@ const FishCatalog: React.FC<FishCatalogProps> = ({ onBack }) => {
         </div>
 
         {/* Banner for Brain/Mind */}
-        <div className="mt-8 bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-100 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 shadow-sm relative overflow-hidden">
+        <div className="mt-8 bg-red-50 dark:bg-[#5c3428] border border-red-100 dark:border-white/10 rounded-3xl p-8 flex flex-col md:flex-row items-center gap-8 shadow-sm relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-40 rounded-full -mr-20 -mt-20 blur-3xl"></div>
           <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center shadow-sm text-pink-500 shrink-0">
             <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">

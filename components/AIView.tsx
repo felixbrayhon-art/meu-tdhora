@@ -141,7 +141,7 @@ const AIView: React.FC<AIViewProps> = ({ onBack, onNewContent, onSaveToNotebook,
   if (loading) {
     return (
       <div className="relative isolate w-full min-h-[calc(100dvh-8rem)] rounded-[32px] bg-[#473c33] text-white selection:bg-amber-300/30 p-3 sm:p-6">
-        <div className="relative h-full min-h-[calc(100dvh-11rem)] w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl flex flex-col items-center justify-center gap-6 animate-in fade-in duration-500">
+        <div className="relative h-full min-h-[calc(100dvh-11rem)] w-full overflow-hidden rounded-3xl border border-white/10 shadow-2xl flex flex-col items-center justify-center gap-6 animate-in fade-in duration-300">
           <BookLoader className="scale-[2.4] sm:scale-[3]" />
           <div className="text-center px-6 mt-4">
             <p className="text-white font-bold text-xl tracking-tight drop-shadow-md">Preparando seu material...</p>

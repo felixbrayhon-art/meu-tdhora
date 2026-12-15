@@ -80,7 +80,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({ stats, onUpdate, onBack, onOp
 
   return (
     <>
-      <div className="max-w-4xl mx-auto py-10 animate-in fade-in slide-in-from-bottom-6 duration-500 px-4">
+      <div className="max-w-4xl mx-auto py-10 animate-in fade-in slide-in-from-bottom-6 duration-300 px-4">
         <button onClick={onBack} className="min-h-[44px] mb-12 text-gray-400 font-bold text-xs uppercase tracking-widest flex items-center gap-2 hover:text-gray-600 transition-colors">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" />
@@ -90,7 +90,7 @@ const ProfileView: React.FC<ProfileViewProps> = ({ stats, onUpdate, onBack, onOp
 
         <div className="bg-white rounded-[45px] shadow-2xl border border-gray-100 overflow-hidden">
           {/* Cabeçalho unificado: retrato, identidade e estatísticas reais */}
-          <div className="bg-gradient-to-br from-[#473c33] to-[#141b30] dark:from-[#35362e] dark:to-[#24251f] text-white p-8 md:p-12 relative overflow-hidden">
+          <div className="bg-[#473c33] dark:bg-[#2d2e27] text-white p-8 md:p-12 relative overflow-hidden">
             <div className="pointer-events-none absolute -right-12 -top-12 h-56 w-56 rounded-full bg-[#fed386]/10 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-16 -left-10 h-56 w-56 rounded-full bg-[#fecc73]/10 blur-3xl" />
 

@@ -71,7 +71,7 @@ export const RichTextEditor = ({ content, onChange, fontSize = 18 }: RichTextEdi
           </button>
 
           {showColorMenu === 'text' && (
-            <div className="absolute top-full left-0 mt-3 p-3 bg-white border border-slate-200 rounded-3xl shadow-2xl z-[50] flex gap-2 animate-in fade-in zoom-in-95 duration-200">
+            <div className="absolute top-full left-0 mt-3 p-3 bg-white border border-slate-200 rounded-3xl shadow-2xl z-[50] flex gap-2 animate-in fade-in zoom-in-95 duration-150">
               {TEXT_COLORS.map((c) => (
                 <button
                   key={c.color}
@@ -107,7 +107,7 @@ export const RichTextEditor = ({ content, onChange, fontSize = 18 }: RichTextEdi
           </button>
 
           {showColorMenu === 'highlight' && (
-            <div className="absolute top-full left-0 mt-3 p-3 bg-white border border-slate-200 rounded-3xl shadow-2xl z-[50] flex gap-2 animate-in fade-in zoom-in-95 duration-200">
+            <div className="absolute top-full left-0 mt-3 p-3 bg-white border border-slate-200 rounded-3xl shadow-2xl z-[50] flex gap-2 animate-in fade-in zoom-in-95 duration-150">
               {HIGHLIGHT_COLORS.map((c) => (
                 <button
                   key={c.color}

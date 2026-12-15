@@ -990,7 +990,7 @@ export const DriveReader: React.FC<DriveReaderProps> = ({ onBack, studyProfile =
   const filteredFiles = activeFileList.filter((f) => f.name.toLowerCase().includes(searchQuery.toLowerCase()));
 
   return (
-    <div className="h-full min-h-0 overflow-hidden bg-gray-50/50 flex flex-col p-3 md:p-4 animate-in fade-in duration-500">
+    <div className="h-full min-h-0 overflow-hidden bg-gray-50/50 flex flex-col p-3 md:p-4 animate-in fade-in duration-300">
       {/* Upper header controls */}
       <div className="flex justify-between items-center gap-4 mb-3 shrink-0 relative z-10 w-full">
         <button onClick={selectedFile ? () => setSelectedFile(null) : onBack} className="text-gray-400 font-bold text-xs tracking-widest flex items-center gap-2 hover:text-gray-700 transition-colors uppercase py-2 px-3 hover:bg-gray-100/70 rounded-2xl">
@@ -1567,7 +1567,7 @@ Use este espaço-rascunho para registrar fórmulas, conceitos críticos, ideias 
                 {/* 3. BIZU TUTOR CHAT MODULE */}
                 {sidebarTab === 'AI' && (
                   <div className="flex-1 flex flex-col min-h-0 space-y-4">
-                    <div className="bg-gradient-to-br from-[#fff6e8] to-[#fff6e8]/50 rounded-2xl p-4 border border-[#fff0d5]/50 flex gap-3">
+                    <div className="bg-[#fff6e8] rounded-2xl p-4 border border-[#fff0d5]/50 flex gap-3">
                       <div>
                         <h6 className="font-bold text-[#ac6e00] text-xs uppercase tracking-widest">RASCUNHO RÁPIDO DO BIZU</h6>
                         <p className="text-xs text-gray-500 dark:text-creme-apagado leading-relaxed font-bold mt-1">Cole parágrafos complexos do PDF abaixo para o Bizu traduzir instantaneamente com analogias para mentes com TDAH.</p>

@@ -33,7 +33,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, isLoading, error, onClo
 
   return (
     <div
-      className="fixed inset-0 z-[1200] flex items-center justify-center overflow-y-auto bg-[#211d18]/70 p-4 backdrop-blur-md animate-in fade-in duration-200 sm:p-6"
+      className="fixed inset-0 z-[1200] flex items-center justify-center overflow-y-auto bg-[#211d18]/70 p-4 backdrop-blur-md animate-in fade-in duration-150 sm:p-6"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget && !isLoading) onClose();
       }}
@@ -46,7 +46,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, isLoading, error, onClo
           onPointerMove={handlePointerMove}
           onPointerLeave={() => setTilt(0)}
           style={{ transform: `rotateX(${tilt}deg)` }}
-          className="relative w-full overflow-hidden rounded-[32px] border-[8px] border-[#473c33] bg-[#473c33] p-1.5 shadow-[0_40px_100px_rgba(20,16,12,0.5),0_8px_0_#ddceb0,0_16px_0_#f5eddf] transition-transform duration-200 ease-out dark:border-[#514638] dark:bg-[#514638] dark:shadow-[0_40px_100px_rgba(0,0,0,0.55),0_8px_0_#514638,0_16px_0_#292a23] motion-reduce:transition-none"
+          className="relative w-full overflow-hidden rounded-[32px] border-[8px] border-[#473c33] bg-[#473c33] p-1.5 shadow-[0_40px_100px_rgba(20,16,12,0.5),0_8px_0_#ddceb0,0_16px_0_#f5eddf] transition-transform duration-150 ease-out dark:border-[#514638] dark:bg-[#514638] dark:shadow-[0_40px_100px_rgba(0,0,0,0.55),0_8px_0_#514638,0_16px_0_#292a23] motion-reduce:transition-none"
         >
           <div className="relative grid overflow-hidden rounded-[32px] border border-[#d9cdb8] bg-[#fffaf0] dark:border-[#655b48] dark:bg-[#292a23] md:grid-cols-[0.92fr_1.08fr]">
             <aside className="relative flex min-h-[410px] flex-col justify-between overflow-hidden bg-[#f1e9d9] p-8 text-[#473c33] sm:p-10 dark:bg-[#34342b] dark:text-[#f2efd2] md:min-h-[570px] md:shadow-[inset_-18px_0_20px_-14px_rgba(71,60,51,0.24)] md:dark:shadow-[inset_-18px_0_20px_-14px_rgba(0,0,0,0.5)] lg:p-12">

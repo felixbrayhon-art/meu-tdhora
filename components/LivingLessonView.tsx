@@ -187,7 +187,7 @@ const PageContent: React.FC<{ page: IllustratedLessonPage; lesson: IllustratedLe
 
         {page.profile && (
           <aside className={`h-fit rounded-2xl border ${RULE} ${CARD} p-4`}>
-            <div className="mx-auto mb-3 flex h-28 w-28 items-center justify-center rounded-2xl bg-gradient-to-br from-[#e96f34] to-[#f3a06c] font-logo text-4xl text-white" aria-hidden="true">{initials}</div>
+            <div className="mx-auto mb-3 flex h-28 w-28 items-center justify-center rounded-2xl bg-[#a83100] font-logo text-4xl text-white" aria-hidden="true">{initials}</div>
             <h3 className="rounded-lg bg-[#fff0e5] px-2 py-1 text-center font-logo text-lg text-[#e96f34] dark:bg-[#35362e]">{page.profile.name}</h3>
             <p className={`mt-1 text-center text-xs font-bold uppercase tracking-wide ${MUTED}`}>{page.profile.role}</p>
             <p className={`mt-3 text-left hyphens-auto text-xs leading-relaxed ${INK}`}>{page.profile.bio}</p>

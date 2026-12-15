@@ -32,7 +32,11 @@
     "test:rolagem": "node scripts/test-rolagem.mjs",
     "test:ajustes": "node scripts/test-ajustes.mjs",
     "test:espera": "node scripts/test-orcamento-espera.mjs",
-    "test:abertura": "node scripts/test-abertura.mjs"
+    "test:abertura": "node scripts/test-abertura.mjs",
+    "test:paleta": "node scripts/test-paleta.mjs",
+    "test:raios": "node scripts/test-raios.mjs",
+    "test:tipografia": "node scripts/test-tipografia.mjs",
+    "test:transicoes": "node scripts/test-transicoes.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",

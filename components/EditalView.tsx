@@ -227,7 +227,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
             )}
 
             {activeSubject ? (
-              <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-300">
                 <div className="flex justify-between items-start border-b border-gray-100 pb-8 text-left">
                   <div className="flex-1">
                     <h2 className="text-3xl font-bold uppercase tracking-tighter text-[#fec868]">{activeSubject.name}</h2>
@@ -379,7 +379,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                 )}
               </div>
             ) : (
-              <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              <div className="space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-300">
                 <div className="border-b border-gray-100 pb-8 text-left">
                   <h2 className="text-3xl font-bold uppercase tracking-tighter text-[#fec868]">{studyProfile === 'FACULDADE' ? 'Visão Geral da Grade' : 'Visão Geral do Edital'}</h2>
                   <p className="text-gray-400 dark:text-creme-apagado font-medium text-sm mt-2 leading-relaxed">{studyProfile === 'FACULDADE' ? 'Acompanhe seu progresso em todas as disciplinas do período' : 'Acompanhe seu progresso em todas as disciplinas'}</p>
@@ -397,7 +397,7 @@ const EditalView: React.FC<EditalViewProps> = ({ studyProfile = 'VESTIBULAR', co
                           <h3 className="text-xl font-bold uppercase tracking-tighter text-gray-800 dark:text-creme">{subject.name}</h3>
                           <div className="flex items-center gap-4 flex-1 max-w-md">
                             <div className="flex-1 h-3 bg-gray-100 rounded-full overflow-hidden border border-gray-50">
-                              <div className="h-full bg-[#fecc73] transition-all duration-1000" style={{ width: `${progressPercentage}%` }} />
+                              <div className="h-full bg-[#fecc73] transition-all duration-700" style={{ width: `${progressPercentage}%` }} />
                             </div>
                             <span className="text-xs font-bold tabular-nums text-gray-400 dark:text-creme-apagado min-w-[50px]">{Math.round(progressPercentage)}%</span>
                           </div>

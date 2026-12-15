@@ -95,7 +95,7 @@ const CompanionWheel: React.FC<CompanionWheelProps> = ({ itens, rotulo }) => {
       aria-label={rotulo}
       // shrink-0: o invólucro que centraliza a roda tem a largura do boneco, e
       // sem isso o flex espremia os 344px para 103 e jogava o anel para o lado.
-      className="pointer-events-auto relative shrink-0 animate-in fade-in duration-200"
+      className="pointer-events-auto relative shrink-0 animate-in fade-in duration-150"
       style={{ width: LADO, height: LADO }}
     >
       {pecas.map(({ item, d, cx, cy }) => (

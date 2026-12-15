@@ -188,7 +188,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
 
   if (sessionCompleted) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-8 animate-in zoom-in-95 duration-500">
+      <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-8 animate-in zoom-in-95 duration-300">
         <div className="w-24 h-24 bg-[#e9efda] text-[#abc270] rounded-[45px] flex items-center justify-center shadow-xl">
           <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" />
@@ -222,7 +222,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
         </div>
       </header>
 
-      <section className={`relative min-h-[560px] overflow-hidden rounded-[32px] p-5 shadow-[0_18px_42px_rgba(71,60,51,0.1)] dark:shadow-none transition-colors duration-1000 md:p-8 ${styles.light}`}>
+      <section className={`relative min-h-[560px] overflow-hidden rounded-[32px] p-5 shadow-[0_18px_42px_rgba(71,60,51,0.1)] dark:shadow-none transition-colors duration-700 md:p-8 ${styles.light}`}>
         {/* Phase Indicator */}
         <div className="mb-7 flex flex-wrap items-center justify-between gap-3">
           <span className={`rounded-full px-4 py-2 font-bold text-xs tracking-widest text-white shadow-sm ${styles.bg}`}>{styles.label}</span>
@@ -385,7 +385,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
                     <div className="bg-white rounded-[45px] p-10 shadow-xl border border-[#fff6e8] relative overflow-hidden text-left">
                       <div className="absolute top-0 left-0 w-full h-1 bg-gray-100">
                         <div
-                          className="h-full bg-[#fecc73] transition-all duration-500"
+                          className="h-full bg-[#fecc73] transition-all duration-300"
                           style={{
                             width: `${((currentQuestionIndex + 1) / practiceQuestions.length) * 100}%`,
                           }}
@@ -441,7 +441,7 @@ const DynamicTimer: React.FC<DynamicTimerProps> = ({ onBack, onComplete, studyPr
                           ))}
                         </div>
                       ) : (
-                        <div className="animate-in fade-in slide-in-from-right-10 duration-500">
+                        <div className="animate-in fade-in slide-in-from-right-10 duration-300">
                           <div className={`p-5 rounded-2xl mb-6 flex items-center gap-4 ${selectedOption === practiceQuestions[currentQuestionIndex].correctAnswer ? 'bg-[#f4f7ec] border border-[#dae4bf] text-[#98b847]' : 'bg-red-50 border border-red-200 text-red-700'}`}>
                             <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${selectedOption === practiceQuestions[currentQuestionIndex].correctAnswer ? 'bg-[#b1c77b]' : 'bg-red-500'}`}>{selectedOption === practiceQuestions[currentQuestionIndex].correctAnswer ? '✓' : '✗'}</div>
                             <div>

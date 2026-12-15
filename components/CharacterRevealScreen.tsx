@@ -39,7 +39,7 @@ const CharacterRevealScreen: React.FC<CharacterRevealScreenProps> = ({
       role="dialog"
       aria-modal="true"
       aria-labelledby="character-reveal-title"
-      className="fixed inset-0 z-[1300] flex flex-col overflow-hidden animate-in fade-in duration-500"
+      className="fixed inset-0 z-[1300] flex flex-col overflow-hidden animate-in fade-in duration-300"
     >
       <section className="cr-stage">
         <p className="cs-eyebrow">Seu companheiro de foco é</p>

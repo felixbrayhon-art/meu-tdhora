@@ -23,7 +23,7 @@ export const MoveAllNotebookQuestionsModal: React.FC<MoveAllNotebookQuestionsMod
 
   return (
     <div className="fixed inset-0 z-[300] flex items-center justify-center p-6 bg-[#473c33]/80 backdrop-blur-md animate-in fade-in duration-300">
-      <div className="bg-[#473c33] w-full max-w-md rounded-[45px] shadow-2xl border border-white/10 overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-10 duration-500">
+      <div className="bg-[#473c33] w-full max-w-md rounded-[45px] shadow-2xl border border-white/10 overflow-hidden animate-in zoom-in-95 slide-in-from-bottom-10 duration-300">
         <div className="p-10">
           <div className="flex justify-between items-center mb-10">
             <h3 className="text-2xl font-bold tracking-tighter text-white">MOVER TODAS AS QUESTÕES</h3>
