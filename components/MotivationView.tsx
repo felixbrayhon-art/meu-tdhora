@@ -41,8 +41,8 @@ const MotivationView: React.FC = () => {
   };
 
   return (
-    <div className="bg-[#f4f7ec] rounded-[40px] p-10 border border-[#e9efda] flex flex-col justify-center items-center shadow-sm relative overflow-hidden h-full animate-in zoom-in-95 duration-300 lg:col-span-3">
-      <h2 className="text-3xl font-black tracking-tighter uppercase mb-6 leading-none text-[#596b2a]">
+    <div className="bg-[#f4f7ec] rounded-[45px] p-10 border border-[#e9efda] flex flex-col justify-center items-center shadow-sm relative overflow-hidden h-full animate-in zoom-in-95 duration-300 lg:col-span-3">
+      <h2 className="text-3xl font-bold tracking-tighter uppercase mb-6 leading-none text-[#596b2a]">
         MOMENTO DE <span className="text-[#b1c77b]">PAZ</span>
       </h2>
       {loading ? (
@@ -51,7 +51,7 @@ const MotivationView: React.FC = () => {
         <div className="relative w-full flex flex-col items-center sm:flex-row sm:items-end sm:justify-center gap-2 sm:gap-0">
           {/* Dormindo: é o momento de paz, e é a pose de descanso que ele tem. */}
           <VoxelAvatar characterId={characterId} mascote={mascote} altura={150} pose="dormindo" className="shrink-0 sm:-mr-2 sm:mb-2" />
-          <div className="bg-white/70 rounded-[30px] px-6 py-5 shadow-sm max-w-lg">
+          <div className="bg-white/70 rounded-[32px] px-6 py-5 shadow-sm max-w-lg">
             <p className="text-[#799339] text-lg font-bold text-center leading-relaxed">{motivation}</p>
           </div>
         </div>

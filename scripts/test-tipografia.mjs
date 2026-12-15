@@ -15,6 +15,29 @@
  *     comentário no index.html);
  *   - o espaçamento entre letras, no teto de 0,3em: acima disso o rótulo em
  *     caixa alta vira soletração.
+ *
+ * 15/12/2026 — a escala e os pesos.
+ *
+ * O piso de 11px tinha virado o tamanho PADRÃO: 621 usos de `text-[11px]`
+ * contra 283 de `text-xs` (12px) e 232 de `text-sm` (14px). Três degraus em
+ * 3px não separam nada, e a hierarquia ficou achatada embaixo. Agora a escala
+ * pequena tem dois degraus e só:
+ *
+ *     text-xs    12px   rótulo, no máximo 4 palavras, pode ser caixa alta
+ *     text-sm    14px   descrição e texto secundário, sempre caixa baixa
+ *     text-base  16px   corpo
+ *     text-lg+          títulos
+ *
+ * Os pesos: as duas fontes do app têm DOIS arquivos cada — Atkinson 400 e 700,
+ * Gilroy 300 e 800. `font-black`, `font-extrabold` e `font-semibold` caem
+ * todos em 700, exatamente como `font-bold`; `font-normal` cai em 400, como
+ * `font-medium`. O app declarava cinco pesos e desenhava dois, o que fazia
+ * "deixar em font-black para destacar" não mudar nada na tela. Ficaram só
+ * `font-bold` e `font-medium`.
+ *
+ * E a caixa alta: 834 ocorrências, usadas também em FRASES inteiras, que é o
+ * pior caso — a versal apaga o formato da palavra e obriga a soletrar. Agora
+ * vale para rótulo; frase de 6 palavras ou mais em corpo pequeno, não.
  */
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 
@@ -30,11 +53,41 @@ const miudos = [];
 for (const arquivo of arquivos) {
   ler(arquivo).split('\n').forEach((linha, i) => {
     for (const m of linha.matchAll(/text-\[(\d+(?:\.\d+)?)px\]/g)) {
-      if (parseFloat(m[1]) < 11) miudos.push(`${arquivo}:${i + 1} ${m[0]}`);
+      if (parseFloat(m[1]) < 14) miudos.push(`${arquivo}:${i + 1} ${m[0]}`);
     }
   });
 }
-ok(`nenhum texto da interface abaixo de 11px${miudos.length ? ` (${miudos.slice(0, 5).join(', ')})` : ''}`, miudos.length === 0);
+ok(`abaixo de 14px só pela escala nomeada, text-xs e text-sm${miudos.length ? ` (${miudos.slice(0, 5).join(', ')})` : ''}`,
+  miudos.length === 0);
+
+// --- dois pesos, que é o que as fontes têm -----------------------------
+const pesosFalsos = [];
+for (const arquivo of arquivos) {
+  ler(arquivo).split('\n').forEach((linha, i) => {
+    for (const m of linha.matchAll(/\bfont-(thin|extralight|light|normal|semibold|extrabold|black)\b/g)) {
+      pesosFalsos.push(`${arquivo}:${i + 1} ${m[0]}`);
+    }
+  });
+}
+ok(`só font-bold e font-medium: as fontes não têm os outros pesos${pesosFalsos.length ? ` (${pesosFalsos.slice(0, 4).join(', ')})` : ''}`,
+  pesosFalsos.length === 0);
+
+// --- caixa alta é para rótulo, não para frase --------------------------
+// Pega <tag className="...uppercase..." ...>frase</tag> em corpo pequeno.
+const PEQ = /(?:^|\s)text-(?:xs|sm)(?=\s|$)/;
+const GRANDE = /(?:^|\s)(?:font-logo|text-(?:base|lg|xl|[2-9]xl))(?=\s|$)/;
+const frases = [];
+for (const arquivo of arquivos) {
+  const fonte = ler(arquivo);
+  for (const m of fonte.matchAll(/<(\w+)[^>]*?className="([^"]*)"[^>]*?>([^<>{}]{12,400})<\/\1>/g)) {
+    const cls = m[2].split(/\s+/).join(' ');
+    if (!cls.includes('uppercase') || !PEQ.test(cls) || GRANDE.test(cls)) continue;
+    const txt = m[3].trim().split(/\s+/);
+    if (txt.length >= 6) frases.push(`${arquivo} "${txt.slice(0, 6).join(' ')}..."`);
+  }
+}
+ok(`nenhuma frase de 6+ palavras em caixa alta no corpo pequeno${frases.length ? ` (${frases.slice(0, 3).join('; ')})` : ''}`,
+  frases.length === 0);
 
 // --- espaçamento entre letras -----------------------------------------
 const espalhados = [];

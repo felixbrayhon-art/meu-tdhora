@@ -57,15 +57,15 @@ export const BackupSection: React.FC = () => {
 
   return (
     <div>
-      <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-4 block">Backup dos seus dados</label>
-      <div className="rounded-[30px] border border-[#fff0d5] bg-white p-6">
-        <p className="text-sm font-semibold text-[#473c33]">Anotações, cadernos, flashcards, edital, revisões, arquivos do Drive e desenhos ficam guardados neste navegador.</p>
-        <p className="mt-1 text-xs font-medium text-gray-500">Baixe um backup para guardar uma cópia ou levar tudo para outro aparelho ou endereço do app.</p>
+      <label className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mb-4 block">Backup dos seus dados</label>
+      <div className="rounded-[32px] border border-[#fff0d5] bg-white p-6">
+        <p className="text-sm font-bold text-[#473c33]">Anotações, cadernos, flashcards, edital, revisões, arquivos do Drive e desenhos ficam guardados neste navegador.</p>
+        <p className="mt-1 text-xs font-medium text-gray-500 dark:text-creme-apagado">Baixe um backup para guardar uma cópia ou levar tudo para outro aparelho ou endereço do app.</p>
         <div className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button type="button" onClick={handleExport} disabled={!!busy} className="min-h-[48px] flex items-center justify-center gap-2 rounded-2xl bg-[#a8431a] px-4 text-xs font-black uppercase tracking-wide text-white transition-all hover:bg-[#bf4f1b] active:scale-95 disabled:opacity-50">
+          <button type="button" onClick={handleExport} disabled={!!busy} className="min-h-[48px] flex items-center justify-center gap-2 rounded-2xl bg-[#a8431a] px-4 text-xs font-bold uppercase tracking-wide text-white transition-all hover:bg-[#bf4f1b] active:scale-95 disabled:opacity-50">
             <Download className="h-4 w-4" /> {busy === 'export' ? 'Gerando…' : 'Baixar backup'}
           </button>
-          <button type="button" onClick={() => fileRef.current?.click()} disabled={!!busy} className="min-h-[48px] flex items-center justify-center gap-2 rounded-2xl border-2 border-[#fed386] bg-white px-4 text-xs font-black uppercase tracking-wide text-[#473c33] transition-all active:scale-95 disabled:opacity-50">
+          <button type="button" onClick={() => fileRef.current?.click()} disabled={!!busy} className="min-h-[48px] flex items-center justify-center gap-2 rounded-2xl border-2 border-[#fed386] bg-white px-4 text-xs font-bold uppercase tracking-wide text-[#473c33] transition-all active:scale-95 disabled:opacity-50">
             <Upload className="h-4 w-4" /> {busy === 'import' ? 'Restaurando…' : 'Restaurar backup'}
           </button>
         </div>
@@ -89,7 +89,7 @@ export const RestoreBackupLink: React.FC<{ className?: string }> = ({ className 
         type="button"
         onClick={() => fileRef.current?.click()}
         disabled={busy}
-        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#473c33]/20 px-4 text-xs font-black text-[#725e4a] transition-colors hover:border-[#e96f34] hover:text-[#a8431a] disabled:opacity-50 dark:border-white/15 dark:text-[#d1c7b3]"
+        className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-[#473c33]/20 px-4 text-xs font-bold text-[#725e4a] transition-colors hover:border-[#e96f34] hover:text-[#a8431a] disabled:opacity-50 dark:border-white/15 dark:text-[#d1c7b3]"
       >
         <Upload className="h-4 w-4" /> {busy ? 'Restaurando…' : 'Já tenho um backup'}
       </button>

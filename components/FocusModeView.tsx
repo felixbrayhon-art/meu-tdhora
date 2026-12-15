@@ -21,7 +21,7 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
           </svg>
           VOLTAR AO HUB
         </button>
-        <h2 className="text-right text-xl font-black tracking-tight uppercase sm:text-2xl">
+        <h2 className="text-right text-xl font-bold tracking-tight uppercase sm:text-2xl">
           PAUSAS & <span className="text-[#d9772b]">LEMBRETES</span>
         </h2>
       </div>
@@ -41,7 +41,7 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
                 </svg>
               </div>
               <div>
-                <h3 className="text-xl font-black uppercase leading-none">Combustível (Água)</h3>
+                <h3 className="text-xl font-bold uppercase leading-none">Combustível (Água)</h3>
                 <p className="text-xs font-bold text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest mt-1">Hidratação constante</p>
               </div>
             </div>
@@ -53,8 +53,8 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
           {settings.waterReminder && (
             <div className="animate-in slide-in-from-top-2">
               <div className="flex justify-between mb-4">
-                <label className="text-[11px] font-black text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest">Lembrete a cada</label>
-                <span className="text-[#fec868] font-black">{settings.waterInterval} min</span>
+                <label className="text-xs font-bold text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest">Lembrete a cada</label>
+                <span className="text-[#fec868] font-bold">{settings.waterInterval} min</span>
               </div>
               <input aria-label="Intervalo do lembrete de hidratação" type="range" min="15" max="120" step="15" value={settings.waterInterval} onChange={(e) => handleChange('waterInterval', Number(e.target.value))} className="w-full h-2 bg-gray-100 dark:bg-white/10 rounded-full accent-[#fecc73] cursor-pointer" />
             </div>
@@ -71,7 +71,7 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
                 </svg>
               </div>
               <div>
-                <h3 className="text-xl font-black uppercase leading-none">Medicamento</h3>
+                <h3 className="text-xl font-bold uppercase leading-none">Medicamento</h3>
                 <p className="text-xs font-bold text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest mt-1">Horário preferido</p>
               </div>
             </div>
@@ -82,7 +82,7 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
 
           {settings.medicationReminder && (
             <div className="animate-in slide-in-from-top-2">
-              <label className="text-[11px] font-black text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest block mb-3">Definir Horário</label>
+              <label className="text-xs font-bold text-gray-400 dark:text-[#b9ad9c] uppercase tracking-widest block mb-3">Definir Horário</label>
               <input aria-label="Horário do lembrete de medicamento" type="time" value={settings.medicationTime} onChange={(e) => handleChange('medicationTime', e.target.value)} className="w-full bg-gray-50 dark:bg-[#1c1712] dark:text-[#f4ebdd] border-2 border-transparent rounded-2xl px-6 py-4 text-xl font-bold focus:outline-none focus:border-[#fdad74] transition-all" />
             </div>
           )}
@@ -99,8 +99,8 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
                 </svg>
               </div>
               <div>
-                <h3 className="text-xl font-black uppercase leading-none">Virada para o trabalho</h3>
-                <p className="text-xs font-bold text-gray-400 uppercase tracking-widest mt-1">Sair do Hiperfoco</p>
+                <h3 className="text-xl font-bold uppercase leading-none">Virada para o trabalho</h3>
+                <p className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest mt-1">Sair do Hiperfoco</p>
               </div>
             </div>
             <button type="button" onClick={() => handleChange('workTransition', !settings.workTransition)} aria-label="Lembrete de transição para o trabalho" aria-pressed={settings.workTransition} className={`w-14 h-8 rounded-full transition-all relative focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#fed386] ${settings.workTransition ? 'bg-[#fed386]' : 'bg-white/10'}`}>
@@ -111,14 +111,14 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
           {settings.workTransition && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10 animate-in slide-in-from-top-2">
               <div>
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest block mb-3">Horário de Início</label>
+                <label className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest block mb-3">Horário de Início</label>
                 <input aria-label="Horário de início do lembrete de trabalho" type="time" value={settings.workStartTime} onChange={(e) => handleChange('workStartTime', e.target.value)} className="w-full bg-white/5 border-2 border-transparent rounded-2xl px-6 py-4 text-xl font-bold focus:outline-none focus:border-[#fed386] transition-all text-white" />
               </div>
               <div>
-                <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest block mb-3">Tempo de Preparo</label>
+                <label className="text-xs font-bold text-gray-400 dark:text-creme-apagado uppercase tracking-widest block mb-3">Tempo de Preparo</label>
                 <div className="flex gap-4">
                   {[15, 30, 45].map((time) => (
-                    <button key={time} onClick={() => handleChange('prepTime', time)} className={`flex-1 py-4 rounded-2xl font-black text-xs transition-all ${settings.prepTime === time ? 'bg-[#fed386] text-[#473c33]' : 'bg-white/5 text-gray-400'}`}>
+                    <button key={time} onClick={() => handleChange('prepTime', time)} className={`flex-1 py-4 rounded-2xl font-bold text-xs transition-all ${settings.prepTime === time ? 'bg-[#fed386] text-[#473c33]' : 'bg-white/5 text-gray-400 dark:text-creme-apagado'}`}>
                       {time}min
                     </button>
                   ))}
@@ -129,7 +129,7 @@ const FocusModeView: React.FC<FocusModeViewProps> = ({ settings, onUpdate, onBac
         </div>
       </div>
 
-      <div className="mt-12 bg-gray-50 dark:bg-[#272019] p-8 rounded-[40px] text-center">
+      <div className="mt-12 bg-gray-50 dark:bg-[#272019] p-8 rounded-[45px] text-center">
         <p className="text-gray-500 dark:text-[#c2b6a6] font-medium text-sm leading-relaxed max-w-lg mx-auto">Os lembretes ajudam a planejar pausas e transições. Você pode continuar estudando sem ativá-los.</p>
       </div>
     </div>

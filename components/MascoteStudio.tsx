@@ -63,10 +63,10 @@ const Secao: React.FC<{ titulo: string; aberta: boolean; onAbrir: () => void; re
       aria-expanded={aberta}
       className="flex min-h-12 w-full items-center gap-3 px-4 text-left"
     >
-      <span className="flex-1 text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">{titulo}</span>
+      <span className="flex-1 text-xs font-bold uppercase tracking-[0.2em] text-[#a79c8e]">{titulo}</span>
       {/* O resumo diz o que está escolhido ali dentro, para o bloco fechado não
           virar uma gaveta cega. */}
-      {!aberta && resumo && <span className="max-w-[45%] truncate text-[11px] font-bold text-[#8f8375] dark:text-[#a89680]">{resumo}</span>}
+      {!aberta && resumo && <span className="max-w-[45%] truncate text-xs font-bold text-[#8f8375] dark:text-[#a89680]">{resumo}</span>}
       <svg className={`h-3.5 w-3.5 shrink-0 text-[#a79c8e] transition-transform ${aberta ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7" />
       </svg>
@@ -76,7 +76,7 @@ const Secao: React.FC<{ titulo: string; aberta: boolean; onAbrir: () => void; re
 );
 
 const Rotulo: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.15em] text-[#a79c8e]">{children}</span>
+  <span className="mb-1.5 block text-xs font-bold uppercase tracking-[0.15em] text-[#a79c8e]">{children}</span>
 );
 
 const Cores: React.FC<{ cores: string[]; valor?: string; nome: string; onEscolher: (cor: string) => void }> = ({ cores, valor, nome, onEscolher }) => (
@@ -95,7 +95,7 @@ const Cores: React.FC<{ cores: string[]; valor?: string; nome: string; onEscolhe
         style={{ background: cor }}
       />
     ))}
-    <label className="flex h-9 items-center gap-1 rounded-full border border-[#d7c9b7] bg-white px-2 text-[11px] font-bold text-[#66584b]">Outra cor<input type="color" aria-label={`Escolher outra cor para ${nome}`} value={valor || cores[0]} onChange={(e) => onEscolher(e.target.value)} className="h-6 w-6 cursor-pointer border-0 bg-transparent p-0" /></label>
+    <label className="flex h-9 items-center gap-1 rounded-full border border-[#d7c9b7] bg-white px-2 text-xs font-bold text-[#66584b]">Outra cor<input type="color" aria-label={`Escolher outra cor para ${nome}`} value={valor || cores[0]} onChange={(e) => onEscolher(e.target.value)} className="h-6 w-6 cursor-pointer border-0 bg-transparent p-0" /></label>
   </div>
 );
 
@@ -114,7 +114,7 @@ function Opcoes<T extends string>({ itens, valor, nome, onEscolher }: {
           role="radio"
           aria-checked={valor === id}
           onClick={() => onEscolher(id)}
-          className={`min-h-[40px] rounded-xl px-3 text-[11px] font-black uppercase tracking-wide transition-colors ${
+          className={`min-h-[40px] rounded-xl px-3 text-xs font-bold uppercase tracking-wide transition-colors ${
             valor === id ? 'bg-[#473c33] text-white' : 'bg-[#f0e8dc] text-[#8f8375] hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]'
           }`}
         >
@@ -126,7 +126,7 @@ function Opcoes<T extends string>({ itens, valor, nome, onEscolher }: {
 }
 
 const Marcar: React.FC<{ ligado: boolean; onMudar: (v: boolean) => void; children: React.ReactNode }> = ({ ligado, onMudar, children }) => (
-  <label className="flex min-h-11 items-center gap-2 rounded-xl bg-[#f0e8dc] px-3 text-[11px] font-bold text-[#66584b] dark:bg-white/5 dark:text-[#e5d8c8]">
+  <label className="flex min-h-11 items-center gap-2 rounded-xl bg-[#f0e8dc] px-3 text-xs font-bold text-[#66584b] dark:bg-white/5 dark:text-[#e5d8c8]">
     <input type="checkbox" checked={ligado} onChange={(e) => onMudar(e.target.checked)} className="h-4 w-4 accent-[#e96f34]" />
     {children}
   </label>
@@ -188,12 +188,12 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
         <button
           type="button"
           onClick={onBack}
-          className="flex min-h-11 items-center gap-2 rounded-2xl bg-[#f0e8dc] px-4 text-xs font-black uppercase tracking-widest text-[#8f8375] transition-colors hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]"
+          className="flex min-h-11 items-center gap-2 rounded-2xl bg-[#f0e8dc] px-4 text-xs font-bold uppercase tracking-widest text-[#8f8375] transition-colors hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]"
         >
           <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M15 19l-7-7 7-7" /></svg>
           {rotuloVoltar}
         </button>
-        <p className="text-[11px] font-bold text-[#a79c8e]">Cada escolha é guardada na hora.</p>
+        <p className="text-xs font-bold text-[#a79c8e]">Cada escolha é guardada na hora.</p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[320px_1fr] lg:items-start">
@@ -211,7 +211,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
                 o Guaxinim Pescador, que segura vara e peixe, saía desmontado. */}
             <VoxelAvatar characterId={characterId} mascote={mascote} altura={240} pose={pose} angulo={angulo} parado={secao !== 'fazendo'} />
           </div>
-          <h2 className="mt-2 text-center text-xl font-black uppercase tracking-tight text-[#473c33] dark:text-[#f4ebdd]">{cfg?.nome || 'Mascote'}</h2>
+          <h2 className="mt-2 text-center text-xl font-bold uppercase tracking-tight text-[#473c33] dark:text-[#f4ebdd]">{cfg?.nome || 'Mascote'}</h2>
           <div className="mt-3 flex gap-1 rounded-2xl bg-[#ece2d2] p-1 dark:bg-white/5" role="radiogroup" aria-label="De que lado ver o mascote">
             {ANGULOS.map(({ valor, rotulo }) => (
               <button
@@ -220,7 +220,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
                 role="radio"
                 aria-checked={angulo === valor}
                 onClick={() => setAngulo(valor)}
-                className={`min-h-9 flex-1 rounded-xl px-1 text-[11px] font-black uppercase tracking-widest transition-colors ${
+                className={`min-h-9 flex-1 rounded-xl px-1 text-xs font-bold uppercase tracking-widest transition-colors ${
                   angulo === valor ? 'bg-[#473c33] text-white dark:bg-[#f0e89f] dark:text-[#2a2a20]' : 'text-[#8f8375] hover:text-[#473c33] dark:text-[#a89680]'
                 }`}
               >
@@ -242,7 +242,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
                 onClick={() => abrirAba(id)}
                 /* A cor da aba aberta vem da regra de [role=tab][aria-selected=true] do index.css, a mesma
                    das outras barras do app — pintar aqui só criaria uma segunda aparência de aba. */
-                className={`min-h-10 flex-1 shrink-0 rounded-xl px-3 text-[11px] font-black uppercase tracking-widest transition-colors ${
+                className={`min-h-10 flex-1 shrink-0 rounded-xl px-3 text-xs font-bold uppercase tracking-widest transition-colors ${
                   aba === id ? '' : 'text-[#8f8375] hover:text-[#473c33] dark:text-[#a89680]'
                 }`}
               >
@@ -436,7 +436,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
                       role="radio"
                       aria-checked={(mascote.chapeu ?? 'original') === id}
                       onClick={() => mudar({ chapeu: id === 'original' ? undefined : (id as ChapeuId) })}
-                      className={`min-h-[40px] rounded-xl px-3 text-[11px] font-black uppercase tracking-wide transition-colors ${
+                      className={`min-h-[40px] rounded-xl px-3 text-xs font-bold uppercase tracking-wide transition-colors ${
                         (mascote.chapeu ?? 'original') === id ? 'bg-[#473c33] text-white' : 'bg-[#f0e8dc] text-[#8f8375] hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]'
                       }`}
                     >
@@ -475,7 +475,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
                     role="radio"
                     aria-checked={pose === p}
                     onClick={() => mudar({ animacao: p })}
-                    className={`min-h-10 rounded-xl px-3 text-[11px] font-black uppercase tracking-wide transition-colors ${
+                    className={`min-h-10 rounded-xl px-3 text-xs font-bold uppercase tracking-wide transition-colors ${
                       pose === p ? 'bg-[#e96f34] text-white' : 'bg-[#f0e8dc] text-[#8f8375] hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]'
                     }`}
                   >
@@ -489,7 +489,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
           {aba === 'extras' && <button
             type="button"
             onClick={() => { const limpo: Mascote = { modo: mascote.modo }; setMascote(limpo); gravar(limpo); }}
-            className="min-h-12 w-full rounded-2xl bg-[#f0e8dc] text-xs font-black uppercase tracking-widest text-[#8f8375] transition-colors hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]"
+            className="min-h-12 w-full rounded-2xl bg-[#f0e8dc] text-xs font-bold uppercase tracking-widest text-[#8f8375] transition-colors hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]"
           >
             Começar de novo
           </button>}
@@ -502,13 +502,13 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
         <div className="sticky bottom-0 z-20 -mx-4 mt-4 border-t border-[#e9e0d4] bg-[#fdfbf7]/95 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-[#24251f]/95 sm:-mx-6 sm:px-6">
           <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3">
             <span className="min-w-0">
-              <span className="block truncate text-sm font-black uppercase tracking-wide text-[#473c33] dark:text-[#f4ebdd]" aria-live="polite">{cfg?.nome || 'Mascote'}</span>
-              <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#a79c8e]">{criado ? 'Montado por você' : 'Personagem pronto'}</span>
+              <span className="block truncate text-sm font-bold uppercase tracking-wide text-[#473c33] dark:text-[#f4ebdd]" aria-live="polite">{cfg?.nome || 'Mascote'}</span>
+              <span className="block text-xs font-bold uppercase tracking-[0.14em] text-[#a79c8e]">{criado ? 'Montado por você' : 'Personagem pronto'}</span>
             </span>
             <button
               type="button"
               onClick={() => onConfirmar(mascote.base || characterId || PRONTOS[0].id)}
-              className="flex min-h-12 items-center gap-2 rounded-2xl bg-[#e96f34] px-5 text-xs font-black uppercase tracking-widest text-white transition-transform hover:scale-[1.02] active:scale-95"
+              className="flex min-h-12 items-center gap-2 rounded-2xl bg-[#e96f34] px-5 text-xs font-bold uppercase tracking-widest text-white transition-transform hover:scale-[1.02] active:scale-95"
             >
               {rotuloConfirmar}
               <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7" /></svg>

@@ -57,8 +57,8 @@ const comTiposCorrigidos = (passos: GuidedLessonStep[]): GuidedLessonStep[] => {
 type Apresentacao = { cartao: boolean; caixa: string; texto: string };
 
 const APRESENTACAO: Record<string, Apresentacao> = {
-  OPENING: { cartao: false, caixa: 'border-0 bg-transparent p-0 shadow-none', texto: 'text-[1.5rem] font-black leading-[1.35] tracking-tight sm:text-[1.7rem]' },
-  OVERVIEW: { cartao: true, caixa: 'guided-highlight-card--roteiro border-[#e3d9ca] bg-[#fbf6ee] px-5 py-5 sm:px-6', texto: 'text-[1rem] font-semibold leading-[1.8]' },
+  OPENING: { cartao: false, caixa: 'border-0 bg-transparent p-0 shadow-none', texto: 'text-[1.5rem] font-bold leading-[1.35] tracking-tight sm:text-[1.7rem]' },
+  OVERVIEW: { cartao: true, caixa: 'guided-highlight-card--roteiro border-[#e3d9ca] bg-[#fbf6ee] px-5 py-5 sm:px-6', texto: 'text-[1rem] font-bold leading-[1.8]' },
   NARRATIVE: { cartao: false, caixa: 'rounded-none border-0 border-l-[3px] border-[#e8d6bd] bg-transparent py-1 pl-5 pr-0 shadow-none sm:pl-6', texto: 'text-[1.05rem] leading-[1.85]' },
   CONCEPT: { cartao: true, caixa: 'border-[#e6ddcf] border-l-[5px] border-l-[#e96f34] bg-white px-5 py-5 sm:px-6', texto: 'text-[1.05rem] leading-[1.85]' },
   QUESTION_PAUSE: { cartao: true, caixa: 'guided-highlight-card--pergunta border-[#ead5a9] bg-[#fff8e9] px-5 py-5 sm:px-6', texto: 'text-[1.15rem] font-bold leading-[1.6]' },
@@ -351,11 +351,11 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
         <div className="mx-auto flex min-h-full w-full max-w-7xl items-center justify-center">
           <section className="w-full overflow-hidden rounded-[32px] border border-[#e9e0d4] bg-white shadow-[0_18px_48px_rgba(71,60,51,0.14)] dark:shadow-none">
             <header className="flex flex-wrap items-center justify-between gap-4 border-b border-[#eee6d6] px-5 py-4 sm:px-7">
-              <button onClick={onBack} className="min-h-[44px] inline-flex items-center gap-2 rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-[0.16em] text-[#8f8375] transition-colors hover:bg-[#f7f3ed] hover:text-[#473c33]">
+              <button onClick={onBack} className="min-h-[44px] inline-flex items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#8f8375] transition-colors hover:bg-[#f7f3ed] hover:text-[#473c33]">
                 <ChevronLeft className="h-4 w-4" />
                 Voltar
               </button>
-              <div className="flex items-center gap-2 rounded-full bg-[#fff6e8] px-3 py-2 text-[11px] font-black uppercase tracking-[0.18em] text-[#d88b2f]">
+              <div className="flex items-center gap-2 rounded-full bg-[#fff6e8] px-3 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#d88b2f]">
                 <span className="h-2 w-2 animate-pulse rounded-full bg-[#f5b84b]" />
                 Aula guiada
               </div>
@@ -366,17 +366,17 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-300 text-[#473c33] shadow-lg shadow-black/10">
                   <BookOpen className="h-6 w-6" />
                 </div>
-                <p className="mt-8 text-[11px] font-black uppercase tracking-[0.3em] text-amber-200">Aprendizado guiado</p>
-                <h1 className="mt-3 max-w-md text-3xl font-black uppercase leading-[0.98] tracking-tight sm:text-4xl">Sobre o que vamos aprender?</h1>
+                <p className="mt-8 text-xs font-bold uppercase tracking-[0.3em] text-amber-200">Aprendizado guiado</p>
+                <h1 className="mt-3 max-w-md text-3xl font-bold uppercase leading-[0.98] tracking-tight sm:text-4xl">Sobre o que vamos aprender?</h1>
                 <p className="mt-5 max-w-md text-sm font-medium leading-relaxed text-[#e7ddd1]">Escolha uma matéria e um assunto. A IA organiza uma explicação contínua, com exemplos e pausas para você acompanhar no seu ritmo.</p>
                 <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-amber-200">01</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-amber-200">01</p>
                     <p className="mt-2 text-sm font-bold text-white">Defina o tema</p>
                     <p className="mt-1 text-xs text-[#c8bbaa]">Comece pelo conteúdo que quer entender.</p>
                   </div>
                   <div className="rounded-2xl border border-white/10 bg-white/5 p-4">
-                    <p className="text-[11px] font-black uppercase tracking-widest text-amber-200">02</p>
+                    <p className="text-xs font-bold uppercase tracking-widest text-amber-200">02</p>
                     <p className="mt-2 text-sm font-bold text-white">Acompanhe a aula</p>
                     <p className="mt-1 text-xs text-[#c8bbaa]">Avance e pause quando precisar.</p>
                   </div>
@@ -385,8 +385,8 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
 
               <div className="px-6 py-8 sm:px-10 sm:py-12">
                 <div className="mb-8">
-                  <p className="text-[11px] font-black uppercase tracking-[0.24em] text-[#a79c8e]">Vamos começar</p>
-                  <h2 className="mt-2 text-2xl font-black tracking-tight text-[#473c33]">Defina sua próxima aula</h2>
+                  <p className="text-xs font-bold uppercase tracking-[0.24em] text-[#a79c8e]">Vamos começar</p>
+                  <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#473c33]">Defina sua próxima aula</h2>
                   <p className="mt-2 text-sm font-medium leading-relaxed text-[#8f8375]">Use termos específicos para receber uma explicação mais precisa.</p>
                 </div>
 
@@ -405,12 +405,12 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
                 <button
                   onClick={() => startLesson(setupSubject.trim(), setupTopic.trim())}
                   disabled={!setupSubject.trim() || !setupTopic.trim()}
-                  className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#473c33] px-5 py-4 text-xs font-black uppercase tracking-[0.18em] text-white shadow-[0_10px_20px_rgba(71,60,51,0.18)] dark:shadow-none transition-all hover:bg-[#5a493f] disabled:cursor-not-allowed disabled:bg-[#d9d0c4] disabled:text-[#a79c8e] disabled:shadow-none"
+                  className="mt-8 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#473c33] px-5 py-4 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_10px_20px_rgba(71,60,51,0.18)] dark:shadow-none transition-all hover:bg-[#5a493f] disabled:cursor-not-allowed disabled:bg-[#d9d0c4] disabled:text-[#a79c8e] disabled:shadow-none"
                 >
                   Começar aula
                   <ChevronRight className="h-4 w-4" />
                 </button>
-                <p className="mt-4 text-center text-[11px] font-bold uppercase tracking-wider text-[#b7ac9e]">{!setupSubject.trim() || !setupTopic.trim() ? 'Escolha a matéria e o assunto para liberar o botão' : modoEdital ? 'Tudo pronto para começar' : 'Pressione Enter no assunto para continuar'}</p>
+                <p className="mt-4 text-center text-xs font-bold uppercase tracking-wider text-[#b7ac9e]">{!setupSubject.trim() || !setupTopic.trim() ? 'Escolha a matéria e o assunto para liberar o botão' : modoEdital ? 'Tudo pronto para começar' : 'Pressione Enter no assunto para continuar'}</p>
               </div>
             </div>
           </section>
@@ -422,21 +422,21 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
   if (loading)
     return (
       <div className="absolute inset-0 z-[200] bg-[#473c33] p-3 sm:p-5 md:p-7 overflow-hidden">
-        <div className="relative h-full w-full max-w-6xl mx-auto overflow-hidden rounded-[28px] border border-white/10 shadow-2xl flex flex-col items-center justify-center gap-6 animate-in fade-in duration-500">
+        <div className="relative h-full w-full max-w-6xl mx-auto overflow-hidden rounded-3xl border border-white/10 shadow-2xl flex flex-col items-center justify-center gap-6 animate-in fade-in duration-500">
           <BookLoader className="scale-[2.4] sm:scale-[3]" />
           <div className="text-center px-6 mt-4">
-            <p className="text-white font-black text-xl tracking-tight drop-shadow-md">Preparando aula sobre {activeTopic}...</p>
-            <p className="text-white/70 text-[11px] font-bold uppercase tracking-[0.22em] leading-relaxed mt-2">A IA está organizando uma trilha de estudo para você</p>
+            <p className="text-white font-bold text-xl tracking-tight drop-shadow-md">Preparando aula sobre {activeTopic}...</p>
+            <p className="text-white/70 text-sm font-medium leading-relaxed mt-2">A IA está organizando uma trilha de estudo para você</p>
           </div>
           <div className="absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 p-4 sm:p-5 bg-[#473c33]/55 backdrop-blur-md border-b border-white/10">
             <button onClick={onBack} className="shrink-0 p-2.5 rounded-xl text-white/70 hover:text-white hover:bg-white/10 transition-all" aria-label="Cancelar preparação da aula" title="Voltar">
               <ChevronLeft className="w-5 h-5" />
             </button>
             <div className="min-w-0 flex-1 text-center sm:text-left">
-              <p className="text-[11px] font-black uppercase tracking-[0.3em] text-amber-200">AULA GUIADA</p>
-              <h1 className="mt-1 text-sm sm:text-base font-black text-white truncate" title={activeTopic}>{activeTopic}</h1>
+              <p className="text-xs font-bold uppercase tracking-[0.3em] text-amber-200">AULA GUIADA</p>
+              <h1 className="mt-1 text-sm sm:text-base font-bold text-white truncate" title={activeTopic}>{activeTopic}</h1>
             </div>
-            <div className="hidden sm:flex items-center gap-2 shrink-0 text-[11px] font-black uppercase tracking-widest text-white/60">
+            <div className="hidden sm:flex items-center gap-2 shrink-0 text-xs font-bold uppercase tracking-widest text-white/60">
               <span className="w-2 h-2 rounded-full bg-amber-300 animate-pulse" />
               Preparando
             </div>
@@ -448,16 +448,16 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
   if (error) {
     return (
       <div className="absolute inset-0 z-[200] bg-[#473c33] flex flex-col items-center justify-center p-4 sm:p-8 text-center h-full space-y-4 overflow-y-auto">
-        <div className="bg-red-900/20 p-8 rounded-[40px] border border-red-500/30 max-w-md backdrop-blur-xl">
+        <div className="bg-red-900/20 p-8 rounded-[45px] border border-red-500/30 max-w-md backdrop-blur-xl">
           <div className="w-16 h-16 bg-red-500 rounded-2xl flex items-center justify-center mx-auto mb-6">
             <RotateCcw className="w-8 h-8 text-white" />
           </div>
           <p className="text-red-200 font-bold mb-8 text-lg">{error}</p>
           <div className="flex items-center justify-center gap-3">
-            <button onClick={() => fetchLesson(activeSubject, activeTopic)} className="flex items-center gap-3 bg-white text-[#473c33] px-10 py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-red-500 hover:text-white transition-all shadow-xl">
+            <button onClick={() => fetchLesson(activeSubject, activeTopic)} className="flex items-center gap-3 bg-white text-[#473c33] px-10 py-4 rounded-2xl font-bold uppercase tracking-widest hover:bg-red-500 hover:text-white transition-all shadow-xl">
               <RotateCcw className="w-5 h-5" /> Tentar Novamente
             </button>
-            <button onClick={onBack} className="min-h-[44px] flex items-center gap-3 bg-white/10 text-white px-6 py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-white/20 transition-all">
+            <button onClick={onBack} className="min-h-[44px] flex items-center gap-3 bg-white/10 text-white px-6 py-4 rounded-2xl font-bold uppercase tracking-widest hover:bg-white/20 transition-all">
               <ChevronLeft className="w-5 h-5" /> Voltar
             </button>
           </div>
@@ -483,7 +483,7 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
           <ChevronLeft className="h-5 w-5 text-white/60 group-hover:text-white" />
         </button>
 
-        <h1 className="min-w-0 flex-1 truncate text-[11px] font-black uppercase tracking-tight text-white sm:text-sm">
+        <h1 className="min-w-0 flex-1 truncate text-xs font-bold uppercase tracking-tight text-white sm:text-sm">
           {/* No celular a matéria sai da frente: com as duas, o assunto virava "C..." em 375 px. */}
           <span className="hidden text-amber-200/70 sm:inline">{activeSubject}</span>
           <span className="hidden px-1.5 text-white/25 sm:inline">/</span>
@@ -491,8 +491,8 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
         </h1>
 
         <div className="inline-flex shrink-0 rounded-lg border border-white/10 bg-black/15 p-0.5" role="group" aria-label="Visualização da aula">
-          <button type="button" aria-pressed={studyView === 'immersive'} onClick={() => setStudyView('immersive')} className={`rounded-md px-2 py-1 text-[11px] font-black uppercase tracking-wider transition-colors sm:px-2.5 sm:text-[11px] ${studyView === 'immersive' ? 'bg-amber-300 text-stone-900' : 'text-white/70 hover:text-white'}`}>Imersão</button>
-          <button type="button" aria-pressed={studyView === 'highlights'} onClick={() => setStudyView('highlights')} className={`rounded-md px-2 py-1 text-[11px] font-black uppercase tracking-wider transition-colors sm:px-2.5 sm:text-[11px] ${studyView === 'highlights' ? 'bg-amber-300 text-stone-900' : 'text-white/70 hover:text-white'}`}>Destaques</button>
+          <button type="button" aria-pressed={studyView === 'immersive'} onClick={() => setStudyView('immersive')} className={`rounded-lg px-2 py-1 text-xs font-bold uppercase tracking-wider transition-colors sm:px-2.5 sm:text-xs ${studyView === 'immersive' ? 'bg-amber-300 text-stone-900 dark:text-creme' : 'text-white/70 hover:text-white'}`}>Imersão</button>
+          <button type="button" aria-pressed={studyView === 'highlights'} onClick={() => setStudyView('highlights')} className={`rounded-lg px-2 py-1 text-xs font-bold uppercase tracking-wider transition-colors sm:px-2.5 sm:text-xs ${studyView === 'highlights' ? 'bg-amber-300 text-stone-900 dark:text-creme' : 'text-white/70 hover:text-white'}`}>Destaques</button>
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
@@ -519,14 +519,14 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
       {studyView === 'immersive' ? <div ref={scrollRef} className="guided-immersive aula-escalada flex-1 overflow-y-auto px-6 py-20 space-y-20 scrollbar-none" style={{ scrollBehavior: 'smooth' }}>
         <AnimatePresence initial={false}>
           {displayedSteps.map((step, idx) => (
-            <motion.div key={`${step.type}-${idx}`} initial={{ opacity: 0, y: 40, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }} className={`max-w-2xl mx-auto relative ${step.type === 'QUESTION_PAUSE' ? 'bg-amber-300/5 border-2 border-amber-300/20 p-10 rounded-[40px] shadow-2xl' : step.type === 'ANALOGY' ? 'bg-orange-300/5 border-2 border-orange-300/20 p-10 rounded-[40px] shadow-2xl shadow-[#ac4800]/20' : ''}`}>
+            <motion.div key={`${step.type}-${idx}`} initial={{ opacity: 0, y: 40, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }} className={`max-w-2xl mx-auto relative ${step.type === 'QUESTION_PAUSE' ? 'bg-amber-300/5 border-2 border-amber-300/20 p-10 rounded-[45px] shadow-2xl' : step.type === 'ANALOGY' ? 'bg-orange-300/5 border-2 border-orange-300/20 p-10 rounded-[45px] shadow-2xl shadow-[#ac4800]/20' : ''}`}>
               {step.type === 'QUESTION_PAUSE' && (
-                <div className="absolute -top-4 left-10 bg-amber-300 text-[#2b1810] px-4 py-1.5 rounded-xl flex items-center gap-2 text-[11px] font-black uppercase tracking-widest shadow-lg">
+                <div className="absolute -top-4 left-10 bg-amber-300 text-[#2b1810] px-4 py-1.5 rounded-xl flex items-center gap-2 text-xs font-bold uppercase tracking-widest shadow-lg">
                   <Brain className="w-4 h-4" /> MOMENTO DE REFLEXÃO
                 </div>
               )}
               {step.type === 'ANALOGY' && (
-                <div className="absolute -top-4 left-10 bg-orange-300 text-[#2b1810] px-4 py-1.5 rounded-xl flex items-center gap-2 text-[11px] font-black uppercase tracking-widest shadow-lg">
+                <div className="absolute -top-4 left-10 bg-orange-300 text-[#2b1810] px-4 py-1.5 rounded-xl flex items-center gap-2 text-xs font-bold uppercase tracking-widest shadow-lg">
                   <RotateCcw className="w-4 h-4" /> BIZU DE MEMÓRIA
                 </div>
               )}
@@ -534,16 +534,16 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
               {/* Diz que papel o bloco cumpre. Na imersão só a pausa e o bizu tinham marcação, então conceito,
                   fixação e aplicação chegavam como mais um parágrafo igual aos outros. */}
               {!['OPENING', 'QUESTION_PAUSE', 'ANALOGY'].includes(step.type) && (
-                <p className="mb-3 text-[11px] font-black uppercase tracking-[0.3em] text-amber-200/55">{stepLabels[step.type] || 'Explicação'}</p>
+                <p className="mb-3 text-xs font-bold uppercase tracking-[0.3em] text-amber-200/55">{stepLabels[step.type] || 'Explicação'}</p>
               )}
 
               <p
                 className={`
- ${step.type === 'OPENING' ? 'text-4xl font-black leading-none text-white tracking-tighter' : ''}
- ${step.type === 'OVERVIEW' ? 'text-2xl font-bold text-slate-400 leading-tight' : ''}
- ${step.type === 'QUESTION_PAUSE' ? 'text-2xl font-black text-amber-50 ' : ''}
+ ${step.type === 'OPENING' ? 'text-4xl font-bold leading-none text-white tracking-tighter' : ''}
+ ${step.type === 'OVERVIEW' ? 'text-2xl font-bold text-slate-400 dark:text-creme-apagado leading-tight' : ''}
+ ${step.type === 'QUESTION_PAUSE' ? 'text-2xl font-bold text-amber-50 ' : ''}
  ${step.type === 'CONCEPT' ? 'text-xl leading-relaxed text-slate-200 border-l-4 border-amber-300/30 pl-8' : ''}
- ${step.type === 'REINFORCEMENT' ? 'text-2xl font-black text-[#bcce8d] uppercase ' : ''}
+ ${step.type === 'REINFORCEMENT' ? 'text-2xl font-bold text-[#bcce8d] uppercase ' : ''}
  ${!['OPENING', 'OVERVIEW', 'QUESTION_PAUSE', 'CONCEPT', 'REINFORCEMENT'].includes(step.type) ? 'text-xl leading-relaxed text-slate-300' : ''}
  `}
               >
@@ -578,12 +578,12 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
               <CheckCircle2 className="w-12 h-12 text-[#b1c77b]" />
             </div>
             <div>
-              <h3 className="text-4xl font-black uppercase tracking-tighter leading-none mb-4">Aula concluída</h3>
-              <p className="text-slate-400 font-bold text-sm uppercase tracking-widest">Você terminou esta aula.</p>
+              <h3 className="text-4xl font-bold uppercase tracking-tighter leading-none mb-4">Aula concluída</h3>
+              <p className="text-slate-400 dark:text-creme-apagado font-bold text-sm uppercase tracking-widest">Você terminou esta aula.</p>
             </div>
             <button
               onClick={() => onComplete(5)} // Give a small reward for completion
-              className="w-full bg-amber-300 hover:bg-amber-300 text-[#2b1810] py-6 rounded-3xl font-black uppercase tracking-[0.2em] shadow-2xl flex items-center justify-center gap-4 transition-all hover:scale-105 active:scale-95 group"
+              className="w-full bg-amber-300 hover:bg-amber-300 text-[#2b1810] py-6 rounded-3xl font-bold uppercase tracking-[0.2em] shadow-2xl flex items-center justify-center gap-4 transition-all hover:scale-105 active:scale-95 group"
             >
               CONCLUIR AULA <ChevronRight className="w-6 h-6 group-hover:translate-x-2 transition-transform" />
             </button>
@@ -601,10 +601,10 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
             {/* O cabeçalho já diz qual é o assunto, então aqui não se repete o título: ficam só a matéria
                 (que some do topo no celular), o que esperar da leitura e o selo das fontes. */}
             <div className="guided-highlight-intro mb-6 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl border border-[#e5d9c8] bg-white px-4 py-3 shadow-[0_6px_18px_rgba(71,60,51,0.06)] dark:shadow-none sm:mb-7">
-              <p className="guided-highlight-label text-[11px] font-black uppercase tracking-[0.24em] text-[#bd5628]">{activeSubject}</p>
-              <span className="guided-highlight-count rounded-full border border-[#efdbb9] bg-[#fff6e7] px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-[#80531b]">{lessonSteps.length} etapas</span>
+              <p className="guided-highlight-label text-xs font-bold uppercase tracking-[0.24em] text-[#bd5628]">{activeSubject}</p>
+              <span className="guided-highlight-count rounded-full border border-[#efdbb9] bg-[#fff6e7] px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-[#80531b]">{lessonSteps.length} etapas</span>
               <ConsensoBadge consenso={lesson?.consenso} />
-              <p className="guided-highlight-description w-full text-[11px] leading-relaxed text-[#8a7d6e]">Os trechos sublinhados marcam o que vale guardar.</p>
+              <p className="guided-highlight-description w-full text-xs leading-relaxed text-[#8a7d6e]">Os trechos sublinhados marcam o que vale guardar.</p>
             </div>
 
             <div className="space-y-5 sm:space-y-6">
@@ -614,10 +614,10 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
                 return (
                   <article key={`${step.type}-${index}`} className={`${estilo.cartao ? 'guided-highlight-card shadow-[0_4px_14px_rgba(71,60,51,0.05)] dark:shadow-none' : ''} rounded-3xl border ${estilo.caixa}`}>
                     <div className="mb-2.5 flex items-center gap-2.5">
-                      <span className="guided-highlight-badge inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-lg bg-[#f4ecdf] px-1.5 text-[11px] font-black tabular-nums text-[#80531b]">{index + 1}</span>
-                      <p className="guided-highlight-label text-[11px] font-black uppercase tracking-[0.22em] text-[#b64f26]">{stepLabels[step.type] || 'Explicação'}</p>
+                      <span className="guided-highlight-badge inline-flex h-6 min-w-[1.5rem] items-center justify-center rounded-lg bg-[#f4ecdf] px-1.5 text-xs font-bold tabular-nums text-[#80531b]">{index + 1}</span>
+                      <p className="guided-highlight-label text-xs font-bold uppercase tracking-[0.22em] text-[#b64f26]">{stepLabels[step.type] || 'Explicação'}</p>
                       {pontos > 0 && (
-                        <span className="guided-highlight-description text-[11px] font-bold uppercase tracking-wider text-[#a2978a]">
+                        <span className="guided-highlight-description text-xs font-bold uppercase tracking-wider text-[#a2978a]">
                           · {pontos} {pontos === 1 ? 'ponto-chave' : 'pontos-chave'}
                         </span>
                       )}
@@ -633,10 +633,10 @@ const GuidedLessonView: React.FC<GuidedLessonViewProps> = ({ subject, topic, pro
             <div className="guided-highlight-finish my-8 flex flex-col items-center gap-4 rounded-3xl border border-[#cfddb5] bg-[#f1f6e9] px-6 py-8 text-center sm:my-10">
               <CheckCircle2 className="h-10 w-10 text-[#718c49]" />
               <div>
-                <h3 className="text-lg font-black text-[#354326]">Fim da explicação</h3>
+                <h3 className="text-lg font-bold text-[#354326]">Fim da explicação</h3>
                 <p className="mt-1 text-sm text-[#62734b]">Revise os trechos sublinhados antes de encerrar a aula.</p>
               </div>
-              <button type="button" onClick={() => onComplete(5)} className="inline-flex items-center gap-2 rounded-2xl bg-[#b1c77b] px-5 py-3 text-xs font-black uppercase tracking-wider text-[#303b1c] shadow-lg transition hover:brightness-105">Concluir aula <ChevronRight className="h-4 w-4" /></button>
+              <button type="button" onClick={() => onComplete(5)} className="inline-flex items-center gap-2 rounded-2xl bg-[#b1c77b] px-5 py-3 text-xs font-bold uppercase tracking-wider text-[#303b1c] shadow-lg transition hover:brightness-105">Concluir aula <ChevronRight className="h-4 w-4" /></button>
             </div>
           </div>
         </main>

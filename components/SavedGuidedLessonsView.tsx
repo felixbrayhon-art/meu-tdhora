@@ -40,30 +40,30 @@ const SavedGuidedLessonsView: React.FC<SavedGuidedLessonsViewProps> = ({ onOpenL
     <div className="p-8 max-w-5xl mx-auto space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500 pb-32">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div>
-          <h2 className="text-4xl font-black uppercase tracking-tighter text-[#473c33]">Aulas salvas</h2>
-          <p className="text-slate-500 font-bold text-sm tracking-widest uppercase mt-1">Suas aulas guiadas para consultar quando quiser.</p>
+          <h2 className="text-4xl font-bold uppercase tracking-tighter text-[#473c33]">Aulas salvas</h2>
+          <p className="text-slate-500 dark:text-creme-apagado font-medium text-sm mt-1 leading-relaxed">Suas aulas guiadas para consultar quando quiser.</p>
         </div>
 
         <div className="relative">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-creme-apagado w-4 h-4" />
           <input type="text" placeholder="Buscar por matéria ou assunto..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="pl-11 pr-6 py-4 bg-white border-2 border-slate-100 rounded-2xl w-full md:w-80 font-bold text-sm focus:border-[#fecc73] outline-none transition-all shadow-sm" />
         </div>
       </div>
 
       {filteredLessons.length === 0 ? (
-        <div className="bg-white border-2 border-dashed border-slate-200 rounded-[40px] p-20 text-center space-y-6">
+        <div className="bg-white border-2 border-dashed border-slate-200 rounded-[45px] p-20 text-center space-y-6">
           <div className="w-20 h-20 bg-slate-50 rounded-3xl flex items-center justify-center mx-auto text-slate-300">
             <Bookmark className="w-10 h-10" />
           </div>
           <div>
-            <h3 className="text-xl font-black uppercase text-slate-400">Nenhuma aula salva</h3>
-            <p className="text-slate-500 text-sm font-bold mt-2">Salve uma aula guiada enquanto estuda para que ela apareça aqui.</p>
+            <h3 className="text-xl font-bold uppercase text-slate-400 dark:text-creme-apagado">Nenhuma aula salva</h3>
+            <p className="text-slate-500 dark:text-creme-apagado text-sm font-bold mt-2">Salve uma aula guiada enquanto estuda para que ela apareça aqui.</p>
           </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {filteredLessons.map((item) => (
-            <motion.div layoutId={item.id} key={item.id} onClick={() => onOpenLesson(item.subject, item.topic, item.lesson)} className="group bg-white border-2 border-slate-100 p-8 rounded-[40px] hover:border-[#fecc73] transition-all cursor-pointer shadow-sm hover:shadow-xl relative overflow-hidden">
+            <motion.div layoutId={item.id} key={item.id} onClick={() => onOpenLesson(item.subject, item.topic, item.lesson)} className="group bg-white border-2 border-slate-100 p-8 rounded-[45px] hover:border-[#fecc73] transition-all cursor-pointer shadow-sm hover:shadow-xl relative overflow-hidden">
               <div className="absolute top-0 right-0 p-6 opacity-0 group-hover:opacity-100 transition-opacity">
                 <button onClick={(e) => deleteLesson(item.id, e)} className="p-3 bg-red-50 text-red-500 rounded-2xl hover:bg-red-500 hover:text-white transition-all shadow-lg shadow-red-500/10">
                   <Trash2 className="w-5 h-5" />
@@ -73,16 +73,16 @@ const SavedGuidedLessonsView: React.FC<SavedGuidedLessonsViewProps> = ({ onOpenL
               <div className="space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="px-3 py-1 bg-[#fff6e8] text-[#fec868] text-[11px] font-black uppercase tracking-widest rounded-lg">{item.subject}</span>
-                    <span className="flex items-center gap-1 text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-none">
+                    <span className="px-3 py-1 bg-[#fff6e8] text-[#fec868] text-xs font-bold uppercase tracking-widest rounded-lg">{item.subject}</span>
+                    <span className="flex items-center gap-1 text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest leading-none">
                       <Clock className="w-3 h-3" /> {item.lesson.steps.length} blocos
                     </span>
                   </div>
-                  <h3 className="text-2xl font-black uppercase tracking-tight text-[#473c33] group-hover:text-[#fec868] transition-colors">{item.topic}</h3>
+                  <h3 className="text-2xl font-bold uppercase tracking-tight text-[#473c33] group-hover:text-[#fec868] transition-colors">{item.topic}</h3>
                 </div>
 
                 <div className="flex items-center justify-between pt-6 border-t border-slate-50">
-                  <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-400 dark:text-creme-apagado uppercase tracking-widest">
                     <Calendar className="w-3 h-3" />
                     Salvo em {new Date(item.savedAt).toLocaleDateString()}
                   </div>

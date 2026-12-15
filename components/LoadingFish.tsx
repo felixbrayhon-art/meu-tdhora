@@ -18,7 +18,7 @@ const LoadingFish: React.FC<LoadingFishProps> = ({ message = 'Ajustando o foco..
 
   if (sceneSrc) {
     return (
-      <div className={`relative overflow-hidden flex flex-col items-end justify-end animate-in fade-in duration-500 bg-[#faf3e3] ${fullScreen ? 'w-full h-full' : 'min-h-[55vh] rounded-[40px]'}`}>
+      <div className={`relative overflow-hidden flex flex-col items-end justify-end animate-in fade-in duration-500 bg-[#faf3e3] ${fullScreen ? 'w-full h-full' : 'min-h-[55vh] rounded-[45px]'}`}>
         <img src={sceneSrc} alt="" className="absolute inset-0 w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#473c33]/80 via-[#473c33]/10 to-transparent"></div>
         <div className="absolute inset-x-0 top-0 z-30 h-1.5 bg-white/20" role="progressbar" aria-label="Preparando conteúdo" aria-valuetext="Preparando conteúdo">
@@ -34,8 +34,8 @@ const LoadingFish: React.FC<LoadingFishProps> = ({ message = 'Ajustando o foco..
                 <span className="absolute right-3 top-8 w-2 h-2 rounded-full bg-[#ffe6b9] animate-bounce" style={{ animationDelay: '0.35s' }} />
               </div>
             )}
-            <p className="text-white font-black text-xl tracking-tight drop-shadow-md">{message}</p>
-            <p className="text-white/70 text-[11px] font-bold uppercase tracking-[0.22em] leading-relaxed">{submessage}</p>
+            <p className="text-white font-bold text-xl tracking-tight drop-shadow-md">{message}</p>
+            <p className="text-white/70 text-xs font-bold uppercase tracking-[0.22em] leading-relaxed">{submessage}</p>
             {fullScreen && (
               <div className="mt-5 flex items-center justify-center gap-1.5" aria-label="Processando">
                 <span className="w-2 h-2 rounded-full bg-[#fecc73] animate-pulse" />
@@ -50,8 +50,8 @@ const LoadingFish: React.FC<LoadingFishProps> = ({ message = 'Ajustando o foco..
   }
 
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-[40vh] space-y-8 animate-in fade-in duration-500 bg-[#faf3e3] rounded-[40px] p-8">
-      <div className="absolute inset-x-0 top-0 h-1.5 rounded-t-[40px] bg-[#fff0d5]" role="progressbar" aria-label="Preparando conteúdo" aria-valuetext="Preparando conteúdo">
+    <div className="relative flex flex-col items-center justify-center min-h-[40vh] space-y-8 animate-in fade-in duration-500 bg-[#faf3e3] rounded-[45px] p-8">
+      <div className="absolute inset-x-0 top-0 h-1.5 rounded-t-[45px] bg-[#fff0d5]" role="progressbar" aria-label="Preparando conteúdo" aria-valuetext="Preparando conteúdo">
         <div className="loading-progress h-full w-1/3 rounded-full bg-[#fecc73] shadow-[0_0_16px_rgba(254,204,115,0.7)]" />
       </div>
       <div className="relative w-48 h-24 flex items-end justify-center">
@@ -64,8 +64,8 @@ const LoadingFish: React.FC<LoadingFishProps> = ({ message = 'Ajustando o foco..
       </div>
 
       <div className="text-center space-y-2">
-        <p className="text-[#473c33] font-black text-xl tracking-tight ">{message}</p>
-        <p className="text-gray-400 text-[11px] font-bold uppercase tracking-[0.3em]">{submessage}</p>
+        <p className="text-[#473c33] font-bold text-xl tracking-tight ">{message}</p>
+        <p className="text-gray-400 dark:text-creme-apagado text-xs font-bold uppercase tracking-[0.3em]">{submessage}</p>
       </div>
     </div>
   );

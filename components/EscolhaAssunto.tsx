@@ -37,8 +37,8 @@ const EscolhaAssunto: React.FC<EscolhaAssuntoProps> = ({
   onMateria,
   onAssunto,
   onEnter,
-  campo = 'w-full rounded-2xl border border-[#e3d9ca] bg-[#fdfbf7] px-4 py-4 text-sm font-semibold text-[#473c33] outline-none transition-all placeholder:text-[#b7ac9e] focus:border-[#f5b84b] focus:ring-4 focus:ring-[#f5b84b]/15',
-  rotulo = 'mb-2 block text-[11px] font-black uppercase tracking-widest text-[#725442]',
+  campo = 'w-full rounded-2xl border border-[#e3d9ca] bg-[#fdfbf7] px-4 py-4 text-sm font-bold text-[#473c33] outline-none transition-all placeholder:text-[#b7ac9e] focus:border-[#f5b84b] focus:ring-4 focus:ring-[#f5b84b]/15',
+  rotulo = 'mb-2 block text-xs font-bold uppercase tracking-widest text-[#725442]',
 }) => {
   const materias = editalConfig?.isActive ? editalConfig.subjects ?? [] : [];
   const peloEdital = modoEdital && materias.length > 0;
@@ -94,7 +94,7 @@ const EscolhaAssunto: React.FC<EscolhaAssuntoProps> = ({
               ))}
             </select>
             {materia && !materias.find((s) => s.name === materia)?.topics?.length && (
-              <span className="mt-2 block text-[11px] font-medium text-[#a79c8e]">
+              <span className="mt-2 block text-xs font-medium text-[#a79c8e]">
                 Essa matéria ainda não tem assuntos cadastrados no edital. Use "Tema livre" ou cadastre o conteúdo dela.
               </span>
             )}

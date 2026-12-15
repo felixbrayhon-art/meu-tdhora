@@ -71,7 +71,7 @@ const PageHeader: React.FC<PageHeaderProps> = ({
         title="Voltar"
         className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl text-[#8f8375] sm:h-11 sm:w-11 transition-all hover:bg-black/5 active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e96f34] dark:text-[#a89680] dark:hover:bg-white/5"
       >
-        <span className="text-xl font-black leading-none">‹</span>
+        <span className="text-xl font-bold leading-none">‹</span>
       </button>
     )}
 
@@ -89,10 +89,10 @@ const PageHeader: React.FC<PageHeaderProps> = ({
         linha de baixo em vez de espremer o nome da tela. 9rem é o que deixa
         voltar + ícone + nome na mesma linha num celular de 375px. */}
     <div className="min-w-[9rem] flex-1">
-      <p className="text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e] dark:text-[#a8a188]">{eyebrow}</p>
+      <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#a79c8e] dark:text-[#a8a188]">{eyebrow}</p>
       <h1 className="font-logo text-2xl uppercase leading-tight sm:text-3xl">{title}</h1>
       {subtitle && (
-        <p className="text-[11px] font-bold text-[#8f8375] dark:text-[#a8a188] sm:text-xs">{subtitle}</p>
+        <p className="text-xs font-bold text-[#8f8375] dark:text-[#a8a188] sm:text-xs">{subtitle}</p>
       )}
     </div>
 
