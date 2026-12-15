@@ -70,7 +70,7 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                   <div className="flex justify-between items-start">
                     <div>
                       <h4 className="font-black text-gray-800 uppercase text-sm tracking-tight">{act.userName}</h4>
-                      <p className="text-[10px] text-gray-400 font-bold uppercase tracking-widest">
+                      <p className="text-[11px] text-gray-400 font-bold uppercase tracking-widest">
                         {new Date(act.timestamp).toLocaleTimeString([], {
                           hour: '2-digit',
                           minute: '2-digit',
@@ -78,7 +78,7 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                         • {act.type === 'STATUS' ? 'ATUALIZAÇÃO' : 'ESTUDO'}
                       </p>
                     </div>
-                    <span className={`px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest ${act.type === 'EMERGENCY' ? 'bg-[#fff1e8] text-[#fda769]' : act.type === 'STATUS' ? 'bg-[#fff6e8] text-[#fec868]' : 'bg-[#fff6e8] text-[#fec868]'}`}>{act.type}</span>
+                    <span className={`px-4 py-1.5 rounded-full text-[11px] font-black uppercase tracking-widest ${act.type === 'EMERGENCY' ? 'bg-[#fff1e8] text-[#fda769]' : act.type === 'STATUS' ? 'bg-[#fff6e8] text-[#fec868]' : 'bg-[#fff6e8] text-[#fec868]'}`}>{act.type}</span>
                   </div>
 
                   <div className="mt-6 mb-8">
@@ -137,12 +137,12 @@ const CommunityView: React.FC<CommunityViewProps> = ({ activities, onBack, onPos
                       <div className="bg-[#fed386] h-full" style={{ width: `${(user.xp / 5000) * 100}%` }}></div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-bold text-gray-400">{user.xp} XP</span>
+                  <span className="text-[11px] font-bold text-gray-400">{user.xp} XP</span>
                 </div>
               ))}
             </div>
 
-            <button className="w-full mt-12 bg-white/10 hover:bg-white/20 py-4 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all">VER RANKING COMPLETO</button>
+            <button className="w-full mt-12 bg-white/10 hover:bg-white/20 py-4 rounded-2xl text-[11px] font-black uppercase tracking-[0.2em] transition-all">VER RANKING COMPLETO</button>
           </div>
         </div>
       </div>

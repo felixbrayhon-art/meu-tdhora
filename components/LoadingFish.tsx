@@ -35,7 +35,7 @@ const LoadingFish: React.FC<LoadingFishProps> = ({ message = 'Ajustando o foco..
               </div>
             )}
             <p className="text-white font-black text-xl tracking-tight drop-shadow-md">{message}</p>
-            <p className="text-white/70 text-[10px] font-bold uppercase tracking-[0.22em] leading-relaxed">{submessage}</p>
+            <p className="text-white/70 text-[11px] font-bold uppercase tracking-[0.22em] leading-relaxed">{submessage}</p>
             {fullScreen && (
               <div className="mt-5 flex items-center justify-center gap-1.5" aria-label="Processando">
                 <span className="w-2 h-2 rounded-full bg-[#fecc73] animate-pulse" />
@@ -65,7 +65,7 @@ const LoadingFish: React.FC<LoadingFishProps> = ({ message = 'Ajustando o foco..
 
       <div className="text-center space-y-2">
         <p className="text-[#473c33] font-black text-xl tracking-tight ">{message}</p>
-        <p className="text-gray-400 text-[10px] font-bold uppercase tracking-[0.3em]">{submessage}</p>
+        <p className="text-gray-400 text-[11px] font-bold uppercase tracking-[0.3em]">{submessage}</p>
       </div>
     </div>
   );

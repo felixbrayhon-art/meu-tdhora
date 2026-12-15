@@ -61,7 +61,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
             {isDarkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
           </button>
         )}
-        <span className="text-[9px] font-bold uppercase tracking-widest [writing-mode:vertical-rl]">Foco nas questões</span>
+        <span className="text-[11px] font-bold uppercase tracking-widest [writing-mode:vertical-rl]">Foco nas questões</span>
       </aside>
     );
   }
@@ -131,7 +131,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
       </span>
       {!collapsed && <span>{item.label}</span>}
       {pendentes > 0 && !collapsed && (
-        <span aria-hidden="true" className="ml-auto rounded-full bg-[#c93533] px-1.5 py-0.5 text-[10px] font-black leading-none text-white">
+        <span aria-hidden="true" className="ml-auto rounded-full bg-[#c93533] px-1.5 py-0.5 text-[11px] font-black leading-none text-white">
           {pendentes > 99 ? '99+' : pendentes}
         </span>
       )}
@@ -205,8 +205,8 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
             </div>
             {!collapsed && (
               <div className="overflow-hidden text-left">
-                <p className="text-[10px] font-black uppercase tracking-widest text-[#473c33] dark:text-[#f4ebdd] leading-none truncate">{stats.name}</p>
-                <p className="text-[8px] font-bold uppercase tracking-wider text-[#a79c8e] dark:text-[#7d6f5c] mt-1 truncate">{rank.label}</p>
+                <p className="text-[11px] font-black uppercase tracking-widest text-[#473c33] dark:text-[#f4ebdd] leading-none truncate">{stats.name}</p>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#a79c8e] dark:text-[#7d6f5c] mt-1 truncate">{rank.label}</p>
               </div>
             )}
           </button>
@@ -225,10 +225,10 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
             <div key={group.id} className="space-y-1 border-t border-[#eee6d6] pt-1 dark:border-white/[0.06]">{group.items.map(navButton)}</div>
           ) : (
             <div key={group.id}>
-              <button type="button" onClick={() => toggleGroup(group.id)} aria-expanded={isGroupOpen(group.id)} className="mt-2 flex min-h-9 w-full items-center justify-between rounded-lg px-4 text-[9px] font-black uppercase tracking-[0.3em] text-[#a79c8e] transition-colors hover:text-[#473c33] focus-visible:outline-2 focus-visible:outline-[#ec6300] dark:text-[#7d6f5c] dark:hover:text-[#f4ebdd]">
+              <button type="button" onClick={() => toggleGroup(group.id)} aria-expanded={isGroupOpen(group.id)} className="mt-2 flex min-h-9 w-full items-center justify-between rounded-lg px-4 text-[11px] font-black uppercase tracking-[0.3em] text-[#a79c8e] transition-colors hover:text-[#473c33] focus-visible:outline-2 focus-visible:outline-[#ec6300] dark:text-[#7d6f5c] dark:hover:text-[#f4ebdd]">
                 <span>{group.label}</span>
                 <span className="flex items-center gap-2">
-                  {!isGroupOpen(group.id) && <span className="tracking-normal text-[10px] font-bold normal-case">{group.items.length}</span>}
+                  {!isGroupOpen(group.id) && <span className="tracking-normal text-[11px] font-bold normal-case">{group.items.length}</span>}
                   {isGroupOpen(group.id) ? <ChevronDown className="h-3.5 w-3.5" /> : <ChevronRight className="h-3.5 w-3.5" />}
                 </span>
               </button>
@@ -241,7 +241,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
         {!collapsed && (
           <div className="space-y-1">
             <div className="px-4 flex items-center justify-between mb-2">
-              <p className="text-[9px] font-black text-[#a79c8e] dark:text-[#7d6f5c] uppercase tracking-[0.3em]">Meus Materiais</p>
+              <p className="text-[11px] font-black text-[#a79c8e] dark:text-[#7d6f5c] uppercase tracking-[0.3em]">Meus Materiais</p>
               <button onClick={() => setView('MATERIALS')} className="text-[#a79c8e] dark:text-[#7d6f5c] hover:text-[#473c33] dark:hover:text-[#f4ebdd]">
                 <Plus className="w-3 h-3" />
               </button>
@@ -262,18 +262,18 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
                     {expandedFolders[folder.id] && (
                       <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pl-4 ml-3 border-l border-[#eee6d6] dark:border-white/[0.08] space-y-0.5">
                         {folder.notebooks.map((nb) => (
-                          <button key={nb.id} onClick={() => onSelectNotebook(folder.id, nb.id)} className="w-full text-left px-4 py-2 text-[10px] font-medium text-[#a79c8e] dark:text-[#7d6f5c] hover:text-[#c9773e] dark:hover:text-[#d9772b] truncate flex items-center gap-2 transition-colors">
+                          <button key={nb.id} onClick={() => onSelectNotebook(folder.id, nb.id)} className="w-full text-left px-4 py-2 text-[11px] font-medium text-[#a79c8e] dark:text-[#7d6f5c] hover:text-[#c9773e] dark:hover:text-[#d9772b] truncate flex items-center gap-2 transition-colors">
                             <FileText className="w-3 h-3 shrink-0" />
                             {nb.name}
                           </button>
                         ))}
-                        {folder.notebooks.length === 0 && <p className="px-4 py-2 text-[9px] text-[#a79c8e] dark:text-[#7d6f5c]">Vazio</p>}
+                        {folder.notebooks.length === 0 && <p className="px-4 py-2 text-[11px] text-[#a79c8e] dark:text-[#7d6f5c]">Vazio</p>}
                       </motion.div>
                     )}
                   </AnimatePresence>
                 </div>
               ))}
-              {quizFolders.length === 0 && <p className="px-4 py-2 text-[10px] text-[#a79c8e] dark:text-[#7d6f5c]">Nenhuma pasta criada</p>}
+              {quizFolders.length === 0 && <p className="px-4 py-2 text-[11px] text-[#a79c8e] dark:text-[#7d6f5c]">Nenhuma pasta criada</p>}
             </div>
           </div>
         )}
@@ -282,7 +282,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
         {!collapsed && (
           <div className="space-y-1">
             <div className="px-4 flex items-center justify-between mb-2">
-              <p className="text-[9px] font-black text-[#a79c8e] dark:text-[#7d6f5c] uppercase tracking-[0.3em]">Flashcards</p>
+              <p className="text-[11px] font-black text-[#a79c8e] dark:text-[#7d6f5c] uppercase tracking-[0.3em]">Flashcards</p>
               <button onClick={() => setView('FLASHCARDS')} className="text-[#a79c8e] dark:text-[#7d6f5c] hover:text-[#473c33] dark:hover:text-[#f4ebdd]">
                 <Plus className="w-3 h-3" />
               </button>
@@ -295,7 +295,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
                   <span className="text-[11px] font-bold truncate">{folder.name}</span>
                 </button>
               ))}
-              {flashcardFolders.length === 0 && <p className="px-4 py-2 text-[10px] text-[#a79c8e] dark:text-[#7d6f5c]">Nenhum módulo criado</p>}
+              {flashcardFolders.length === 0 && <p className="px-4 py-2 text-[11px] text-[#a79c8e] dark:text-[#7d6f5c]">Nenhum módulo criado</p>}
             </div>
           </div>
         )}
@@ -305,7 +305,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
       {!questionSession && <div className={`p-6 bg-[#f4ebdd] dark:bg-[#272019] border-t border-[#eee6d6] dark:border-white/[0.06] ${collapsed ? 'px-4' : 'p-6'}`}>
         {!collapsed ? (
           <div className="space-y-3">
-            <div className="flex justify-between text-[8px] font-black text-[#a79c8e] dark:text-[#7d6f5c] uppercase tracking-widest">
+            <div className="flex justify-between text-[11px] font-black text-[#a79c8e] dark:text-[#7d6f5c] uppercase tracking-widest">
               <span>Progressão Nível {stats.level}</span>
               <span>{stats.xp % 1000}/1000</span>
             </div>
@@ -314,7 +314,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
             </div>
             <div className="flex justify-between items-center bg-[#fdfbf7] dark:bg-[#1c1712] p-3 rounded-xl border border-[#eee6d6] dark:border-white/[0.06]">
               <div className="flex flex-col">
-                <span className="text-[8px] font-black text-[#c9773e] dark:text-[#d9772b] uppercase tracking-widest">Moedas</span>
+                <span className="text-[11px] font-black text-[#c9773e] dark:text-[#d9772b] uppercase tracking-widest">Moedas</span>
                 <span className="text-sm font-black text-[#473c33] dark:text-[#f4ebdd]">{stats.coins}</span>
               </div>
               <Trophy className="w-4 h-4 text-[#c9773e] dark:text-[#d9772b]" />
@@ -324,7 +324,7 @@ const Sidebar: React.FC<SidebarProps> = ({ currentView, setView, quizFolders, fl
           <div className="flex flex-col items-center gap-4">
             <div className="relative">
               <Trophy className="w-6 h-6 text-[#c9773e] dark:text-[#d9772b]" />
-              <div className="absolute -top-2 -right-2 bg-[#c9773e] dark:bg-[#d9772b] text-white text-[8px] font-black w-4 h-4 rounded-full flex items-center justify-center">{stats.level}</div>
+              <div className="absolute -top-2 -right-2 bg-[#c9773e] dark:bg-[#d9772b] text-white text-[11px] font-black w-4 h-4 rounded-full flex items-center justify-center">{stats.level}</div>
             </div>
           </div>
         )}

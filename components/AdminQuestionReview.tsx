@@ -126,22 +126,22 @@ const DraftEditor: React.FC<{
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-[10px] font-black uppercase tracking-wide text-gray-400">Matéria</label>
+              <label className="text-[11px] font-black uppercase tracking-wide text-gray-400">Matéria</label>
               <input value={subjectRaw} onChange={e => setSubjectRaw(e.target.value)} className="w-full mt-1 bg-gray-50 rounded-xl px-3 py-2 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#fec8a2]" />
             </div>
             <div>
-              <label className="text-[10px] font-black uppercase tracking-wide text-gray-400">Assunto</label>
+              <label className="text-[11px] font-black uppercase tracking-wide text-gray-400">Assunto</label>
               <input value={topicRaw} onChange={e => setTopicRaw(e.target.value)} className="w-full mt-1 bg-gray-50 rounded-xl px-3 py-2 text-sm font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-[#fec8a2]" />
             </div>
           </div>
 
           <div>
-            <label className="text-[10px] font-black uppercase tracking-wide text-gray-400">Enunciado</label>
+            <label className="text-[11px] font-black uppercase tracking-wide text-gray-400">Enunciado</label>
             <textarea value={statement} onChange={e => setStatement(e.target.value)} rows={5} className="w-full mt-1 bg-gray-50 rounded-2xl px-4 py-3 text-sm text-gray-800 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#fec8a2]" />
           </div>
 
           <div>
-            <label className="text-[10px] font-black uppercase tracking-wide text-gray-400 mb-1 block">Alternativas — marque a correta</label>
+            <label className="text-[11px] font-black uppercase tracking-wide text-gray-400 mb-1 block">Alternativas — marque a correta</label>
             <div className="space-y-2">
               {alternatives.map((alt, idx) => (
                 <div key={alt.letter} className={`flex items-start gap-3 rounded-2xl border px-3 py-2.5 ${correctLetter === alt.letter ? 'border-[#fec8a2] bg-[#fff1e8]' : 'border-gray-100'}`}>
@@ -167,7 +167,7 @@ const DraftEditor: React.FC<{
           </div>
 
           <div>
-            <label className="text-[10px] font-black uppercase tracking-wide text-gray-400">Explicação</label>
+            <label className="text-[11px] font-black uppercase tracking-wide text-gray-400">Explicação</label>
             <textarea value={explanation} onChange={e => setExplanation(e.target.value)} rows={6} className="w-full mt-1 bg-gray-50 rounded-2xl px-4 py-3 text-sm text-gray-700 leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#fec8a2]" />
           </div>
         </div>
@@ -337,7 +337,7 @@ const AdminQuestionReview: React.FC<AdminQuestionReviewProps> = ({ uid, onBack }
               <button key={d.id} onClick={() => setEditingDraft(d)} className="w-full flex items-center gap-3 bg-white rounded-2xl border border-gray-100 px-5 py-3.5 hover:shadow-md hover:border-[#fed6ba] transition-all text-left">
                 <span className="w-9 h-9 rounded-xl bg-gray-50 flex items-center justify-center font-black text-xs text-gray-500 flex-shrink-0">{d.number}</span>
                 <p className="flex-1 min-w-0 text-sm text-gray-700 truncate">{d.statement}</p>
-                <span className={`text-[10px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full flex-shrink-0 flex items-center gap-1 ${STATUS_COLOR[d.status] ?? 'bg-gray-100 text-gray-600'}`}>
+                <span className={`text-[11px] font-black uppercase tracking-wide px-2.5 py-1 rounded-full flex-shrink-0 flex items-center gap-1 ${STATUS_COLOR[d.status] ?? 'bg-gray-100 text-gray-600'}`}>
                   {d.status === 'approved' && <CheckCircle2 className="w-3 h-3" />}
                   {d.status === 'needs_attention' && <AlertTriangle className="w-3 h-3" />}
                   {d.status === 'rejected' && <Trash2 className="w-3 h-3" />}

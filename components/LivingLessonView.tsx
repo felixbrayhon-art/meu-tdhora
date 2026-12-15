@@ -408,11 +408,11 @@ const LivingLessonView: React.FC<LivingLessonViewProps> = ({ subject, topic, pro
       <div className="mx-auto flex min-h-full w-full max-w-7xl items-center justify-center p-1 sm:p-4">
         <section className={`w-full overflow-hidden rounded-[32px] border shadow-[0_18px_48px_rgba(71,60,51,0.14)] dark:shadow-none ${RULE} ${CARD}`}>
           <header className={`flex flex-wrap items-center justify-between gap-4 border-b px-5 py-4 sm:px-7 ${RULE}`}>
-            <button onClick={onBack} className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 text-[10px] font-black uppercase tracking-[0.16em] transition-colors hover:bg-[#f7f3ed] dark:hover:bg-white/5 ${MUTED}`}>
+            <button onClick={onBack} className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-3 py-2 text-[11px] font-black uppercase tracking-[0.16em] transition-colors hover:bg-[#f7f3ed] dark:hover:bg-white/5 ${MUTED}`}>
               <ChevronLeft className="h-4 w-4" />
               Voltar
             </button>
-            <div className="flex items-center gap-2 rounded-full bg-[#fff6e8] px-3 py-2 text-[10px] font-black uppercase tracking-[0.18em] text-[#b4531d] dark:bg-[#3a2f22] dark:text-[#f5a46f]">
+            <div className="flex items-center gap-2 rounded-full bg-[#fff6e8] px-3 py-2 text-[11px] font-black uppercase tracking-[0.18em] text-[#b4531d] dark:bg-[#3a2f22] dark:text-[#f5a46f]">
               <span className="h-2 w-2 animate-pulse rounded-full bg-[#f5b84b]" />
               Aula viva
             </div>
@@ -423,17 +423,17 @@ const LivingLessonView: React.FC<LivingLessonViewProps> = ({ subject, topic, pro
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#fecc73] text-[#473c33] shadow-lg shadow-black/10">
                 <ScrollText className="h-6 w-6" />
               </div>
-              <p className="mt-8 text-[10px] font-black uppercase tracking-[0.3em] text-[#ffe6cd]">Aula ilustrada</p>
+              <p className="mt-8 text-[11px] font-black uppercase tracking-[0.3em] text-[#ffe6cd]">Aula ilustrada</p>
               <h1 className="mt-3 max-w-md text-3xl font-black uppercase leading-[0.98] tracking-tight sm:text-4xl">Sobre o que vamos aprender?</h1>
               <p className="mt-5 max-w-md text-sm font-medium leading-relaxed text-[#ffeada]">Escolha uma matéria e um assunto. A IA monta uma aula de três páginas, com quadros da lei, linha do tempo e revisão.</p>
               <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
                 <div className="rounded-2xl border border-white/20 bg-white/10 p-4">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-[#ffe6cd]">01</p>
+                  <p className="text-[11px] font-black uppercase tracking-widest text-[#ffe6cd]">01</p>
                   <p className="mt-2 text-sm font-bold text-white">Defina o tema</p>
                   <p className="mt-1 text-xs text-[#ffeada]">Comece pelo conteúdo que quer entender.</p>
                 </div>
                 <div className="rounded-2xl border border-white/20 bg-white/10 p-4">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-[#ffe6cd]">02</p>
+                  <p className="text-[11px] font-black uppercase tracking-widest text-[#ffe6cd]">02</p>
                   <p className="mt-2 text-sm font-bold text-white">Folheie a aula</p>
                   <p className="mt-1 text-xs text-[#ffeada]">Três páginas para virar no seu ritmo.</p>
                 </div>
@@ -442,7 +442,7 @@ const LivingLessonView: React.FC<LivingLessonViewProps> = ({ subject, topic, pro
 
             <div className="px-6 py-8 sm:px-10 sm:py-12">
               <div className="mb-8">
-                <p className={`text-[10px] font-black uppercase tracking-[0.24em] ${MUTED}`}>Vamos começar</p>
+                <p className={`text-[11px] font-black uppercase tracking-[0.24em] ${MUTED}`}>Vamos começar</p>
                 <h2 className={`mt-2 text-2xl font-black tracking-tight ${INK}`}>Escolha a matéria e o assunto</h2>
                 <p className={`mt-2 text-sm font-medium leading-relaxed ${MUTED}`}>Use termos específicos para a aula achar o material certo no seu acervo.</p>
               </div>
@@ -460,7 +460,7 @@ const LivingLessonView: React.FC<LivingLessonViewProps> = ({ subject, topic, pro
                     onAssunto={setAssuntoDigitado}
                     onEnter={comecar}
                     campo={`w-full rounded-2xl border bg-[#fdfbf7] px-4 py-4 text-sm font-semibold outline-none transition-all placeholder:text-[#b7ac9e] focus:border-[#f5b84b] focus:ring-4 focus:ring-[#f5b84b]/15 dark:bg-[#24251f] ${RULE} ${INK}`}
-                    rotulo={`mb-2 block text-[10px] font-black uppercase tracking-widest ${MUTED}`}
+                    rotulo={`mb-2 block text-[11px] font-black uppercase tracking-widest ${MUTED}`}
                   />
 
                   <button
@@ -472,7 +472,7 @@ const LivingLessonView: React.FC<LivingLessonViewProps> = ({ subject, topic, pro
                     Montar a aula
                     <ChevronRight className="h-4 w-4" />
                   </button>
-                  <p className={`mt-4 text-center text-[10px] font-bold uppercase tracking-wider ${MUTED}`}>{!pronto ? 'Escolha a matéria e o assunto para liberar o botão' : modoEdital ? 'Tudo pronto para montar a aula' : 'Pressione Enter no assunto para continuar'}</p>
+                  <p className={`mt-4 text-center text-[11px] font-bold uppercase tracking-wider ${MUTED}`}>{!pronto ? 'Escolha a matéria e o assunto para liberar o botão' : modoEdital ? 'Tudo pronto para montar a aula' : 'Pressione Enter no assunto para continuar'}</p>
                 </>
               ) : (
                 <>
@@ -517,7 +517,7 @@ const LivingLessonView: React.FC<LivingLessonViewProps> = ({ subject, topic, pro
         <button
           type="button"
           onClick={onBack}
-          className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-[10px] font-black uppercase tracking-[0.16em] transition-colors hover:bg-[#f7f3ed] dark:hover:bg-white/5 ${MUTED}`}
+          className={`inline-flex min-h-[44px] items-center gap-2 rounded-xl px-4 py-2 text-[11px] font-black uppercase tracking-[0.16em] transition-colors hover:bg-[#f7f3ed] dark:hover:bg-white/5 ${MUTED}`}
         >
           <ChevronLeft className="h-4 w-4" />
           Cancelar e escolher outro assunto

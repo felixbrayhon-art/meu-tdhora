@@ -63,7 +63,7 @@ const Secao: React.FC<{ titulo: string; aberta: boolean; onAbrir: () => void; re
       aria-expanded={aberta}
       className="flex min-h-12 w-full items-center gap-3 px-4 text-left"
     >
-      <span className="flex-1 text-[10px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">{titulo}</span>
+      <span className="flex-1 text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">{titulo}</span>
       {/* O resumo diz o que está escolhido ali dentro, para o bloco fechado não
           virar uma gaveta cega. */}
       {!aberta && resumo && <span className="max-w-[45%] truncate text-[11px] font-bold text-[#8f8375] dark:text-[#a89680]">{resumo}</span>}
@@ -76,7 +76,7 @@ const Secao: React.FC<{ titulo: string; aberta: boolean; onAbrir: () => void; re
 );
 
 const Rotulo: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <span className="mb-1.5 block text-[10px] font-black uppercase tracking-[0.15em] text-[#a79c8e]">{children}</span>
+  <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.15em] text-[#a79c8e]">{children}</span>
 );
 
 const Cores: React.FC<{ cores: string[]; valor?: string; nome: string; onEscolher: (cor: string) => void }> = ({ cores, valor, nome, onEscolher }) => (
@@ -95,7 +95,7 @@ const Cores: React.FC<{ cores: string[]; valor?: string; nome: string; onEscolhe
         style={{ background: cor }}
       />
     ))}
-    <label className="flex h-9 items-center gap-1 rounded-full border border-[#d7c9b7] bg-white px-2 text-[10px] font-bold text-[#66584b]">Outra cor<input type="color" aria-label={`Escolher outra cor para ${nome}`} value={valor || cores[0]} onChange={(e) => onEscolher(e.target.value)} className="h-6 w-6 cursor-pointer border-0 bg-transparent p-0" /></label>
+    <label className="flex h-9 items-center gap-1 rounded-full border border-[#d7c9b7] bg-white px-2 text-[11px] font-bold text-[#66584b]">Outra cor<input type="color" aria-label={`Escolher outra cor para ${nome}`} value={valor || cores[0]} onChange={(e) => onEscolher(e.target.value)} className="h-6 w-6 cursor-pointer border-0 bg-transparent p-0" /></label>
   </div>
 );
 
@@ -220,7 +220,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
                 role="radio"
                 aria-checked={angulo === valor}
                 onClick={() => setAngulo(valor)}
-                className={`min-h-9 flex-1 rounded-xl px-1 text-[9px] font-black uppercase tracking-widest transition-colors ${
+                className={`min-h-9 flex-1 rounded-xl px-1 text-[11px] font-black uppercase tracking-widest transition-colors ${
                   angulo === valor ? 'bg-[#473c33] text-white dark:bg-[#f0e89f] dark:text-[#2a2a20]' : 'text-[#8f8375] hover:text-[#473c33] dark:text-[#a89680]'
                 }`}
               >
@@ -242,7 +242,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
                 onClick={() => abrirAba(id)}
                 /* A cor da aba aberta vem da regra de [role=tab][aria-selected=true] do index.css, a mesma
                    das outras barras do app — pintar aqui só criaria uma segunda aparência de aba. */
-                className={`min-h-10 flex-1 shrink-0 rounded-xl px-3 text-[10px] font-black uppercase tracking-widest transition-colors ${
+                className={`min-h-10 flex-1 shrink-0 rounded-xl px-3 text-[11px] font-black uppercase tracking-widest transition-colors ${
                   aba === id ? '' : 'text-[#8f8375] hover:text-[#473c33] dark:text-[#a89680]'
                 }`}
               >
@@ -475,7 +475,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
                     role="radio"
                     aria-checked={pose === p}
                     onClick={() => mudar({ animacao: p })}
-                    className={`min-h-10 rounded-xl px-3 text-[10px] font-black uppercase tracking-wide transition-colors ${
+                    className={`min-h-10 rounded-xl px-3 text-[11px] font-black uppercase tracking-wide transition-colors ${
                       pose === p ? 'bg-[#e96f34] text-white' : 'bg-[#f0e8dc] text-[#8f8375] hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]'
                     }`}
                   >
@@ -503,7 +503,7 @@ const MascoteStudio: React.FC<MascoteStudioProps> = ({ characterId, onBack, onCo
           <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3">
             <span className="min-w-0">
               <span className="block truncate text-sm font-black uppercase tracking-wide text-[#473c33] dark:text-[#f4ebdd]" aria-live="polite">{cfg?.nome || 'Mascote'}</span>
-              <span className="block text-[10px] font-bold uppercase tracking-[0.14em] text-[#a79c8e]">{criado ? 'Montado por você' : 'Personagem pronto'}</span>
+              <span className="block text-[11px] font-bold uppercase tracking-[0.14em] text-[#a79c8e]">{criado ? 'Montado por você' : 'Personagem pronto'}</span>
             </span>
             <button
               type="button"

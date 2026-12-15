@@ -196,16 +196,16 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
         <div className="text-right">
           <h2 className="text-3xl font-black tracking-tighter">MÓDULO SOCIAL</h2>
           {codeState === 'pronto' && friendCode ? (
-            <p className="text-[10px] font-bold text-[#fecc73] uppercase tracking-widest">SEU CÓDIGO: {friendCode}</p>
+            <p className="text-[11px] font-bold text-[#fecc73] uppercase tracking-widest">SEU CÓDIGO: {friendCode}</p>
           ) : codeState === 'carregando' ? (
-            <p className="text-[10px] font-bold text-[#fecc73] uppercase tracking-widest">GERANDO SEU CÓDIGO: {NOME_DO_PASSO[codeStep]}...</p>
+            <p className="text-[11px] font-bold text-[#fecc73] uppercase tracking-widest">GERANDO SEU CÓDIGO: {NOME_DO_PASSO[codeStep]}...</p>
           ) : (
             <div className="text-right">
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#e96f34]">SEM CÓDIGO: {codeError}</p>
+              <p className="text-[11px] font-bold uppercase tracking-widest text-[#e96f34]">SEM CÓDIGO: {codeError}</p>
               <button
                 type="button"
                 onClick={() => setCodeTry((n) => n + 1)}
-                className="mt-1 min-h-[32px] rounded-lg bg-[#473c33] px-3 text-[10px] font-black uppercase tracking-widest text-white"
+                className="mt-1 min-h-[32px] rounded-lg bg-[#473c33] px-3 text-[11px] font-black uppercase tracking-widest text-white"
               >
                 Tentar de novo
               </button>
@@ -219,12 +219,12 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
         <div className="lg:col-span-4 flex flex-col gap-6">
           <div className="bg-white rounded-[40px] p-6 shadow-xl border border-gray-100 flex-1 overflow-hidden flex flex-col">
             <div className="flex bg-gray-100 p-1 rounded-2xl mb-6">
-              <button onClick={() => setActiveTab('FRIENDS')} className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all ${activeTab === 'FRIENDS' ? 'bg-white text-[#473c33] shadow-md' : 'text-gray-400'}`}>
+              <button onClick={() => setActiveTab('FRIENDS')} className={`flex-1 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all ${activeTab === 'FRIENDS' ? 'bg-white text-[#473c33] shadow-md' : 'text-gray-400'}`}>
                 Amigos
               </button>
-              <button onClick={() => setActiveTab('FEED')} className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all relative ${activeTab === 'FEED' ? 'bg-white text-[#473c33] shadow-md' : 'text-gray-400'}`}>
+              <button onClick={() => setActiveTab('FEED')} className={`flex-1 py-3 rounded-xl text-[11px] font-black uppercase tracking-widest transition-all relative ${activeTab === 'FEED' ? 'bg-white text-[#473c33] shadow-md' : 'text-gray-400'}`}>
                 Pedidos
-                {incomingRequests.length > 0 && <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[8px] rounded-full flex items-center justify-center">{incomingRequests.length}</span>}
+                {incomingRequests.length > 0 && <span className="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[11px] rounded-full flex items-center justify-center">{incomingRequests.length}</span>}
               </button>
             </div>
 
@@ -251,9 +251,9 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
                         </svg>
                       </button>
                     </div>
-                    {addFriendStatus && <p className="text-[10px] font-bold text-gray-400 mt-2 px-1">{addFriendStatus}</p>}
+                    {addFriendStatus && <p className="text-[11px] font-bold text-gray-400 mt-2 px-1">{addFriendStatus}</p>}
                   </div>
-                  {friends.length === 0 && <p className="text-[10px] font-bold text-gray-300 uppercase tracking-widest text-center py-8">Adicione um amigo pelo código dele</p>}
+                  {friends.length === 0 && <p className="text-[11px] font-bold text-gray-300 uppercase tracking-widest text-center py-8">Adicione um amigo pelo código dele</p>}
                   {friends.map((f) => (
                     <button
                       key={f.id}
@@ -269,7 +269,7 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
                       </div>
                       <div className="text-left flex-1">
                         <p className="text-sm font-black text-[#473c33] leading-none uppercase ">{f.name}</p>
-                        <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-1">
+                        <p className="text-[11px] font-bold text-gray-400 uppercase tracking-widest mt-1">
                           Nível {f.level} • {f.status}
                         </p>
                       </div>
@@ -280,16 +280,16 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
                 <div className="space-y-6">
                   <div>
                     <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest px-2 mb-3">RECEBIDOS</h3>
-                    {incomingRequests.length === 0 && <p className="text-[10px] font-bold text-gray-300 px-2">Nenhum pedido pendente.</p>}
+                    {incomingRequests.length === 0 && <p className="text-[11px] font-bold text-gray-300 px-2">Nenhum pedido pendente.</p>}
                     <div className="space-y-3">
                       {incomingRequests.map((r) => (
                         <div key={r.id} className="bg-gray-50 rounded-3xl p-4 border border-gray-100 flex items-center gap-3">
                           <div className="w-8 h-8 rounded-lg flex-shrink-0" style={{ backgroundColor: r.fromAvatarColor }}></div>
                           <span className="text-xs font-black flex-1">{r.fromName}</span>
-                          <button onClick={() => handleRespond(r, true)} className="bg-[#b1c77b] text-white text-[9px] font-black uppercase px-3 py-2 rounded-xl">
+                          <button onClick={() => handleRespond(r, true)} className="bg-[#b1c77b] text-white text-[11px] font-black uppercase px-3 py-2 rounded-xl">
                             Aceitar
                           </button>
-                          <button onClick={() => handleRespond(r, false)} className="bg-gray-200 text-gray-500 text-[9px] font-black uppercase px-3 py-2 rounded-xl">
+                          <button onClick={() => handleRespond(r, false)} className="bg-gray-200 text-gray-500 text-[11px] font-black uppercase px-3 py-2 rounded-xl">
                             Recusar
                           </button>
                         </div>
@@ -298,12 +298,12 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
                   </div>
                   <div>
                     <h3 className="text-xs font-black text-gray-400 uppercase tracking-widest px-2 mb-3">ENVIADOS</h3>
-                    {outgoingRequests.length === 0 && <p className="text-[10px] font-bold text-gray-300 px-2">Nenhum pedido enviado.</p>}
+                    {outgoingRequests.length === 0 && <p className="text-[11px] font-bold text-gray-300 px-2">Nenhum pedido enviado.</p>}
                     <div className="space-y-3">
                       {outgoingRequests.map((r) => (
                         <div key={r.id} className="bg-gray-50 rounded-3xl p-4 border border-gray-100 flex items-center gap-3">
                           <span className="text-xs font-black text-gray-400 flex-1">Aguardando resposta...</span>
-                          <button onClick={() => cancelFriendRequest(r.id)} className="bg-gray-200 text-gray-500 text-[9px] font-black uppercase px-3 py-2 rounded-xl">
+                          <button onClick={() => cancelFriendRequest(r.id)} className="bg-gray-200 text-gray-500 text-[11px] font-black uppercase px-3 py-2 rounded-xl">
                             Cancelar
                           </button>
                         </div>
@@ -337,7 +337,7 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
                   <div className="w-12 h-12 rounded-2xl" style={{ backgroundColor: selectedFriend.avatarColor }}></div>
                   <div>
                     <h3 className="text-xl font-black tracking-tight">{selectedFriend.name}</h3>
-                    <p className="text-[10px] font-bold text-[#b1c77b] uppercase tracking-widest">{selectedFriend.status}</p>
+                    <p className="text-[11px] font-bold text-[#b1c77b] uppercase tracking-widest">{selectedFriend.status}</p>
                   </div>
                 </div>
                 <div className="flex gap-2">
@@ -375,7 +375,7 @@ const SocialModule: React.FC<SocialModuleProps> = ({ myUid, myStats, isLoggedIn,
                     <div className={`max-w-[70%] p-4 rounded-[25px] ${m.senderId === myUid ? 'bg-[#fec868] text-white rounded-br-none shadow-xl shadow-[#fecc73]/10 dark:shadow-black/30' : 'bg-gray-100 text-[#473c33] rounded-bl-none'}`}>
                       <p className="text-xs font-black mb-1">{m.senderName}</p>
                       <p className="text-sm font-medium leading-relaxed">{m.text}</p>
-                      <p className={`text-[8px] mt-2 font-bold uppercase opacity-50 ${m.senderId === myUid ? 'text-right' : 'text-left'}`}>
+                      <p className={`text-[11px] mt-2 font-bold uppercase opacity-50 ${m.senderId === myUid ? 'text-right' : 'text-left'}`}>
                         {new Date(m.timestamp).toLocaleTimeString([], {
                           hour: '2-digit',
                           minute: '2-digit',

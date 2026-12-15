@@ -57,7 +57,7 @@ export const BackupSection: React.FC = () => {
 
   return (
     <div>
-      <label className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-4 block">Backup dos seus dados</label>
+      <label className="text-[11px] font-black text-gray-400 uppercase tracking-widest mb-4 block">Backup dos seus dados</label>
       <div className="rounded-[30px] border border-[#fff0d5] bg-white p-6">
         <p className="text-sm font-semibold text-[#473c33]">Anotações, cadernos, flashcards, edital, revisões, arquivos do Drive e desenhos ficam guardados neste navegador.</p>
         <p className="mt-1 text-xs font-medium text-gray-500">Baixe um backup para guardar uma cópia ou levar tudo para outro aparelho ou endereço do app.</p>

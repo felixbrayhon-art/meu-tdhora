@@ -68,7 +68,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, isLoading, error, onClo
               </div>
 
               <div className="relative z-10 py-10 pl-2">
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#c9773e]/20 bg-white/55 px-3.5 py-2 text-[9px] font-black uppercase tracking-[0.2em] text-[#a65c2f] dark:border-[#fec868]/20 dark:bg-white/[0.06] dark:text-[#fed386]">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#c9773e]/20 bg-white/55 px-3.5 py-2 text-[11px] font-black uppercase tracking-[0.2em] text-[#a65c2f] dark:border-[#fec868]/20 dark:bg-white/[0.06] dark:text-[#fed386]">
                   <Cloud className="h-3.5 w-3.5" />
                   Seu foco, sincronizado
                 </div>
@@ -85,14 +85,14 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, isLoading, error, onClo
                 </p>
               </div>
 
-              <div className="relative z-10 flex items-center justify-between gap-3 border-t border-[#473c33]/15 pl-2 pt-5 text-[10px] font-bold leading-5 text-[#725e4a] dark:border-white/10 dark:text-[#c8c5a9]">
+              <div className="relative z-10 flex items-center justify-between gap-3 border-t border-[#473c33]/15 pl-2 pt-5 text-[11px] font-bold leading-5 text-[#725e4a] dark:border-white/10 dark:text-[#c8c5a9]">
                 <div className="flex items-center gap-3">
                   <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#e96f34]/10 text-[#e96f34] dark:bg-[#fec868]/10 dark:text-[#fec868]">
                     <BookOpen className="h-4 w-4" />
                   </div>
                   <span>Entrar é opcional. Você pode continuar usando o app neste dispositivo.</span>
                 </div>
-                <span className="hidden shrink-0 text-[9px] font-black tracking-widest opacity-60 sm:block">01 / 02</span>
+                <span className="hidden shrink-0 text-[11px] font-black tracking-widest opacity-60 sm:block">01 / 02</span>
               </div>
             </aside>
 
@@ -117,8 +117,8 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, isLoading, error, onClo
 
               <div className="relative z-10 mx-auto w-full max-w-md">
                 <div className="mb-8 inline-flex items-center gap-2 border-b-2 border-[#e96f34]/35 pb-2 pr-8">
-                  <span className="text-[10px] font-black uppercase tracking-[0.24em] text-[#c9773e] dark:text-[#f3a06c]">Sua conta ToDAHORA</span>
-                  <span className="text-[9px] font-black tracking-widest text-[#a79c8e] dark:text-[#aaa891]">02 / 02</span>
+                  <span className="text-[11px] font-black uppercase tracking-[0.24em] text-[#c9773e] dark:text-[#f3a06c]">Sua conta ToDAHORA</span>
+                  <span className="text-[11px] font-black tracking-widest text-[#a79c8e] dark:text-[#aaa891]">02 / 02</span>
                 </div>
 
                 <div className="mb-8">
@@ -152,7 +152,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, isLoading, error, onClo
 
                 <div className="my-6 flex items-center gap-3" aria-hidden="true">
                   <div className="h-px flex-1 bg-[#e9e0d4] dark:bg-white/[0.1]" />
-                  <span className="text-[9px] font-black uppercase tracking-[0.18em] text-[#a79c8e] dark:text-[#aaa891]">ou</span>
+                  <span className="text-[11px] font-black uppercase tracking-[0.18em] text-[#a79c8e] dark:text-[#aaa891]">ou</span>
                   <div className="h-px flex-1 bg-[#e9e0d4] dark:bg-white/[0.1]" />
                 </div>
 
@@ -165,7 +165,7 @@ const LoginModal: React.FC<LoginModalProps> = ({ isOpen, isLoading, error, onClo
                   Continuar sem entrar
                 </button>
 
-                <p className="mt-5 text-center text-[10px] font-medium leading-5 text-[#a79c8e] dark:text-[#aaa891]">
+                <p className="mt-5 text-center text-[11px] font-medium leading-5 text-[#a79c8e] dark:text-[#aaa891]">
                   Seus dados locais continuam disponíveis neste navegador.
                 </p>
               </div>

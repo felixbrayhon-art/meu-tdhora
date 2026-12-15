@@ -85,7 +85,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
     <div className="hub-main-layout space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-700 pb-28">
 
       <section aria-labelledby="hub-section-title" className="hub-section-heading px-1">
-        <p className="mb-1 flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.24em] text-[#b65f2e] dark:text-[#e8894a]">
+        <p className="mb-1 flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.24em] text-[#b65f2e] dark:text-[#e8894a]">
           <span aria-hidden="true" className="h-2 w-2 rounded-full bg-[#e96f34] shadow-[0_0_0_4px_rgba(233,111,52,0.12)]" />
           {sectionIntro[activeTab].eyebrow}
         </p>
@@ -181,7 +181,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                         </div>
                         <div className="text-left">
                           <h3 className="font-logo text-2xl uppercase">{stats.studyProfile === 'FACULDADE' ? 'MINHA GRADE CURRICULAR - VISUALIZAR E EDITAR' : 'MEU EDITAL - VISUALIZAR E EDITAR'}</h3>
-                          <p className="text-[#fed386] font-bold text-[10px] uppercase tracking-widest mt-1">{stats.studyProfile === 'FACULDADE' ? 'Gerencie as disciplinas e o progresso do seu período' : 'Gerencie seu conteúdo programático e progresso verticalizado'}</p>
+                          <p className="text-[#fed386] font-bold text-[11px] uppercase tracking-widest mt-1">{stats.studyProfile === 'FACULDADE' ? 'Gerencie as disciplinas e o progresso do seu período' : 'Gerencie seu conteúdo programático e progresso verticalizado'}</p>
                         </div>
                       </div>
                       <div className="bg-[#fec868] text-white p-4 rounded-2xl group-hover:bg-white group-hover:text-[#fec868] transition-all">
@@ -201,9 +201,9 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                         <div className="text-left">
                           <div className="flex items-center gap-2">
                             <h3 className="font-logo text-2xl uppercase">MEU CICLO DE ESTUDO</h3>
-                            <span className="bg-white/20 px-2 py-0.5 rounded-lg text-[8px] font-black uppercase tracking-widest border border-white/10">INTERLIGADO</span>
+                            <span className="bg-white/20 px-2 py-0.5 rounded-lg text-[11px] font-black uppercase tracking-widest border border-white/10">INTERLIGADO</span>
                           </div>
-                          <p className="text-[#42251d] dark:text-[#f4ebdd] font-bold text-[10px] uppercase tracking-widest mt-1">{stats.studyProfile === 'FACULDADE' ? 'Intercale matérias automaticamente com base nos pesos da sua grade curricular' : 'Intercale matérias automaticamente com base nos pesos do seu edital'}</p>
+                          <p className="text-[#42251d] dark:text-[#f4ebdd] font-bold text-[11px] uppercase tracking-widest mt-1">{stats.studyProfile === 'FACULDADE' ? 'Intercale matérias automaticamente com base nos pesos da sua grade curricular' : 'Intercale matérias automaticamente com base nos pesos do seu edital'}</p>
                         </div>
                       </div>
                       <div className="bg-white text-[#fec868] dark:text-[#42251d] p-4 rounded-2xl group-hover:bg-[#ec9700] group-hover:text-[#28150d] transition-all shadow-lg">
@@ -226,7 +226,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                     esta porta de entrada. */}
                 <div className="hub-section-label col-span-full flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-2">
                   <h3 className="font-logo text-sm uppercase tracking-[0.18em] text-[#473c33] dark:text-[#f2efd2]">Estudar</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-[#b7aa96]">praticar e consultar</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-[#b7aa96]">praticar e consultar</p>
                 </div>
 
 <button onClick={() => setView('DRIVE_READER')} className={`p-6 rounded-[30px] text-left border transition-all hover:shadow-xl hover:scale-[1.02] group relative overflow-hidden animate-in zoom-in-95 duration-300 bg-white dark:bg-[#272019] border-gray-100 dark:border-white/[0.06] shadow-sm dark:shadow-none`}>
@@ -236,7 +236,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                   <h2 className="font-logo text-2xl mb-2 uppercase">
                     BIBLIOTECA <span className="text-[#fed386]">drive</span>
                   </h2>
-                  <p className={`text-sm font-bold uppercase tracking-widest text-[10px] text-gray-400 dark:text-[#7d6f5c]`}>Livros & PDFs do Drive</p>
+                  <p className={`text-sm font-bold uppercase tracking-widest text-[11px] text-gray-400 dark:text-[#7d6f5c]`}>Livros & PDFs do Drive</p>
                 </button>
 
 
@@ -248,26 +248,26 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                     <h2 className="font-logo text-2xl mb-2 uppercase">
                       REVISÃO <span className="text-[#b1c77b]">import.</span>
                     </h2>
-                    <p className={`text-sm font-bold uppercase tracking-widest text-[10px] text-gray-400 dark:text-[#7d6f5c]`}>Banco de questões (admin)</p>
+                    <p className={`text-sm font-bold uppercase tracking-widest text-[11px] text-gray-400 dark:text-[#7d6f5c]`}>Banco de questões (admin)</p>
                   </button>
                 )}
 
                 {SHOW_VR_METHOD_CARD && (
                 <button type="button" disabled aria-describedby="vr-method-status" className={`p-6 rounded-[30px] text-left border transition-all cursor-not-allowed opacity-75 group relative overflow-hidden animate-in zoom-in-95 duration-300 delay-75 bg-white dark:bg-[#272019] border-gray-100 dark:border-white/[0.06] shadow-sm dark:shadow-none`}>
-                  <span id="vr-method-status" className="absolute top-5 right-5 rounded-full bg-[#fff1e8] px-2.5 py-1 text-[9px] font-black uppercase tracking-wider text-[#b65f2e] dark:bg-[#3a2f22] dark:text-[#e8a46f]">Em desenvolvimento</span>
+                  <span id="vr-method-status" className="absolute top-5 right-5 rounded-full bg-[#fff1e8] px-2.5 py-1 text-[11px] font-black uppercase tracking-wider text-[#b65f2e] dark:bg-[#3a2f22] dark:text-[#e8a46f]">Em desenvolvimento</span>
                   <div className={`mb-8 w-12 h-12 rounded-2xl flex items-center justify-center relative z-10 shadow-sm bg-[#fff6e8] dark:bg-[#3a2f22] text-[#fec868] dark:text-[#d9772b]`}>
                     <Search className="w-7 h-7" />
                   </div>
                   <h2 className="font-logo text-2xl mb-2 relative z-10 uppercase">
                     Método <span className="text-[#fecc73]">VR</span>
                   </h2>
-                  <p className={`text-sm mb-4 relative z-10 font-bold uppercase tracking-widest text-[10px] text-gray-400 dark:text-[#7d6f5c]`}>Engenharia reversa de questões</p>
+                  <p className={`text-sm mb-4 relative z-10 font-bold uppercase tracking-widest text-[11px] text-gray-400 dark:text-[#7d6f5c]`}>Engenharia reversa de questões</p>
                 </button>
                 )}
 
                 <div className="hub-section-label col-span-full flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-2">
                   <h3 className="font-logo text-sm uppercase tracking-[0.18em] text-[#473c33] dark:text-[#f2efd2]">Escrever</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-[#b7aa96]">anotar à mão</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-[#b7aa96]">anotar à mão</p>
                 </div>
 
                 <button onClick={() => setView('NOTES')} className={`p-6 rounded-[30px] text-left border transition-all hover:shadow-xl hover:scale-[1.02] group relative overflow-hidden animate-in zoom-in-95 duration-300 bg-white dark:bg-[#272019] border-gray-100 dark:border-white/[0.06] shadow-sm dark:shadow-none`}>
@@ -277,7 +277,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                   <h2 className="font-logo text-2xl mb-2 uppercase">
                     ANOTA<span className="text-[#fecc73]">ções</span>
                   </h2>
-                  <p className={`text-sm font-bold uppercase tracking-widest text-[10px] text-gray-400 dark:text-[#7d6f5c]`}>Escreva à mão</p>
+                  <p className={`text-sm font-bold uppercase tracking-widest text-[11px] text-gray-400 dark:text-[#7d6f5c]`}>Escreva à mão</p>
                 </button>
 
 
@@ -286,13 +286,13 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                     <BookOpen className="w-7 h-7" />
                   </div>
                   <h2 className="font-logo text-2xl mb-2 uppercase">CADERNO <span className="text-[#e96f34] dark:text-[#d9772b]">digital</span></h2>
-                  <p className={`text-sm font-bold uppercase tracking-widest text-[10px] text-gray-400 dark:text-[#7d6f5c]`}>Escrita, PDFs e desenhos</p>
+                  <p className={`text-sm font-bold uppercase tracking-widest text-[11px] text-gray-400 dark:text-[#7d6f5c]`}>Escrita, PDFs e desenhos</p>
                 </button>
 
 
                 <div className="hub-section-label col-span-full flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-2">
                   <h3 className="font-logo text-sm uppercase tracking-[0.18em] text-[#473c33] dark:text-[#f2efd2]">Aulas com IA</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-[#b7aa96]">a IA ensina o conteúdo para você</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-[#b7aa96]">a IA ensina o conteúdo para você</p>
                 </div>
 
 <button onClick={() => setView('SAVED_GUIDED_LESSONS')} className={`p-6 rounded-[30px] text-left border transition-all hover:shadow-xl hover:scale-[1.02] group relative overflow-hidden animate-in zoom-in-95 duration-300 delay-200 bg-white dark:bg-[#272019] border-[#fff0d5] dark:border-white/[0.06] shadow-sm dark:shadow-none`}>
@@ -302,7 +302,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                   <h2 className="font-logo text-2xl mb-2 uppercase">
                     AULAS <span className="text-[#fecc73]">salvas</span>
                   </h2>
-                  <p className={`text-sm font-bold uppercase tracking-widest text-[10px] text-gray-400 dark:text-[#7d6f5c]`}>Biblioteca Offline</p>
+                  <p className={`text-sm font-bold uppercase tracking-widest text-[11px] text-gray-400 dark:text-[#7d6f5c]`}>Biblioteca Offline</p>
                 </button>
 
 
@@ -313,7 +313,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                   <h2 className="font-logo text-3xl mb-2 uppercase leading-none">
                     AULA <span className="text-[#fecc73]">GUIADA</span>
                   </h2>
-                  <p className="text-[#fed386]/80 text-[10px] font-bold uppercase tracking-widest mb-6">Explicação contínua · revisão ativa</p>
+                  <p className="text-[#fed386]/80 text-[11px] font-bold uppercase tracking-widest mb-6">Explicação contínua · revisão ativa</p>
 
                   <div className="flex flex-col gap-2 relative z-10">
                     <input type="text" placeholder="Disciplina (ex.: Português)" value={guidedSubject} onChange={(e) => setGuidedSubject(e.target.value)} className="w-full bg-white/10 border border-white/20 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#fecc73] transition-all placeholder:text-white/30" />
@@ -409,7 +409,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
 
                 <div className="hub-section-label col-span-full flex flex-wrap items-baseline gap-x-3 gap-y-1 pt-2">
                   <h3 className="font-logo text-sm uppercase tracking-[0.18em] text-[#473c33] dark:text-[#f2efd2]">Organizar</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-[#b7aa96]">tempo e rotina</p>
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-gray-500 dark:text-[#b7aa96]">tempo e rotina</p>
                 </div>
 
 <button
@@ -424,7 +424,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                   <h2 className="font-logo text-3xl mb-2 uppercase">
                     BLOCO <span className="text-[#fdad74]">IMUTÁVEL</span>
                   </h2>
-                  <p className={`text-[10px] font-bold uppercase tracking-widest leading-tight text-gray-400 dark:text-[#7d6f5c]`}>{'Timer Dinâmico 40min'}</p>
+                  <p className={`text-[11px] font-bold uppercase tracking-widest leading-tight text-gray-400 dark:text-[#7d6f5c]`}>{'Timer Dinâmico 40min'}</p>
                   <div className="mt-4 flex gap-1">
                     <span className="w-2 h-2 rounded-full bg-[#fdb887]"></span>
                     <span className="w-2 h-2 rounded-full bg-[#fed386]"></span>
@@ -450,14 +450,14 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                 <Calendar className="w-7 h-7" />
               </div>
               <h2 className="font-logo text-2xl mb-2 uppercase">CRONOGRAMA</h2>
-              <p className="text-gray-400 dark:text-[#7d6f5c] text-xs font-bold uppercase tracking-widest text-[10px]">Ciclo de Estudo</p>
+              <p className="text-gray-400 dark:text-[#7d6f5c] text-xs font-bold uppercase tracking-widest text-[11px]">Ciclo de Estudo</p>
             </button>
             <button onClick={() => setView('FOCUS_MODE')} className="hub-focus-card p-6 rounded-[30px] text-left relative overflow-hidden group transition-all hover:scale-[1.02] hover:shadow-xl animate-in zoom-in-95 duration-300 delay-150 shadow-[#ffe6b9]/60 dark:shadow-black/30">
               <div className="mb-8 w-12 h-12 bg-[#42251d]/10 text-[#8c2c0b] dark:bg-white/10 dark:text-[#f0e89f] rounded-2xl flex items-center justify-center backdrop-blur-sm">
                 <Bell className="w-7 h-7" />
               </div>
               <h2 className="font-logo text-2xl mb-2 uppercase">PAUSAS & LEMBRETES</h2>
-              <p className="text-[#705a4d] dark:text-[#f4ebdd] text-[10px] font-bold uppercase tracking-widest">Água, medicação e transição</p>
+              <p className="text-[#705a4d] dark:text-[#f4ebdd] text-[11px] font-bold uppercase tracking-widest">Água, medicação e transição</p>
             </button>
           </>
         )}
@@ -492,7 +492,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
                 <AlertTriangle className="w-12 h-12" />
               </div>
               <h2 className="font-logo text-2xl leading-none uppercase">EMERGÊNCIA</h2>
-              <p className="text-white/80 text-[10px] font-bold uppercase tracking-widest mt-2">Dê o primeiro passo agora</p>
+              <p className="text-white/80 text-[11px] font-bold uppercase tracking-widest mt-2">Dê o primeiro passo agora</p>
             </button>
           </>
         )}
@@ -509,7 +509,7 @@ const Hub: React.FC<HubProps> = ({ setView, setTimerMode, flashcardCount, stats,
           <p className="text-gray-500 dark:text-[#a89680] font-medium text-sm leading-relaxed px-6">
             Olá, sou o <span className="text-[#473c33] dark:text-[#f4ebdd] font-black ">Brayhon</span>. Criei este app para ser um espaço de estudo seguro para pessoas neurodivergentes. Também tenho <span className="text-[#fdad74] dark:text-[#d9772b] font-bold">TDAH</span> e sei que cada pessoa encontra o foco do seu jeito.
           </p>
-          <p className="text-gray-300 dark:text-[#7d6f5c] font-bold text-[10px] uppercase tracking-[0.3em]">Criado com propósito • TDAH ORA</p>
+          <p className="text-gray-300 dark:text-[#7d6f5c] font-bold text-[11px] uppercase tracking-[0.3em]">Criado com propósito • TDAH ORA</p>
         </div>
       </footer>
     </div>

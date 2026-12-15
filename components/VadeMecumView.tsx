@@ -156,11 +156,11 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
 
     return (
       <article key={article.numero} className="vade-book-page relative flex flex-col overflow-clip bg-[#fffaf0] px-6 py-7 text-[#473c33] sm:px-9 sm:py-9 md:px-10 dark:bg-[#292a23] dark:text-[#eee9d0]">
-        <div className="mb-7 flex items-center justify-between gap-4 border-b border-[#d8c7a9]/70 pb-3 text-[10px] font-bold uppercase tracking-[0.18em] text-[#9c8666] dark:border-[#4a493d] dark:text-[#b5ad8c]">
+        <div className="mb-7 flex items-center justify-between gap-4 border-b border-[#d8c7a9]/70 pb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-[#9c8666] dark:border-[#4a493d] dark:text-[#b5ad8c]">
           <span className="truncate">{currentLaw.shortName}</span>
           <span className="shrink-0">{pageNumber}</span>
         </div>
-        {context && <p className="mb-3 text-[10px] font-black uppercase tracking-[0.2em] text-[#bb5c2b] dark:text-[#f28a4c]">{context}</p>}
+        {context && <p className="mb-3 text-[11px] font-black uppercase tracking-[0.2em] text-[#bb5c2b] dark:text-[#f28a4c]">{context}</p>}
         <h3 className="mb-5 font-serif text-2xl font-bold leading-tight sm:text-3xl">Art. {article.numero}</h3>
         <div className="vade-book-page-content min-h-0 flex-1 overflow-y-auto pr-2 font-serif leading-[1.75]" style={{ fontSize: `${bookTextSizes[bookTextSizeIndex]}px` }}>
           <div className="space-y-4">
@@ -224,7 +224,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
                       <button type="button" onClick={() => { cancelPageTurn(); setCatalogLaw(lei); setCatalogOpen(false); }} className="w-full rounded-xl border border-gray-100 px-4 py-3 text-left transition hover:border-[#fed6ba] hover:bg-[#fff7f0] dark:border-white/[0.08] dark:hover:border-[#e96f34]/50 dark:hover:bg-white/5">
                         <p className="flex flex-wrap items-center gap-2 font-black text-gray-900 dark:text-[#f4ebdd]">
                           {tituloLei(lei)}
-                          {lei.versao === 'compilada' && <span className="rounded-full bg-[#e7efdc] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-[#3d5a1f] dark:bg-[#34392c] dark:text-[#b9d08a]">texto atualizado</span>}
+                          {lei.versao === 'compilada' && <span className="rounded-full bg-[#e7efdc] px-2 py-0.5 text-[11px] font-black uppercase tracking-wide text-[#3d5a1f] dark:bg-[#34392c] dark:text-[#b9d08a]">texto atualizado</span>}
                         </p>
                         {lei.ementa && <p className="mt-0.5 line-clamp-2 text-sm text-gray-500 dark:text-[#c2baa0]">{lei.ementa}</p>}
                       </button>
@@ -339,7 +339,7 @@ const VadeMecumView: React.FC<VadeMecumViewProps> = ({ onBack }) => {
                           <Scale className="w-8 h-8" />
                         </div>
                         <div className="min-w-0">
-                          {context && <h4 className="text-[#fdad74] font-black uppercase text-[10px] tracking-[0.4em] mb-2 truncate">{context}</h4>}
+                          {context && <h4 className="text-[#fdad74] font-black uppercase text-[11px] tracking-[0.3em] mb-2 truncate">{context}</h4>}
                           <h3 className="text-4xl md:text-5xl font-black tracking-tighter uppercase text-white leading-none">Art. {article.numero}</h3>
                         </div>
                       </div>

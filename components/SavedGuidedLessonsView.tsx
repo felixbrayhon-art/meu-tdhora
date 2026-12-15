@@ -73,8 +73,8 @@ const SavedGuidedLessonsView: React.FC<SavedGuidedLessonsViewProps> = ({ onOpenL
               <div className="space-y-6">
                 <div>
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="px-3 py-1 bg-[#fff6e8] text-[#fec868] text-[10px] font-black uppercase tracking-widest rounded-lg">{item.subject}</span>
-                    <span className="flex items-center gap-1 text-[10px] font-bold text-slate-400 uppercase tracking-widest leading-none">
+                    <span className="px-3 py-1 bg-[#fff6e8] text-[#fec868] text-[11px] font-black uppercase tracking-widest rounded-lg">{item.subject}</span>
+                    <span className="flex items-center gap-1 text-[11px] font-bold text-slate-400 uppercase tracking-widest leading-none">
                       <Clock className="w-3 h-3" /> {item.lesson.steps.length} blocos
                     </span>
                   </div>
@@ -82,7 +82,7 @@ const SavedGuidedLessonsView: React.FC<SavedGuidedLessonsViewProps> = ({ onOpenL
                 </div>
 
                 <div className="flex items-center justify-between pt-6 border-t border-slate-50">
-                  <div className="flex items-center gap-2 text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                  <div className="flex items-center gap-2 text-[11px] font-bold text-slate-400 uppercase tracking-widest">
                     <Calendar className="w-3 h-3" />
                     Salvo em {new Date(item.savedAt).toLocaleDateString()}
                   </div>

@@ -43,7 +43,7 @@ const EditalToggle: React.FC<EditalToggleProps> = ({ editalConfig, modoEdital, o
           type="button"
           aria-pressed={modoEdital === ligado}
           onClick={() => onModoEdital(ligado)}
-          className={`min-h-[40px] rounded-2xl px-4 text-[10px] font-black uppercase tracking-widest transition-colors ${
+          className={`min-h-[40px] rounded-2xl px-4 text-[11px] font-black uppercase tracking-widest transition-colors ${
             modoEdital === ligado ? ativo : inativo
           }`}
         >

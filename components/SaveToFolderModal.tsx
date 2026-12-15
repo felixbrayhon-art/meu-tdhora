@@ -61,7 +61,7 @@ const SaveToFolderModal: React.FC<SaveToFolderModalProps> = ({ folders, suggeste
                       </div>
                       <div className="flex-1 overflow-hidden">
                         <span className={`font-black text-xs uppercase tracking-tight transition-colors block truncate ${selectedFolderId === f.id ? 'text-white' : 'text-[#e4d4bd]'}`}>{fullPath}</span>
-                        <p className="text-[10px] font-bold text-[#d8c9b3] uppercase tracking-widest">{f.notebooks.length} cadernos</p>
+                        <p className="text-[11px] font-bold text-[#d8c9b3] uppercase tracking-widest">{f.notebooks.length} cadernos</p>
                       </div>
                     </button>
                   );

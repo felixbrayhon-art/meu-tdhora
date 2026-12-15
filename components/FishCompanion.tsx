@@ -614,7 +614,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
               </div>
               <div>
                 <h3 className="font-black text-lg leading-none uppercase">{companionName}</h3>
-                <p className="text-[10px] font-bold opacity-80 uppercase tracking-widest mt-1">{studyProfile ? `MODO ${studyProfile}` : 'Sempre focado por você'}</p>
+                <p className="text-[11px] font-bold opacity-80 uppercase tracking-widest mt-1">{studyProfile ? `MODO ${studyProfile}` : 'Sempre focado por você'}</p>
               </div>
             </div>
             <button onClick={() => setIsOpen(false)} aria-label="Fechar conversa" className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 hover:bg-white/20 rounded-xl transition-colors">
@@ -691,7 +691,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
             >
               <svg className="h-3 w-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" /></svg>
             </button>
-            <p className="mb-1.5 text-[8px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">
+            <p className="mb-1.5 text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">
               {estiloMotivacao === 'biblica' ? 'Motivação bíblica' : 'Motivação filosófica'}
             </p>
             {buscandoFrase ? (
@@ -746,7 +746,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
             {motivacaoAberta && (
               <div ref={menuRef} role="dialog" aria-label="Motivação" className="absolute left-1/2 top-1/2 z-20 max-h-[min(80vh,480px)] w-[244px] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-3xl border border-[#e9e0d4] bg-[#fdfbf7] p-4 shadow-2xl dark:border-white/10 dark:bg-[#2d2e27]">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Motivação</span>
+                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Motivação</span>
                   <button type="button" onClick={() => setPainelMotivacao(false)} aria-label="Fechar" className="flex h-7 w-7 items-center justify-center rounded-lg text-[#8f8375] transition-colors hover:bg-[#f0e8dc] dark:hover:bg-white/5">
                     <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" /></svg>
                   </button>
@@ -759,7 +759,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                       role="radio"
                       aria-checked={estiloMotivacao === id}
                       onClick={() => escolherEstilo(id)}
-                      className={`min-h-[42px] rounded-xl px-1 text-[10px] font-black uppercase tracking-wide transition-colors ${
+                      className={`min-h-[42px] rounded-xl px-1 text-[11px] font-black uppercase tracking-wide transition-colors ${
                         estiloMotivacao === id ? 'bg-[#473c33] text-white' : 'bg-[#f0e8dc] text-[#8f8375] hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]'
                       }`}
                     >
@@ -774,7 +774,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                 >
                   Quero uma frase
                 </button>
-                <p className="mb-2 px-1 text-[9px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Modo automático</p>
+                <p className="mb-2 px-1 text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Modo automático</p>
                 {/* Duas colunas, e não quatro: "1 semana" não cabe num quarto
                     de 244px sem virar abreviação que ninguém lê. */}
                 <div className="grid grid-cols-2 gap-1.5" role="radiogroup" aria-label="De quanto em quanto tempo">
@@ -785,7 +785,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                       role="radio"
                       aria-checked={periodoMotivacao === ms}
                       onClick={() => escolherPeriodo(ms)}
-                      className={`min-h-[38px] rounded-xl text-[10px] font-black uppercase transition-colors ${
+                      className={`min-h-[38px] rounded-xl text-[11px] font-black uppercase transition-colors ${
                         periodoMotivacao === ms ? 'bg-[#473c33] text-white' : 'bg-[#f0e8dc] text-[#8f8375] hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]'
                       }`}
                     >
@@ -794,7 +794,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                   ))}
                 </div>
                 {periodoMotivacao > 0 && (
-                  <p className="mt-2 text-center text-[9px] font-bold leading-snug text-[#a79c8e]">
+                  <p className="mt-2 text-center text-[11px] font-bold leading-snug text-[#a79c8e]">
                     Uma frase por {PERIODOS.find((p) => p.ms === periodoMotivacao)?.nome.replace('1 ', '')}, na primeira vez que você abrir o app depois do prazo.
                   </p>
                 )}
@@ -807,7 +807,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
             {somAberto && (
               <div ref={menuRef} role="dialog" aria-label="Som" className="absolute left-1/2 top-1/2 z-20 w-[244px] -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-[#e9e0d4] bg-[#fdfbf7] p-4 shadow-2xl dark:border-white/10 dark:bg-[#2d2e27]">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Som</span>
+                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Som</span>
                   <button type="button" onClick={() => setPainelSom(false)} aria-label="Fechar" className="flex h-7 w-7 items-center justify-center rounded-lg text-[#8f8375] transition-colors hover:bg-[#f0e8dc] dark:hover:bg-white/5">
                     <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" /></svg>
                   </button>
@@ -821,7 +821,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                       type="button"
                       aria-pressed={activeChannel === canal}
                       onClick={() => (activeChannel === canal ? desligarMusica() : ligarMusica(canal))}
-                      className={`min-h-[42px] rounded-xl text-[10px] font-black uppercase tracking-wide transition-colors ${
+                      className={`min-h-[42px] rounded-xl text-[11px] font-black uppercase tracking-wide transition-colors ${
                         activeChannel === canal ? 'bg-[#473c33] text-white' : 'bg-[#f0e8dc] text-[#8f8375] hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]'
                       }`}
                     >
@@ -835,7 +835,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                   <button
                     type="button"
                     onClick={desligarMusica}
-                    className="mb-2 flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#f0e8dc] text-[10px] font-black uppercase tracking-wide text-[#8f8375] transition-colors hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]"
+                    className="mb-2 flex min-h-[42px] w-full items-center justify-center gap-1.5 rounded-xl bg-[#f0e8dc] text-[11px] font-black uppercase tracking-wide text-[#8f8375] transition-colors hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]"
                   >
                     <svg className="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6" />
@@ -847,14 +847,14 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                   type="button"
                   aria-pressed={isPlayingRain}
                   onClick={() => setIsPlayingRain?.(!isPlayingRain)}
-                  className={`mb-3 min-h-[42px] w-full rounded-xl text-[10px] font-black uppercase tracking-wide transition-colors ${
+                  className={`mb-3 min-h-[42px] w-full rounded-xl text-[11px] font-black uppercase tracking-wide transition-colors ${
                     isPlayingRain ? 'bg-[#2E4A54] text-white' : 'bg-[#f0e8dc] text-[#8f8375] hover:text-[#473c33] dark:bg-white/5 dark:text-[#a89680]'
                   }`}
                 >
                   Chuva de fundo
                 </button>
                 <label className="block">
-                  <span className="mb-1.5 block text-[9px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Volume</span>
+                  <span className="mb-1.5 block text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Volume</span>
                   <input
                     type="range"
                     min="0"
@@ -866,7 +866,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                   />
                 </label>
                 {!activeChannel && !isPlayingRain && (
-                  <p className="mt-2 text-center text-[9px] font-bold leading-snug text-[#a79c8e]">
+                  <p className="mt-2 text-center text-[11px] font-bold leading-snug text-[#a79c8e]">
                     Ele vai buscar o fone antes de a música começar.
                   </p>
                 )}
@@ -879,7 +879,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                  tem 230px e subi-lo inteiro deixaria 12px de folga num 640. */
               <div ref={menuRef} role="dialog" aria-label="Cronômetro" className="absolute left-1/2 top-1/2 z-20 w-[244px] -translate-x-1/2 -translate-y-1/2 rounded-3xl border border-[#e9e0d4] bg-[#fdfbf7] p-4 shadow-2xl dark:border-white/10 dark:bg-[#2d2e27]">
                 <div className="mb-3 flex items-center justify-between">
-                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Cronômetro</span>
+                  <span className="text-[11px] font-black uppercase tracking-[0.2em] text-[#a79c8e]">Cronômetro</span>
                   <button type="button" onClick={() => setPainelTempo(false)} aria-label="Fechar" className="flex h-7 w-7 items-center justify-center rounded-lg text-[#8f8375] transition-colors hover:bg-[#f0e8dc] dark:hover:bg-white/5">
                     <svg className="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M6 18L18 6M6 6l12 12" /></svg>
                   </button>
@@ -889,14 +889,14 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                 {timerAtivo ? (
                   <div className="mb-3 rounded-2xl bg-[#f0e8dc] py-3 text-center dark:bg-white/5">
                     <span className="block text-3xl font-black tabular-nums leading-none text-[#473c33] dark:text-[#f2efd2]">{faltam}</span>
-                    <span className="mt-1 block text-[9px] font-black uppercase tracking-[0.18em] text-[#a79c8e]">falta</span>
+                    <span className="mt-1 block text-[11px] font-black uppercase tracking-[0.18em] text-[#a79c8e]">falta</span>
                   </div>
                 ) : (
                 <div className="mb-3 flex items-center justify-between gap-2">
                   <button type="button" onClick={() => onAjustarMinutos?.(Math.max(1, minutosPomodoro - 5))} aria-label="Cinco minutos a menos" className="h-11 w-11 rounded-2xl bg-[#f0e8dc] text-lg font-black text-[#473c33] transition-colors hover:bg-[#e6dac8] dark:bg-white/5 dark:text-[#f2efd2]">−</button>
                   <div className="text-center leading-none">
                     <span className="block text-3xl font-black tabular-nums text-[#473c33] dark:text-[#f2efd2]">{minutosPomodoro}</span>
-                    <span className="mt-1 block text-[9px] font-black uppercase tracking-[0.18em] text-[#a79c8e]">minutos</span>
+                    <span className="mt-1 block text-[11px] font-black uppercase tracking-[0.18em] text-[#a79c8e]">minutos</span>
                   </div>
                   <button type="button" onClick={() => onAjustarMinutos?.(Math.min(180, minutosPomodoro + 5))} aria-label="Cinco minutos a mais" className="h-11 w-11 rounded-2xl bg-[#f0e8dc] text-lg font-black text-[#473c33] transition-colors hover:bg-[#e6dac8] dark:bg-white/5 dark:text-[#f2efd2]">+</button>
                 </div>
@@ -924,7 +924,7 @@ const FishCompanion: React.FC<FishCompanionProps> = ({ studyProfile, characterId
                   {timerAtivo ? 'Parar agora' : 'Começar agora'}
                 </button>
                 {!timerAtivo && (
-                  <p className="mt-2 text-center text-[9px] font-bold leading-snug text-[#a79c8e]">
+                  <p className="mt-2 text-center text-[11px] font-bold leading-snug text-[#a79c8e]">
                     Ele vai buscar o relógio antes de começar.
                   </p>
                 )}

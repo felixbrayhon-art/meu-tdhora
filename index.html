@@ -10,9 +10,19 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/manifest.json">
     <meta name="theme-color" content="#EAB308">
-    <link rel="preload" href="/fonts/gilroy-light.woff2" as="font" type="font/woff2" crossorigin>
+    <!-- As duas fontes que a primeira tela realmente desenha: a Atkinson do
+         texto (97% do app) e a Gilroy 800 dos títulos e do logo. As faixas
+         latin-ext ficam de fora do preload de propósito: o navegador só as
+         busca se a página usar um caractere delas.
+         Saiu daqui o preload da Gilroy Light (27 KB em toda visita, e nenhuma
+         tela do app renderiza Gilroy abaixo do peso 600) e a folha do Google
+         Fonts, que pedia 4 famílias para usar 1 — Bricolage Grotesque e Kalam
+         não aparecem em lugar nenhum do código, e a Plus Jakarta Sans só como
+         reserva. A Atkinson agora é servida por nós, pelo @font-face do
+         index.css. -->
+    <link rel="preload" href="/fonts/atkinson-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/atkinson-700-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/gilroy-extrabold.woff2" as="font" type="font/woff2" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
     <div id="root"></div>

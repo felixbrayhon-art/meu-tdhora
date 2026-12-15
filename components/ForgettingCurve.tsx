@@ -65,7 +65,7 @@ const ForgettingCurve: React.FC = () => {
             <div className="bg-red-50 p-6 rounded-3xl border border-red-100">
               <div className="flex items-center gap-2 mb-3 text-red-600">
                 <ShieldAlert size={18} />
-                <span className="text-[10px] font-black uppercase tracking-widest">O Perigo</span>
+                <span className="text-[11px] font-black uppercase tracking-widest">O Perigo</span>
               </div>
               <p className="text-sm font-bold text-red-900/60 leading-relaxed">A queda inicial é a mais drástica. Se não revisar em 24h, você terá que re-estudar quase tudo do zero.</p>
             </div>
@@ -73,7 +73,7 @@ const ForgettingCurve: React.FC = () => {
             <div className="bg-[#fff6e8] p-6 rounded-3xl border border-[#fff0d5]">
               <div className="flex items-center gap-2 mb-3 text-[#fec868]">
                 <Zap size={18} />
-                <span className="text-[10px] font-black uppercase tracking-widest">A Defesa</span>
+                <span className="text-[11px] font-black uppercase tracking-widest">A Defesa</span>
               </div>
               <p className="text-sm font-bold text-[#ac6e00]/60 leading-relaxed">Cada "pico" de revisão reconecta os neurônios, tornando a curva de esquecimento cada vez mais suave.</p>
             </div>
@@ -81,7 +81,7 @@ const ForgettingCurve: React.FC = () => {
             <div className="bg-gray-50 p-6 rounded-3xl border border-gray-100">
               <div className="flex items-center gap-2 mb-3 text-gray-600">
                 <Info size={18} />
-                <span className="text-[10px] font-black uppercase tracking-widest">A Meta</span>
+                <span className="text-[11px] font-black uppercase tracking-widest">A Meta</span>
               </div>
               <p className="text-sm font-bold text-gray-900/60 leading-relaxed">O objetivo da nossa Regra de Revisão Espaçada 24/7/30 é mover as informações de aula e provas para a sua Memória de Longo Prazo de forma sólida.</p>
             </div>
