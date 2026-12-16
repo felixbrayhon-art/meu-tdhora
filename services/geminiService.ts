@@ -1,6 +1,7 @@
 
 import type { GoogleGenAI } from "@google/genai";
 import { descansoAposFalha, esperaDoProvedor } from '../utils/orcamentoDeEspera';
+import { questoesUsaveis } from '../utils/questoesUsaveis';
 import { applySourceGuard, TopicSource } from './topicSource';
 import { gatherSources, sourcesPromptBlock, fetchLegalSourceForQuestions } from './lessonSources';
 import { buildVerifiedQuestions, gatherQuestionSources, questionGenerationRules, doctrineNotes } from './questionQuality';
@@ -23,7 +24,11 @@ const getAI = (): Promise<GoogleGenAI> => {
   return aiPromise;
 };
 
-const DEFAULT_MODEL = 'gemini-3.8-flash'; // GA flash model: best balance of quality/cost for rich content generation
+// Medido no proxy em 15/12/2026, seis chamadas iguais: gemini-3.8-flash devolveu 504, 504, 503,
+// 43 s, 7 s e 2 s — metade das tentativas morre no tempo limite do servidor. gemini-3.5-flash
+// respondeu as tres vezes, entre 11 s e 15 s. Vale so quando GEMINI_API_KEY existe (SDK direto,
+// normalmente so no dev local): em producao os provedores do proxy trocam o modelo pelo deles.
+const DEFAULT_MODEL = 'gemini-3.5-flash'; // GA flash model: best balance of quality/cost for rich content generation
 const LITE_MODEL = 'gemini-3.5-flash-lite'; // Cheapest/fastest: trivial, low-latency calls (counting, short greetings)
 const PRO_MODEL = 'gemini-3.1-pro-preview'; // Highest precision for extraction tasks
 
@@ -506,7 +511,9 @@ type AIProviderId = 'groq' | 'cloudflare' | 'openrouter' | 'freellmapi' | 'googl
 const CLOUDFLARE_MODELS = [
   '@cf/openai/gpt-oss-120b',
   '@cf/meta/llama-3.3-70b-instruct-fp8-fast',
-  '@cf/qwen/qwen3-30b-a3b-fp8',
+  // '@cf/qwen/qwen3-30b-a3b-fp8' saiu do catalogo do Workers AI: respondia 502 em toda chamada,
+  // queimando a terceira tentativa da Cloudflare. O mistral abaixo respondeu em 1,1 s no mesmo teste.
+  '@cf/mistralai/mistral-small-3.1-24b-instruct',
 ];
 
 // Gemini pela camada compativel com OpenAI, sempre via nosso servidor: a chave
@@ -808,7 +815,12 @@ const callGroqModel = async (model: string, body: Record<string, any>, timeoutMs
     body: JSON.stringify({ model, ...body }),
     signal: AbortSignal.timeout(timeoutMs),
   });
-  if (!res.ok) { console.warn(`[groq] ${model} falhou: HTTP ${res.status}`); throw new Error(`Groq (${model}) HTTP ${res.status}`); }
+  if (!res.ok) {
+    // O prazo do provedor vale mais que o nosso chute: ele entra na mensagem e vira o tempo de descanso.
+    const prazo = res.headers.get('retry-after');
+    console.warn(`[groq] ${model} falhou: HTTP ${res.status}${prazo ? ` (retry-after ${prazo}s)` : ''}`);
+    throw new Error(`Groq (${model}) HTTP ${res.status}${prazo ? ` retry-after ${prazo}s` : ''}`);
+  }
   const data = await res.json();
   const text = data?.choices?.[0]?.message?.content;
   if (!text) { console.warn(`[groq] ${model} retornou conteúdo vazio.`); throw new Error(`Groq (${model}) retornou vazio`); }
@@ -1334,14 +1346,6 @@ export const generateExamQuestions = async (topic: string, numQuestions: number,
 // Fast path, like the app worked before the quality layer: one model call, questions shown right away with a
 // "checking" badge. verifyExamQuestions then runs the same checks as generateExamQuestions on this exact batch
 // and updates each badge, so the student is never left waiting on (or blocked by) the verification.
-// Two options that read the same make the answer key meaningless (seen in generated sets: options 0 and 4 identical).
-const foldOption = (o: string) => o.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
-const isUsableQuestion = (q: any): boolean =>
-  !!q && typeof q.question === 'string' && q.question.trim().length > 0 &&
-  Array.isArray(q.options) && q.options.length === 5 && q.options.every((o: unknown) => typeof o === 'string' && o.trim().length > 0) &&
-  new Set(q.options.map((o: string) => foldOption(o))).size === q.options.length &&
-  Number.isInteger(q.correctAnswer) && q.correctAnswer >= 0 && q.correctAnswer < q.options.length;
-
 // The law lookup matches article text by topic words, so qualifiers ("furto qualificado", "homicídio culposo")
 // can make it miss the article and fall back to an encyclopedia page. Retry without them before giving up on the law.
 const LEGAL_QUALIFIERS = /\b(qualificad[oa]s?|privilegiad[oa]s?|majorad[oa]s?|circunstanciad[oa]s?|simples|culpos[oa]s?|dolos[oa]s?|tentad[oa]s?|consumad[oa]s?|agravad[oa]s?|atenuad[oa]s?|impropri[oa]s?|propri[oa]s?|formas?|modalidades?|tipos?|especies?|espécies?|hipóteses?|causas? de aumento( de pena)?)\b/gi;
@@ -1399,7 +1403,7 @@ const fetchBankQuestions = async (topic: string, count: number): Promise<QuizQue
     const response = await fetch('/api/questoes-comentadas', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ topic, count }), signal: AbortSignal.timeout(15000) });
     if (!response.ok) return [];
     const data = await response.json();
-    return (Array.isArray(data?.questions) ? data.questions : []).filter(isUsableQuestion).slice(0, count);
+    return questoesUsaveis(Array.isArray(data?.questions) ? data.questions : [], 'banco').slice(0, count);
   } catch (error) {
     console.warn('[questoes] banco de questões indisponível:', error);
     return [];
@@ -1418,7 +1422,7 @@ const fetchFlashcardQuestions = async (topic: string, count: number): Promise<Qu
     const response = await fetch('/api/flashcard-questions', { method: 'POST', headers, body: JSON.stringify({ topic, count }), signal: AbortSignal.timeout(60000) });
     if (!response.ok) return [];
     const data = await response.json();
-    return (Array.isArray(data?.questions) ? data.questions : []).filter(isUsableQuestion).slice(0, count);
+    return questoesUsaveis(Array.isArray(data?.questions) ? data.questions : [], 'flashcards').slice(0, count);
   } catch (error) {
     console.warn('[questoes] flashcards indisponíveis:', error);
     return [];
@@ -1450,19 +1454,30 @@ export const generateExamQuestionsFast = async (topic: string, numQuestions: num
     const list: any[] = (Array.isArray(raw) ? raw : raw?.questions) ?? [];
     // Models put the right answer first most of the time; asking them to spread the key made the content worse,
     // so the app shuffles the options itself and remaps the answer key.
-    let usable = list.filter(isUsableQuestion).slice(0, numQuestions);
+    let recebidas = list.length;
+    let usable = questoesUsaveis(list, 'geração').slice(0, numQuestions);
     // Discarded questions (repeated options, bad key) are replaced with one extra call for just the missing ones.
-    if (usable.length > 0 && usable.length < numQuestions) {
+    // A condição exigia `usable.length > 0`, então o caso em que o lote inteiro era descartado — o mais comum,
+    // porque o modelo erra o formato do lote todo de uma vez — era justamente o que não ganhava segunda chance:
+    // o aluno perdia o tema, a banca e a configuração que tinha digitado e recomeçava do zero.
+    if (usable.length < numQuestions) {
       try {
         const more = await requestExamQuestions(topic, numQuestions - usable.length, profile, banca, explanationStyle, questionProfileStyle, rules, true);
         const extra: any[] = (Array.isArray(more) ? more : more?.questions) ?? [];
-        usable = [...usable, ...extra.filter(isUsableQuestion)].slice(0, numQuestions);
+        recebidas += extra.length;
+        usable = [...usable, ...questoesUsaveis(extra, 'reposição')].slice(0, numQuestions);
       } catch (error) {
         console.warn('[questoes] reposição de questões descartadas falhou', error);
       }
     }
     const questions = usable.map((q) => ({ ...shuffleOptions(q), verification: { status: 'checking' as const } }));
-    if (questions.length === 0 && fromCardsChecked.length === 0) throw new AIError('A IA não devolveu questões válidas desta vez. Tente novamente.');
+    // Duas falhas diferentes vinham com a mesma frase: "a IA não respondeu nada" (esperar ajuda) e "veio
+    // resposta, mas fora do formato" (tentar de novo ajuda). O aluno repetia a ação errada.
+    if (questions.length === 0 && fromCardsChecked.length === 0) {
+      throw new AIError(recebidas === 0
+        ? 'A IA não respondeu nada desta vez. Aguarde alguns instantes e tente de novo.'
+        : 'As questões vieram fora do formato e foram descartadas. Tentar de novo costuma resolver; se insistir, troque o recorte do assunto.');
+    }
     return { questions: [...fromCardsChecked, ...questions] };
   } catch (error) {
     return handleAIError(error);

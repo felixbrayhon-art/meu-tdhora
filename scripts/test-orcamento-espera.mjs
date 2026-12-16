@@ -19,8 +19,8 @@ const ok = (nome, cond, detalhe = '') => {
   else { falhas += 1; console.error(`✗ ${nome}${detalhe ? `\n     ${detalhe}` : ''}`); }
 };
 
-const { esperaDoProvedor, ESPERA_CURTA_MS, ESPERA_CURTA_PRECISA_MS, descansoAposFalha,
-        DESCANSO_TIMEOUT_MS, DESCANSO_GATEWAY_MS, DESCANSO_COTA_MS, DESCANSO_ROTA_SUMIDA_MS } = require('../utils/orcamentoDeEspera.ts');
+const { esperaDoProvedor, ESPERA_CURTA_MS, ESPERA_CURTA_PRECISA_MS, descansoAposFalha, prazoInformado,
+        DESCANSO_TIMEOUT_MS, DESCANSO_GATEWAY_MS, DESCANSO_COTA_MS, DESCANSO_COTA_MIN_MS, DESCANSO_ROTA_SUMIDA_MS } = require('../utils/orcamentoDeEspera.ts');
 
 console.log('--- com alternativa na fila, desiste cedo ---');
 ok('geração comum é cortada no teto curto',
@@ -97,6 +97,22 @@ console.log('\n--- o problema que isto conserta ---');
   ok('e o tropeço de gateway continua curto, para não custar um provedor bom',
     DESCANSO_GATEWAY_MS <= DESCANSO_TIMEOUT_MS / 2);
 }
+
+
+console.log('\n--- quando o provedor diz quanto falta, o prazo dele vale ---');
+ok('"retry-after 7s" vira 7 s, não o minuto inteiro',
+  descansoAposFalha('groq', 'Groq (openai/gpt-oss-120b) HTTP 429 retry-after 7s') === 7000);
+ok('"try again in 12.4s" é arredondado para cima',
+  prazoInformado('Rate limit reached. Please try again in 12.4s') === 13000);
+ok('prazo curto demais sobe para o piso',
+  descansoAposFalha('groq', 'HTTP 429 retry-after 1s') === DESCANSO_COTA_MIN_MS);
+ok('prazo maior que o nosso é cortado no teto de sempre',
+  descansoAposFalha('groq', 'HTTP 429 retry-after 600s') === DESCANSO_COTA_MS);
+ok('429 sem prazo continua no minuto de sempre',
+  descansoAposFalha('groq', 'Groq (openai/gpt-oss-120b) HTTP 429') === DESCANSO_COTA_MS);
+ok('prazo bobo é ignorado', prazoInformado('retry-after 0s') === null && prazoInformado('sem prazo aqui') === null);
+ok('prazo em mensagem que não é 429 não encurta um timeout',
+  descansoAposFalha('groq', 'TimeoutError') === DESCANSO_TIMEOUT_MS);
 
 console.log(falhas === 0 ? '\nTodos os testes passaram.' : `\n${falhas} teste(s) falharam.`);
 process.exit(falhas === 0 ? 0 : 1);

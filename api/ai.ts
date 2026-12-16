@@ -449,6 +449,10 @@ export const handleAIRequest = async (request: ApiRequest, response: ServerRespo
     response.statusCode = upstream.status;
     response.setHeader('Content-Type', upstream.headers.get('content-type') || 'application/json; charset=utf-8');
     response.setHeader('Cache-Control', 'no-store');
+    // Quando a Groq diz "volte em 7 s", esse prazo morria aqui: sem ele o app punha o provedor
+    // bom de castigo por 60 s e o resto do simulado saía dos provedores menores.
+    const retryAfter = upstream.headers.get('retry-after');
+    if (retryAfter) response.setHeader('Retry-After', retryAfter);
     return response.end(responseText);
   } catch (error) {
     const timedOut = upstreamController.signal.reason?.name === 'TimeoutError' || (error instanceof Error && error.name === 'TimeoutError');
