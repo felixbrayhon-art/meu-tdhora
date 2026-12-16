@@ -70,9 +70,23 @@ export const DESCANSO_GATEWAY_MS = 30_000;
 export const DESCANSO_COTA_MS = 60_000;
 export const DESCANSO_ROTA_SUMIDA_MS = 5 * 60_000;
 
+/**
+ * O provedor costuma dizer quanto falta ("retry-after 7s", "try again in 7.2s"). Sem ler isso, um
+ * 429 de sete segundos tirava o melhor provedor do ar por um minuto inteiro — o resto do simulado
+ * saía dos modelos menores. O prazo lido vale entre 5 s (não vale a pena recomeçar antes) e o
+ * minuto de sempre (não confiamos num prazo maior que o nosso).
+ */
+export const DESCANSO_COTA_MIN_MS = 5_000;
+export const prazoInformado = (texto: string): number | null => {
+  const achou = texto.match(/retry[_ -]?after[:\s]*([\d.]+)\s*s?\b/i) || texto.match(/try again in\s*([\d.]+)\s*s/i);
+  const segundos = achou ? Number.parseFloat(achou[1]) : NaN;
+  if (!Number.isFinite(segundos) || segundos <= 0) return null;
+  return Math.min(DESCANSO_COTA_MS, Math.max(DESCANSO_COTA_MIN_MS, Math.ceil(segundos) * 1000));
+};
+
 export const descansoAposFalha = (providerId: string, mensagem: string): number => {
   const texto = String(mensagem ?? '');
-  if (/\b429\b|RESOURCE_EXHAUSTED|rate[ _-]?limit/i.test(texto)) return DESCANSO_COTA_MS;
+  if (/\b429\b|RESOURCE_EXHAUSTED|rate[ _-]?limit/i.test(texto)) return prazoInformado(texto) ?? DESCANSO_COTA_MS;
   if (providerId === 'freellmapi' && /\b404\b|not found/i.test(texto)) return DESCANSO_ROTA_SUMIDA_MS;
   // O prazo estourado vem antes do gateway: uma mensagem pode ter os dois, e
   // o timeout é o sinal mais forte sobre a capacidade do provedor agora.

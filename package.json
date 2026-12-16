@@ -36,7 +36,8 @@
     "test:paleta": "node scripts/test-paleta.mjs",
     "test:raios": "node scripts/test-raios.mjs",
     "test:tipografia": "node scripts/test-tipografia.mjs",
-    "test:transicoes": "node scripts/test-transicoes.mjs"
+    "test:transicoes": "node scripts/test-transicoes.mjs",
+    "test:questoes": "node scripts/test-questoes-usaveis.mjs"
   },
   "dependencies": {
     "@excalidraw/excalidraw": "^0.18.1",
